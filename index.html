@@ -1990,7 +1990,8 @@
       if (lang === targetLang.toLowerCase()) score += 40;
       else if (lang.startsWith(targetLang.slice(0, 2).toLowerCase())) score += 20;
       if (ROBOTIC_VOICE_RE.test(name)) score -= 80;
-      if (name.includes('enhanced') || name.includes('premium') || name.includes('natural') || name.includes('neural')) score += 60;
+      if (/(enhanced|premium|natural|neural|优化|增强|优质|高质量)/.test(name)) score += 90;
+      if (name.includes('siri')) score += 45;
       NATURAL_VOICE_PRIORITY.forEach((kw, idx) => {
         if (name.includes(kw)) score += Math.max(5, 35 - idx);
       });
@@ -2010,6 +2011,12 @@
 
     function previewSelectedVoice() {
       speakText("Welcome back! Let's practice one clear, natural sentence together today.");
+    }
+
+    function refreshVoiceList() {
+      const list = getEnglishVoices();
+      showToast(list.length ? `已检测到 ${list.length} 个英文音色` : '暂未检测到新音色，请完全关闭重开网页');
+      render();
     }
 
     function onChangeVoice(selectEl) {
@@ -3576,14 +3583,17 @@
         <div class="paper-card rounded-xl p-3.5 mb-3">
           <div class="flex items-center justify-between mb-2">
             <span class="text-[11px] font-bold text-[#5C5248]">🔊 朗读音色（自动避开机械音）</span>
-            <button type="button" onclick="previewSelectedVoice()" class="text-[11px] font-bold text-[#1E3A5F] underline decoration-dotted">试听</button>
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="refreshVoiceList()" class="text-[11px] font-bold text-[#5C5248] underline decoration-dotted">刷新列表</button>
+              <button type="button" onclick="previewSelectedVoice()" class="text-[11px] font-bold text-[#1E3A5F] underline decoration-dotted">试听</button>
+            </div>
           </div>
           <select onchange="onChangeVoice(this)" class="w-full px-2.5 py-2 rounded-lg bg-[#F5EFE3] border border-[#CBBFA9] text-xs text-[#1F1B18] mb-2">
             <option value="">✨ 自动优选最自然音色${engVoices[0] ? `（当前：${escapeHtml(engVoices[0].name)}）` : ''}</option>
             ${engVoices.map(v => `<option value="${escapeHtml(v.name)}" ${state.preferredVoiceName === v.name ? 'selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('')}
           </select>
           <p class="font-hand text-[12px] text-[#5C5248] leading-snug">
-            💡 iPhone 小技巧：去手机「设置 → 辅助功能 → 朗读内容 → 声音 → 英语」免费下载 <strong>Ava / Samantha (优化)</strong> 高清人声，声音会自然非常多！
+            💡 下载高清音色（如 <strong>Ava / Zoe / Samantha 优化版</strong>）后，请<strong>彻底划掉重开网页</strong>，再点右上角「刷新列表」，在上方下拉框手动选中它。若下拉框里没有显示，说明手机系统暂未把该音色开放给网页调用。
           </p>
         </div>
       `;

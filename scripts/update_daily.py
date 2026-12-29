@@ -17,6 +17,9 @@ OUT_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "daily-news.
 MAX_ARCHIVE = 365
 
 FEEDS = [
+    ("港媒经济", "SCMP Economy", "https://www.scmp.com/rss/318421/feed"),
+    ("港媒科技", "SCMP Tech", "https://www.scmp.com/rss/36/feed"),
+    ("港媒商业", "SCMP Business", "https://www.scmp.com/rss/92/feed"),
     ("全球时事", "BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
     ("商业财经", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml"),
     ("科技趋势", "The Verge", "https://www.theverge.com/rss/index.xml"),
