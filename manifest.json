@@ -1,11 +1,32 @@
 {
   "name": "Open Up · 开口",
   "short_name": "开口",
-  "description": "复古报纸风英语滑卡与跟读打卡：海外热点、SCMP南早、外贸直播、外企面试与实战高频词。",
+  "description": "报纸风英语滑卡与跟读打卡：每日自动抓取海外热点、SCMP南早、外贸直播、外企面试与实战高频词。",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#F5EFE3",
   "theme_color": "#F5EFE3",
   "lang": "zh-CN",
-  "icons": []
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
