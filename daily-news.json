@@ -1,55 +1,98 @@
 {
   "updatedAt": "2026-12-29",
-  "note": "部署后 GitHub Actions 每天上午 9:00 会自动抓取海外公开 RSS 并更新此文件（最多保留 365 天归档）。",
+  "generatedAt": "2026-12-29T21:10:26+08:00",
+  "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
     {
-      "id": "n-seed-1",
+      "category": "港媒经济",
+      "source": "SCMP Economy",
+      "title": "Chinese shipyards capture 94% of global car carrier orders as EV exports fuel dominance",
+      "summary": "When Chinese electric vehicle companies first began expanding into overseas markets, exporters struggled to find enough vessels to ship their cars. But today, those same vehicles are increasingly transported on Chinese-built ships operated by domestic companies. As 2026 draws to a close, Chinese shipyards have become the undisputed leaders of the global market for new car carriers – specialised vessels made to carry ",
+      "url": "https://www.scmp.com/economy/china-economy/article/3379681/chinese-shipyards-capture-94-global-car-carrier-orders-ev-exports-fuel-dominance",
       "date": "2026-12-29",
-      "category": "科技趋势",
-      "source": "示例简报（部署后自动更新）",
-      "title": "AI Assistants Are Moving From Chat Windows Into Everyday Workflows",
-      "summary": "Across global workplaces, artificial intelligence is quietly shifting from novelty chatbots to practical daily partners. Instead of simply answering isolated questions, newer tools can now organize schedules, draft structured summaries, and connect information across calendars and documents. For professionals working in international teams, the real advantage is no longer just typing faster—it is knowing how to frame clear instructions and judge the output with confidence.",
-      "translation": "示例简报：在全球职场中，人工智能正从新奇的聊天窗口悄然演变为务实的日常搭档。新一代工具不再只是回答孤立的问题，而是能整理日程、撰写结构化摘要，并串联日历与文档中的信息。对于在国际化团队工作的职场人来说，真正的优势不再只是打字更快，而是懂得如何清晰表达指令，并自信地判断输出结果。",
-      "url": "",
-      "highlights": [
-        {
-          "word": "shift from A to B",
-          "meaning": "从 A 转向 B"
-        },
-        {
-          "word": "practical daily partners",
-          "meaning": "务实的日常搭档"
-        },
-        {
-          "word": "frame clear instructions",
-          "meaning": "清晰构建指令"
-        }
-      ]
+      "id": "n-2026-12-29-1",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
     },
     {
-      "id": "n-seed-2",
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "US chip bill targets China’s open-weight AI models, but can Washington curb their rise?",
+      "summary": "A sweeping US chip bill set to become law this week takes direct aim at China’s surging open-weight AI models, threatening to widen the technological gap with the US by up to nine months, even though analysts question how far Washington’s reach can extend. US President Donald Trump said on Sunday he would allow the Export Controls Modernisation Act of 2026, which cleared Congress last week, to become law without his ",
+      "url": "https://www.scmp.com/tech/tech-war/article/3379673/us-chip-bill-targets-chinas-open-weight-ai-models-can-washington-curb-their-rise",
       "date": "2026-12-29",
+      "id": "n-2026-12-29-2",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "Haote Energy Saving set to launch Hong Kong’s first IPO of 2027: sources",
+      "summary": "Chinese energy management company Guangzhou Haote Energy Saving Technology will begin taking investor orders on Wednesday ahead of what could be Hong Kong’s first stock debut of 2027, according to people familiar with the matter. The Guangzhou-based company aims to raise about HK$300 million (US$38.3 million) to HK$400 million and start trading on January 12, the sources said on condition of anonymity given the infor",
+      "url": "https://www.scmp.com/business/banking-finance/article/3379703/chinas-haote-energy-saving-set-launch-hong-kongs-first-ipo-2027-sources",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-3",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
       "category": "全球时事",
-      "source": "示例简报（部署后自动更新）",
-      "title": "Younger Travelers Are Favoring Slower, More Local Trips Over Packed Itineraries",
-      "summary": "A growing share of younger travelers abroad are rethinking the classic checklist vacation. Rather than racing through five landmarks in a single afternoon, many now prefer lingering in neighborhood cafes, taking local transit, and discovering smaller cultural spaces. Tourism boards say this shift is creating fresh opportunities for boutique experiences and authentic storytelling over mass-market packages.",
-      "translation": "示例简报：越来越多的海外年轻旅行者正在重新思考传统的打卡式假期。他们不再一个下午赶五个景点，而是更愿意在社区咖啡馆慢下来、搭乘当地公共交通，探索小众文化空间。旅游机构表示，这一转变正在为精品体验和真实故事传播创造新机会，而非大众化跟团产品。",
-      "url": "",
-      "highlights": [
-        {
-          "word": "a growing share of",
-          "meaning": "越来越多比例的……"
-        },
-        {
-          "word": "rethink",
-          "meaning": "重新思考 / 反思"
-        },
-        {
-          "word": "linger in",
-          "meaning": "流连于 / 慢下来待在……"
-        }
-      ]
+      "source": "BBC World",
+      "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+      "summary": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.",
+      "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-4",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
+      "category": "商业财经",
+      "source": "BBC Business",
+      "title": "Discounter retailer Poundstretcher on brink of administration",
+      "summary": "The firm now has 10 business days of breathing room from its creditors as efforts continue to find a new owner.",
+      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-5",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
+      "category": "科技趋势",
+      "source": "The Verge",
+      "title": "Claude’s office suite is a logical step toward workplace slopification",
+      "summary": "Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot? But something slippery nagged at me as I tried using Claude's office suite over the […]",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-6",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+      "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
+      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-7",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "U.S. strikes on Cuba send ripples abroad. And, the science of keeping crime down",
+      "summary": "Trump defended the strikes on Cuba as Havana vowed defiance and Cuban Americans expressed mixed reactions. And, U.S. crime is down for a fourth consecutive year. Researchers examine what's working.",
+      "url": "https://www.npr.org/2026/12/29/g-s1-161482/up-first-newsletter-trump-cuba-reactions-crime-numbers-ice-doctors-moral-code",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-8",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
     }
   ],
+  "vocab": [],
+  "paragraph": null,
   "archive": []
 }
