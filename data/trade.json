@@ -1,0 +1,272 @@
+[
+ {
+  "id": "t1",
+  "cat": "贸易条款",
+  "phrase": "MOQ (Minimum Order Quantity)",
+  "meaning": "最小起订量",
+  "sentence": "Our standard MOQ is 500 units per color, though we can negotiate a smaller trial order for new partners.",
+  "translation": "我们的标准起订量是每色 500 件，不过新合作伙伴可以商量小批量试单。",
+  "tip": "外贸报价单第一高频词，通常配合 trial order（试单）灵活沟通。"
+ },
+ {
+  "id": "t2",
+  "cat": "贸易条款",
+  "phrase": "FOB (Free On Board)",
+  "meaning": "船上交货价（离岸价）",
+  "sentence": "All prices quoted in this sheet are FOB Shenzhen, excluding ocean freight and insurance.",
+  "translation": "报价单上所有价格均为深圳离岸价，不含海运费和保险费。",
+  "tip": "卖方负责货到装运港上船，之后的运费和风险由买方承担。"
+ },
+ {
+  "id": "t3",
+  "cat": "贸易条款",
+  "phrase": "CIF (Cost, Insurance & Freight)",
+  "meaning": "成本加保险费加运费（到岸价）",
+  "sentence": "If you prefer a simpler quote, we can also offer CIF terms straight to your destination port.",
+  "translation": "如果您希望报价更省心，我们也可以提供直达目的港的 CIF 条款。",
+  "tip": "很多海外中小买家更喜欢 CIF 或 DDP，省去自己找货代的麻烦。"
+ },
+ {
+  "id": "t4",
+  "cat": "贸易条款",
+  "phrase": "DDP (Delivered Duty Paid)",
+  "meaning": "完税后交货（双清包税到门）",
+  "sentence": "For sample shipments and urgent restocks, DDP air freight lets your team receive goods directly at the warehouse.",
+  "translation": "对于样品寄送和紧急补货，DDP 空运可以让贵司在仓库直接收货。",
+  "tip": "跨境电商和亚马逊卖家最常问的门到门条款。"
+ },
+ {
+  "id": "t5",
+  "cat": "贸易条款",
+  "phrase": "EXW (Ex Works)",
+  "meaning": "工厂交货价",
+  "sentence": "Under EXW terms, your freight forwarder handles pickup directly from our factory gate.",
+  "translation": "在工厂交货条款下，由贵司货代直接到我们工厂门口提货。",
+  "tip": "卖方责任最小、价格最低的贸易术语。"
+ },
+ {
+  "id": "t6",
+  "cat": "生产交付",
+  "phrase": "Lead Time",
+  "meaning": "交货周期 / 生产周期",
+  "sentence": "Our typical lead time is 15 to 20 business days after we receive the deposit and confirm the packaging.",
+  "translation": "收到定金并确认包装后，我们的常规交货周期为 15 至 20 个工作日。",
+  "tip": "一定要说明起算点（收到定金/确认产前样后）。"
+ },
+ {
+  "id": "t7",
+  "cat": "生产交付",
+  "phrase": "OEM / ODM",
+  "meaning": "贴牌代工 / 原始设计制造",
+  "sentence": "We support both OEM logo printing and full ODM customization based on your target market.",
+  "translation": "我们既支持 OEM 印制品牌标，也支持针对贵司目标市场的完整 ODM 定制。",
+  "tip": "展示工厂综合实力的必备缩写。"
+ },
+ {
+  "id": "t8",
+  "cat": "生产交付",
+  "phrase": "Quality Control (QC)",
+  "meaning": "质量检验 / 品控",
+  "sentence": "Every batch goes through three rounds of strict QC inspection before being packed for export.",
+  "translation": "每批货在出口装箱前都要经过三轮严格的品控检验。",
+  "tip": "打消海外客户品质顾虑的关键卖点。"
+ },
+ {
+  "id": "t9",
+  "cat": "生产交付",
+  "phrase": "Sample Fee",
+  "meaning": "样品费",
+  "sentence": "We charge a small sample fee upfront, which is fully refundable once you place a bulk order.",
+  "translation": "我们前期会收取少量样品费，您正式下大货单后将全额退还。",
+  "tip": "筛选意向客户的标准专业说法。"
+ },
+ {
+  "id": "t10",
+  "cat": "生产交付",
+  "phrase": "Bulk Order",
+  "meaning": "大货订单 / 批量订单",
+  "sentence": "Once your team approves the pre-production sample, we can move smoothly into the bulk order.",
+  "translation": "一旦贵司确认产前样，我们就能顺利转入大货生产。",
+  "tip": "对应小单试水叫 trial order。"
+ },
+ {
+  "id": "t11",
+  "cat": "结算单证",
+  "phrase": "T/T (Telegraphic Transfer)",
+  "meaning": "电汇付款",
+  "sentence": "Our standard payment term is 30% T/T deposit in advance and the 70% balance before shipment.",
+  "translation": "我们的常规付款方式是预付 30% 电汇定金，发货前付清 70% 尾款。",
+  "tip": "外贸最常见的收款结构：30/70。"
+ },
+ {
+  "id": "t12",
+  "cat": "结算单证",
+  "phrase": "L/C (Letter of Credit)",
+  "meaning": "信用证",
+  "sentence": "For first-time high-value orders, we also accept an irrevocable L/C at sight from a reputable bank.",
+  "translation": "对于首次大额订单，我们也接受知名银行开具的即期不可撤销信用证。",
+  "tip": "体现公司财务合规与抗风险能力。"
+ },
+ {
+  "id": "t13",
+  "cat": "结算单证",
+  "phrase": "Bill of Lading (B/L)",
+  "meaning": "海运提单",
+  "sentence": "We will email you a scan of the B/L within 24 hours after the vessel departs.",
+  "translation": "船只离港后 24 小时内，我们会把提单扫描件邮件发给您。",
+  "tip": "物权凭证，客户凭正本提单或电放提货。"
+ },
+ {
+  "id": "t14",
+  "cat": "结算单证",
+  "phrase": "Customs Clearance",
+  "meaning": "清关 / 报关",
+  "sentence": "Please double-check the HS code on the commercial invoice to avoid delays during customs clearance.",
+  "translation": "请复核商业发票上的海关编码，以免清关时产生延误。",
+  "tip": "配合 commercial invoice（商业发票）和 packing list（装箱单）。"
+ },
+ {
+  "id": "t15",
+  "cat": "结算单证",
+  "phrase": "Quotation / Quote",
+  "meaning": "报价 / 报价单",
+  "sentence": "I’ve attached an itemized quotation that stays valid for thirty days.",
+  "translation": "我已附上分项报价单，有效期为 30 天。",
+  "tip": "务必加上 valid for X days（报价有效期），应对汇率或原料波动。"
+ },
+ {
+  "id": "t16",
+  "cat": "销售增长",
+  "phrase": "Competitive Edge",
+  "meaning": "竞争优势 / 差异化卖点",
+  "sentence": "Our in-house tooling team gives us a clear competitive edge on both speed and unit cost.",
+  "translation": "我们自有模具团队，在交付速度和单件成本上都具备明显竞争优势。",
+  "tip": "比简单说 \"our price is cheap\" 高级得多。"
+ },
+ {
+  "id": "t17",
+  "cat": "销售增长",
+  "phrase": "Profit Margin",
+  "meaning": "利润率 / 毛利空间",
+  "sentence": "This tiered pricing structure protects your retail profit margin even during promotional seasons.",
+  "translation": "这套阶梯定价方案即便在促销季也能保住贵司的零售利润空间。",
+  "tip": "帮客户算账（帮他赚钱），成交率翻倍。"
+ },
+ {
+  "id": "t18",
+  "cat": "销售增长",
+  "phrase": "Supply Chain",
+  "meaning": "供应链",
+  "sentence": "With dual raw-material sourcing, our supply chain remains resilient against seasonal shortages.",
+  "translation": "凭借原材料双渠道采购，我们的供应链在旺季缺货时依然稳健。",
+  "tip": "欧美采购总监非常看重供应链稳定性。"
+ },
+ {
+  "id": "t19",
+  "cat": "销售增长",
+  "phrase": "After-sales Support",
+  "meaning": "售后支持",
+  "sentence": "Every shipment comes with responsive after-sales support and a twelve-month quality warranty.",
+  "translation": "每批出货均配有快速响应的售后支持与 12 个月质保。",
+  "tip": "打消远程跨国采购的“找不到人”顾虑。"
+ },
+ {
+  "id": "t20",
+  "cat": "销售增长",
+  "phrase": "Long-term Partnership",
+  "meaning": "长期合作伙伴关系",
+  "sentence": "We aren’t just chasing a one-off deal—we aim to build a reliable long-term partnership with you.",
+  "translation": "我们追求的不是一锤子买卖，而是与贵司建立可靠的长期合作。",
+  "tip": "邮件收尾与谈判破冰的万能真诚金句。"
+ },
+ {
+  "id": "t21",
+  "cat": "直播带货",
+  "phrase": "Welcome back to the stream!",
+  "meaning": "欢迎来到直播间（开场暖场）",
+  "sentence": "Welcome in, everyone! If you’re just joining the stream, drop your country in the chat so I can say hi.",
+  "translation": "欢迎大家！刚进直播间的朋友可以在公屏打一下你所在的国家，我跟大家打声招呼。",
+  "tip": "直播前 10 秒抓互动、拉停留率的标准话术。"
+ },
+ {
+  "id": "t22",
+  "cat": "直播带货",
+  "phrase": "built to solve a real pain point",
+  "meaning": "专为解决真实痛点而设计",
+  "sentence": "What sets this product apart is that it’s built to solve a real everyday pain point—no wasted steps, no clutter.",
+  "translation": "这款产品与众不同之处在于它解决了真实的日常痛点——没有多余步骤，毫不累赘。",
+  "tip": "万能产品开场，任何品类都能套用。"
+ },
+ {
+  "id": "t23",
+  "cat": "直播带货",
+  "phrase": "take a closer look at the finish",
+  "meaning": "拉近镜头看工艺与细节",
+  "sentence": "Let me bring this closer to the camera so you can really appreciate the texture and clean finish.",
+  "translation": "我把它拿近镜头，让大家真正看看它的质感与精细做工。",
+  "tip": "搭配手势展示细节，增强真实信任感。"
+ },
+ {
+  "id": "t24",
+  "cat": "直播带货",
+  "phrase": "outperform standard alternatives",
+  "meaning": "性能优于市面普通款",
+  "sentence": "In our side-by-side durability test, this upgraded design outperformed standard alternatives by over 30%.",
+  "translation": "在我们的对比耐用测试中，这款升级设计的表现优于市面普通款 30% 以上。",
+  "tip": "用“对比 + 量化”代替空洞的 \"very good quality\"。"
+ },
+ {
+  "id": "t25",
+  "cat": "直播带货",
+  "phrase": "lightweight yet remarkably durable",
+  "meaning": "轻便却非常耐用",
+  "sentence": "It feels remarkably lightweight in the hand, yet it’s durable enough for heavy daily use.",
+  "translation": "它拿在手里非常轻便，但又足够结实，经得起高强度日常使用。",
+  "tip": "万能材质/手感形容组合：lightweight yet durable。"
+ },
+ {
+  "id": "t26",
+  "cat": "直播带货",
+  "phrase": "tailor it to your brand",
+  "meaning": "按您的品牌需求灵活定制",
+  "sentence": "Whether you need custom colors, retail packaging, or private labeling, we can tailor it to your brand.",
+  "translation": "无论是定制配色、零售包装还是贴牌，我们都可以根据您的品牌灵活定制。",
+  "tip": "B2B 直播间吸引批发商留资的核心钩子。"
+ },
+ {
+  "id": "t27",
+  "cat": "直播带货",
+  "phrase": "factory-direct pricing",
+  "meaning": "工厂直供价（无中间商）",
+  "sentence": "Because you’re dealing directly with our manufacturing team, you get factory-direct pricing without middlemen.",
+  "translation": "因为您直接对接我们的制造团队，所以能拿到没有中间商的工厂直供价。",
+  "tip": "一句话解释清楚“为什么你们既有品质又有价格优势”。"
+ },
+ {
+  "id": "t28",
+  "cat": "直播带货",
+  "phrase": "fast-moving SKU",
+  "meaning": "高周转爆款单品",
+  "sentence": "This has been a fast-moving SKU across both European and Southeast Asian buyers this season.",
+  "translation": "这款单品本季在欧洲和东南亚买家中都非常畅销、周转很快。",
+  "tip": "向经销商推介选品时的加分词汇。"
+ },
+ {
+  "id": "t29",
+  "cat": "直播带货",
+  "phrase": "great question from the chat",
+  "meaning": "接住公屏提问的自然过渡",
+  "sentence": "Great question from the chat—let me show you right now how it holds up when I switch modes.",
+  "translation": "公屏问得特别好——我现在就现场演示一下切换模式时的表现。",
+  "tip": "让直播显得真实有互动感，而不是干念稿。"
+ },
+ {
+  "id": "t30",
+  "cat": "直播带货",
+  "phrase": "send us a quick inquiry",
+  "meaning": "引导私信询盘与索样（CTA）",
+  "sentence": "If you’d like our full catalog or a sample quote, just send us a quick inquiry and my team will reply within two hours.",
+  "translation": "如果您想要完整产品目录或样品报价，发一条简短询盘即可，我们团队会在两小时内回复。",
+  "tip": "直播间结尾清晰的行动号召（Call to Action）。"
+ }
+]

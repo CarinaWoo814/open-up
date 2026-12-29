@@ -1,0 +1,146 @@
+[
+ {
+  "id": "l1",
+  "scene": "《Ted Lasso》风格 · 坦率自信",
+  "tone": "当代俚语",
+  "phrase": "no notes",
+  "sentence": "Honestly? That pitch deck is perfection — no notes.",
+  "translation": "说真的？那份提案简直完美，零挑剔。",
+  "tip": "源自《Ted Lasso》与北美职场喜剧，年轻人用来夸“满分、无可挑剔”，比 Good job 酷得多。"
+ },
+ {
+  "id": "l2",
+  "scene": "《Succession》风格 · 职场察言观色",
+  "tone": "高频地道",
+  "phrase": "read the room",
+  "sentence": "He cracked a joke right after the layoff news — seriously, read the room.",
+  "translation": "裁员消息刚出来他就开玩笑——拜托，看看气氛好吗。",
+  "tip": "职场和社交必备俚语，指“看懂场面气氛、别不合时宜”。"
+ },
+ {
+  "id": "l3",
+  "scene": "《The Bear》风格 · 压力释放",
+  "tone": "年轻人高频",
+  "phrase": "low-key",
+  "sentence": "I'm low-key obsessed with this tiny noodle spot around the corner.",
+  "translation": "我其实有点偷偷迷上拐角那家小面馆了。",
+  "tip": "low-key 相当于“低调地/其实有点”，high-key 则是“超级明显地”，现在年轻人聊天必带。"
+ },
+ {
+  "id": "l4",
+  "scene": "《Fleabag》风格 · 自嘲吐槽",
+  "tone": "当代热词",
+  "phrase": "live rent-free in my head",
+  "sentence": "That awkward wave I did in the meeting is going to live rent-free in my head all week.",
+  "translation": "开会时我那个尴尬的挥手，这周估计要在我脑海里挥之不去了。",
+  "tip": "形容一件事或一句话“一直占着大脑、忘不掉”，非常生动有画面感。"
+ },
+ {
+  "id": "l5",
+  "scene": "《Abbott Elementary》风格 · 干脆拒绝",
+  "tone": "潮流口语",
+  "phrase": "hard pass",
+  "sentence": "A 7 a.m. networking mixer on a Saturday? Yeah, hard pass.",
+  "translation": "周六早上七点的社交酒会？谢了，直接跳过。",
+  "tip": "比 No thank you 更有态度，表达“绝对不去/坚决拒绝”，适合朋友和轻松同事之间。"
+ },
+ {
+  "id": "l6",
+  "scene": "《Modern Family》风格 · 氛围感",
+  "tone": "年轻口语",
+  "phrase": "hits different",
+  "sentence": "Logging off at 5 p.m. on a sunny Friday just hits different.",
+  "translation": "晴朗的周五下午五点准时下班，那感觉就是不一样。",
+  "tip": "形容某种体验“特别戳人、格外有感觉”，现在社媒和日常口语高频到爆。"
+ },
+ {
+  "id": "l7",
+  "scene": "《Brooklyn Nine-Nine》风格 · 试一试",
+  "tone": "高频俚语",
+  "phrase": "shoot your shot",
+  "sentence": "Worst they can say is no — go ahead and shoot your shot.",
+  "translation": "最坏的结果也就是被拒绝，放心大胆去试一把吧。",
+  "tip": "篮球术语引申而来，指抓住机会表白、投简历、联系大客户或争取机会。"
+ },
+ {
+  "id": "l8",
+  "scene": "《New Girl》风格 · 同频默契",
+  "tone": "社交加分",
+  "phrase": "on the same wavelength",
+  "sentence": "I love working with her — we're always on the same wavelength.",
+  "translation": "我超爱和她共事，我们俩永远在同一个频道上。",
+  "tip": "比 we agree 更有温度，形容沟通丝滑、一点就通。"
+ },
+ {
+  "id": "l9",
+  "scene": "《Severance》风格 · 摸清底细",
+  "tone": "职场俚语",
+  "phrase": "vibe check",
+  "sentence": "Let's do a quick vibe check before we lock in the venue.",
+  "translation": "定场地之前，我们先快速感受一下整体气氛合不合适。",
+  "tip": "既能指轻松的“感受一下氛围”，也能用来幽默问朋友“今天状态咋样”。"
+ },
+ {
+  "id": "l10",
+  "scene": "《The Bear》风格 · 放松提醒",
+  "tone": "当代热梗",
+  "phrase": "touch grass",
+  "sentence": "You've been replying to emails for ten hours — go outside and touch grass.",
+  "translation": "你都连着回十小时邮件了，赶紧出去透透气、接接地气吧。",
+  "tip": "年轻人幽默劝人“别一直盯着屏幕、出门走走回归现实生活”。"
+ },
+ {
+  "id": "l11",
+  "scene": "《Emily in Paris》风格 · 自信状态",
+  "tone": "潮流表达",
+  "phrase": "main character energy",
+  "sentence": "She walked into the client pitch with pure main character energy.",
+  "translation": "她走进客户提案室时，整个人气场全开、自带主角光环。",
+  "tip": "夸人状态超好、自信松弛、活得像电影主角一样。"
+ },
+ {
+  "id": "l12",
+  "scene": "《Fleabag》风格 · 瞬间下头",
+  "tone": "当代俚语",
+  "phrase": "give someone the ick",
+  "sentence": "When he snapped his fingers at the waiter, it instantly gave me the ick.",
+  "translation": "他冲服务员打响指的那一下，我瞬间就下头了。",
+  "tip": "精确对应中文网络热词“下头/瞬间失去好感”，非常地道。"
+ },
+ {
+  "id": "l13",
+  "scene": "《Succession》风格 · 悄悄收手",
+  "tone": "职场进阶",
+  "phrase": "call someone out",
+  "sentence": "If a vendor keeps missing deadlines, you have to call them out politely.",
+  "translation": "如果供应商一再逾期，你得礼貌但直接地指出来。",
+  "tip": "表示“当面点破/指出问题”，比 complain 更干脆利落。"
+ },
+ {
+  "id": "l14",
+  "scene": "《Ted Lasso》风格 · 剧情反转",
+  "tone": "幽默口语",
+  "phrase": "plot twist",
+  "sentence": "Plot twist: the quietest intern ended up closing the biggest deal.",
+  "translation": "神转折：最安静的实习生最后拿下了最大的单子。",
+  "tip": "聊天里用来引出“意想不到的反转”，一秒提升讲故事的画面感。"
+ },
+ {
+  "id": "l15",
+  "scene": "《Friends》风格 · 放一晚再决定",
+  "tone": "实用日常",
+  "phrase": "sleep on it",
+  "sentence": "It's a big offer — don't rush it, just sleep on it and text me tomorrow.",
+  "translation": "这是个大决定，别急，睡一觉明天再发我消息。",
+  "tip": "商务谈判和生活都万能，表示“先沉淀一晚再答复”。"
+ },
+ {
+  "id": "l16",
+  "scene": "《Modern Family》风格 · 随口夸赞",
+  "tone": "自然口语",
+  "phrase": "you ate that up",
+  "sentence": "That live demo? Girl, you seriously ate that up.",
+  "translation": "刚才那场直播演示？天哪，你发挥得太绝了！",
+  "tip": "当代 Z 世代/年轻职场人超级爱用的高能夸人表达，意思是“完全驾驭、炸裂完成”。"
+ }
+]

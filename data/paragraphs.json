@@ -1,0 +1,142 @@
+[
+ {
+  "id": "p1",
+  "cat": "直播产品介绍",
+  "title": "直播间开场 & 万能产品亮点连贯推介",
+  "simple": "Hello. This product is good. It is light and strong. You can use it every day. Buy it now.",
+  "connectors": [
+   "Whether you are",
+   "what really sets it apart",
+   "not only… but also",
+   "on top of that"
+  ],
+  "text": "Welcome in, everyone! Whether you are watching from Europe, the Americas, or right here in Asia, I’m excited to walk you through our latest upgrade. What really sets this product apart is that it is not only remarkably lightweight in daily use, but also durable enough to withstand rigorous testing. On top of that, we kept the operation intuitive so your customers can start enjoying it straight out of the box—no complicated setup required.",
+  "translation": "欢迎大家！无论您是在欧洲、美洲还是亚洲观看，我都很高兴带大家了解我们的最新升级款。这款产品真正脱颖而出的地方在于：它不仅在日常使用中极其轻便，而且足够耐用，经得起严苛测试。除此之外，我们保持了直观的操作体验，让您的客户开箱即用——无需任何复杂安装。"
+ },
+ {
+  "id": "p2",
+  "cat": "直播产品介绍",
+  "title": "公司实力、品控与定制合作推介",
+  "simple": "We have a factory. Quality is good. We can make your logo. Please contact us.",
+  "connectors": [
+   "Behind every product",
+   "which means",
+   "as a result",
+   "when it comes to"
+  ],
+  "text": "Behind every product you see on screen is our own manufacturing team, which means you benefit from factory-direct pricing without sacrificing reliability. Before any shipment leaves the floor, it goes through three rounds of quality inspection, and as a result our repeat-order rate remains consistently strong. When it comes to customization, we flexibly support logo printing, retail packaging, and tailored specifications so the line fits seamlessly into your brand.",
+  "translation": "你在屏幕上看到的每一款产品背后，都是我们自有的制造团队，这意味着你能享受工厂直供价而无需妥协品质。每批货出厂前都要经过三轮质检，因此我们的复购率始终保持稳健。在定制方面，我们灵活支持印标、零售包装以及定制规格，让产品线无缝融入您的品牌。"
+ },
+ {
+  "id": "p3",
+  "cat": "外贸合作",
+  "title": "价格异议化解 & 引导小单试水",
+  "simple": "Price is high because quality is good. Maybe we can give discount if you buy more. Or try small order first.",
+  "connectors": [
+   "I completely understand",
+   "rather than",
+   "if we meet halfway",
+   "that way"
+  ],
+  "text": "I completely understand why keeping upfront costs lean matters right now. Rather than cutting corners on materials—which could hurt your reputation in the long run—we can structure a flexible trial order so you can test market feedback with minimal risk. Once you see steady sell-through, we are happy to unlock tiered volume discounts on future restocks. That way, we protect both your profit margin and the quality your customers expect.",
+  "translation": "我完全理解当下控制前期成本的重要性。与其在材料上偷工减料（这长期会损害您的口碑），我们可以安排灵活的试单，让您以最小风险测试市场反馈。一旦看到稳定动销，我们很乐意在后续补货中解锁阶梯批量折扣。这样一来，我们既保住了您的利润空间，也守住了客户期待的品质。"
+ },
+ {
+  "id": "p4",
+  "cat": "英语面试",
+  "title": "通用高分自我介绍（不含个人信息）",
+  "simple": "I worked in sales before. I like talking to people. I speak English and I want this job.",
+  "connectors": [
+   "Over the past few years",
+   "what drives me",
+   "at the same time",
+   "looking ahead"
+  ],
+  "text": "Over the past few years, I have focused on turning complex customer needs into clear, practical solutions that drive measurable growth. What drives me most is working at the intersection of communication and execution—listening closely to stakeholders, spotting bottlenecks early, and following through until the job is done. At the same time, I thrive in fast-moving international environments. Looking ahead, I’m eager to bring that steady ownership and cross-cultural adaptability to your team.",
+  "translation": "过去几年里，我专注于把复杂的客户需求转化为清晰务实的方案，从而推动可衡量的增长。最驱动我的是站在沟通与执行的交汇点上——认真倾听干系人需求、提前发现瓶颈，并跟进到底直到交付。与此同时，我在快节奏的国际化环境中如鱼得水。展望未来，我非常渴望把这份稳健的担当和跨文化适应力带给贵团队。"
+ },
+ {
+  "id": "p5",
+  "cat": "英语面试",
+  "title": "STAR 项目复盘：解决危机与推进结果",
+  "simple": "There was a big problem. I talked to everyone. We fixed it fast. The client was happy.",
+  "connectors": [
+   "When faced with",
+   "instead of",
+   "by coordinating",
+   "ultimately"
+  ],
+  "text": "When faced with an unexpected delay right before a key deadline, I resisted the urge to panic and immediately mapped out what was within our control. Instead of waiting for someone else to escalate, I aligned the internal team on a phased delivery plan and communicated transparently with the client upfront. By coordinating daily checkpoints and flagging risks early, we protected core quality and ultimately turned a stressful moment into a stronger long-term partnership.",
+  "translation": "在关键截止期前遭遇意外延误时，我没有陷入慌乱，而是立刻梳理出可控的部分。我没有被动等待别人上报，而是迅速与内部团队对齐分阶段交付方案，并第一时间向客户透明沟通。通过每日节点同步和提前预警风险，我们守住了核心质量，最终把一次棘手的危机转化为更稳固的长期合作。"
+ },
+ {
+  "id": "p6",
+  "cat": "外企办公",
+  "title": "跨部门周会：进度同步与风险预警",
+  "simple": "Project is okay. One part is slow. We need help from legal. Let us talk next week.",
+  "connectors": [
+   "To give everyone a quick snapshot",
+   "while",
+   "however",
+   "so that"
+  ],
+  "text": "To give everyone a quick snapshot of where we stand, most milestones for this sprint are firmly on track to wrap up ahead of schedule. However, I want to flag one potential bottleneck on the contract review side before it slows the broader launch. While the core terms are agreed, we still need legal clearance on two minor clauses. If we can prioritize that sign-off by Wednesday, we will keep the rollout smooth and protect our original launch window.",
+  "translation": "先给大家快速同步一下现状：本迭代的大部分里程碑都按计划推进，预计可提前收尾。不过，我想在影响整体上线前预警一个合同审核方面的潜在瓶颈。虽然核心条款已达成一致，但还有两个次要条款需要法务放行。如果我们能在周三前优先完成审批，就能保证上线顺利，守住原定发布窗口。"
+ },
+ {
+  "id": "p7",
+  "cat": "下班社交",
+  "title": "与外籍同事下班喝咖啡/聊天",
+  "simple": "Work was busy today. I want to rest this weekend. Do you have any plans? Let us eat together.",
+  "connectors": [
+   "Honestly",
+   "even though",
+   "I’m planning to",
+   "if you’re free"
+  ],
+  "text": "Honestly, this week flew by faster than I expected, and even though there were a few hectic afternoons, it feels great to finally wrap things up. This weekend I’m planning to unplug a bit, sleep in, and explore a quiet coffee spot I bookmarked last month. What about you—do you have anything fun lined up? If you’re free next week, I’d love to grab lunch and hear more about your trip.",
+  "translation": "说真的，这周过得比我想象中快多了，虽然有几个下午挺忙乱的，但终于收工的感觉真不错。这周末我打算稍微放松断网一下、睡个懒觉，再去探探我上个月收藏的一家安静咖啡馆。你呢——有什么有趣的安排吗？如果你下周有空，我很乐意约顿午饭，听你聊聊那趟旅行。"
+ },
+ {
+  "id": "p8",
+  "cat": "国际出差",
+  "title": "展会展位接待与高效跟进",
+  "simple": "Welcome to our booth. Look at our products. Give me your card. I will email you.",
+  "connectors": [
+   "Thanks for stopping by",
+   "to save you time",
+   "depending on",
+   "once I follow up"
+  ],
+  "text": "Thanks for stopping by our booth today! To save you time while you’re walking the floor, could I ask whether your focus this season is retail-ready items or custom development? Depending on your volume and target timeline, we can put together two tailored options instead of handing you a generic price sheet. Let’s exchange contacts right here, and once I follow up tomorrow morning, you’ll have everything neatly organized in one email.",
+  "translation": "感谢您今天光临我们的展位！为了节省您逛展的时间，方便问一下您本季的重点是现货零售款还是定制开发吗？根据您的采购量和目标交期，我们可以为您准备两套定制方案，而不是塞给您一张千篇一律的报价单。我们就在这儿交换一下联系方式，明早我跟进发信时，所有资料都会整齐汇总在一封邮件里。"
+ },
+ {
+  "id": "p9",
+  "cat": "外刊与演讲",
+  "title": "TED 风格：论持续学习与输出",
+  "simple": "Learning English takes time. Do it every day. Speaking is hard but important. Do not give up.",
+  "connectors": [
+   "Most people assume",
+   "in reality",
+   "the moment you",
+   "over time"
+  ],
+  "text": "Most people assume fluency arrives all at once after memorizing enough vocabulary lists. In reality, speaking fluently is much closer to building a muscle than cramming for an exam. The moment you stop worrying about sounding perfect and start practicing connected thoughts out loud—even for ten quiet minutes a day—your brain begins linking phrases automatically. Over time, those small, imperfect repetitions compound into real confidence under pressure.",
+  "translation": "大多数人以为流利表达是在背够词汇表后突然降临的。事实上，流利口语更像锻炼肌肉，而非突击应试。当你不再担心自己是否足够完美，并开始大声练习连贯表达——哪怕每天只有安静的十分钟——你的大脑就会开始自动串联词组。久而久之，这些微小而不完美的重复会复利累积成高压下真正的自信。"
+ },
+ {
+  "id": "p10",
+  "cat": "外刊与演讲",
+  "title": "NYT 外刊风：人工智能时代的沟通价值",
+  "simple": "AI can write emails now. People still need to talk well. Good communication is very important.",
+  "connectors": [
+   "As automated tools",
+   "yet",
+   "what remains",
+   "increasingly"
+  ],
+  "text": "As automated tools take over routine summaries and first-draft emails, clear thinking and persuasive human speech are becoming unexpectedly scarce. Anyone can generate polished text in seconds; yet guiding a tense negotiation, reading subtle room dynamics, and inspiring trust face to face still demand genuine judgment. Increasingly, the professionals who stand out globally are not simply those who know the most, but those who can articulate ideas clearly in real time.",
+  "translation": "随着自动化工具接管日常摘要与初稿邮件，清晰的思维和富有说服力的人类表达正变得出人意料地稀缺。任何人都能在几秒内生成工整的文字；然而，引导一场紧张的谈判、洞察会议室里微妙的气氛、在面对面交流中激发信任，依然需要真实的判断力。在全球舞台上脱颖而出的职场人，越来越不只是“知道最多的人”，而是那些能够实时把想法表达清楚的人。"
+ }
+]

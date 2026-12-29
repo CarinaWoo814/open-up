@@ -1,0 +1,110 @@
+[
+ {
+  "id": "e1",
+  "source": "NYT 外刊风",
+  "tag": "科技商业",
+  "phrase": "quietly reshaping",
+  "sentence": "Artificial intelligence is quietly reshaping white-collar work, automating routine drafts while placing a higher premium on clear judgment.",
+  "translation": "人工智能正在悄然重塑白领工作：它自动化了日常初稿，却让清晰的判断力变得更加稀缺珍贵。",
+  "note": "句型亮点：place a higher premium on（更加看重/赋予更高溢价）。"
+ },
+ {
+  "id": "e2",
+  "source": "NYT 外刊风",
+  "tag": "城市生活",
+  "phrase": "trade convenience for",
+  "sentence": "More urban professionals are choosing to slow down, willing to trade a bit of convenience for quieter neighborhoods and real community.",
+  "translation": "越来越多的城市职场人选择慢下来，愿意用一点便利换取更安静的社区和真实的邻里联结。",
+  "note": "句型亮点：trade A for B（用 A 交换 B），写作与口语都极具画面感。"
+ },
+ {
+  "id": "e3",
+  "source": "NYT 外刊风",
+  "tag": "经济观察",
+  "phrase": "cautious optimism",
+  "sentence": "Behind the headline numbers lies a mood of cautious optimism: households are spending again, yet still keeping a close eye on savings.",
+  "translation": "亮眼的数据背后是一种谨慎乐观的情绪：家庭恢复了消费，但仍密切关注着储蓄。",
+  "note": "句型亮点：倒装结构 Behind X lies Y，经典外刊评论开篇。"
+ },
+ {
+  "id": "e4",
+  "source": "NYT 外刊风",
+  "tag": "职场文化",
+  "phrase": "blur the boundary",
+  "sentence": "Remote meetings have blurred the boundary between home and office, making intentional rest harder to protect.",
+  "translation": "远程会议模糊了家庭与办公室的边界，让刻意的休息变得更难守住。",
+  "note": "句型亮点：blur the boundary between A and B（模糊 A 与 B 的界限）。"
+ },
+ {
+  "id": "e5",
+  "source": "NYT 外刊风",
+  "tag": "消费心理",
+  "phrase": "pay off in the long run",
+  "sentence": "Small daily habits rarely look dramatic in the moment, yet their compounding effect tends to pay off in the long run.",
+  "translation": "微小的日常习惯在当下很少显得惊人，但它们的复利效应往往会在长期带来回报。",
+  "note": "句型亮点：compounding effect（复利效应）+ pay off（获得回报）。"
+ },
+ {
+  "id": "e6",
+  "source": "NYT 外刊风",
+  "tag": "公共议题",
+  "phrase": "strike a balance",
+  "sentence": "Cities trying to curb traffic congestion must strike a delicate balance between stricter tolls and reliable public transit.",
+  "translation": "试图缓解交通拥堵的城市，必须在更严格的收费与可靠的公共交通之间取得微妙平衡。",
+  "note": "句型亮点：strike a delicate balance between（在……间取得微妙平衡）。"
+ },
+ {
+  "id": "e7",
+  "source": "TED 风格",
+  "tag": "沟通演讲",
+  "phrase": "start with curiosity",
+  "sentence": "Whenever a conversation feels stuck, try replacing certainty with curiosity and ask one genuine follow-up question.",
+  "translation": "每当对话陷入僵局，试着用好奇心取代笃定，真诚地追问一个问题。",
+  "note": "演讲技巧：contrast 对仗（certainty vs. curiosity）让观点立刻记住。"
+ },
+ {
+  "id": "e8",
+  "source": "TED 风格",
+  "tag": "个人成长",
+  "phrase": "progress over perfection",
+  "sentence": "Confidence does not come before action; it grows quietly from showing up imperfectly day after day.",
+  "translation": "自信并不会出现在行动之前；它是在日复一日并不完美的坚持中悄悄生长出来的。",
+  "note": "演讲技巧：短句否定 + 分号转折，节奏感非常适合跟读练习。"
+ },
+ {
+  "id": "e9",
+  "source": "TED 风格",
+  "tag": "习惯养成",
+  "phrase": "make it effortless",
+  "sentence": "If you want a new habit to stick, shrink the starting step until saying no feels harder than saying yes.",
+  "translation": "如果你想让一个新习惯坚持下去，就把第一步缩小到“拒绝”比“开始”更难。",
+  "note": "演讲亮点：shrink the starting step（缩小启动门槛），非常契合每日打卡！"
+ },
+ {
+  "id": "e10",
+  "source": "TED 风格",
+  "tag": "情绪韧性",
+  "phrase": "name the feeling",
+  "sentence": "When you pause to name what you are actually feeling, the anxiety loses half of its power over you.",
+  "translation": "当你停下来给自己的真实情绪命名时，焦虑就失去了一半控制你的力量。",
+  "note": "核心词：lose half of its power over you（失去对你的掌控力）。"
+ },
+ {
+  "id": "e11",
+  "source": "TED 风格",
+  "tag": "创造力",
+  "phrase": "borrow ideas from",
+  "sentence": "Breakthrough thinking rarely starts from scratch; it happens when you borrow ideas from two unrelated worlds.",
+  "translation": "突破性思维很少从零开始；它往往发生在你把两个毫无关联领域的点子借用融合时。",
+  "note": "核心词组：start from scratch（从零开始）。"
+ },
+ {
+  "id": "e12",
+  "source": "TED 风格",
+  "tag": "专注力",
+  "phrase": "protect your attention",
+  "sentence": "Your attention is the most valuable currency you own, so spend it deliberately on what actually matters to you.",
+  "translation": "你的注意力是你拥有最宝贵的货币，所以请有意识地把它花在真正重要的事情上。",
+  "note": "演讲技巧：把 attention 比作 currency，生动的隐喻让人印象深刻。"
+ }
+]

@@ -1,0 +1,92 @@
+[
+ {
+  "id": "d1",
+  "title": "项目延期向上汇报",
+  "scene": "与总监 1:1 沟通",
+  "level": "进阶实战",
+  "lines": [
+   {
+    "speaker": "You",
+    "role": "项目负责人",
+    "en": "I want to flag a potential risk early regarding Friday's release.",
+    "zh": "我想就周五的上线提前预警一个潜在风险。"
+   },
+   {
+    "speaker": "Manager",
+    "role": "总监",
+    "en": "Thanks for letting me know. What’s causing the bottleneck?",
+    "zh": "谢谢你提前说，目前瓶颈在哪里？"
+   },
+   {
+    "speaker": "You",
+    "role": "项目负责人",
+    "en": "The payment gateway failed a compliance check. We have a lot on our plate, so pushing to Tuesday keeps quality intact.",
+    "zh": "支付网关没通过合规校验。我们手头排期较满，顺延到周二能保证质量。"
+   },
+   {
+    "speaker": "Manager",
+    "role": "总监",
+    "en": "I see where you’re coming from. Please keep us in the loop once the fix is live.",
+    "zh": "我理解你的考量。修复上线后请随时同步我们。"
+   }
+  ]
+ },
+ {
+  "id": "d2",
+  "title": "合同价格折中谈判",
+  "scene": "与大客户续约",
+  "level": "商务谈判",
+  "lines": [
+   {
+    "speaker": "Client",
+    "role": "客户采购",
+    "en": "Our budget is tight this year. Can you match a 25% discount?",
+    "zh": "我们今年预算紧张，能给到 75 折吗？"
+   },
+   {
+    "speaker": "You",
+    "role": "客户经理",
+    "en": "I appreciate your transparency. The bottom line is our standard floor is 10% for an annual plan.",
+    "zh": "感谢您的坦诚。我们的底线是年度方案最多优惠 10%。"
+   },
+   {
+    "speaker": "You",
+    "role": "客户经理",
+    "en": "However, if you sign a two-year term, I can meet you halfway at 18%.",
+    "zh": "不过，如果您签两年合约，我可以各退一步给到 18% 的折扣。"
+   },
+   {
+    "speaker": "Client",
+    "role": "客户采购",
+    "en": "That sounds fair. Let me sleep on it and get back to you tomorrow.",
+    "zh": "听起来很合理，让我考虑一晚明天回复你。"
+   }
+  ]
+ },
+ {
+  "id": "d3",
+  "title": "高效跨部门同步会",
+  "scene": "周例会开场与收尾",
+  "level": "日常高频",
+  "lines": [
+   {
+    "speaker": "Host",
+    "role": "主持人",
+    "en": "Before we dive in, let's get on the same page about today’s key takeaway.",
+    "zh": "开始前，我们先对今天的核心目标达成共识。"
+   },
+   {
+    "speaker": "Design",
+    "role": "设计负责人",
+    "en": "If I may jump in here, the mobile mockups are on track to finish by Thursday.",
+    "zh": "我补充一句，移动端设计稿按计划周四就能完成。"
+   },
+   {
+    "speaker": "Host",
+    "role": "主持人",
+    "en": "Awesome. I’ll send out the action items right after this call and give you back five minutes.",
+    "zh": "太棒了，会后我立刻发出待办事项，提前五分钟把时间还给大家。"
+   }
+  ]
+ }
+]

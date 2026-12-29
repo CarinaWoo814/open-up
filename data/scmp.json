@@ -1,0 +1,74 @@
+[
+ {
+  "id": "scmp1",
+  "cat": "贸易出海",
+  "date": "2026-12-23",
+  "source": "South China Morning Post",
+  "url": "https://www.scmp.com/topics/technology",
+  "phrase": "Tariff thaw",
+  "title": "Tariff thaw: China's Geely takes first big step into Canada with electric SUVs.",
+  "sentence": "Carmaker delivers first E5 models ahead of a 2027 dealer roll-out after a bilateral trade deal slashes duties.",
+  "translation": "关税融冰：中国吉利汽车借助电动 SUV 迈出进入加拿大的第一步。在双边贸易协议大幅削减关税后，该车企在 2027 年经销商全面铺开前已交付首批 E5 车型。",
+  "note": "重点表达：bilateral trade deal（双边贸易协议）· slashes duties（大幅削减关税）· dealer roll-out（经销商铺开）"
+ },
+ {
+  "id": "scmp2",
+  "cat": "科技趋势",
+  "date": "2026-12-24",
+  "source": "South China Morning Post",
+  "url": "https://www.scmp.com/tech/tech-trends",
+  "phrase": "embodied AI funding",
+  "title": "Ant-backed embodied AI firm Robbyant raises US$896m in first funding round.",
+  "sentence": "China leads the world in humanoid robot production, accounting for about 97 per cent of shipments in the third quarter of this year.",
+  "translation": "蚂蚁集团支持的具身智能企业 Robbyant 在首轮融资中筹集了 8.96 亿美元。中国在人形机器人生产方面领先全球，约占今年第三季度出货量的 97%。",
+  "note": "重点表达：embodied AI（具身智能）· accounting for（占……比例）· shipments（出货量）"
+ },
+ {
+  "id": "scmp3",
+  "cat": "港媒商业",
+  "date": "2026-12-28",
+  "source": "South China Morning Post",
+  "url": "https://www.scmp.com/tech",
+  "phrase": "digital connectivity",
+  "title": "Certified digital connectivity boosts Hong Kong office rents by 4.9%: Colliers.",
+  "sentence": "Certified digital connectivity boosts Hong Kong office rents by 4.9 per cent, according to Colliers.",
+  "translation": "高力国际（Colliers）数据显示，经认证的数字连接能力推动香港写字楼租金上涨 4.9%。",
+  "note": "重点表达：certified digital connectivity（认证数字连接能力）· boosts office rents（推高写字楼租金）"
+ },
+ {
+  "id": "scmp4",
+  "cat": "产业政策",
+  "date": "2026-12-23",
+  "source": "South China Morning Post",
+  "url": "https://www.scmp.com/topics/technology",
+  "phrase": "spearhead breakthroughs",
+  "title": "Beijing encourages private firms to spearhead major tech breakthrough projects.",
+  "sentence": "From clean energy to embodied AI, 10 NDRC-backed use cases allow private firms to use state-led testing facilities.",
+  "translation": "北京鼓励民营企业牵头重大技术突破项目。从清洁能源到具身智能，10 个获国家发改委支持的应用场景允许民企使用国有主导的测试设施。",
+  "note": "重点表达：spearhead（牵头/带头）· use cases（应用场景）· testing facilities（测试设施）"
+ },
+ {
+  "id": "scmp5",
+  "cat": "医药AI",
+  "date": "2026-12-24",
+  "source": "South China Morning Post",
+  "url": "https://www.scmp.com/tech/tech-trends",
+  "phrase": "clinical trials approval",
+  "title": "Alibaba-backed AI Parkinson's drug wins US FDA approval for clinical trials.",
+  "sentence": "Alibaba-backed AI Parkinson's drug wins US FDA approval for clinical trials.",
+  "translation": "阿里巴巴支持的 AI 帕金森病药物获得美国食品药品监督管理局（FDA）批准开展临床试验。",
+  "note": "重点表达：wins approval for（获批开展）· clinical trials（临床试验）"
+ },
+ {
+  "id": "scmp6",
+  "cat": "芯片科技",
+  "date": "2026-12-28",
+  "source": "South China Morning Post",
+  "url": "https://www.scmp.com/tech",
+  "phrase": "amid US curbs",
+  "title": "Tencent spends US$322m at chipmaker Enflame, more orders in 2027 amid US curbs.",
+  "sentence": "Tencent spends 322 million US dollars at chipmaker Enflame, with more orders planned in 2027 amid US curbs.",
+  "translation": "在美国出口限制背景下，腾讯向芯片制造商燧原科技采购 3.22 亿美元产品，并计划在 2027 年增加订单。",
+  "note": "重点表达：amid US curbs（在美国限制背景下）· chipmaker（芯片制造商）"
+ }
+]

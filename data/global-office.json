@@ -1,0 +1,254 @@
+[
+ {
+  "id": "g1",
+  "cat": "同事闲聊",
+  "phrase": "How was your weekend?",
+  "meaning": "周末过得怎么样？（万能开场）",
+  "sentence": "Morning! How was your weekend—did you get a chance to unwind or try anywhere new?",
+  "translation": "早啊！周末过得怎么样——有好好放松或者去什么新地方吗？",
+  "tip": "加一个轻松追问，对话不会停在 \"Good, you?\"。"
+ },
+ {
+  "id": "g2",
+  "cat": "同事闲聊",
+  "phrase": "grabbing a quick coffee",
+  "meaning": "顺便买杯咖啡聊聊",
+  "sentence": "I’m grabbing a quick coffee down the hall—want to tag along for ten minutes?",
+  "translation": "我去楼道那头买杯咖啡，要不要一起走走聊十分钟？",
+  "tip": "外企建立非正式跨部门信任的黄金 10 分钟。"
+ },
+ {
+  "id": "g3",
+  "cat": "同事闲聊",
+  "phrase": "How are you finding the city?",
+  "meaning": "觉得这座城市怎么样？",
+  "sentence": "Since you just relocated here last month, how are you finding the food and pace of the city?",
+  "translation": "你上个月刚搬过来，觉得这里的美食和生活节奏怎么样？",
+  "tip": "跟外派或新入职外籍同事破冰特别自然。"
+ },
+ {
+  "id": "g4",
+  "cat": "下班社交",
+  "phrase": "count me in for happy hour",
+  "meaning": "下班小酌算我一个",
+  "sentence": "Team happy hour at six? Count me in—I’ll just wrap up one quick email first.",
+  "translation": "六点团队小酌？算我一个——我先快速发完一封邮件就过去。",
+  "tip": "下班后融入团队轻松又显得靠谱。"
+ },
+ {
+  "id": "g5",
+  "cat": "下班社交",
+  "phrase": "I should probably head out",
+  "meaning": "礼貌告别先走一步",
+  "sentence": "It’s been so fun catching up with everyone, though I should probably head out to beat the traffic.",
+  "translation": "和大家聊天特别开心，不过我得先走了，免得路上堵车。",
+  "tip": "想早点回家又不失礼貌的满分句型。"
+ },
+ {
+  "id": "g6",
+  "cat": "下班社交",
+  "phrase": "What do you do outside of work?",
+  "meaning": "工作之余有什么爱好？",
+  "sentence": "We talk shop all week—what do you actually enjoy doing outside of work to recharge?",
+  "translation": "我们整周都在聊工作——你下班后喜欢做什么来充电呀？",
+  "tip": "talk shop 指“三句不离本行/只聊工作”。"
+ },
+ {
+  "id": "g7",
+  "cat": "同事闲聊",
+  "phrase": "I appreciate your help with",
+  "meaning": "真诚肯定并感谢同事",
+  "sentence": "I really appreciate you jumping on that call last minute—it saved us a ton of back-and-forth.",
+  "translation": "真的很感谢你临时加入那个通话——帮我们省了好多来回沟通。",
+  "tip": "具体的感谢比泛泛的 \"Thanks!\" 更打动人。"
+ },
+ {
+  "id": "g8",
+  "cat": "同事闲聊",
+  "phrase": "no rush at all",
+  "meaning": "一点都不着急（体贴边界）",
+  "sentence": "Whenever you get a free moment tomorrow, could you glance at this draft? No rush at all.",
+  "translation": "明天你有空时帮忙扫一眼这份草稿就行，一点也不着急。",
+  "tip": "跨文化办公中尊重他人时间边界非常加分。"
+ },
+ {
+  "id": "g9",
+  "cat": "下班社交",
+  "phrase": "have you been to…",
+  "meaning": "聊餐厅/旅行推荐",
+  "sentence": "If you haven’t tried that noodle spot around the corner yet, we should definitely go for lunch next week.",
+  "translation": "如果你还没试过拐角那家面馆，我们下周中午一定要去吃一次。",
+  "tip": "顺理成章把一次性闲聊变成下次约饭。"
+ },
+ {
+  "id": "g10",
+  "cat": "同事闲聊",
+  "phrase": "mind if I ask a quick question",
+  "meaning": "礼貌打扰问个小问题",
+  "sentence": "Hey, do you have two minutes? Mind if I ask a quick question about how the team handles approvals?",
+  "translation": "嘿，有两分钟吗？介意我问个关于团队审批流程的小问题吗？",
+  "tip": "先确认对方是否有时间，极显专业素养。"
+ },
+ {
+  "id": "g11",
+  "cat": "出差展会",
+  "phrase": "I’m here for a trade show",
+  "meaning": "海关/酒店常用说明来意",
+  "sentence": "I’m here on a five-day business trip to attend the trade show and meet a few prospective partners.",
+  "translation": "我这次来出差五天，参加行业展会并拜访几位潜在合作伙伴。",
+  "tip": "过海关回答目的简洁清晰即可。"
+ },
+ {
+  "id": "g12",
+  "cat": "出差展会",
+  "phrase": "welcome to our booth",
+  "meaning": "展会展位热情破冰",
+  "sentence": "Welcome to our booth! Are you currently sourcing for retail, e-commerce, or a specific custom project?",
+  "translation": "欢迎来到我们展位！您目前是为零售、电商还是特定定制项目选品呢？",
+  "tip": "直接用选择性问题帮买家定位，避免干聊。"
+ },
+ {
+  "id": "g13",
+  "cat": "出差展会",
+  "phrase": "let’s exchange contacts",
+  "meaning": "展会交换名片/联系方式",
+  "sentence": "Let’s exchange contacts so I can send over the digital catalog and follow up cleanly after the show.",
+  "translation": "我们交换一下联系方式吧，展会结束后我把电子目录发您方便跟进。",
+  "tip": "展会后 24 小时内发跟进邮件效果最好。"
+ },
+ {
+  "id": "g14",
+  "cat": "出差展会",
+  "phrase": "jet lag is catching up",
+  "meaning": "倒时差小自嘲破冰",
+  "sentence": "Excuse the extra coffee—jet lag is finally catching up with me after the overnight flight.",
+  "translation": "见谅我多喝了杯咖啡——坐完红眼航班，时差终于找上门了。",
+  "tip": "跨国出差早餐会或见客户时非常自然的暖场话。"
+ },
+ {
+  "id": "g15",
+  "cat": "出差展会",
+  "phrase": "here’s to a great partnership",
+  "meaning": "客户晚宴祝酒词",
+  "sentence": "Thank you for hosting us tonight—here’s to a great year ahead and a thriving partnership!",
+  "translation": "感谢今晚盛情款待——敬顺利的新一年和蒸蒸日上的合作！",
+  "tip": "简短大方、不啰嗦的商务祝酒句。"
+ },
+ {
+  "id": "g16",
+  "cat": "出差展会",
+  "phrase": "could I confirm my checkout",
+  "meaning": "酒店退房/发票沟通",
+  "sentence": "Could I check out a bit late around 2 p.m. and have the receipt emailed under our company name?",
+  "translation": "请问我可以延迟到下午两点退房，并把报销水单按公司抬头邮件发我吗？",
+  "tip": "出差报销非常实用的酒店前台句子。"
+ },
+ {
+  "id": "g17",
+  "cat": "出差展会",
+  "phrase": "follow up after the trip",
+  "meaning": "出差返程后跟进承诺",
+  "sentence": "Once I’m back in the office on Monday, I’ll compile all specs we discussed and send a tailored proposal.",
+  "translation": "周一我回到办公室后，会整理好我们聊过的所有规格并发送定制方案。",
+  "tip": "给客户明确的时间预期。"
+ },
+ {
+  "id": "g18",
+  "cat": "出差展会",
+  "phrase": "navigate the time zone difference",
+  "meaning": "协调跨国时差会议",
+  "sentence": "To navigate the time zone difference smoothly, I’m happy to take an early morning slot twice a week.",
+  "translation": "为了顺利协调时差，我很乐意每周两次安排早间的会议时段。",
+  "tip": "跨国团队协作里最加分的“主动体贴”。"
+ },
+ {
+  "id": "g19",
+  "cat": "英语面试",
+  "phrase": "Tell me about yourself (Structure)",
+  "meaning": "自我介绍通用结构（无个人信息）",
+  "sentence": "I’ve built my career around bridging customer needs and business execution, turning complex requirements into clear, measurable outcomes.",
+  "translation": "我的职业经历围绕着连接客户需求与业务执行展开，擅长把复杂需求转化为清晰可衡量的结果。",
+  "tip": "通用模板：过去积累 → 核心优势 → 为什么匹配当前岗位。"
+ },
+ {
+  "id": "g20",
+  "cat": "英语面试",
+  "phrase": "Why this role & company?",
+  "meaning": "为什么想加入我们？",
+  "sentence": "What excites me most about this role is the chance to work in an international environment where ownership and cross-cultural collaboration truly matter.",
+  "translation": "这个岗位最吸引我的是有机会在重视主人翁意识和跨文化协作的国际化环境中工作。",
+  "tip": "把个人成长诉求与公司特点扣在一起。"
+ },
+ {
+  "id": "g21",
+  "cat": "英语面试",
+  "phrase": "Biggest strength",
+  "meaning": "谈核心优势",
+  "sentence": "My biggest strength is staying calm under pressure while breaking messy problems down into actionable steps everyone can follow.",
+  "translation": "我最大的优势是在高压下保持冷静，把复杂混乱的问题拆解成大家都能执行的清晰步骤。",
+  "tip": "尽量紧跟一个简短案例（STAR 法则）证明。"
+ },
+ {
+  "id": "g22",
+  "cat": "英语面试",
+  "phrase": "Area for growth (Weakness)",
+  "meaning": "体面回答“缺点是什么”",
+  "sentence": "In the past I sometimes tried to polish every detail myself, so I’ve been learning to delegate earlier and align on priorities upfront.",
+  "translation": "过去我有时会想亲自把每个细节都打磨好，所以我一直在练习更早授权并提前对齐优先级。",
+  "tip": "结构：真实的轻度习惯 + 已采取的改进动作。"
+ },
+ {
+  "id": "g23",
+  "cat": "英语面试",
+  "phrase": "Handling disagreement",
+  "meaning": "如何处理与同事/上级的分歧",
+  "sentence": "Whenever viewpoints clash, I focus on shared goals and objective data first rather than making the debate personal.",
+  "translation": "每当观点碰撞时，我会先聚焦共同目标和客观数据，而不是把争论变成情绪化对立。",
+  "tip": "外企面试最看重理性沟通与团队合作。"
+ },
+ {
+  "id": "g24",
+  "cat": "英语面试",
+  "phrase": "Cross-border communication",
+  "meaning": "跨国/英文办公适应力",
+  "sentence": "I’m comfortable switching between formal written updates and spontaneous spoken calls to keep global stakeholders aligned.",
+  "translation": "我能够自如地在正式书面同步和即时口头通话间切换，让全球干系人保持信息对齐。",
+  "tip": "强调“既能写邮件也能开会”，直接命中外企痛点。"
+ },
+ {
+  "id": "g25",
+  "cat": "英语面试",
+  "phrase": "Driving results (Impact)",
+  "meaning": "用结果说话（替换具体数字）",
+  "sentence": "By standardizing our follow-up process, our team shortened response times noticeably and lifted repeat cooperation rates.",
+  "translation": "通过标准化跟进流程，我们团队明显缩短了响应时间，并提升了复购合作率。",
+  "tip": "真实面试时，把 noticeably 换成你简历里的具体百分比。"
+ },
+ {
+  "id": "g26",
+  "cat": "英语面试",
+  "phrase": "Learning fast",
+  "meaning": "体现快速学习与适应力",
+  "sentence": "When stepping into unfamiliar territory, I ask targeted questions early, document key takeaways, and iterate based on feedback.",
+  "translation": "进入陌生领域时，我会尽早提精准的问题，记录核心要点，并根据反馈快速迭代。",
+  "tip": "证明你有“自驱力 + 可复用方法论”。"
+ },
+ {
+  "id": "g27",
+  "cat": "英语面试",
+  "phrase": "Smart question to ask interviewer",
+  "meaning": "反问面试官的高分问题",
+  "sentence": "Looking six months ahead, what would make you feel confident that the person in this role truly succeeded?",
+  "translation": "展望六个月后，什么样的成果会让您觉得这个岗位的人选确实做得非常成功？",
+  "tip": "比只问 \"When will I hear back?\" 高级十倍。"
+ },
+ {
+  "id": "g28",
+  "cat": "英语面试",
+  "phrase": "Closing statement",
+  "meaning": "面试结尾真诚收尾",
+  "sentence": "Thank you for the thoughtful conversation today—I’m genuinely excited about the team’s direction and look forward to next steps.",
+  "translation": "感谢今天很有深度的交流——我对团队的方向非常期待，也盼望后续进展。",
+  "tip": "留下温暖、自信且职业化的最后印象。"
+ }
+]
