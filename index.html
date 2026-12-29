@@ -15,12 +15,6 @@
   <script src="js/confetti.browser.min.js" defer></script>
 </head>
 <body>
-  <svg width='0' height='0' style='position:absolute' aria-hidden='true'>
-    <filter id='tornEdge' x='-4%' y='-4%' width='108%' height='108%'>
-      <feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='4' seed='7' result='n'/>
-      <feDisplacementMap in='SourceGraphic' in2='n' scale='7' xChannelSelector='R' yChannelSelector='G'/>
-    </filter>
-  </svg>
   <div class="app-shell" id="appShell">
     <!-- Newspaper Masthead Header -->
     <header class="sticky top-0 z-20 px-4 pt-2.5 pb-2" style="background: rgba(245, 239, 227, 0.96); backdrop-filter: blur(10px);">
@@ -191,7 +185,11 @@
         const url = 'audio/' + e.f;
         if (PREFETCHED.has(url)) return;
         PREFETCHED.add(url);
+        // fetch warms the cache, the Audio element buffers it so play() is instant
         fetch(url, { cache: 'force-cache' }).catch(() => {});
+        const a = new Audio();
+        a.preload = 'auto';
+        a.src = url;
       } catch (err) {}
     }
 
