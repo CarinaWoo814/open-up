@@ -1,8 +1,203 @@
 {
   "updatedAt": "2026-12-30",
-  "generatedAt": "2026-12-30T01:38:20+08:00",
+  "generatedAt": "2026-12-30T01:48:30+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "Mongolia enthrones 11-year-old boy as new spiritual leader, drawing China's criticism",
+      "summary": "Mongolia has recently enthroned an eleven-year-old boy as a prominent spiritual leader within Tibetan Buddhism. This significant religious appointment immediately drew sharp criticism from China, highlighting the deep geopolitical complexities surrounding such successions. The traditional selection process for high-ranking religious figures is rarely just a matter of faith; it is deeply intertwined with political maneuvering. With China and the Dalai Lama holding competing views and influence over these choices, spiritual appointments frequently become high-stakes diplomatic battlegrounds that impact international relations across the entire region.",
+      "url": "https://www.npr.org/2026/12/29/g-s1-161551/mongolia-enthrones-11-year-old-boy-as-new-spiritual-leader-drawing-chinas-criticism",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-1",
+      "translation": "蒙古最近拥立了一名十一岁的男孩为藏传佛教的重要精神领袖。这一重大的宗教任命立即招来了中国的强烈批评，凸显了此类继承权背后深刻的地缘政治复杂性。高层宗教人物的传统选拔过程绝不仅仅是信仰问题，它与政治博弈紧密相连。由于中国和达赖喇嘛在这些选择上持有对立的观点和影响力，精神任命经常成为影响整个地区国际关系的高风险外交战场。",
+      "highlights": [
+        {
+          "word": "spiritual leader",
+          "meaning": "精神领袖"
+        },
+        {
+          "word": "sharp criticism",
+          "meaning": "强烈批评"
+        },
+        {
+          "word": "intertwined with",
+          "meaning": "与……交织在一起/紧密相连"
+        }
+      ]
+    },
+    {
+      "category": "商业洞察",
+      "source": "Quartz",
+      "title": "5 things to know about refunds for Niall Horan's canceled Ticketmaster dates",
+      "summary": "When major concert tours are called off, understanding the refund process is essential for ticket holders. Generally, the primary platform automatically reverses the purchase back to the original buyer's account. However, individuals who acquired passes through secondary marketplaces often face a more complicated procedure, as they must deal directly with the reseller rather than the box office. Furthermore, standard event insurance policies usually exclude canceled performances unless specific optional coverage was purchased. Staying informed about these policies helps music fans protect their financial investment when unexpected schedule changes occur.",
+      "url": "https://qz.com/things-to-know-about-refunds-for-niall-horans-canceled-ticketmaster",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-2",
+      "translation": "当大型演唱会取消时，了解退票流程对门票持有者至关重要。通常，官方平台会自动将购票款原路退回至原始买家的账户。然而，通过二级转售市场购票的个人往往面临更复杂的流程，因为他们必须直接与转售商交涉，而不是售票处。此外，除非购买了特定的可选险种，否则标准赛事保险通常不包含取消的演出。了解这些政策有助于音乐迷在发生意外行程变更时保护他们的财务投资。",
+      "highlights": [
+        {
+          "word": "called off",
+          "meaning": "取消，中止"
+        },
+        {
+          "word": "secondary marketplaces",
+          "meaning": "二级票务市场，转售平台"
+        },
+        {
+          "word": "financial investment",
+          "meaning": "资金投入，财务投资"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2026-12-30-1",
+      "word": "prominent",
+      "pos": "adjective",
+      "ipa": "/ˈprɒmɪnənt/",
+      "meaning": "important and well-known",
+      "sentence": "She plays a prominent role in our company's international marketing strategy.",
+      "translation": "她在我们公司的国际市场营销战略中扮演着重要角色。",
+      "topic": "商务职场",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-2",
+      "word": "appointment",
+      "pos": "noun",
+      "ipa": "/əˈpɔɪntmənt/",
+      "meaning": "the act of choosing someone for a job or position",
+      "sentence": "The board announced the new CEO appointment during yesterday's global conference call.",
+      "translation": "董事会在昨天的全球电话会议上宣布了新任首席执行官的任命。",
+      "topic": "企业管理",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-3",
+      "word": "refund process",
+      "pos": "noun phrase",
+      "ipa": "/ˈriːfʌnd ˈprəʊses/",
+      "meaning": "the steps taken to return money to a customer",
+      "sentence": "We need to streamline our refund process to improve overall customer satisfaction.",
+      "translation": "我们需要简化退款流程，以提高整体客户满意度。",
+      "topic": "客户服务",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-4",
+      "word": "automatically",
+      "pos": "adverb",
+      "ipa": "/ˌɔːtəˈmætɪkli/",
+      "meaning": "done by a machine or system without human control",
+      "sentence": "The system will automatically generate monthly financial reports for all department managers.",
+      "translation": "该系统将自动为所有部门经理生成月度财务报告。",
+      "topic": "运营管理",
+      "band": "News",
+      "date": "2026-12-30"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2026-12-30",
+    "date": "2026-12-30",
+    "cat": "今日长段",
+    "title": "Mongolia's New Spiritual Leader Sparks Controversy",
+    "text": "Mongolia has recently enthroned an eleven-year-old boy as a prominent spiritual leader within Tibetan Buddhism. This significant religious appointment immediately drew sharp criticism from China, highlighting the deep geopolitical complexities surrounding such successions. Furthermore, the traditional selection process for high-ranking religious figures is rarely just a matter of faith, as it remains deeply intertwined with political maneuvering. Because China and the Dalai Lama hold competing views and influence over these choices, spiritual appointments frequently become high-stakes diplomatic battlegrounds that impact international relations across the entire region.",
+    "translation": "Монгол Улс саяхан арван нэгэн настай хүүг Төвдийн буддын шашны томоохон сүнслэг удирдагчаар өргөмжилжээ. Энэхүү шашны чухал томилгоо нь Хятадын зүгээс хурц шүүмжлэлтэй тулгарсан нь энэ мэт залгамж халаатай холбоотой геополикийн гүнзгий төвөгтэй байдлыг тодотгож өгсөн юм. Түүнчлэн өндөр зэрэглэлийн шаүны зүтгэлтнүүдийг сонгох уламжлалт үйл явц нь зөвхөн итгэл бишрэлийн асуудал төдийгүй улс төрийн үйл ажиллагаатай нягт холбоотой байдаг. Хятад болон Далай лам эдгээр сонголтод өөр өөр байр суурь, нөлөөтэй байдаг тул шашны томилгоо нь бүс нутгийн хэмжээнд олон улсын харилцаанд нөлөөлдөг дипломат тулааны талбар болж хувирдаг.",
+    "connectors": [
+      "Furthermore",
+      "as",
+      "Because"
+    ],
+    "source": "NPR News",
+    "url": "https://www.npr.org/2026/12/29/g-s1-161551/mongolia-enthrones-11-year-old-boy-as-new-spiritual-leader-drawing-chinas-criticism"
+  },
+  "dialogue": {
+    "id": "dlg-2026-12-30",
+    "date": "2026-12-30",
+    "title": "Navigating Geopolitical Sensitivity",
+    "scene": "Two colleagues discussing how to handle ",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Have you seen the recent news headlines about Mongolia appointing a new young spiritual leader?",
+        "zh": "你看到最近关于蒙古任命新的年轻精神领袖的新闻头条了吗？"
+      },
+      {
+        "speaker": "B",
+        "role": "Senior Analyst",
+        "en": "Yes, I did. It is already generating quite a bit of diplomatic tension and media attention.",
+        "zh": "是的，我看到了。这已经引起了不少的外交紧张局势和媒体关注。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "We should make sure our team avoids discussing this topic during the upcoming cross-border client calls.",
+        "zh": "我们应该确保团队在即将到来的跨境客户通话中避免讨论这个话题。"
+      },
+      {
+        "speaker": "B",
+        "role": "Senior Analyst",
+        "en": "That is a very wise precaution. Maintaining cultural sensitivity is crucial for our regional operations.",
+        "zh": "这是一个非常明智的预防措施。保持文化敏感性对我们的区域运营至关重要。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Exactly. Let us circulate a gentle reminder to everyone to keep our communications strictly professional.",
+        "zh": "确实如此。让我们向大家发个温和的提醒，确保我们的沟通完全保持专业。"
+      },
+      {
+        "speaker": "B",
+        "role": "Senior Analyst",
+        "en": "I will draft a brief note right now and share it with the rest of the department.",
+        "zh": "我马上起草一份简短的便签，并将其分享给部门的其他成员。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2026-12-30-1",
+      "dir": "zh2en",
+      "source": "蒙古国册封十一岁男孩为新的精神领袖，引发了中国的批评。",
+      "reference": "Mongolia enthroned an eleven-year-old boy as the new spiritual leader, drawing criticism from China.",
+      "keywords": [
+        "enthrone",
+        "spiritual leader",
+        "drawing criticism"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-2",
+      "dir": "zh2en",
+      "source": "有关尼尔·霍兰取消的门票退款，你需要了解的五件事。",
+      "reference": "5 things you need to know about the ticket refunds for Niall Horan's cancellation.",
+      "keywords": [
+        "ticket refunds",
+        "canceled dates",
+        "things to know"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-3",
+      "dir": "en2zh",
+      "source": "The unexpected decision by the government has sparked widespread concern and criticism across the region.",
+      "reference": "政府这一出人意料的决定在整个地区引发了广泛的关注与批评。",
+      "keywords": [
+        "unexpected decision",
+        "sparked widespread concern",
+        "criticism across the region"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "商业洞察",
       "source": "Quartz",
@@ -98,153 +293,7 @@
           "meaning": "Transported by air; specifically used for pathogens or particles floating in the environment."
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2026-12-30-1",
-      "word": "prioritizes",
-      "pos": "verb",
-      "ipa": "/praɪˈɒrətaɪzɪz/",
-      "meaning": "to treat something as being more important than other things",
-      "sentence": "Our management prioritizes customer satisfaction above all other quarterly financial goals and metrics.",
-      "translation": "我们的管理层将客户满意度置于所有其他季度财务目标和指标之上。",
-      "topic": "商业战略",
-      "band": "News",
-      "date": "2026-12-30"
     },
-    {
-      "id": "v-2026-12-30-2",
-      "word": "legacy institution",
-      "pos": "noun phrase",
-      "ipa": "/ˈleɡəsi ˌɪnstɪˈtjuːʃn/",
-      "meaning": "a long-established organization that has a rich history and significant influence",
-      "sentence": "Transforming a legacy institution into a digital-first organization requires immense patience and strategic vision.",
-      "translation": "将一家历史悠久的机构转型为数字优先的组织需要极大的耐心和战略眼光。",
-      "topic": "企业管理",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-3",
-      "word": "driving meaningful change",
-      "pos": "phrase",
-      "ipa": "/ˈdraɪvɪŋ ˈmiːnɪŋfl tʃeɪndʒ/",
-      "meaning": "making significant and positive progress happen within an organization",
-      "sentence": "As a department head, she is responsible for driving meaningful change across our global supply chain.",
-      "translation": "作为部门负责人，她负责在我们全球供应链中推动有意义的变革。",
-      "topic": "领导力",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-4",
-      "word": "corporate takeover",
-      "pos": "noun phrase",
-      "ipa": "/ˈkɔːrpərət ˈteɪkoʊvər/",
-      "meaning": "the act of one company acquiring control of another",
-      "sentence": "The startup successfully defended itself against a hostile corporate takeover by a larger tech conglomerate.",
-      "translation": "这家初创公司成功抵御了一家大型科技企业集团的恶意收购。",
-      "topic": "资本运作",
-      "band": "News",
-      "date": "2026-12-30"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2026-12-30",
-    "date": "2026-12-30",
-    "cat": "今日长段",
-    "title": "Navigating the Complexities of U.S. Homelessness Policy",
-    "text": "The debate over the four-billion-dollar homelessness fund centers on the controversial Housing First policy, which prioritizes permanent housing before addressing mental health or addiction. While extensive research supports this approach, the current administration favors traditional, service-led models instead. However, recent court rulings have effectively blocked these proposed changes, creating a complex legal landscape for social policy professionals. This ongoing tension highlights the struggle between evidence-based strategies and shifting political priorities in tackling the national crisis. Understanding these dynamics is essential because they shape how resources are allocated to those in need. Ultimately, the future of U.S. homelessness policy remains uncertain as legal battles continue to influence the implementation of these critical programs across the country.",
-    "translation": "40억 달러 규모의 노숙자 지원 기금을 둘러싼 논쟁은 정신 건강이나 중독 문제를 해결하기 전에 영구적인 주거를 우선 제공하는 논란의 '하우징 퍼스트' 정책에 집중되어 있습니다. 광범위한 연구가 이 접근 방식을 지지하고 있지만, 현 정부는 대신 전통적인 서비스 중심 모델을 선호합니다. 그러나 최근의 법원 판결이 이러한 변경안을 효과적으로 차단하면서 사회 정책 전문가들에게 복잡한 법적 상황을 야기했습니다. 이러한 지속적인 긴장은 국가적 위기를 해결하는 데 있어 증거 기반 전략과 변화하는 정치적 우선순위 사이의 갈등을 잘 보여줍니다. 이러한 역학 관계를 이해하는 것은 자원이 필요한 사람들에게 어떻게 배분되는지를 결정하기 때문에 필수적입니다. 궁극적으로, 법적 다툼이 전국의 중요한 프로그램 시행에 계속 영향을 미침에 따라 미국의 노숙자 정책의 미래는 여전히 불투명합니다.",
-    "connectors": [
-      "While",
-      "However",
-      "Ultimately"
-    ],
-    "source": "Quartz",
-    "url": "https://qz.com/things-to-know-about-the-4-billion-homelessness-program-trump-wants"
-  },
-  "dialogue": {
-    "id": "dlg-2026-12-30",
-    "date": "2026-12-30",
-    "title": "Discussing Social Impact Investments",
-    "scene": "Two colleagues reviewing a new corporate",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Have you had a chance to review the proposal for our new community investment fund?",
-        "zh": "你有没有机会审阅一下我们关于新的社区投资基金的提案？"
-      },
-      {
-        "speaker": "B",
-        "role": "Strategy Analyst",
-        "en": "Yes, I read through it this morning, and the focus on the Housing First policy is quite interesting.",
-        "zh": "是的，我今天早上看过了，其中对“住房优先”政策的关注非常有趣。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Exactly. Instead of temporary shelters, it prioritizes getting people into permanent housing directly.",
-        "zh": "没错。它不是提供临时收容所，而是优先让人们直接住进永久性住房。"
-      },
-      {
-        "speaker": "B",
-        "role": "Strategy Analyst",
-        "en": "That approach has proven to be much more effective for long-term stability and social integration.",
-        "zh": "事实证明，这种方法对于长期稳定和社会融入要有效得多。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "We should probably allocate a portion of our four-million-dollar budget to support these local initiatives.",
-        "zh": "我们或许应该拨出四百万美元预算的一部分来支持这些地方倡议。"
-      },
-      {
-        "speaker": "B",
-        "role": "Strategy Analyst",
-        "en": "I agree completely. I will prepare a detailed impact assessment report for the upcoming stakeholder meeting.",
-        "zh": "我完全同意。我将为即将到来的利益相关者会议准备一份详细的影响评估报告。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2026-12-30-1",
-      "dir": "zh2en",
-      "source": "这项数十亿美元的无家可归者基金采用了“住房优先”政策。",
-      "reference": "This multi-billion dollar homelessness fund adopts the Housing First policy.",
-      "keywords": [
-        "无家可归者基金",
-        "住房优先"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-2",
-      "dir": "en2zh",
-      "source": "Leading transformation within a legacy institution requires both patience and strategic vision from top executives.",
-      "reference": "领导传统机构的转型需要高管具备耐心与战略眼光。",
-      "keywords": [
-        "legacy institution",
-        "leading change",
-        "strategic vision"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-3",
-      "dir": "zh2en",
-      "source": "这家历史悠久的小酒馆由法国工匠精心保护并维持营业。",
-      "reference": "This historic bistro has been carefully preserved and kept open by French artisans.",
-      "keywords": [
-        "历史悠久",
-        "小酒馆",
-        "维持营业"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "全球时事",
       "source": "BBC World",
