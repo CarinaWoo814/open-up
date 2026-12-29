@@ -1,0 +1,53 @@
+name: Daily English Update
+
+on:
+  schedule:
+    - cron: '0 1 * * *'   # 01:00 UTC = 09:00 Beijing
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Why are you running this manually?'
+        required: false
+        default: 'manual run'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-content-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install TTS dependency
+        run: pip install --quiet edge-tts
+
+      - name: Fetch news, vocabulary and paragraph
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python scripts/update_daily.py
+
+      - name: Narrate new cards (neural voice + word timings)
+        run: python scripts/gen_audio.py --prune --concurrency 8
+
+      - name: Commit and push
+        run: |
+          git config user.name 'open-up bot'
+          git config user.email 'open-up-bot@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'nothing to commit'
+            exit 0
+          fi
+          git commit -m 'chore: daily content update'
+          git push
