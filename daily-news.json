@@ -1,8 +1,250 @@
 {
   "updatedAt": "2026-12-30",
-  "generatedAt": "2026-12-30T01:31:04+08:00",
+  "generatedAt": "2026-12-30T01:38:20+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "商业洞察",
+      "source": "Quartz",
+      "title": "What to know about the $4 billion homelessness fund and the Housing First policy",
+      "summary": "This report examines the $4 billion homelessness fund and the controversial Housing First policy, which prioritizes providing permanent housing before addressing other issues like mental health or addiction. While research often supports this approach, the current administration has built a case against it, favoring more traditional, service-led models. However, recent court rulings have effectively blocked these proposed changes, creating a complex legal and political landscape. Understanding these dynamics is crucial for professionals following U.S. social policy, as it highlights the ongoing tension between evidence-based strategies and shifting political priorities in addressing the national homelessness crisis.",
+      "url": "https://qz.com/things-to-know-about-the-4-billion-homelessness-program-trump-wants",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-1",
+      "translation": "本报告探讨了40亿美元的无家可归者基金以及备受争议的“住房优先”政策。该政策主张在解决心理健康或成瘾等其他问题之前，优先提供永久性住房。尽管研究通常支持这一方法，但现任政府已对其提出反对，更倾向于传统的服务导向模式。然而，最近的法院裁决有效阻止了这些拟议的变革，形成了复杂的法律和政治局面。对于关注美国社会政策的专业人士来说，了解这些动态至关重要，因为这凸显了在解决全国性无家可归危机时，循证策略与不断变化的政治优先级之间的持续紧张关系。",
+      "highlights": [
+        {
+          "word": "Housing First policy",
+          "meaning": "A strategy that prioritizes providing permanent housing to people experiencing homelessness before addressing other needs."
+        },
+        {
+          "word": "Build a case against",
+          "meaning": "To develop a set of arguments or gather evidence to oppose a specific idea or policy."
+        },
+        {
+          "word": "Court rulings",
+          "meaning": "Official decisions made by a judge or a court that settle a legal dispute or clarify a law."
+        }
+      ]
+    },
+    {
+      "category": "管理思想",
+      "source": "McKinsey Insights",
+      "title": "Leading change at a legacy institution: Lessons from the World Bank",
+      "summary": "Working at a legacy institution like the World Bank involves driving meaningful change that touches millions of lives globally. Whether the objective is expanding access to reliable electricity or improving public healthcare systems, the core challenge goes far beyond traditional project management. True progress requires transforming institutional culture and reshaping daily habits. Leaders must guide teams to rethink ingrained workflows, adopt innovative mindsets, and make strategic decisions that align with long-term global goals. Ultimately, successful organizational transformation depends heavily on inspiring people to embrace new ways of thinking and working together.",
+      "url": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/leading-change-at-a-legacy-institution-lessons-from-the-world-bank",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-2",
+      "translation": "在世界银行这样的传统机构工作，意味着推动能够触及全球数百万生命的实质性变革。无论目标是扩大可靠电力的普及还是改善公共医疗系统，核心挑战都远远超出了传统的项目管理范畴。真正的进步需要改变机构文化并重塑日常习惯。领导者必须引导团队重新审视根深蒂固的工作流程，采纳创新的思维方式，并做出符合长期全球目标的战略决策。归根结底，成功的组织变革很大程度上取决于激励人们拥抱新的思维和工作方式。",
+      "highlights": [
+        {
+          "word": "legacy institution",
+          "meaning": "传统机构，历史悠久的机构"
+        },
+        {
+          "word": "ingrained workflows",
+          "meaning": "根深蒂固的工作流程"
+        },
+        {
+          "word": "organizational transformation",
+          "meaning": "组织变革"
+        }
+      ]
+    },
+    {
+      "category": "全球视野",
+      "source": "Monocle",
+      "title": "An icon preserved by French hands: Inside Chez l’Ami Louis, the Paris bistro that LVMH has kept open",
+      "summary": "Chez l'Ami Louis, a tiny and legendary Parisian bistro that recently celebrated its centenary, was acquired by the world's largest luxury conglomerate, LVMH. While corporate takeovers of historic dining spots often spark fears of modernization and loss of authenticity, food lovers can breathe a sigh of relief. The new owners have deliberately kept everything intact. From its rustic charm and vintage interior to its famously generous portions of classic French cuisine, the establishment remains completely unchanged. This careful preservation ensures that the restaurant continues to honor its rich culinary heritage while benefiting from the financial stability of a major luxury group.",
+      "url": "https://monocle.com/travel/inside-chez-lami-louis-paris-restaurant/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-3",
+      "translation": "位于巴黎的传奇小酒馆Chez l'Ami Louis在庆祝完百年诞辰后，被全球最大的奢侈品集团LVMH收购。虽然企业对历史悠久的美食场所的收购常常引发人们对现代化和失去原汁原味的担忧，但美食爱好者们可以松一口气了。新东家刻意保持了一切原貌。从其乡村风情、复古内饰到以份量大闻名的经典法式料理，这家店完全没有改变。这种细致的保护确保了该餐厅在享受大型奢侈品集团财务稳定性的同时，继续传承其丰富的饮食文化。",
+      "highlights": [
+        {
+          "word": "centenary",
+          "meaning": "百年纪念或百年华诞"
+        },
+        {
+          "word": "breathe a sigh of relief",
+          "meaning": "松了一口气，感到放心"
+        },
+        {
+          "word": "intact",
+          "meaning": "完好无损的，原封不动的"
+        }
+      ]
+    },
+    {
+      "category": "科技商业",
+      "source": "MIT Technology Review",
+      "title": "This invisible light could make indoor air safer",
+      "summary": "Scientists are exploring a new way to keep indoor air clean using invisible ultraviolet light. When an infected person exhales respiratory particles containing viruses like influenza, these pathogens can be neutralized before they reach others. While traditional methods like air filters and ventilation are effective, these 'disease-zapping lamps' offer a high-tech alternative. By emitting a specific beam of light, these devices can effectively kill viruses mid-air. This technology could revolutionize how we manage indoor health, providing a continuous layer of protection against airborne diseases in crowded or poorly ventilated spaces.",
+      "url": "https://www.technologyreview.com/2026/12/28/1151713/far-uvc-invisible-light-makes-indoor-air-safer/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-4",
+      "translation": "科学家们正在探索一种利用隐形紫外线保持室内空气清洁的新方法。当感染者呼出含有流感等病毒的呼吸道颗粒时，这些病原体可以在接触他人之前被中和。虽然空气过滤和通风等传统方法行之有效，但这些“消灭疾病的灯具”提供了一种高科技替代方案。通过发射特定光束，这些设备可以有效地在空气中杀死病毒。这项技术可能会彻底改变我们管理室内健康的方式，在拥挤或通风不良的场所为抵御空气传播疾病提供持续的保护层。",
+      "highlights": [
+        {
+          "word": "Catch on",
+          "meaning": "To become popular or widely accepted."
+        },
+        {
+          "word": "Neutralize",
+          "meaning": "To make something ineffective or harmless by applying an opposite force or effect."
+        },
+        {
+          "word": "Airborne",
+          "meaning": "Transported by air; specifically used for pathogens or particles floating in the environment."
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2026-12-30-1",
+      "word": "prioritizes",
+      "pos": "verb",
+      "ipa": "/praɪˈɒrətaɪzɪz/",
+      "meaning": "to treat something as being more important than other things",
+      "sentence": "Our management prioritizes customer satisfaction above all other quarterly financial goals and metrics.",
+      "translation": "我们的管理层将客户满意度置于所有其他季度财务目标和指标之上。",
+      "topic": "商业战略",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-2",
+      "word": "legacy institution",
+      "pos": "noun phrase",
+      "ipa": "/ˈleɡəsi ˌɪnstɪˈtjuːʃn/",
+      "meaning": "a long-established organization that has a rich history and significant influence",
+      "sentence": "Transforming a legacy institution into a digital-first organization requires immense patience and strategic vision.",
+      "translation": "将一家历史悠久的机构转型为数字优先的组织需要极大的耐心和战略眼光。",
+      "topic": "企业管理",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-3",
+      "word": "driving meaningful change",
+      "pos": "phrase",
+      "ipa": "/ˈdraɪvɪŋ ˈmiːnɪŋfl tʃeɪndʒ/",
+      "meaning": "making significant and positive progress happen within an organization",
+      "sentence": "As a department head, she is responsible for driving meaningful change across our global supply chain.",
+      "translation": "作为部门负责人，她负责在我们全球供应链中推动有意义的变革。",
+      "topic": "领导力",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-4",
+      "word": "corporate takeover",
+      "pos": "noun phrase",
+      "ipa": "/ˈkɔːrpərət ˈteɪkoʊvər/",
+      "meaning": "the act of one company acquiring control of another",
+      "sentence": "The startup successfully defended itself against a hostile corporate takeover by a larger tech conglomerate.",
+      "translation": "这家初创公司成功抵御了一家大型科技企业集团的恶意收购。",
+      "topic": "资本运作",
+      "band": "News",
+      "date": "2026-12-30"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2026-12-30",
+    "date": "2026-12-30",
+    "cat": "今日长段",
+    "title": "Navigating the Complexities of U.S. Homelessness Policy",
+    "text": "The debate over the four-billion-dollar homelessness fund centers on the controversial Housing First policy, which prioritizes permanent housing before addressing mental health or addiction. While extensive research supports this approach, the current administration favors traditional, service-led models instead. However, recent court rulings have effectively blocked these proposed changes, creating a complex legal landscape for social policy professionals. This ongoing tension highlights the struggle between evidence-based strategies and shifting political priorities in tackling the national crisis. Understanding these dynamics is essential because they shape how resources are allocated to those in need. Ultimately, the future of U.S. homelessness policy remains uncertain as legal battles continue to influence the implementation of these critical programs across the country.",
+    "translation": "40억 달러 규모의 노숙자 지원 기금을 둘러싼 논쟁은 정신 건강이나 중독 문제를 해결하기 전에 영구적인 주거를 우선 제공하는 논란의 '하우징 퍼스트' 정책에 집중되어 있습니다. 광범위한 연구가 이 접근 방식을 지지하고 있지만, 현 정부는 대신 전통적인 서비스 중심 모델을 선호합니다. 그러나 최근의 법원 판결이 이러한 변경안을 효과적으로 차단하면서 사회 정책 전문가들에게 복잡한 법적 상황을 야기했습니다. 이러한 지속적인 긴장은 국가적 위기를 해결하는 데 있어 증거 기반 전략과 변화하는 정치적 우선순위 사이의 갈등을 잘 보여줍니다. 이러한 역학 관계를 이해하는 것은 자원이 필요한 사람들에게 어떻게 배분되는지를 결정하기 때문에 필수적입니다. 궁극적으로, 법적 다툼이 전국의 중요한 프로그램 시행에 계속 영향을 미침에 따라 미국의 노숙자 정책의 미래는 여전히 불투명합니다.",
+    "connectors": [
+      "While",
+      "However",
+      "Ultimately"
+    ],
+    "source": "Quartz",
+    "url": "https://qz.com/things-to-know-about-the-4-billion-homelessness-program-trump-wants"
+  },
+  "dialogue": {
+    "id": "dlg-2026-12-30",
+    "date": "2026-12-30",
+    "title": "Discussing Social Impact Investments",
+    "scene": "Two colleagues reviewing a new corporate",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Have you had a chance to review the proposal for our new community investment fund?",
+        "zh": "你有没有机会审阅一下我们关于新的社区投资基金的提案？"
+      },
+      {
+        "speaker": "B",
+        "role": "Strategy Analyst",
+        "en": "Yes, I read through it this morning, and the focus on the Housing First policy is quite interesting.",
+        "zh": "是的，我今天早上看过了，其中对“住房优先”政策的关注非常有趣。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Exactly. Instead of temporary shelters, it prioritizes getting people into permanent housing directly.",
+        "zh": "没错。它不是提供临时收容所，而是优先让人们直接住进永久性住房。"
+      },
+      {
+        "speaker": "B",
+        "role": "Strategy Analyst",
+        "en": "That approach has proven to be much more effective for long-term stability and social integration.",
+        "zh": "事实证明，这种方法对于长期稳定和社会融入要有效得多。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "We should probably allocate a portion of our four-million-dollar budget to support these local initiatives.",
+        "zh": "我们或许应该拨出四百万美元预算的一部分来支持这些地方倡议。"
+      },
+      {
+        "speaker": "B",
+        "role": "Strategy Analyst",
+        "en": "I agree completely. I will prepare a detailed impact assessment report for the upcoming stakeholder meeting.",
+        "zh": "我完全同意。我将为即将到来的利益相关者会议准备一份详细的影响评估报告。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2026-12-30-1",
+      "dir": "zh2en",
+      "source": "这项数十亿美元的无家可归者基金采用了“住房优先”政策。",
+      "reference": "This multi-billion dollar homelessness fund adopts the Housing First policy.",
+      "keywords": [
+        "无家可归者基金",
+        "住房优先"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-2",
+      "dir": "en2zh",
+      "source": "Leading transformation within a legacy institution requires both patience and strategic vision from top executives.",
+      "reference": "领导传统机构的转型需要高管具备耐心与战略眼光。",
+      "keywords": [
+        "legacy institution",
+        "leading change",
+        "strategic vision"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-3",
+      "dir": "zh2en",
+      "source": "这家历史悠久的小酒馆由法国工匠精心保护并维持营业。",
+      "reference": "This historic bistro has been carefully preserved and kept open by French artisans.",
+      "keywords": [
+        "历史悠久",
+        "小酒馆",
+        "维持营业"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "全球时事",
       "source": "BBC World",
@@ -170,153 +412,7 @@
           "meaning": "源于，由……引起"
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2026-12-30-1",
-      "word": "industry observers",
-      "pos": "noun phrase",
-      "ipa": "/ˈɪndəstri əbˈzɜːrvərz/",
-      "meaning": "Experts who watch and analyze a specific business sector.",
-      "sentence": "Many industry observers believe that the new trade policy will significantly impact global supply chains next year.",
-      "translation": "许多行业观察人士认为，新的贸易政策将对明年的全球供应链产生重大影响。",
-      "topic": "行业分析",
-      "band": "News",
-      "date": "2026-12-30"
     },
-    {
-      "id": "v-2026-12-30-2",
-      "word": "groundbreaking innovation",
-      "pos": "noun phrase",
-      "ipa": "/ˈɡraʊndˌbreɪkɪŋ ˌɪnəˈveɪʃən/",
-      "meaning": "A completely new and original idea or method that changes how things are done.",
-      "sentence": "Our company is committed to groundbreaking innovation to maintain a competitive edge in the fast-growing tech market.",
-      "translation": "我们公司致力于突破性创新，以在快速增长的科技市场中保持竞争优势。",
-      "topic": "科技创新",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-3",
-      "word": "high-profile",
-      "pos": "adjective",
-      "ipa": "/ˌhaɪ ˈproʊfaɪl/",
-      "meaning": "Attracting a lot of attention and interest from the public or media.",
-      "sentence": "The CEO will attend a high-profile meeting in London to discuss the upcoming merger with international partners.",
-      "translation": "首席执行官将参加在伦敦举行的一场备受瞩目的会议，与国际合作伙伴讨论即将进行的合并。",
-      "topic": "商务会议",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-4",
-      "word": "key performance metrics",
-      "pos": "noun phrase",
-      "ipa": "/kiː pərˈfɔːrməns ˈmetrɪks/",
-      "meaning": "Quantifiable measures used to evaluate the success of an organization or activity.",
-      "sentence": "We need to review our key performance metrics every quarter to ensure the project remains on schedule.",
-      "translation": "我们需要每季度审查我们的关键绩效指标，以确保项目按计划进行。",
-      "topic": "企业管理",
-      "band": "News",
-      "date": "2026-12-30"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2026-12-30",
-    "date": "2026-12-30",
-    "cat": "今日长段",
-    "title": "California Sikh Temple Shooting",
-    "text": "Following a tragic shooting at a California Sikh temple that left one person dead and five others injured, local law enforcement officials have stepped forward to reassure the public. According to recent police reports, Sunday's violent incident appears to be an isolated event rather than a coordinated attack. Furthermore, authorities have explicitly stated that there is currently no evidence to suggest the local community was intentionally targeted. Investigators are continuing to examine the surrounding circumstances to provide clarity and ensure safety during this very difficult time.",
-    "translation": "加利福尼亚州锡克教庙宇发生枪击事件，造成一人死亡、五人受伤，此后当地执法官员站出来向公众保证。根据警方报告，周日的暴力事件似乎是一起孤立事件，而不是有组织的袭击。此外，当局明确表示，目前没有证据表明当地社区遭到蓄意针对。调查人员正在继续审查相关情况，以便在此艰难时期澄清事实并确保安全。",
-    "connectors": [
-      "rather than",
-      "Furthermore"
-    ],
-    "source": "BBC World",
-    "url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss"
-  },
-  "dialogue": {
-    "id": "dlg-2026-12-30",
-    "date": "2026-12-30",
-    "title": "Addressing Community Tragedy at Work",
-    "scene": "Two colleagues discussing a recent tragi",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Did you catch the terrible news about the shooting at the California temple this morning?",
-        "zh": "你看到今天早上加州寺庙发生枪击案的可怕新闻了吗？"
-      },
-      {
-        "speaker": "B",
-        "role": "Team Lead",
-        "en": "Yes, I did. It is absolutely heartbreaking to see such senseless violence happening again.",
-        "zh": "是的，我看到了。看到这种毫无意义的暴力再次发生，真的让人心碎。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Several people were injured, and sadly one person lost their life in the incident.",
-        "zh": "有几个人受伤了，不幸的是有一人在事件中失去了生命。"
-      },
-      {
-        "speaker": "B",
-        "role": "Team Lead",
-        "en": "We should check in on our teammates from that community to see if they need any support.",
-        "zh": "我们应该关心一下来自那个社群的队友，看看他们是否需要任何支持。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "That is a very thoughtful idea. Let us send them a gentle message after our meeting.",
-        "zh": "这是一个非常体贴的想法。我们在会后给他们发个温馨的问候吧。"
-      },
-      {
-        "speaker": "B",
-        "role": "Team Lead",
-        "en": "Agreed. Mental health and mutual support are extremely important during difficult times like this.",
-        "zh": "同意。在这样艰难的时期，心理健康和守望相助是非常重要的。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2026-12-30-1",
-      "dir": "zh2en",
-      "source": "加州锡克教寺庙发生枪击事件，造成一人死亡、五人受伤。",
-      "reference": "One dead and five injured after a shooting at a California Sikh temple.",
-      "keywords": [
-        "枪击事件",
-        "造成一人死亡、五人受伤",
-        "锡克教寺庙"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-2",
-      "dir": "zh2en",
-      "source": "马斯克、扎克伯格和奥特曼同意就人工智能问题向国会作证。",
-      "reference": "Musk, Zuckerberg, and Altman agree to testify to Congress on artificial intelligence.",
-      "keywords": [
-        "向国会作证",
-        "人工智能",
-        "同意"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-3",
-      "dir": "en2zh",
-      "source": "The Aeon Pro is an elite controller designed for the dedicated gamer who already has everything else.",
-      "reference": "Aeon Pro 是一款高端手柄，专为拥有一切的其他硬核玩家而设计。",
-      "keywords": [
-        "elite controller",
-        "dedicated gamer",
-        "高端手柄"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "科技趋势",
       "source": "The Verge",
