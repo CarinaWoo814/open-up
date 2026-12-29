@@ -9,427 +9,10 @@
   <meta name="apple-mobile-web-app-title" content="开口" />
   <link rel="manifest" href="./manifest.json" />
   <title>Open Up · 开口 — 每日英语滑卡 &amp; 跟读</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Patrick+Hand&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --paper: #F5EFE3;
-      --paper-card: #FCF9F2;
-      --paper-dark: #E8DEC8;
-      --ink: #1F1B18;
-      --ink-soft: #5C5248;
-      --ink-faint: #8C7F70;
-      --crimson: #B42318;
-      --crimson-soft: #FDF2F2;
-      --navy: #1E3A5F;
-      --navy-soft: #EEF4FB;
-      --forest: #1B5E3A;
-      --forest-soft: #EFF7F2;
-      --tape: rgba(242, 224, 168, 0.72);
-      --highlight: #FDE68A;
-      --rule: #2D2620;
-      --rule-light: #D6CBB8;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: #DCD2BE;
-      background-image:
-        radial-gradient(rgba(31, 27, 24, 0.06) 1px, transparent 0),
-        radial-gradient(rgba(31, 27, 24, 0.03) 1px, transparent 0);
-      background-size: 20px 20px;
-      background-position: 0 0, 10px 10px;
-      color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      overscroll-behavior-y: none;
-    }
-
-    .font-masthead {
-      font-family: 'Playfair Display', Georgia, "Songti SC", serif;
-    }
-    .font-editorial {
-      font-family: 'Lora', Georgia, "Songti SC", "PingFang SC", serif;
-    }
-    .font-hand {
-      font-family: 'Patrick Hand', 'Inter', -apple-system, "PingFang SC", cursive, sans-serif;
-      letter-spacing: 0.01em;
-    }
-
-    .app-shell {
-      max-width: 480px;
-      min-height: 100vh;
-      min-height: 100dvh;
-      margin: 0 auto;
-      background-color: var(--paper);
-      background-image:
-        radial-gradient(rgba(62, 48, 34, 0.045) 0.75px, transparent 0),
-        linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(232,222,200,0.18) 100%);
-      background-size: 14px 14px, 100% 100%;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 18px 50px rgba(31, 27, 24, 0.16);
-    }
-
-    @media (min-width: 640px) {
-      body {
-        padding: 16px 0;
-      }
-      .app-shell {
-        min-height: calc(100vh - 32px);
-        border-radius: 22px;
-        overflow: hidden;
-        border: 1.5px solid #C6B9A3;
-      }
-    }
-
-    .main-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 15px 96px 15px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* Newspaper Rules */
-    .double-rule {
-      border-top: 2px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      height: 5px;
-    }
-    .dashed-rule {
-      border-top: 1px dashed #BDB09A;
-    }
-
-    /* Paper Clipping Card */
-    .paper-card {
-      background: var(--paper-card);
-      border: 1px solid #D5C9B4;
-      box-shadow: 2px 3px 0px rgba(45, 38, 32, 0.07);
-      position: relative;
-    }
-
-    /* Torn-paper bottom edge */
-    .torn-bottom {
-      position: relative;
-      margin-bottom: 10px;
-    }
-    .torn-bottom::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -8px;
-      height: 8px;
-      background-image: linear-gradient(135deg, var(--paper-card) 50%, transparent 50%),
-                        linear-gradient(225deg, var(--paper-card) 50%, transparent 50%);
-      background-size: 12px 8px;
-      background-repeat: repeat-x;
-      filter: drop-shadow(0 1px 0px rgba(45, 38, 32, 0.14));
-    }
-
-    /* Masking Tape Strip */
-    .tape-strip {
-      position: absolute;
-      top: -9px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-1.5deg);
-      width: 68px;
-      height: 17px;
-      background: var(--tape);
-      border-left: 1px dashed rgba(140, 120, 70, 0.3);
-      border-right: 1px dashed rgba(140, 120, 70, 0.3);
-      box-shadow: 0 1px 2px rgba(31, 27, 24, 0.08);
-      pointer-events: none;
-    }
-    .tape-left {
-      left: 18px;
-      transform: rotate(-4deg);
-      width: 54px;
-    }
-
-    /* Tilted Sticker Tag */
-    .sticker-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 7px;
-      font-size: 11px;
-      line-height: 1.25;
-      border-radius: 4px;
-      border: 1px solid rgba(31, 27, 24, 0.22);
-      box-shadow: 1px 1.5px 0 rgba(31, 27, 24, 0.12);
-    }
-    .tilt-l { transform: rotate(-1.4deg); }
-    .tilt-r { transform: rotate(1.2deg); }
-
-    /* Vintage Rubber Stamp */
-    .stamp-seal {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 66px;
-      height: 66px;
-      border-radius: 9999px;
-      border: 2.5px double var(--crimson);
-      color: var(--crimson);
-      transform: rotate(-11deg);
-      background: rgba(180, 35, 24, 0.06);
-      font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-
-    /* Interactive Tap-to-Define Word */
-    .tap-word {
-      display: inline-block;
-      padding: 0 2px;
-      margin: 0 -1px;
-      border-radius: 4px;
-      cursor: pointer;
-      border-bottom: 1.5px dotted rgba(92, 82, 72, 0.45);
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-    .tap-word:hover,
-    .tap-word:active {
-      background-color: rgba(253, 230, 138, 0.65);
-      border-bottom-color: var(--ink);
-    }
-    .tap-word.active-word {
-      background-color: var(--highlight);
-      border-bottom: 2px solid var(--crimson);
-      color: var(--ink);
-    }
-
-    /* 3D Flashcard */
-    .flip-perspective { perspective: 1200px; }
-    .flip-inner {
-      position: relative;
-      width: 100%;
-      min-height: 285px;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-      cursor: pointer;
-    }
-    .flip-inner.is-flipped { transform: rotateY(180deg); }
-    .flip-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 14px;
-      background: var(--paper-card);
-      border: 1.5px solid #CBBFA9;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 3px 4px 0 rgba(45, 38, 32, 0.09);
-    }
-    .flip-back {
-      transform: rotateY(180deg);
-      overflow-y: auto;
-    }
-
-    /* Recording Wave */
-    @keyframes pulse-ring {
-      0% { transform: scale(0.95); opacity: 0.7; }
-      70% { transform: scale(1.22); opacity: 0; }
-      100% { transform: scale(1.22); opacity: 0; }
-    }
-    .rec-pulse::before {
-      content: '';
-      position: absolute;
-      inset: -6px;
-      border-radius: 9999px;
-      background: rgba(180, 35, 24, 0.32);
-      animation: pulse-ring 1.3s ease-out infinite;
-    }
-    @keyframes bar-bounce {
-      0%, 100% { height: 6px; }
-      50% { height: 22px; }
-    }
-    .wave-bar {
-      width: 3px;
-      border-radius: 99px;
-      animation: bar-bounce 0.8s ease-in-out infinite;
-    }
-    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
-    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
-    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
-    .wave-bar:nth-child(5) { animation-delay: 0.2s; }
-
-    /* Toast */
-    .toast-enter {
-      animation: toastSlide 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes toastSlide {
-      from { transform: translate(-50%, 14px); opacity: 0; }
-      to { transform: translate(-50%, 0); opacity: 1; }
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: sticky;
-      bottom: 0;
-      z-index: 30;
-      background: rgba(245, 239, 227, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-top: 2px solid var(--rule);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-    }
-    .nav-btn.is-active {
-      color: var(--ink);
-      background: #EAE0CC;
-      box-shadow: inset 0 -2.5px 0 var(--crimson);
-    }
-
-    /* Ink button */
-    .btn-ink {
-      background: var(--ink);
-      color: #FCF9F2;
-      border: 1px solid var(--ink);
-      box-shadow: 2px 2px 0 rgba(31, 27, 24, 0.18);
-    }
-    .btn-ink:active {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0 rgba(31, 27, 24, 0.18);
-    }
-    .btn-crimson {
-      background: var(--crimson);
-      color: #FFFDF9;
-      border: 1px solid #8E1B12;
-      box-shadow: 2px 2px 0 rgba(142, 27, 18, 0.2);
-    }
-    .btn-paper {
-      background: var(--paper-card);
-      color: var(--ink);
-      border: 1px solid #C6B8A0;
-    }
-
-    /* Floating 3D Swipe Card Deck (Tinder-style) */
-    .deck-stage {
-      position: relative;
-      padding: 6px 2px 18px;
-      min-height: 360px;
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .deck-stage.shadow-deck-stage {
-      min-height: 0;
-      padding: 4px 2px 16px;
-    }
-    .deck-ghost {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      top: 12px;
-      bottom: 8px;
-      border-radius: 22px;
-      background: #F4ECDC;
-      border: 1px solid #D3C5AE;
-      pointer-events: none;
-    }
-    .deck-ghost-1 {
-      transform: translateY(10px) scale(0.96) rotate(1.4deg);
-      box-shadow: 0 10px 24px rgba(31, 27, 24, 0.10);
-      z-index: 1;
-    }
-    .deck-ghost-2 {
-      transform: translateY(18px) scale(0.92) rotate(-1.6deg);
-      background: #EDE3CF;
-      box-shadow: 0 12px 26px rgba(31, 27, 24, 0.08);
-      z-index: 0;
-    }
-    .swipe-card {
-      position: relative;
-      z-index: 2;
-      background: #FFFDF8;
-      border: 1.5px solid #D6C9B2;
-      border-radius: 22px;
-      box-shadow:
-        0 18px 36px -10px rgba(31, 27, 24, 0.22),
-        0 6px 14px -4px rgba(31, 27, 24, 0.10),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
-      will-change: transform, opacity;
-      touch-action: pan-y;
-    }
-    .swipe-card.is-dragging {
-      transition: none !important;
-      cursor: grabbing;
-    }
-    .swipe-card.fly-left {
-      transform: translateX(-118%) rotate(-12deg) !important;
-      opacity: 0 !important;
-    }
-    .swipe-card.fly-right {
-      transform: translateX(118%) rotate(12deg) !important;
-      opacity: 0 !important;
-    }
-    .swipe-hint-badge {
-      position: absolute;
-      top: 16px;
-      padding: 4px 10px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      border: 2px solid;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 10;
-      transition: opacity 0.12s ease;
-    }
-    .swipe-hint-left {
-      right: 16px;
-      color: #1B5E3A;
-      border-color: #1B5E3A;
-      background: rgba(239, 247, 242, 0.92);
-      transform: rotate(8deg);
-    }
-    .swipe-hint-right {
-      left: 16px;
-      color: #1E3A5F;
-      border-color: #1E3A5F;
-      background: rgba(238, 244, 251, 0.92);
-      transform: rotate(-8deg);
-    }
-
-    /* Karaoke Word-by-Word Highlight ("读到哪画到哪") */
-    .tap-word.speaking-word {
-      background: linear-gradient(180deg, transparent 42%, #FDE047 42%, #FDE047 92%, transparent 92%);
-      color: #1F1B18 !important;
-      border-radius: 4px;
-      padding: 0 2px;
-      box-shadow: 0 2px 0 rgba(217, 119, 6, 0.35);
-      transition: background 0.12s ease;
-    }
-    audio.rec-player {
-      width: 100%;
-      height: 40px;
-      border-radius: 10px;
-      outline: none;
-    }
-  </style>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="js/confetti.browser.min.js" defer></script>
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -504,570 +87,144 @@
 
   <script>
     // =========================================================================
+    // =========================================================================
+    // STATIC DATA LOADER (content lives in data/*.json so scripts/update_daily.py
+    // can refresh it without touching this file)
+    // =========================================================================
+    const DATA_FILES = {
+      BUSINESS_DATA: 'data/business.json',
+      DIALOGUES_DATA: 'data/dialogues.json',
+      EDITORIAL_DATA: 'data/editorial.json',
+      DAILY_DATA: 'data/daily.json',
+      IELTS_DATA: 'data/ielts.json',
+      TRADE_VOCAB_DATA: 'data/trade.json',
+      GLOBAL_OFFICE_DATA: 'data/global-office.json',
+      SCMP_DATA: 'data/scmp.json',
+      PARAGRAPHS_DATA: 'data/paragraphs.json',
+      DAILY_QUOTES: 'data/quotes.json',
+      MINI_DICT: 'data/dict.json'
+    };
+
+    const DATA_SETTERS = {
+      BUSINESS_DATA: v => { BUSINESS_DATA = v; },
+      DIALOGUES_DATA: v => { DIALOGUES_DATA = v; },
+      EDITORIAL_DATA: v => { EDITORIAL_DATA = v; },
+      DAILY_DATA: v => { DAILY_DATA = v; },
+      IELTS_DATA: v => { IELTS_DATA = v; },
+      TRADE_VOCAB_DATA: v => { TRADE_VOCAB_DATA = v; },
+      GLOBAL_OFFICE_DATA: v => { GLOBAL_OFFICE_DATA = v; },
+      SCMP_DATA: v => { SCMP_DATA = v; },
+      PARAGRAPHS_DATA: v => { PARAGRAPHS_DATA = v; },
+      DAILY_QUOTES: v => { DAILY_QUOTES = v; },
+      MINI_DICT: v => { MINI_DICT = v; }
+    };
+
+    let DATA_READY = false;
+    let DATA_FAILED = [];
+
+    async function loadStaticData() {
+      const entries = Object.entries(DATA_FILES);
+      const results = await Promise.all(entries.map(async ([key, url]) => {
+        try {
+          const res = await fetch(url, { cache: 'no-cache' });
+          if (!res.ok) throw new Error(url + ' HTTP ' + res.status);
+          return [key, await res.json(), null];
+        } catch (err) {
+          return [key, null, String((err && err.message) || err)];
+        }
+      }));
+      DATA_FAILED = [];
+      results.forEach(([key, val, err]) => {
+        if (val == null) { DATA_FAILED.push(key); console.warn('[data] failed', key, err); return; }
+        DATA_SETTERS[key](val);
+      });
+      DATA_READY = true;
+    }
+
+    // =========================================================================
+    // NEURAL VOICE AUDIO (pre-generated by scripts/gen_audio.py, word-timed)
+    // =========================================================================
+    let AUDIO_INDEX = { items: {} };
+    let audioRaf = null;
+
+    function textKey(text) {
+      const s = String(text || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      const bytes = new TextEncoder().encode(s);
+      let h = 0x811c9dc5;
+      for (let i = 0; i < bytes.length; i++) {
+        h ^= bytes[i];
+        h = Math.imul(h, 0x01000193) >>> 0;
+      }
+      return ('00000000' + h.toString(16)).slice(-8);
+    }
+
+    function getAudioEntry(text) {
+      const items = AUDIO_INDEX && AUDIO_INDEX.items;
+      if (!items) return null;
+      const e = items[textKey(text)];
+      if (!e) return null;
+      if (e.f) return e;
+      const accent = state.accent || 'en-US';
+      const pick = e[accent] || e[AUDIO_INDEX.default] || e['en-US'] || Object.values(e)[0];
+      return (pick && pick.f) ? pick : null;
+    }
+
+    async function loadAudioIndex() {
+      try {
+        const res = await fetch('audio/index.json', { cache: 'no-cache' });
+        if (res.ok) {
+          const j = await res.json();
+          if (j && j.items) AUDIO_INDEX = j;
+        }
+      } catch (e) { /* optional: speechSynthesis fallback stays available */ }
+    }
     // DATA 1: Business English Expressions (24)
     // =========================================================================
-    const BUSINESS_DATA = [
-      { id: 'b1', cat: '会议沟通', tone: '委婉推进', phrase: 'circle back on this', ipa: '/ˈsɜːrkl bæk ɒn ðɪs/', meaning: '稍后再回头讨论/跟进这件事', sentence: "We're running short on time, so let's circle back on the budget breakdown tomorrow morning.", translation: '我们时间有点紧，明天早上再回头细谈预算拆分吧。', basic: 'talk about this later', tip: '比 "talk later" 更专业，常用于会议控时。' },
-      { id: 'b2', cat: '会议沟通', tone: '高效对齐', phrase: 'get on the same page', ipa: '/ɡet ɒn ðə seɪm peɪdʒ/', meaning: '达成共识、信息对齐', sentence: 'Before we kick off the sprint, let’s take five minutes to make sure everyone is on the same page.', translation: '在开始这个迭代前，我们花五分钟确保大家信息完全对齐。', basic: 'agree with each other', tip: '用于跨团队协作开场，显得很有条理。' },
-      { id: 'b3', cat: '会议沟通', tone: '主动担责', phrase: 'take ownership of', ipa: '/teɪk ˈoʊnərʃɪp ʌv/', meaning: '全权负责、主动承担……', sentence: 'I’ll take ownership of the client onboarding flow and share an updated timeline by Friday.', translation: '我来全权负责客户入驻流程，周五前同步更新后的时间表。', basic: 'be responsible for', tip: '传达“我会端到端盯到底”的信任感。' },
-      { id: 'b4', cat: '会议沟通', tone: '聚焦核心', phrase: 'keep us in the loop', ipa: '/kiːp ʌs ɪn ðə luːp/', meaning: '随时同步最新进展', sentence: 'Please keep us in the loop if the vendor flags any potential shipping delays.', translation: '如果供应商提示可能发货延迟，请随时同步我们。', basic: 'tell us the news', tip: '相关搭配还有 loop someone in（拉某人进讨论）。' },
-      { id: 'b5', cat: '邮件写作', tone: '礼貌催办', phrase: 'just checking in on', ipa: '/dʒʌst ˈtʃekɪŋ ɪn ɒn/', meaning: '礼貌地跟进/确认一下……的进度', sentence: 'I’m just checking in on the signed contract—please let me know if you need any further edits.', translation: '礼貌跟进一下已签署的合同，如需任何修改请随时告诉我。', basic: 'where is the contract?', tip: '比直接问 "Have you finished?" 更柔和。' },
-      { id: 'b6', cat: '邮件写作', tone: '正式致谢', phrase: 'your prompt response', ipa: '/jɔːr prɒmpt rɪˈspɒns/', meaning: '您及时的回复', sentence: 'Thank you for your prompt response and for sharing the revised pricing sheet so quickly.', translation: '感谢您如此迅速的回复，并第一时间发来修订后的报价单。', basic: 'fast reply', tip: '写给合作伙伴或高管的经典开场。' },
-      { id: 'b7', cat: '邮件写作', tone: '明确行动', phrase: 'action items', ipa: '/ˈækʃən ˈaɪtəmz/', meaning: '待办事项 / 行动项', sentence: 'To recap our call, here are the key action items and owners for next week.', translation: '总结一下今天的通话，以下是下周的核心待办事项和负责人。', basic: 'things to do', tip: '会后纪要（meeting recap）必备词组。' },
-      { id: 'b8', cat: '邮件写作', tone: '礼貌提醒', phrase: 'at your earliest convenience', ipa: '/æt jɔːr ˈɜːrliɪst kənˈviːniəns/', meaning: '在您方便时尽快', sentence: 'Could you please review the attached proposal and share feedback at your earliest convenience?', translation: '麻烦您方便时尽快审阅附件方案并反馈意见，谢谢！', basic: 'as soon as possible', tip: '比 "ASAP" 更委婉专业。' },
-      { id: 'b9', cat: '谈判协商', tone: '寻找共赢', phrase: 'meet someone halfway', ipa: '/miːt ˈsʌmwʌn ˌhæfˈweɪ/', meaning: '各退一步、折中妥协', sentence: 'We can’t drop the fee by 30%, but we’re happy to meet you halfway at 15% for a two-year term.', translation: '我们无法降价30%，但若签两年合约，我们愿意各退一步给到15%的优惠。', basic: 'compromise', tip: '先肯定底线再抛出折中方案。' },
-      { id: 'b10', cat: '谈判协商', tone: '委婉拒绝', phrase: 'have a lot on our plate', ipa: '/hæv ə lɒt ɒn aʊər pleɪt/', meaning: '手头工作已经排得很满', sentence: 'We have a lot on our plate this quarter, so we’ll need to push the new feature to Q2.', translation: '我们本季度排期非常满，因此新功能需要顺延到第二季度。', basic: 'we are very busy', tip: '用客观资源限制替代生硬的拒绝。' },
-      { id: 'b11', cat: '谈判协商', tone: '边界清晰', phrase: 'bottom line', ipa: '/ˈbɒtəm laɪn/', meaning: '底线 / 最核心的结论', sentence: 'The bottom line is that we need reliable support coverage across all APAC time zones.', translation: '最核心的一点是，我们需要覆盖所有亚太时区的稳定技术支持。', basic: 'most important point', tip: '在财务里也指“净利润”。' },
-      { id: 'b12', cat: '谈判协商', tone: '理性反驳', phrase: 'see where you’re coming from', ipa: '/siː weər jʊər ˈkʌmɪŋ frɒm/', meaning: '理解你的出发点/考量', sentence: 'I see where you’re coming from on cost control, and here’s how phased rollout lowers upfront risk.', translation: '我理解您在成本控制上的考量，以下是分阶段上线如何降低前期风险的方案。', basic: 'I understand you', tip: '先共情再提方案，降低对方防备。' },
-      { id: 'b13', cat: '汇报演讲', tone: '数据驱动', phrase: 'key takeaway', ipa: '/kiː ˈteɪkəweɪ/', meaning: '核心结论 / 最关键的收获', sentence: 'The key takeaway from this quarter’s data is that retention improved by 12% after the redesign.', translation: '本季度数据的核心结论是，改版后用户留存率提升了12%。', basic: 'main conclusion', tip: 'PPT 结尾或管理层汇报黄金开场。' },
-      { id: 'b14', cat: '汇报演讲', tone: '承上启下', phrase: 'walk you through', ipa: '/wɔːk juː θruː/', meaning: '带大家逐一过一遍/详细讲解', sentence: 'In the next ten minutes, I’ll walk you through our launch roadmap and potential risks.', translation: '接下来十分钟，我将带大家过一遍上线路线图和潜在风险。', basic: 'explain to you', tip: '比 "show you" 更有引导感。' },
-      { id: 'b15', cat: '汇报演讲', tone: '坦诚风险', phrase: 'on track to', ipa: '/ɒn træk tuː/', meaning: '按计划稳步推进', sentence: 'We’re on track to hit our annual revenue target two weeks ahead of schedule.', translation: '我们正按计划稳步推进，预计将提前两周达成年度营收目标。', basic: 'going well', tip: '反义表达为 behind schedule / off track。' },
-      { id: 'b16', cat: '汇报演讲', tone: '风险预警', phrase: 'flag a potential risk', ipa: '/flæɡ ə pəˈtenʃəl rɪsk/', meaning: '提前预警一个潜在风险', sentence: 'I want to flag a potential risk early so we can line up a backup supplier if needed.', translation: '我想提前预警一个潜在风险，以便必要时联系备用供应商。', basic: 'tell you a problem', tip: '早预警 + 给备选方案，高情商汇报标配。' },
-      { id: 'b17', cat: '职场闲聊', tone: '自然破冰', phrase: 'long story short', ipa: '/lɒŋ ˈstɔːri ʃɔːrt/', meaning: '长话短说 / 简单来讲', sentence: 'Long story short, we missed the earlier flight, but we still made it to the client dinner in time.', translation: '长话短说，我们没赶上前一班飞机，但还是及时赶上了客户晚宴。', basic: 'in short', tip: '讲故事或解释小插曲时非常地道。' },
-      { id: 'b18', cat: '职场闲聊', tone: '建立信任', phrase: 'touch base', ipa: '/tʌtʃ beɪs/', meaning: '简短碰个头/联系一下', sentence: 'Let’s touch base briefly next Tuesday after you’ve settled back in from your trip.', translation: '等你出差回来安顿好，我们下周二简短碰个头吧。', basic: 'talk briefly', tip: '适合同事或熟络客户间约短会。' },
-      { id: 'b19', cat: '会议沟通', tone: '礼貌插话', phrase: 'if I may jump in here', ipa: '/ɪf aɪ meɪ dʒʌmp ɪn hɪər/', meaning: '不好意思我补充一点', sentence: 'If I may jump in here, the legal team has already cleared that clause yesterday.', translation: '不好意思我补充一句，法务团队昨天已经审批通过那个条款了。', basic: 'sorry, wait', tip: '线上会议切入发言非常得体。' },
-      { id: 'b20', cat: '汇报演讲', tone: '量化价值', phrase: 'move the needle', ipa: '/muːv ðə ˈniːdl/', meaning: '产生实质性影响', sentence: 'Instead of tweaking minor copy, let’s focus on changes that truly move the needle on conversion.', translation: '与其微调次要文案，不如聚焦真正能拉动转化率的改动。', basic: 'make a big difference', tip: '产品与增长团队高频表达。' },
-      { id: 'b21', cat: '谈判协商', tone: '争取时间', phrase: 'sleep on it', ipa: '/sliːp ɒn ɪt/', meaning: '考虑一晚再做决定', sentence: 'It’s a significant commitment—let’s sleep on it and reconvene tomorrow with fresh eyes.', translation: '这是一个重要承诺，大家晚上再想想，明天清醒时再碰头。', basic: 'think overnight', tip: '体面地为自己争取思考时间。' },
-      { id: 'b22', cat: '邮件写作', tone: '授权协作', phrase: 'defer to someone’s judgment', ipa: '/dɪˈfɜːr tuː ˈdʒʌdʒmənt/', meaning: '尊重并采纳某人的专业判断', sentence: 'I’ll defer to your judgment on the final visual direction since you know this market best.', translation: '最终的视觉方向我听你的专业判断，毕竟你最了解这个市场。', basic: 'you decide', tip: '既给足尊重，又明确决策权归属。' },
-      { id: 'b23', cat: '职场闲聊', tone: '肯定贡献', phrase: 'give credit where credit is due', ipa: '/ɡɪv ˈkredɪt weər ˈkredɪt ɪz djuː/', meaning: '实事求是地肯定功劳', sentence: 'Let’s give credit where credit is due—Maya pulled the whole deck together overnight.', translation: '有一说一，Maya 连夜把整份演示文稿拼了出来，功劳归她。', basic: 'thank her fairly', tip: '公开肯定同事贡献的加分句式。' },
-      { id: 'b24', cat: '会议沟通', tone: '高效收尾', phrase: 'give you back some time', ipa: '/ɡɪv juː bæk sʌm taɪm/', meaning: '提前散会，把时间还给大家', sentence: 'Since we’ve covered all agenda items, I’ll wrap up here and give you back ten minutes.', translation: '议程都过完了，今天就到这里，把十分钟时间还给大家。', basic: 'finish early', tip: '会议主持人最讨喜的结束语。' }
-    ];
+    let BUSINESS_DATA = [];
 
     // =========================================================================
     // DATA 2: Business English Mini Dialogues (3)
     // =========================================================================
-    const DIALOGUES_DATA = [
-      {
-        id: 'd1', title: '项目延期向上汇报', scene: '与总监 1:1 沟通', level: '进阶实战',
-        lines: [
-          { speaker: 'You', role: '项目负责人', en: "I want to flag a potential risk early regarding Friday's release.", zh: '我想就周五的上线提前预警一个潜在风险。' },
-          { speaker: 'Manager', role: '总监', en: 'Thanks for letting me know. What’s causing the bottleneck?', zh: '谢谢你提前说，目前瓶颈在哪里？' },
-          { speaker: 'You', role: '项目负责人', en: 'The payment gateway failed a compliance check. We have a lot on our plate, so pushing to Tuesday keeps quality intact.', zh: '支付网关没通过合规校验。我们手头排期较满，顺延到周二能保证质量。' },
-          { speaker: 'Manager', role: '总监', en: 'I see where you’re coming from. Please keep us in the loop once the fix is live.', zh: '我理解你的考量。修复上线后请随时同步我们。' }
-        ]
-      },
-      {
-        id: 'd2', title: '合同价格折中谈判', scene: '与大客户续约', level: '商务谈判',
-        lines: [
-          { speaker: 'Client', role: '客户采购', en: 'Our budget is tight this year. Can you match a 25% discount?', zh: '我们今年预算紧张，能给到 75 折吗？' },
-          { speaker: 'You', role: '客户经理', en: 'I appreciate your transparency. The bottom line is our standard floor is 10% for an annual plan.', zh: '感谢您的坦诚。我们的底线是年度方案最多优惠 10%。' },
-          { speaker: 'You', role: '客户经理', en: 'However, if you sign a two-year term, I can meet you halfway at 18%.', zh: '不过，如果您签两年合约，我可以各退一步给到 18% 的折扣。' },
-          { speaker: 'Client', role: '客户采购', en: 'That sounds fair. Let me sleep on it and get back to you tomorrow.', zh: '听起来很合理，让我考虑一晚明天回复你。' }
-        ]
-      },
-      {
-        id: 'd3', title: '高效跨部门同步会', scene: '周例会开场与收尾', level: '日常高频',
-        lines: [
-          { speaker: 'Host', role: '主持人', en: "Before we dive in, let's get on the same page about today’s key takeaway.", zh: '开始前，我们先对今天的核心目标达成共识。' },
-          { speaker: 'Design', role: '设计负责人', en: "If I may jump in here, the mobile mockups are on track to finish by Thursday.", zh: '我补充一句，移动端设计稿按计划周四就能完成。' },
-          { speaker: 'Host', role: '主持人', en: 'Awesome. I’ll send out the action items right after this call and give you back five minutes.', zh: '太棒了，会后我立刻发出待办事项，提前五分钟把时间还给大家。' }
-        ]
-      }
-    ];
+    let DIALOGUES_DATA = [];
 
     // =========================================================================
     // DATA 3: Editorial & TED-Style Excerpts (12)
     // Clearly labeled as 风格精选 (original editorial practice sentences)
     // =========================================================================
-    const EDITORIAL_DATA = [
-      { id: 'e1', source: 'NYT 外刊风', tag: '科技商业', phrase: 'quietly reshaping', sentence: 'Artificial intelligence is quietly reshaping white-collar work, automating routine drafts while placing a higher premium on clear judgment.', translation: '人工智能正在悄然重塑白领工作：它自动化了日常初稿，却让清晰的判断力变得更加稀缺珍贵。', note: '句型亮点：place a higher premium on（更加看重/赋予更高溢价）。' },
-      { id: 'e2', source: 'NYT 外刊风', tag: '城市生活', phrase: 'trade convenience for', sentence: 'More urban professionals are choosing to slow down, willing to trade a bit of convenience for quieter neighborhoods and real community.', translation: '越来越多的城市职场人选择慢下来，愿意用一点便利换取更安静的社区和真实的邻里联结。', note: '句型亮点：trade A for B（用 A 交换 B），写作与口语都极具画面感。' },
-      { id: 'e3', source: 'NYT 外刊风', tag: '经济观察', phrase: 'cautious optimism', sentence: 'Behind the headline numbers lies a mood of cautious optimism: households are spending again, yet still keeping a close eye on savings.', translation: '亮眼的数据背后是一种谨慎乐观的情绪：家庭恢复了消费，但仍密切关注着储蓄。', note: '句型亮点：倒装结构 Behind X lies Y，经典外刊评论开篇。' },
-      { id: 'e4', source: 'NYT 外刊风', tag: '职场文化', phrase: 'blur the boundary', sentence: 'Remote meetings have blurred the boundary between home and office, making intentional rest harder to protect.', translation: '远程会议模糊了家庭与办公室的边界，让刻意的休息变得更难守住。', note: '句型亮点：blur the boundary between A and B（模糊 A 与 B 的界限）。' },
-      { id: 'e5', source: 'NYT 外刊风', tag: '消费心理', phrase: 'pay off in the long run', sentence: 'Small daily habits rarely look dramatic in the moment, yet their compounding effect tends to pay off in the long run.', translation: '微小的日常习惯在当下很少显得惊人，但它们的复利效应往往会在长期带来回报。', note: '句型亮点：compounding effect（复利效应）+ pay off（获得回报）。' },
-      { id: 'e6', source: 'NYT 外刊风', tag: '公共议题', phrase: 'strike a balance', sentence: 'Cities trying to curb traffic congestion must strike a delicate balance between stricter tolls and reliable public transit.', translation: '试图缓解交通拥堵的城市，必须在更严格的收费与可靠的公共交通之间取得微妙平衡。', note: '句型亮点：strike a delicate balance between（在……间取得微妙平衡）。' },
-      { id: 'e7', source: 'TED 风格', tag: '沟通演讲', phrase: 'start with curiosity', sentence: 'Whenever a conversation feels stuck, try replacing certainty with curiosity and ask one genuine follow-up question.', translation: '每当对话陷入僵局，试着用好奇心取代笃定，真诚地追问一个问题。', note: '演讲技巧：contrast 对仗（certainty vs. curiosity）让观点立刻记住。' },
-      { id: 'e8', source: 'TED 风格', tag: '个人成长', phrase: 'progress over perfection', sentence: 'Confidence does not come before action; it grows quietly from showing up imperfectly day after day.', translation: '自信并不会出现在行动之前；它是在日复一日并不完美的坚持中悄悄生长出来的。', note: '演讲技巧：短句否定 + 分号转折，节奏感非常适合跟读练习。' },
-      { id: 'e9', source: 'TED 风格', tag: '习惯养成', phrase: 'make it effortless', sentence: 'If you want a new habit to stick, shrink the starting step until saying no feels harder than saying yes.', translation: '如果你想让一个新习惯坚持下去，就把第一步缩小到“拒绝”比“开始”更难。', note: '演讲亮点：shrink the starting step（缩小启动门槛），非常契合每日打卡！' },
-      { id: 'e10', source: 'TED 风格', tag: '情绪韧性', phrase: 'name the feeling', sentence: 'When you pause to name what you are actually feeling, the anxiety loses half of its power over you.', translation: '当你停下来给自己的真实情绪命名时，焦虑就失去了一半控制你的力量。', note: '核心词：lose half of its power over you（失去对你的掌控力）。' },
-      { id: 'e11', source: 'TED 风格', tag: '创造力', phrase: 'borrow ideas from', sentence: 'Breakthrough thinking rarely starts from scratch; it happens when you borrow ideas from two unrelated worlds.', translation: '突破性思维很少从零开始；它往往发生在你把两个毫无关联领域的点子借用融合时。', note: '核心词组：start from scratch（从零开始）。' },
-      { id: 'e12', source: 'TED 风格', tag: '专注力', phrase: 'protect your attention', sentence: 'Your attention is the most valuable currency you own, so spend it deliberately on what actually matters to you.', translation: '你的注意力是你拥有最宝贵的货币，所以请有意识地把它花在真正重要的事情上。', note: '演讲技巧：把 attention 比作 currency，生动的隐喻让人印象深刻。' }
-    ];
+    let EDITORIAL_DATA = [];
 
     // =========================================================================
     // DATA 4: Everyday / TV Drama Expressions (12)
     // =========================================================================
-    const DAILY_DATA = [
-      { id: 'l1', scene: '《Ted Lasso》风格 · 坦率自信', tone: '当代俚语', phrase: 'no notes', sentence: "Honestly? That pitch deck is perfection — no notes.", translation: '说真的？那份提案简直完美，零挑剔。', tip: '源自《Ted Lasso》与北美职场喜剧，年轻人用来夸“满分、无可挑剔”，比 Good job 酷得多。' },
-      { id: 'l2', scene: '《Succession》风格 · 职场察言观色', tone: '高频地道', phrase: 'read the room', sentence: "He cracked a joke right after the layoff news — seriously, read the room.", translation: '裁员消息刚出来他就开玩笑——拜托，看看气氛好吗。', tip: '职场和社交必备俚语，指“看懂场面气氛、别不合时宜”。' },
-      { id: 'l3', scene: '《The Bear》风格 · 压力释放', tone: '年轻人高频', phrase: 'low-key', sentence: "I'm low-key obsessed with this tiny noodle spot around the corner.", translation: '我其实有点偷偷迷上拐角那家小面馆了。', tip: 'low-key 相当于“低调地/其实有点”，high-key 则是“超级明显地”，现在年轻人聊天必带。' },
-      { id: 'l4', scene: '《Fleabag》风格 · 自嘲吐槽', tone: '当代热词', phrase: 'live rent-free in my head', sentence: "That awkward wave I did in the meeting is going to live rent-free in my head all week.", translation: '开会时我那个尴尬的挥手，这周估计要在我脑海里挥之不去了。', tip: '形容一件事或一句话“一直占着大脑、忘不掉”，非常生动有画面感。' },
-      { id: 'l5', scene: '《Abbott Elementary》风格 · 干脆拒绝', tone: '潮流口语', phrase: 'hard pass', sentence: "A 7 a.m. networking mixer on a Saturday? Yeah, hard pass.", translation: '周六早上七点的社交酒会？谢了，直接跳过。', tip: '比 No thank you 更有态度，表达“绝对不去/坚决拒绝”，适合朋友和轻松同事之间。' },
-      { id: 'l6', scene: '《Modern Family》风格 · 氛围感', tone: '年轻口语', phrase: 'hits different', sentence: "Logging off at 5 p.m. on a sunny Friday just hits different.", translation: '晴朗的周五下午五点准时下班，那感觉就是不一样。', tip: '形容某种体验“特别戳人、格外有感觉”，现在社媒和日常口语高频到爆。' },
-      { id: 'l7', scene: '《Brooklyn Nine-Nine》风格 · 试一试', tone: '高频俚语', phrase: 'shoot your shot', sentence: "Worst they can say is no — go ahead and shoot your shot.", translation: '最坏的结果也就是被拒绝，放心大胆去试一把吧。', tip: '篮球术语引申而来，指抓住机会表白、投简历、联系大客户或争取机会。' },
-      { id: 'l8', scene: '《New Girl》风格 · 同频默契', tone: '社交加分', phrase: 'on the same wavelength', sentence: "I love working with her — we're always on the same wavelength.", translation: '我超爱和她共事，我们俩永远在同一个频道上。', tip: '比 we agree 更有温度，形容沟通丝滑、一点就通。' },
-      { id: 'l9', scene: '《Severance》风格 · 摸清底细', tone: '职场俚语', phrase: 'vibe check', sentence: "Let's do a quick vibe check before we lock in the venue.", translation: '定场地之前，我们先快速感受一下整体气氛合不合适。', tip: '既能指轻松的“感受一下氛围”，也能用来幽默问朋友“今天状态咋样”。' },
-      { id: 'l10', scene: '《The Bear》风格 · 放松提醒', tone: '当代热梗', phrase: 'touch grass', sentence: "You've been replying to emails for ten hours — go outside and touch grass.", translation: '你都连着回十小时邮件了，赶紧出去透透气、接接地气吧。', tip: '年轻人幽默劝人“别一直盯着屏幕、出门走走回归现实生活”。' },
-      { id: 'l11', scene: '《Emily in Paris》风格 · 自信状态', tone: '潮流表达', phrase: 'main character energy', sentence: "She walked into the client pitch with pure main character energy.", translation: '她走进客户提案室时，整个人气场全开、自带主角光环。', tip: '夸人状态超好、自信松弛、活得像电影主角一样。' },
-      { id: 'l12', scene: '《Fleabag》风格 · 瞬间下头', tone: '当代俚语', phrase: 'give someone the ick', sentence: "When he snapped his fingers at the waiter, it instantly gave me the ick.", translation: '他冲服务员打响指的那一下，我瞬间就下头了。', tip: '精确对应中文网络热词“下头/瞬间失去好感”，非常地道。' },
-      { id: 'l13', scene: '《Succession》风格 · 悄悄收手', tone: '职场进阶', phrase: 'call someone out', sentence: "If a vendor keeps missing deadlines, you have to call them out politely.", translation: '如果供应商一再逾期，你得礼貌但直接地指出来。', tip: '表示“当面点破/指出问题”，比 complain 更干脆利落。' },
-      { id: 'l14', scene: '《Ted Lasso》风格 · 剧情反转', tone: '幽默口语', phrase: 'plot twist', sentence: "Plot twist: the quietest intern ended up closing the biggest deal.", translation: '神转折：最安静的实习生最后拿下了最大的单子。', tip: '聊天里用来引出“意想不到的反转”，一秒提升讲故事的画面感。' },
-      { id: 'l15', scene: '《Friends》风格 · 放一晚再决定', tone: '实用日常', phrase: 'sleep on it', sentence: "It's a big offer — don't rush it, just sleep on it and text me tomorrow.", translation: '这是个大决定，别急，睡一觉明天再发我消息。', tip: '商务谈判和生活都万能，表示“先沉淀一晚再答复”。' },
-      { id: 'l16', scene: '《Modern Family》风格 · 随口夸赞', tone: '自然口语', phrase: 'you ate that up', sentence: "That live demo? Girl, you seriously ate that up.", translation: '刚才那场直播演示？天哪，你发挥得太绝了！', tip: '当代 Z 世代/年轻职场人超级爱用的高能夸人表达，意思是“完全驾驭、炸裂完成”。' }
-    ];
+    let DAILY_DATA = [];
 
     // =========================================================================
     // DATA 5: IELTS High-Frequency Vocabulary (30)
     // =========================================================================
-    const IELTS_DATA = [
-      // ── 商务谈判与邮件 (10) ──
-      { id: 'v1', topic: '商务', band: '谈判高频', word: 'expedite', pos: 'v.', ipa: '/ˈekspɪdaɪt/', meaning: '加快推进、加急处理', synonyms: 'speed up, accelerate, fast-track', collocation: 'expedite the approval / shipment', sentence: "Could you expedite the contract review so we can kick off next Monday?", translation: '你能不能加急走一下合同审批，好让我们下周一启动？' },
-      { id: 'v2', topic: '商务', band: '邮件进阶', word: 'contingent', pos: 'adj.', ipa: '/kənˈtɪndʒənt/', meaning: '取决于……的、以……为前提的', synonyms: 'dependent on, subject to, conditional', collocation: 'contingent upon final sign-off', sentence: "The discounted rate is contingent upon receiving your purchase order before Friday.", translation: '这个折扣价取决于我们能否在周五前收到贵方的采购订单。' },
-      { id: 'v3', topic: '商务', band: '谈判高频', word: 'leverage', pos: 'v./n.', ipa: '/ˈlevərɪdʒ/', meaning: '善用、借力；谈判筹码', synonyms: 'make use of, capitalize on, edge', collocation: 'leverage existing partnerships', sentence: "We can leverage our regional warehouse network to cut your delivery time in half.", translation: '我们可以借助现有的区域仓库网络，把你的交付时间缩短一半。' },
-      { id: 'v4', topic: '商务', band: '邮件进阶', word: 'discrepancy', pos: 'n.', ipa: '/dɪˈskrepənsi/', meaning: '差异、出入、对不上（数据/金额）', synonyms: 'mismatch, gap, inconsistency', collocation: 'flag a discrepancy on the invoice', sentence: "I noticed a small discrepancy between the quoted price and the final invoice.", translation: '我注意到报价单和最终发票之间有一点金额出入。' },
-      { id: 'v5', topic: '商务', band: '核心高频', word: 'streamline', pos: 'v.', ipa: '/ˈstriːmlaɪn/', meaning: '精简、优化（流程）', synonyms: 'simplify, optimize, smooth out', collocation: 'streamline the onboarding workflow', sentence: "We streamlined our quoting template so sales reps can respond within two hours.", translation: '我们优化了报价模板，现在销售能在两小时内回复客户。' },
-      { id: 'v6', topic: '商务', band: '高阶实用', word: 'substantiate', pos: 'v.', ipa: '/səbˈstænʃieɪt/', meaning: '用证据/数据证实', synonyms: 'back up, verify, prove', collocation: 'substantiate the cost breakdown', sentence: "Can you share the test report to substantiate the durability claim before we pitch it?", translation: '在向客户推介前，你能发一下测试报告来佐证耐用性说法吗？' },
-      { id: 'v7', topic: '商务', band: '谈判高频', word: 'mitigate', pos: 'v.', ipa: '/ˈmɪtɪɡeɪt/', meaning: '减轻、降低（风险/损失）', synonyms: 'reduce, ease, cushion', collocation: 'mitigate supply-chain risk', sentence: "Splitting the order across two suppliers helps mitigate the risk of unexpected delays.", translation: '把订单拆给两家供应商，有助于降低突发延误的风险。' },
-      { id: 'v8', topic: '商务', band: '高阶实用', word: 'ramification', pos: 'n.', ipa: '/ˌræmɪfɪˈkeɪʃən/', meaning: '（通常指负面的）连锁后果、影响', synonyms: 'consequence, fallout, knock-on effect', collocation: 'consider the commercial ramifications', sentence: "Let's pause and weigh the financial ramifications before committing to exclusivity.", translation: '在承诺独家代理之前，我们先停下来评估一下财务上的连锁影响。' },
-      { id: 'v9', topic: '商务', band: '核心高频', word: 'viable', pos: 'adj.', ipa: '/ˈvaɪəbl/', meaning: '切实可行的、能跑通的', synonyms: 'workable, feasible, realistic', collocation: 'a commercially viable option', sentence: "Air freight is faster, though sea-air combo is usually the more viable option for margins.", translation: '空运确实更快，但要保利润的话，海空联运通常更可行。' },
-      { id: 'v10', topic: '商务', band: '谈判高频', word: 'reciprocal', pos: 'adj.', ipa: '/rɪˈsɪprəkəl/', meaning: '互惠的、双向对等的', synonyms: 'mutual, two-way, shared', collocation: 'a reciprocal referral arrangement', sentence: "We're open to lowering the deposit if we can reach a reciprocal volume commitment.", translation: '如果能达成对等的采购量承诺，我们可以考虑降低订金比例。' },
-
-      // ── 外贸报价与交付 (10) ──
-      { id: 'v11', topic: '外贸', band: '外贸必备', word: 'consignment', pos: 'n.', ipa: '/kənˈsaɪnmənt/', meaning: '一批托运货物；寄售', synonyms: 'shipment, batch, cargo', collocation: 'dispatch the first consignment', sentence: "Your first consignment has cleared customs and should arrive at the port warehouse tomorrow.", translation: '贵方的第一批货已经清关，预计明天抵达港口仓库。' },
-      { id: 'v12', topic: '外贸', band: '外贸必备', word: 'amendment', pos: 'n.', ipa: '/əˈmendmənt/', meaning: '（合同/信用证的）修改、修订项', synonyms: 'revision, update, modification', collocation: 'request an L/C amendment', sentence: "We'll need a minor amendment to the letter of credit to extend the latest shipment date.", translation: '我们需要对信用证做一处小修改，把最迟装运期延后。' },
-      { id: 'v13', topic: '外贸', band: '外贸高频', word: 'procurement', pos: 'n.', ipa: '/prəˈkjʊərmənt/', meaning: '采购、采买流程', synonyms: 'sourcing, purchasing, buying', collocation: 'the procurement team signed off', sentence: "Once your procurement team confirms the specs, I'll lock in the raw material price.", translation: '只要贵方采购团队确认了规格，我就立刻帮你们锁住原材料价格。' },
-      { id: 'v14', topic: '外贸', band: '合同进阶', word: 'indemnify', pos: 'v.', ipa: '/ɪnˈdemnɪfaɪ/', meaning: '赔偿损失、提供免责担保', synonyms: 'compensate, cover, reimburse', collocation: 'indemnify against transit damage', sentence: "The supplier agreed to indemnify us if any defective batch triggers a retail recall.", translation: '供应商同意，如果任何瑕疵批次导致零售召回，由他们承担赔偿。' },
-      { id: 'v15', topic: '外贸', band: '外贸高频', word: 'surplus', pos: 'n./adj.', ipa: '/ˈsɜːrpləs/', meaning: '盈余、多余库存', synonyms: 'excess, spare, extra', collocation: 'clear out surplus inventory', sentence: "We have a small surplus of matte-black units ready to ship immediately at ten percent off.", translation: '我们还有少量哑光黑现货余量，九折即可马上发出。' },
-      { id: 'v16', topic: '外贸', band: '财务高频', word: 'reimburse', pos: 'v.', ipa: '/ˌriːɪmˈbɜːrs/', meaning: '报销、退还已垫付费用', synonyms: 'refund, pay back, cover', collocation: 'reimburse the express sample fee', sentence: "We'll reimburse the courier fee by deducting it from your first bulk order.", translation: '我们会在你的首笔大货订单中抵扣掉这笔样品快递费。' },
-      { id: 'v17', topic: '外贸', band: '外贸必备', word: 'specification', pos: 'n.', ipa: '/ˌspesɪfɪˈkeɪʃən/', meaning: '技术规格、产品参数（常简写 specs）', synonyms: 'requirement, technical detail', collocation: 'meet the buyer specifications', sentence: "Please double-check the voltage specification so the plugs match your local standard.", translation: '请再核对一下电压规格，确保插头符合当地标准。' },
-      { id: 'v18', topic: '外贸', band: '合同进阶', word: 'default', pos: 'v./n.', ipa: '/dɪˈfɔːlt/', meaning: '违约、拖欠款项', synonyms: 'fail to pay, breach, miss payment', collocation: 'default on the balance payment', sentence: "To avoid defaulting on the timeline, let's confirm the packaging artwork by Wednesday.", translation: '为了避免逾期违约，我们争取周三前把包装稿定下来。' },
-      { id: 'v19', topic: '外贸', band: '报价必备', word: 'margin', pos: 'n.', ipa: '/ˈmɑːrdʒɪn/', meaning: '利润率、毛利空间', synonyms: 'profitability, markup, spread', collocation: 'protect your retail margin', sentence: "We kept the unit cost lean specifically to protect your wholesale margin.", translation: '我们特意压低了单件成本，就是为了保住你们的批发利润空间。' },
-      { id: 'v20', topic: '外贸', band: '物流高频', word: 'consolidate', pos: 'v.', ipa: '/kənˈsɒlɪdeɪt/', meaning: '拼柜合并、整合（订单/货物）', synonyms: 'combine, merge, group together', collocation: 'consolidate three POs into one container', sentence: "We can consolidate all three SKUs into one 40-foot container to save on ocean freight.", translation: '我们可以把三个 SKU 拼进一个 40 尺柜，帮你们省海运费。' },
-
-      // ── 英文工作与会议 (10) ──
-      { id: 'v21', topic: '职场', band: '会议高频', word: 'bandwidth', pos: 'n.', ipa: '/ˈbændwɪdθ/', meaning: '（时间/精力上的）余量、处理能力', synonyms: 'capacity, availability, room', collocation: 'have the bandwidth to take this on', sentence: "I'd love to help with the slide deck, but I honestly don't have the bandwidth until Thursday.", translation: '我很乐意帮忙做 PPT，但老实说周四之前实在腾不出精力。' },
-      { id: 'v22', topic: '职场', band: '沟通进阶', word: 'articulate', pos: 'v./adj.', ipa: '/ɑːrˈtɪkjuleɪt/', meaning: '清晰地表达；口才清晰流畅的', synonyms: 'express clearly, spell out, well-spoken', collocation: 'articulate the core value', sentence: "She did a great job articulating why we should focus on repeat buyers this quarter.", translation: '她把我们这季度为什么该聚焦复购客户讲得非常清楚。' },
-      { id: 'v23', topic: '职场', band: '协作高频', word: 'bottleneck', pos: 'n.', ipa: '/ˈbɒtəlnek/', meaning: '卡点、流程瓶颈', synonyms: 'chokepoint, hold-up, blocker', collocation: 'remove the approval bottleneck', sentence: "Legal review has become the main bottleneck holding up our campaign launch.", translation: '法务审核现在成了拖慢我们活动上线的最大卡点。' },
-      { id: 'v24', topic: '职场', band: '会议高频', word: 'consensus', pos: 'n.', ipa: '/kənˈsensəs/', meaning: '共识、一致意见', synonyms: 'agreement, alignment, common ground', collocation: 'reach a consensus on pricing', sentence: "Let's recap our consensus in writing so everyone leaves the call on the same page.", translation: '我们把达成的共识用文字发一下，确保大家会后理解一致。' },
-      { id: 'v25', topic: '职场', band: '管理进阶', word: 'delegate', pos: 'v.', ipa: '/ˈdelɪɡeɪt/', meaning: '委派、授权下放任务', synonyms: 'assign, hand off, entrust', collocation: 'delegate routine follow-ups', sentence: "I'm going to delegate the weekly status sheet so I can focus on key accounts.", translation: '我打算把每周进度表交给别人跟进，好腾出手盯大客户。' },
-      { id: 'v26', topic: '职场', band: '汇报高频', word: 'escalate', pos: 'v.', ipa: '/ˈeskəleɪt/', meaning: '升级上报、把问题往高层反馈', synonyms: 'raise, bump up, bring to leadership', collocation: 'escalate an urgent complaint', sentence: "If the carrier hasn't updated tracking by noon, I'll escalate this directly to their manager.", translation: '如果中午前物流还没更新轨迹，我就直接向他们经理反馈。' },
-      { id: 'v27', topic: '职场', band: '协作高频', word: 'accountable', pos: 'adj.', ipa: '/əˈkaʊntəbl/', meaning: '负直接责任的、兜底的', synonyms: 'responsible, answerable, liable', collocation: 'hold someone accountable for results', sentence: "Every milestone needs one clear owner who's accountable for hitting the deadline.", translation: '每个节点都需要一个明确的负责人，对按期交付兜底。' },
-      { id: 'v28', topic: '职场', band: '核心高频', word: 'redundant', pos: 'adj.', ipa: '/rɪˈdʌndənt/', meaning: '多余的、重复啰嗦的（也可指岗位裁撤）', synonyms: 'unnecessary, repetitive, superfluous', collocation: 'cut redundant steps from the form', sentence: "Having two people approve small refunds feels redundant and slows down customer support.", translation: '小额退款还要两个人审批有点多余，会把客服响应拖慢。' },
-      { id: 'v29', topic: '职场', band: '高阶实用', word: 'feasible', pos: 'adj.', ipa: '/ˈfiːzəbl/', meaning: '实际可行的、做得出来的', synonyms: 'doable, realistic, practical', collocation: 'technically and financially feasible', sentence: "A soft launch in two cities sounds much more feasible than rolling out nationwide.", translation: '先在两个城市小范围试水，听起来比全国铺开现实得多。' },
-      { id: 'v30', topic: '职场', band: '汇报高频', word: 'prioritize', pos: 'v.', ipa: '/praɪˈɔːrətaɪz/', meaning: '排优先级、优先处理', synonyms: 'put first, rank, focus on', collocation: 'prioritize high-impact accounts', sentence: "Given the tight schedule, let's prioritize the features customers ask for most.", translation: '时间紧的话，我们先优先做客户呼声最高的几个功能。' },
-
-      // ── 生活社交与表达 (10) ──
-      { id: 'v31', topic: '生活', band: '口语进阶', word: 'spontaneous', pos: 'adj.', ipa: '/spɒnˈteɪniəs/', meaning: '说走就走的、即兴随性的', synonyms: 'impulsive, unplanned, impromptu', collocation: 'a spontaneous weekend getaway', sentence: "I'm usually a planner, so taking a spontaneous trip to the coast felt refreshing.", translation: '我平时爱做计划，所以来一场说走就走的海边短途游特别爽。' },
-      { id: 'v32', topic: '生活', band: '社交高频', word: 'overwhelming', pos: 'adj.', ipa: '/ˌoʊvərˈwelmɪŋ/', meaning: '让人应接不暇的、压得喘不过气的；压倒性的', synonyms: 'exhausting, intense, massive', collocation: 'an overwhelming amount of messages', sentence: "Moving apartments during peak season was honestly a bit overwhelming.", translation: '旺季搬家老实说真有点让人招架不住。' },
-      { id: 'v33', topic: '生活', band: '口语进阶', word: 'skeptical', pos: 'adj.', ipa: '/ˈskeptɪkəl/', meaning: '持怀疑态度的、不太相信的', synonyms: 'doubtful, unconvinced, hesitant', collocation: 'stay skeptical of hype', sentence: "I was skeptical about buying a refurbished laptop at first, but it runs like new.", translation: '我一开始对买官翻电脑挺怀疑的，但用起来跟新的一样。' },
-      { id: 'v34', topic: '生活', band: '表达进阶', word: 'reluctant', pos: 'adj.', ipa: '/rɪˈlʌktənt/', meaning: '不太情愿的、犹豫不想做的', synonyms: 'hesitant, unwilling, slow to', collocation: 'reluctant to change habits', sentence: "Most people are reluctant to switch apps unless the new one is clearly simpler.", translation: '除非新软件明显更简单，不然大家都不太愿意换。' },
-      { id: 'v35', topic: '生活', band: '高阶实用', word: 'subtle', pos: 'adj.', ipa: '/ˈsʌtəl/', meaning: '微妙的、不张扬但很讲究的', synonyms: 'delicate, understated, slight', collocation: 'a subtle difference in tone', sentence: "There's a subtle difference between sounding polite and sounding overly apologetic.", translation: '听起来有礼貌和听起来过度道歉之间，差别很微妙。' },
-      { id: 'v36', topic: '生活', band: '高频实用', word: 'straightforward', pos: 'adj.', ipa: '/ˌstreɪtˈfɔːrwərd/', meaning: '直截了当的、简单明了的', synonyms: 'direct, simple, clear-cut', collocation: 'a straightforward setup guide', sentence: "Once you see the template, the whole renewal process is pretty straightforward.", translation: '只要看过一次模板，整个续费流程其实挺直接简单的。' },
-      { id: 'v37', topic: '生活', band: '口语高频', word: 'hassle', pos: 'n./v.', ipa: '/ˈhæsəl/', meaning: '麻烦事、折腾；反复烦人', synonyms: 'nuisance, headache, inconvenience', collocation: 'save yourself the hassle', sentence: "Direct flights cost a bit more, but they save you the hassle of a late layover.", translation: '直飞贵一点，但省得你熬夜转机折腾。' },
-      { id: 'v38', topic: '生活', band: '表达进阶', word: 'mediocre', pos: 'adj.', ipa: '/ˌmiːdiˈoʊkər/', meaning: '平庸的、不上不下的、一般的', synonyms: 'average, uninspiring, so-so', collocation: 'mediocre service for the price', sentence: "The decor looked great online, though the coffee turned out pretty mediocre.", translation: '装修在网上看着挺棒，但咖啡喝起来其实很一般。' },
-      { id: 'v39', topic: '生活', band: '高阶实用', word: 'resilient', pos: 'adj.', ipa: '/rɪˈzɪliənt/', meaning: '抗压的、有韧性、恢复快', synonyms: 'tough, adaptable, able to bounce back', collocation: 'stay resilient under pressure', sentence: "She stayed remarkably resilient even after losing two big clients in the same month.", translation: '哪怕同一个月丢了两个大客户，她的抗压能力依然强得惊人。' },
-      { id: 'v40', topic: '生活', band: '社交进阶', word: 'unanimous', pos: 'adj.', ipa: '/juːˈnænɪməs/', meaning: '全体一致同意的', synonyms: 'agreed by all, undivided', collocation: 'a unanimous decision', sentence: "It was a unanimous vote — everyone wanted to try the new Thai place on Friday.", translation: '全票通过——周五大家都想去试那家新开的泰国菜。' }
-    ];
+    let IELTS_DATA = [];
 
 
     // =========================================================================
     // DATA 6: Foreign Trade Vocab (20) & Livestream Product Pitch (10)
     // =========================================================================
-    const TRADE_VOCAB_DATA = [
-      { id: 't1', cat: '贸易条款', phrase: 'MOQ (Minimum Order Quantity)', meaning: '最小起订量', sentence: 'Our standard MOQ is 500 units per color, though we can negotiate a smaller trial order for new partners.', translation: '我们的标准起订量是每色 500 件，不过新合作伙伴可以商量小批量试单。', tip: '外贸报价单第一高频词，通常配合 trial order（试单）灵活沟通。' },
-      { id: 't2', cat: '贸易条款', phrase: 'FOB (Free On Board)', meaning: '船上交货价（离岸价）', sentence: 'All prices quoted in this sheet are FOB Shenzhen, excluding ocean freight and insurance.', translation: '报价单上所有价格均为深圳离岸价，不含海运费和保险费。', tip: '卖方负责货到装运港上船，之后的运费和风险由买方承担。' },
-      { id: 't3', cat: '贸易条款', phrase: 'CIF (Cost, Insurance & Freight)', meaning: '成本加保险费加运费（到岸价）', sentence: 'If you prefer a simpler quote, we can also offer CIF terms straight to your destination port.', translation: '如果您希望报价更省心，我们也可以提供直达目的港的 CIF 条款。', tip: '很多海外中小买家更喜欢 CIF 或 DDP，省去自己找货代的麻烦。' },
-      { id: 't4', cat: '贸易条款', phrase: 'DDP (Delivered Duty Paid)', meaning: '完税后交货（双清包税到门）', sentence: 'For sample shipments and urgent restocks, DDP air freight lets your team receive goods directly at the warehouse.', translation: '对于样品寄送和紧急补货，DDP 空运可以让贵司在仓库直接收货。', tip: '跨境电商和亚马逊卖家最常问的门到门条款。' },
-      { id: 't5', cat: '贸易条款', phrase: 'EXW (Ex Works)', meaning: '工厂交货价', sentence: 'Under EXW terms, your freight forwarder handles pickup directly from our factory gate.', translation: '在工厂交货条款下，由贵司货代直接到我们工厂门口提货。', tip: '卖方责任最小、价格最低的贸易术语。' },
-      { id: 't6', cat: '生产交付', phrase: 'Lead Time', meaning: '交货周期 / 生产周期', sentence: 'Our typical lead time is 15 to 20 business days after we receive the deposit and confirm the packaging.', translation: '收到定金并确认包装后，我们的常规交货周期为 15 至 20 个工作日。', tip: '一定要说明起算点（收到定金/确认产前样后）。' },
-      { id: 't7', cat: '生产交付', phrase: 'OEM / ODM', meaning: '贴牌代工 / 原始设计制造', sentence: 'We support both OEM logo printing and full ODM customization based on your target market.', translation: '我们既支持 OEM 印制品牌标，也支持针对贵司目标市场的完整 ODM 定制。', tip: '展示工厂综合实力的必备缩写。' },
-      { id: 't8', cat: '生产交付', phrase: 'Quality Control (QC)', meaning: '质量检验 / 品控', sentence: 'Every batch goes through three rounds of strict QC inspection before being packed for export.', translation: '每批货在出口装箱前都要经过三轮严格的品控检验。', tip: '打消海外客户品质顾虑的关键卖点。' },
-      { id: 't9', cat: '生产交付', phrase: 'Sample Fee', meaning: '样品费', sentence: 'We charge a small sample fee upfront, which is fully refundable once you place a bulk order.', translation: '我们前期会收取少量样品费，您正式下大货单后将全额退还。', tip: '筛选意向客户的标准专业说法。' },
-      { id: 't10', cat: '生产交付', phrase: 'Bulk Order', meaning: '大货订单 / 批量订单', sentence: 'Once your team approves the pre-production sample, we can move smoothly into the bulk order.', translation: '一旦贵司确认产前样，我们就能顺利转入大货生产。', tip: '对应小单试水叫 trial order。' },
-      { id: 't11', cat: '结算单证', phrase: 'T/T (Telegraphic Transfer)', meaning: '电汇付款', sentence: 'Our standard payment term is 30% T/T deposit in advance and the 70% balance before shipment.', translation: '我们的常规付款方式是预付 30% 电汇定金，发货前付清 70% 尾款。', tip: '外贸最常见的收款结构：30/70。' },
-      { id: 't12', cat: '结算单证', phrase: 'L/C (Letter of Credit)', meaning: '信用证', sentence: 'For first-time high-value orders, we also accept an irrevocable L/C at sight from a reputable bank.', translation: '对于首次大额订单，我们也接受知名银行开具的即期不可撤销信用证。', tip: '体现公司财务合规与抗风险能力。' },
-      { id: 't13', cat: '结算单证', phrase: 'Bill of Lading (B/L)', meaning: '海运提单', sentence: 'We will email you a scan of the B/L within 24 hours after the vessel departs.', translation: '船只离港后 24 小时内，我们会把提单扫描件邮件发给您。', tip: '物权凭证，客户凭正本提单或电放提货。' },
-      { id: 't14', cat: '结算单证', phrase: 'Customs Clearance', meaning: '清关 / 报关', sentence: 'Please double-check the HS code on the commercial invoice to avoid delays during customs clearance.', translation: '请复核商业发票上的海关编码，以免清关时产生延误。', tip: '配合 commercial invoice（商业发票）和 packing list（装箱单）。' },
-      { id: 't15', cat: '结算单证', phrase: 'Quotation / Quote', meaning: '报价 / 报价单', sentence: 'I’ve attached an itemized quotation that stays valid for thirty days.', translation: '我已附上分项报价单，有效期为 30 天。', tip: '务必加上 valid for X days（报价有效期），应对汇率或原料波动。' },
-      { id: 't16', cat: '销售增长', phrase: 'Competitive Edge', meaning: '竞争优势 / 差异化卖点', sentence: 'Our in-house tooling team gives us a clear competitive edge on both speed and unit cost.', translation: '我们自有模具团队，在交付速度和单件成本上都具备明显竞争优势。', tip: '比简单说 "our price is cheap" 高级得多。' },
-      { id: 't17', cat: '销售增长', phrase: 'Profit Margin', meaning: '利润率 / 毛利空间', sentence: 'This tiered pricing structure protects your retail profit margin even during promotional seasons.', translation: '这套阶梯定价方案即便在促销季也能保住贵司的零售利润空间。', tip: '帮客户算账（帮他赚钱），成交率翻倍。' },
-      { id: 't18', cat: '销售增长', phrase: 'Supply Chain', meaning: '供应链', sentence: 'With dual raw-material sourcing, our supply chain remains resilient against seasonal shortages.', translation: '凭借原材料双渠道采购，我们的供应链在旺季缺货时依然稳健。', tip: '欧美采购总监非常看重供应链稳定性。' },
-      { id: 't19', cat: '销售增长', phrase: 'After-sales Support', meaning: '售后支持', sentence: 'Every shipment comes with responsive after-sales support and a twelve-month quality warranty.', translation: '每批出货均配有快速响应的售后支持与 12 个月质保。', tip: '打消远程跨国采购的“找不到人”顾虑。' },
-      { id: 't20', cat: '销售增长', phrase: 'Long-term Partnership', meaning: '长期合作伙伴关系', sentence: 'We aren’t just chasing a one-off deal—we aim to build a reliable long-term partnership with you.', translation: '我们追求的不是一锤子买卖，而是与贵司建立可靠的长期合作。', tip: '邮件收尾与谈判破冰的万能真诚金句。' },
-      { id: 't21', cat: '直播带货', phrase: 'Welcome back to the stream!', meaning: '欢迎来到直播间（开场暖场）', sentence: 'Welcome in, everyone! If you’re just joining the stream, drop your country in the chat so I can say hi.', translation: '欢迎大家！刚进直播间的朋友可以在公屏打一下你所在的国家，我跟大家打声招呼。', tip: '直播前 10 秒抓互动、拉停留率的标准话术。' },
-      { id: 't22', cat: '直播带货', phrase: 'built to solve a real pain point', meaning: '专为解决真实痛点而设计', sentence: 'What sets this product apart is that it’s built to solve a real everyday pain point—no wasted steps, no clutter.', translation: '这款产品与众不同之处在于它解决了真实的日常痛点——没有多余步骤，毫不累赘。', tip: '万能产品开场，任何品类都能套用。' },
-      { id: 't23', cat: '直播带货', phrase: 'take a closer look at the finish', meaning: '拉近镜头看工艺与细节', sentence: 'Let me bring this closer to the camera so you can really appreciate the texture and clean finish.', translation: '我把它拿近镜头，让大家真正看看它的质感与精细做工。', tip: '搭配手势展示细节，增强真实信任感。' },
-      { id: 't24', cat: '直播带货', phrase: 'outperform standard alternatives', meaning: '性能优于市面普通款', sentence: 'In our side-by-side durability test, this upgraded design outperformed standard alternatives by over 30%.', translation: '在我们的对比耐用测试中，这款升级设计的表现优于市面普通款 30% 以上。', tip: '用“对比 + 量化”代替空洞的 "very good quality"。' },
-      { id: 't25', cat: '直播带货', phrase: 'lightweight yet remarkably durable', meaning: '轻便却非常耐用', sentence: 'It feels remarkably lightweight in the hand, yet it’s durable enough for heavy daily use.', translation: '它拿在手里非常轻便，但又足够结实，经得起高强度日常使用。', tip: '万能材质/手感形容组合：lightweight yet durable。' },
-      { id: 't26', cat: '直播带货', phrase: 'tailor it to your brand', meaning: '按您的品牌需求灵活定制', sentence: 'Whether you need custom colors, retail packaging, or private labeling, we can tailor it to your brand.', translation: '无论是定制配色、零售包装还是贴牌，我们都可以根据您的品牌灵活定制。', tip: 'B2B 直播间吸引批发商留资的核心钩子。' },
-      { id: 't27', cat: '直播带货', phrase: 'factory-direct pricing', meaning: '工厂直供价（无中间商）', sentence: 'Because you’re dealing directly with our manufacturing team, you get factory-direct pricing without middlemen.', translation: '因为您直接对接我们的制造团队，所以能拿到没有中间商的工厂直供价。', tip: '一句话解释清楚“为什么你们既有品质又有价格优势”。' },
-      { id: 't28', cat: '直播带货', phrase: 'fast-moving SKU', meaning: '高周转爆款单品', sentence: 'This has been a fast-moving SKU across both European and Southeast Asian buyers this season.', translation: '这款单品本季在欧洲和东南亚买家中都非常畅销、周转很快。', tip: '向经销商推介选品时的加分词汇。' },
-      { id: 't29', cat: '直播带货', phrase: 'great question from the chat', meaning: '接住公屏提问的自然过渡', sentence: 'Great question from the chat—let me show you right now how it holds up when I switch modes.', translation: '公屏问得特别好——我现在就现场演示一下切换模式时的表现。', tip: '让直播显得真实有互动感，而不是干念稿。' },
-      { id: 't30', cat: '直播带货', phrase: 'send us a quick inquiry', meaning: '引导私信询盘与索样（CTA）', sentence: 'If you’d like our full catalog or a sample quote, just send us a quick inquiry and my team will reply within two hours.', translation: '如果您想要完整产品目录或样品报价，发一条简短询盘即可，我们团队会在两小时内回复。', tip: '直播间结尾清晰的行动号召（Call to Action）。' }
-    ];
+    let TRADE_VOCAB_DATA = [];
 
     // =========================================================================
     // DATA 7: Global Office — Small Talk (10), Travel/Expo (8), Interview (10)
     // =========================================================================
-    const GLOBAL_OFFICE_DATA = [
-      { id: 'g1', cat: '同事闲聊', phrase: 'How was your weekend?', meaning: '周末过得怎么样？（万能开场）', sentence: 'Morning! How was your weekend—did you get a chance to unwind or try anywhere new?', translation: '早啊！周末过得怎么样——有好好放松或者去什么新地方吗？', tip: '加一个轻松追问，对话不会停在 "Good, you?"。' },
-      { id: 'g2', cat: '同事闲聊', phrase: 'grabbing a quick coffee', meaning: '顺便买杯咖啡聊聊', sentence: "I’m grabbing a quick coffee down the hall—want to tag along for ten minutes?", translation: '我去楼道那头买杯咖啡，要不要一起走走聊十分钟？', tip: '外企建立非正式跨部门信任的黄金 10 分钟。' },
-      { id: 'g3', cat: '同事闲聊', phrase: 'How are you finding the city?', meaning: '觉得这座城市怎么样？', sentence: "Since you just relocated here last month, how are you finding the food and pace of the city?", translation: '你上个月刚搬过来，觉得这里的美食和生活节奏怎么样？', tip: '跟外派或新入职外籍同事破冰特别自然。' },
-      { id: 'g4', cat: '下班社交', phrase: 'count me in for happy hour', meaning: '下班小酌算我一个', sentence: "Team happy hour at six? Count me in—I’ll just wrap up one quick email first.", translation: '六点团队小酌？算我一个——我先快速发完一封邮件就过去。', tip: '下班后融入团队轻松又显得靠谱。' },
-      { id: 'g5', cat: '下班社交', phrase: 'I should probably head out', meaning: '礼貌告别先走一步', sentence: "It’s been so fun catching up with everyone, though I should probably head out to beat the traffic.", translation: '和大家聊天特别开心，不过我得先走了，免得路上堵车。', tip: '想早点回家又不失礼貌的满分句型。' },
-      { id: 'g6', cat: '下班社交', phrase: 'What do you do outside of work?', meaning: '工作之余有什么爱好？', sentence: "We talk shop all week—what do you actually enjoy doing outside of work to recharge?", translation: '我们整周都在聊工作——你下班后喜欢做什么来充电呀？', tip: 'talk shop 指“三句不离本行/只聊工作”。' },
-      { id: 'g7', cat: '同事闲聊', phrase: 'I appreciate your help with', meaning: '真诚肯定并感谢同事', sentence: "I really appreciate you jumping on that call last minute—it saved us a ton of back-and-forth.", translation: '真的很感谢你临时加入那个通话——帮我们省了好多来回沟通。', tip: '具体的感谢比泛泛的 "Thanks!" 更打动人。' },
-      { id: 'g8', cat: '同事闲聊', phrase: 'no rush at all', meaning: '一点都不着急（体贴边界）', sentence: "Whenever you get a free moment tomorrow, could you glance at this draft? No rush at all.", translation: '明天你有空时帮忙扫一眼这份草稿就行，一点也不着急。', tip: '跨文化办公中尊重他人时间边界非常加分。' },
-      { id: 'g9', cat: '下班社交', phrase: 'have you been to…', meaning: '聊餐厅/旅行推荐', sentence: "If you haven’t tried that noodle spot around the corner yet, we should definitely go for lunch next week.", translation: '如果你还没试过拐角那家面馆，我们下周中午一定要去吃一次。', tip: '顺理成章把一次性闲聊变成下次约饭。' },
-      { id: 'g10', cat: '同事闲聊', phrase: 'mind if I ask a quick question', meaning: '礼貌打扰问个小问题', sentence: "Hey, do you have two minutes? Mind if I ask a quick question about how the team handles approvals?", translation: '嘿，有两分钟吗？介意我问个关于团队审批流程的小问题吗？', tip: '先确认对方是否有时间，极显专业素养。' },
-      { id: 'g11', cat: '出差展会', phrase: 'I’m here for a trade show', meaning: '海关/酒店常用说明来意', sentence: "I’m here on a five-day business trip to attend the trade show and meet a few prospective partners.", translation: '我这次来出差五天，参加行业展会并拜访几位潜在合作伙伴。', tip: '过海关回答目的简洁清晰即可。' },
-      { id: 'g12', cat: '出差展会', phrase: 'welcome to our booth', meaning: '展会展位热情破冰', sentence: "Welcome to our booth! Are you currently sourcing for retail, e-commerce, or a specific custom project?", translation: '欢迎来到我们展位！您目前是为零售、电商还是特定定制项目选品呢？', tip: '直接用选择性问题帮买家定位，避免干聊。' },
-      { id: 'g13', cat: '出差展会', phrase: 'let’s exchange contacts', meaning: '展会交换名片/联系方式', sentence: "Let’s exchange contacts so I can send over the digital catalog and follow up cleanly after the show.", translation: '我们交换一下联系方式吧，展会结束后我把电子目录发您方便跟进。', tip: '展会后 24 小时内发跟进邮件效果最好。' },
-      { id: 'g14', cat: '出差展会', phrase: 'jet lag is catching up', meaning: '倒时差小自嘲破冰', sentence: "Excuse the extra coffee—jet lag is finally catching up with me after the overnight flight.", translation: '见谅我多喝了杯咖啡——坐完红眼航班，时差终于找上门了。', tip: '跨国出差早餐会或见客户时非常自然的暖场话。' },
-      { id: 'g15', cat: '出差展会', phrase: 'here’s to a great partnership', meaning: '客户晚宴祝酒词', sentence: "Thank you for hosting us tonight—here’s to a great year ahead and a thriving partnership!", translation: '感谢今晚盛情款待——敬顺利的新一年和蒸蒸日上的合作！', tip: '简短大方、不啰嗦的商务祝酒句。' },
-      { id: 'g16', cat: '出差展会', phrase: 'could I confirm my checkout', meaning: '酒店退房/发票沟通', sentence: "Could I check out a bit late around 2 p.m. and have the receipt emailed under our company name?", translation: '请问我可以延迟到下午两点退房，并把报销水单按公司抬头邮件发我吗？', tip: '出差报销非常实用的酒店前台句子。' },
-      { id: 'g17', cat: '出差展会', phrase: 'follow up after the trip', meaning: '出差返程后跟进承诺', sentence: "Once I’m back in the office on Monday, I’ll compile all specs we discussed and send a tailored proposal.", translation: '周一我回到办公室后，会整理好我们聊过的所有规格并发送定制方案。', tip: '给客户明确的时间预期。' },
-      { id: 'g18', cat: '出差展会', phrase: 'navigate the time zone difference', meaning: '协调跨国时差会议', sentence: "To navigate the time zone difference smoothly, I’m happy to take an early morning slot twice a week.", translation: '为了顺利协调时差，我很乐意每周两次安排早间的会议时段。', tip: '跨国团队协作里最加分的“主动体贴”。' },
-      { id: 'g19', cat: '英语面试', phrase: 'Tell me about yourself (Structure)', meaning: '自我介绍通用结构（无个人信息）', sentence: "I’ve built my career around bridging customer needs and business execution, turning complex requirements into clear, measurable outcomes.", translation: '我的职业经历围绕着连接客户需求与业务执行展开，擅长把复杂需求转化为清晰可衡量的结果。', tip: '通用模板：过去积累 → 核心优势 → 为什么匹配当前岗位。' },
-      { id: 'g20', cat: '英语面试', phrase: 'Why this role & company?', meaning: '为什么想加入我们？', sentence: "What excites me most about this role is the chance to work in an international environment where ownership and cross-cultural collaboration truly matter.", translation: '这个岗位最吸引我的是有机会在重视主人翁意识和跨文化协作的国际化环境中工作。', tip: '把个人成长诉求与公司特点扣在一起。' },
-      { id: 'g21', cat: '英语面试', phrase: 'Biggest strength', meaning: '谈核心优势', sentence: "My biggest strength is staying calm under pressure while breaking messy problems down into actionable steps everyone can follow.", translation: '我最大的优势是在高压下保持冷静，把复杂混乱的问题拆解成大家都能执行的清晰步骤。', tip: '尽量紧跟一个简短案例（STAR 法则）证明。' },
-      { id: 'g22', cat: '英语面试', phrase: 'Area for growth (Weakness)', meaning: '体面回答“缺点是什么”', sentence: "In the past I sometimes tried to polish every detail myself, so I’ve been learning to delegate earlier and align on priorities upfront.", translation: '过去我有时会想亲自把每个细节都打磨好，所以我一直在练习更早授权并提前对齐优先级。', tip: '结构：真实的轻度习惯 + 已采取的改进动作。' },
-      { id: 'g23', cat: '英语面试', phrase: 'Handling disagreement', meaning: '如何处理与同事/上级的分歧', sentence: "Whenever viewpoints clash, I focus on shared goals and objective data first rather than making the debate personal.", translation: '每当观点碰撞时，我会先聚焦共同目标和客观数据，而不是把争论变成情绪化对立。', tip: '外企面试最看重理性沟通与团队合作。' },
-      { id: 'g24', cat: '英语面试', phrase: 'Cross-border communication', meaning: '跨国/英文办公适应力', sentence: "I’m comfortable switching between formal written updates and spontaneous spoken calls to keep global stakeholders aligned.", translation: '我能够自如地在正式书面同步和即时口头通话间切换，让全球干系人保持信息对齐。', tip: '强调“既能写邮件也能开会”，直接命中外企痛点。' },
-      { id: 'g25', cat: '英语面试', phrase: 'Driving results (Impact)', meaning: '用结果说话（替换具体数字）', sentence: "By standardizing our follow-up process, our team shortened response times noticeably and lifted repeat cooperation rates.", translation: '通过标准化跟进流程，我们团队明显缩短了响应时间，并提升了复购合作率。', tip: '真实面试时，把 noticeably 换成你简历里的具体百分比。' },
-      { id: 'g26', cat: '英语面试', phrase: 'Learning fast', meaning: '体现快速学习与适应力', sentence: "When stepping into unfamiliar territory, I ask targeted questions early, document key takeaways, and iterate based on feedback.", translation: '进入陌生领域时，我会尽早提精准的问题，记录核心要点，并根据反馈快速迭代。', tip: '证明你有“自驱力 + 可复用方法论”。' },
-      { id: 'g27', cat: '英语面试', phrase: 'Smart question to ask interviewer', meaning: '反问面试官的高分问题', sentence: "Looking six months ahead, what would make you feel confident that the person in this role truly succeeded?", translation: '展望六个月后，什么样的成果会让您觉得这个岗位的人选确实做得非常成功？', tip: '比只问 "When will I hear back?" 高级十倍。' },
-      { id: 'g28', cat: '英语面试', phrase: 'Closing statement', meaning: '面试结尾真诚收尾', sentence: "Thank you for the thoughtful conversation today—I’m genuinely excited about the team’s direction and look forward to next steps.", translation: '感谢今天很有深度的交流——我对团队的方向非常期待，也盼望后续进展。', tip: '留下温暖、自信且职业化的最后印象。' }
-    ];
+    let GLOBAL_OFFICE_DATA = [];
 
     // =========================================================================
     // DATA 8: Continuous Fluent Paragraphs (10)
     // =========================================================================
-    const SCMP_DATA = [
-      {
-        id: "scmp1",
-        cat: "贸易出海",
-        date: "2026-12-23",
-        source: "South China Morning Post",
-        url: "https://www.scmp.com/topics/technology",
-        phrase: "Tariff thaw",
-        title: "Tariff thaw: China's Geely takes first big step into Canada with electric SUVs.",
-        sentence: "Carmaker delivers first E5 models ahead of a 2027 dealer roll-out after a bilateral trade deal slashes duties.",
-        translation: "关税融冰：中国吉利汽车借助电动 SUV 迈出进入加拿大的第一步。在双边贸易协议大幅削减关税后，该车企在 2027 年经销商全面铺开前已交付首批 E5 车型。",
-        note: "重点表达：bilateral trade deal（双边贸易协议）· slashes duties（大幅削减关税）· dealer roll-out（经销商铺开）"
-      },
-      {
-        id: "scmp2",
-        cat: "科技趋势",
-        date: "2026-12-24",
-        source: "South China Morning Post",
-        url: "https://www.scmp.com/tech/tech-trends",
-        phrase: "embodied AI funding",
-        title: "Ant-backed embodied AI firm Robbyant raises US$896m in first funding round.",
-        sentence: "China leads the world in humanoid robot production, accounting for about 97 per cent of shipments in the third quarter of this year.",
-        translation: "蚂蚁集团支持的具身智能企业 Robbyant 在首轮融资中筹集了 8.96 亿美元。中国在人形机器人生产方面领先全球，约占今年第三季度出货量的 97%。",
-        note: "重点表达：embodied AI（具身智能）· accounting for（占……比例）· shipments（出货量）"
-      },
-      {
-        id: "scmp3",
-        cat: "港媒商业",
-        date: "2026-12-28",
-        source: "South China Morning Post",
-        url: "https://www.scmp.com/tech",
-        phrase: "digital connectivity",
-        title: "Certified digital connectivity boosts Hong Kong office rents by 4.9%: Colliers.",
-        sentence: "Certified digital connectivity boosts Hong Kong office rents by 4.9 per cent, according to Colliers.",
-        translation: "高力国际（Colliers）数据显示，经认证的数字连接能力推动香港写字楼租金上涨 4.9%。",
-        note: "重点表达：certified digital connectivity（认证数字连接能力）· boosts office rents（推高写字楼租金）"
-      },
-      {
-        id: "scmp4",
-        cat: "产业政策",
-        date: "2026-12-23",
-        source: "South China Morning Post",
-        url: "https://www.scmp.com/topics/technology",
-        phrase: "spearhead breakthroughs",
-        title: "Beijing encourages private firms to spearhead major tech breakthrough projects.",
-        sentence: "From clean energy to embodied AI, 10 NDRC-backed use cases allow private firms to use state-led testing facilities.",
-        translation: "北京鼓励民营企业牵头重大技术突破项目。从清洁能源到具身智能，10 个获国家发改委支持的应用场景允许民企使用国有主导的测试设施。",
-        note: "重点表达：spearhead（牵头/带头）· use cases（应用场景）· testing facilities（测试设施）"
-      },
-      {
-        id: "scmp5",
-        cat: "医药AI",
-        date: "2026-12-24",
-        source: "South China Morning Post",
-        url: "https://www.scmp.com/tech/tech-trends",
-        phrase: "clinical trials approval",
-        title: "Alibaba-backed AI Parkinson's drug wins US FDA approval for clinical trials.",
-        sentence: "Alibaba-backed AI Parkinson's drug wins US FDA approval for clinical trials.",
-        translation: "阿里巴巴支持的 AI 帕金森病药物获得美国食品药品监督管理局（FDA）批准开展临床试验。",
-        note: "重点表达：wins approval for（获批开展）· clinical trials（临床试验）"
-      },
-      {
-        id: "scmp6",
-        cat: "芯片科技",
-        date: "2026-12-28",
-        source: "South China Morning Post",
-        url: "https://www.scmp.com/tech",
-        phrase: "amid US curbs",
-        title: "Tencent spends US$322m at chipmaker Enflame, more orders in 2027 amid US curbs.",
-        sentence: "Tencent spends 322 million US dollars at chipmaker Enflame, with more orders planned in 2027 amid US curbs.",
-        translation: "在美国出口限制背景下，腾讯向芯片制造商燧原科技采购 3.22 亿美元产品，并计划在 2027 年增加订单。",
-        note: "重点表达：amid US curbs（在美国限制背景下）· chipmaker（芯片制造商）"
-      }
-    ];
+    let SCMP_DATA = [];
 
-    const PARAGRAPHS_DATA = [
-      { id: 'p1', cat: '直播产品介绍', title: '直播间开场 & 万能产品亮点连贯推介', simple: 'Hello. This product is good. It is light and strong. You can use it every day. Buy it now.', connectors: ['Whether you are', 'what really sets it apart', 'not only… but also', 'on top of that'], text: "Welcome in, everyone! Whether you are watching from Europe, the Americas, or right here in Asia, I’m excited to walk you through our latest upgrade. What really sets this product apart is that it is not only remarkably lightweight in daily use, but also durable enough to withstand rigorous testing. On top of that, we kept the operation intuitive so your customers can start enjoying it straight out of the box—no complicated setup required.", translation: '欢迎大家！无论您是在欧洲、美洲还是亚洲观看，我都很高兴带大家了解我们的最新升级款。这款产品真正脱颖而出的地方在于：它不仅在日常使用中极其轻便，而且足够耐用，经得起严苛测试。除此之外，我们保持了直观的操作体验，让您的客户开箱即用——无需任何复杂安装。' },
-      { id: 'p2', cat: '直播产品介绍', title: '公司实力、品控与定制合作推介', simple: 'We have a factory. Quality is good. We can make your logo. Please contact us.', connectors: ['Behind every product', 'which means', 'as a result', 'when it comes to'], text: "Behind every product you see on screen is our own manufacturing team, which means you benefit from factory-direct pricing without sacrificing reliability. Before any shipment leaves the floor, it goes through three rounds of quality inspection, and as a result our repeat-order rate remains consistently strong. When it comes to customization, we flexibly support logo printing, retail packaging, and tailored specifications so the line fits seamlessly into your brand.", translation: '你在屏幕上看到的每一款产品背后，都是我们自有的制造团队，这意味着你能享受工厂直供价而无需妥协品质。每批货出厂前都要经过三轮质检，因此我们的复购率始终保持稳健。在定制方面，我们灵活支持印标、零售包装以及定制规格，让产品线无缝融入您的品牌。' },
-      { id: 'p3', cat: '外贸合作', title: '价格异议化解 & 引导小单试水', simple: 'Price is high because quality is good. Maybe we can give discount if you buy more. Or try small order first.', connectors: ['I completely understand', 'rather than', 'if we meet halfway', 'that way'], text: "I completely understand why keeping upfront costs lean matters right now. Rather than cutting corners on materials—which could hurt your reputation in the long run—we can structure a flexible trial order so you can test market feedback with minimal risk. Once you see steady sell-through, we are happy to unlock tiered volume discounts on future restocks. That way, we protect both your profit margin and the quality your customers expect.", translation: '我完全理解当下控制前期成本的重要性。与其在材料上偷工减料（这长期会损害您的口碑），我们可以安排灵活的试单，让您以最小风险测试市场反馈。一旦看到稳定动销，我们很乐意在后续补货中解锁阶梯批量折扣。这样一来，我们既保住了您的利润空间，也守住了客户期待的品质。' },
-      { id: 'p4', cat: '英语面试', title: '通用高分自我介绍（不含个人信息）', simple: 'I worked in sales before. I like talking to people. I speak English and I want this job.', connectors: ['Over the past few years', 'what drives me', 'at the same time', 'looking ahead'], text: "Over the past few years, I have focused on turning complex customer needs into clear, practical solutions that drive measurable growth. What drives me most is working at the intersection of communication and execution—listening closely to stakeholders, spotting bottlenecks early, and following through until the job is done. At the same time, I thrive in fast-moving international environments. Looking ahead, I’m eager to bring that steady ownership and cross-cultural adaptability to your team.", translation: '过去几年里，我专注于把复杂的客户需求转化为清晰务实的方案，从而推动可衡量的增长。最驱动我的是站在沟通与执行的交汇点上——认真倾听干系人需求、提前发现瓶颈，并跟进到底直到交付。与此同时，我在快节奏的国际化环境中如鱼得水。展望未来，我非常渴望把这份稳健的担当和跨文化适应力带给贵团队。' },
-      { id: 'p5', cat: '英语面试', title: 'STAR 项目复盘：解决危机与推进结果', simple: 'There was a big problem. I talked to everyone. We fixed it fast. The client was happy.', connectors: ['When faced with', 'instead of', 'by coordinating', 'ultimately'], text: "When faced with an unexpected delay right before a key deadline, I resisted the urge to panic and immediately mapped out what was within our control. Instead of waiting for someone else to escalate, I aligned the internal team on a phased delivery plan and communicated transparently with the client upfront. By coordinating daily checkpoints and flagging risks early, we protected core quality and ultimately turned a stressful moment into a stronger long-term partnership.", translation: '在关键截止期前遭遇意外延误时，我没有陷入慌乱，而是立刻梳理出可控的部分。我没有被动等待别人上报，而是迅速与内部团队对齐分阶段交付方案，并第一时间向客户透明沟通。通过每日节点同步和提前预警风险，我们守住了核心质量，最终把一次棘手的危机转化为更稳固的长期合作。' },
-      { id: 'p6', cat: '外企办公', title: '跨部门周会：进度同步与风险预警', simple: 'Project is okay. One part is slow. We need help from legal. Let us talk next week.', connectors: ['To give everyone a quick snapshot', 'while', 'however', 'so that'], text: "To give everyone a quick snapshot of where we stand, most milestones for this sprint are firmly on track to wrap up ahead of schedule. However, I want to flag one potential bottleneck on the contract review side before it slows the broader launch. While the core terms are agreed, we still need legal clearance on two minor clauses. If we can prioritize that sign-off by Wednesday, we will keep the rollout smooth and protect our original launch window.", translation: '先给大家快速同步一下现状：本迭代的大部分里程碑都按计划推进，预计可提前收尾。不过，我想在影响整体上线前预警一个合同审核方面的潜在瓶颈。虽然核心条款已达成一致，但还有两个次要条款需要法务放行。如果我们能在周三前优先完成审批，就能保证上线顺利，守住原定发布窗口。' },
-      { id: 'p7', cat: '下班社交', title: '与外籍同事下班喝咖啡/聊天', simple: 'Work was busy today. I want to rest this weekend. Do you have any plans? Let us eat together.', connectors: ['Honestly', 'even though', 'I’m planning to', 'if you’re free'], text: "Honestly, this week flew by faster than I expected, and even though there were a few hectic afternoons, it feels great to finally wrap things up. This weekend I’m planning to unplug a bit, sleep in, and explore a quiet coffee spot I bookmarked last month. What about you—do you have anything fun lined up? If you’re free next week, I’d love to grab lunch and hear more about your trip.", translation: '说真的，这周过得比我想象中快多了，虽然有几个下午挺忙乱的，但终于收工的感觉真不错。这周末我打算稍微放松断网一下、睡个懒觉，再去探探我上个月收藏的一家安静咖啡馆。你呢——有什么有趣的安排吗？如果你下周有空，我很乐意约顿午饭，听你聊聊那趟旅行。' },
-      { id: 'p8', cat: '国际出差', title: '展会展位接待与高效跟进', simple: 'Welcome to our booth. Look at our products. Give me your card. I will email you.', connectors: ['Thanks for stopping by', 'to save you time', 'depending on', 'once I follow up'], text: "Thanks for stopping by our booth today! To save you time while you’re walking the floor, could I ask whether your focus this season is retail-ready items or custom development? Depending on your volume and target timeline, we can put together two tailored options instead of handing you a generic price sheet. Let’s exchange contacts right here, and once I follow up tomorrow morning, you’ll have everything neatly organized in one email.", translation: '感谢您今天光临我们的展位！为了节省您逛展的时间，方便问一下您本季的重点是现货零售款还是定制开发吗？根据您的采购量和目标交期，我们可以为您准备两套定制方案，而不是塞给您一张千篇一律的报价单。我们就在这儿交换一下联系方式，明早我跟进发信时，所有资料都会整齐汇总在一封邮件里。' },
-      { id: 'p9', cat: '外刊与演讲', title: 'TED 风格：论持续学习与输出', simple: 'Learning English takes time. Do it every day. Speaking is hard but important. Do not give up.', connectors: ['Most people assume', 'in reality', 'the moment you', 'over time'], text: "Most people assume fluency arrives all at once after memorizing enough vocabulary lists. In reality, speaking fluently is much closer to building a muscle than cramming for an exam. The moment you stop worrying about sounding perfect and start practicing connected thoughts out loud—even for ten quiet minutes a day—your brain begins linking phrases automatically. Over time, those small, imperfect repetitions compound into real confidence under pressure.", translation: '大多数人以为流利表达是在背够词汇表后突然降临的。事实上，流利口语更像锻炼肌肉，而非突击应试。当你不再担心自己是否足够完美，并开始大声练习连贯表达——哪怕每天只有安静的十分钟——你的大脑就会开始自动串联词组。久而久之，这些微小而不完美的重复会复利累积成高压下真正的自信。' },
-      { id: 'p10', cat: '外刊与演讲', title: 'NYT 外刊风：人工智能时代的沟通价值', simple: 'AI can write emails now. People still need to talk well. Good communication is very important.', connectors: ['As automated tools', 'yet', 'what remains', 'increasingly'], text: "As automated tools take over routine summaries and first-draft emails, clear thinking and persuasive human speech are becoming unexpectedly scarce. Anyone can generate polished text in seconds; yet guiding a tense negotiation, reading subtle room dynamics, and inspiring trust face to face still demand genuine judgment. Increasingly, the professionals who stand out globally are not simply those who know the most, but those who can articulate ideas clearly in real time.", translation: '随着自动化工具接管日常摘要与初稿邮件，清晰的思维和富有说服力的人类表达正变得出人意料地稀缺。任何人都能在几秒内生成工整的文字；然而，引导一场紧张的谈判、洞察会议室里微妙的气氛、在面对面交流中激发信任，依然需要真实的判断力。在全球舞台上脱颖而出的职场人，越来越不只是“知道最多的人”，而是那些能够实时把想法表达清楚的人。' }
-    ];
+    let PARAGRAPHS_DATA = [];
 
     // =========================================================================
     // INLINE MINI DICTIONARY (Tap-to-define for Shadowing Sentences)
     // =========================================================================
-    const MINI_DICT = {
-      // Common function & high-freq words
-      "we're": "我们是 / 我们正在", "we": "我们", "i'm": "我是 / 我正在", "i'll": "我将要", "i": "我",
-      "you": "你 / 你们", "you're": "你是 / 你正在", "your": "你的", "they": "他们", "their": "他们的",
-      "let's": "让我们", "it's": "它是", "it": "它", "its": "它的", "that": "那个 / 那",
-      "this": "这个", "these": "这些", "there": "那里 / 存在", "here": "这里", "here's": "这里是",
-      "can't": "不能", "can": "可以 / 能够", "could": "可以（更礼貌）", "would": "会 / 愿意",
-      "should": "应该", "must": "必须", "will": "将要", "won't": "不会", "don't": "不要 / 不",
-      "does": "助动词（三单）", "doesn't": "不（三单）", "did": "做了（过去式）", "have": "有 / 已经",
-      "has": "有（三单）", "had": "有过", "be": "是 / 成为", "is": "是", "are": "是",
-      "was": "是（过去式）", "were": "是（过去式）", "been": "曾经 / 已经", "being": "正在",
-      "to": "到 / 为了", "of": "……的", "in": "在……里", "on": "在……上 / 关于", "at": "在（时间/地点）",
-      "for": "为了 / 对于", "with": "和 / 带有", "from": "来自 / 从", "by": "通过 / 在……之前",
-      "about": "关于 / 大约", "into": "进入", "over": "超过 / 在……期间", "after": "在……之后",
-      "before": "在……之前", "between": "在两者之间", "across": "跨越 / 遍及", "through": "通过 / 完整过一遍",
-      "if": "如果", "so": "所以 / 如此", "but": "但是", "and": "和 / 并且", "or": "或者",
-      "yet": "然而 / 还", "while": "当……时 / 与此同时", "since": "因为 / 自从", "as": "作为 / 当……时",
-      "because": "因为", "though": "虽然 / 不过", "when": "当……时", "whenever": "每当",
-      "where": "在哪里", "what": "什么", "how": "如何", "why": "为什么", "who": "谁",
-      "more": "更多", "most": "最 / 大多数", "less": "更少", "much": "许多（不可数）", "many": "许多（可数）",
-      "some": "一些", "any": "任何 / 一些", "all": "全部 / 所有", "every": "每个", "everyone": "每个人",
-      "both": "两者都", "no": "没有 / 不", "not": "不", "only": "仅仅 / 只有", "just": "只是 / 刚刚",
-      "also": "也", "still": "仍然", "even": "甚至", "really": "真的", "actually": "实际上",
-      "already": "已经", "early": "早 / 提前", "soon": "很快", "now": "现在", "today": "今天",
-      "tomorrow": "明天", "yesterday": "昨天", "next": "下一个", "week": "周 / 星期", "weeks": "周（复数）",
-      "day": "天 / 一天", "days": "天（复数）", "year": "年", "two-year": "两年的", "time": "时间",
-      "minutes": "分钟", "hours": "小时", "morning": "早上", "tonight": "今晚", "saturday": "星期六",
-      "friday": "星期五", "tuesday": "星期二", "quarter": "季度", "quarter's": "季度的",
-      "a": "一个", "an": "一个", "the": "这个（定冠词）", "our": "我们的", "us": "我们（宾格）",
-      "me": "我（宾格）", "my": "我的", "her": "她的", "she": "她", "his": "他的", "he": "他",
-      "them": "他们（宾格）", "own": "自己的 / 拥有", "new": "新的", "good": "好的", "best": "最好的",
-      "better": "更好的", "high": "高的", "higher": "更高的", "big": "大的", "small": "小的",
-      "short": "短的 / 缺乏的", "long": "长的", "hard": "困难的", "harder": "更难的", "easier": "更容易的",
-      "real": "真实的", "true": "真实的", "full": "满的", "clear": "清晰的", "open": "开放的",
-      "strong": "强有力的", "major": "主要的 / 重大的", "key": "关键的 / 核心", "final": "最终的",
-
-      // Business English words
-      "running": "正在运转 / 处于", "budget": "n. 预算", "breakdown": "n. 明细拆分 / 故障",
-      "circle": "v. 绕回 / 圈出", "back": "adv. 回去 / 回到", "kick": "v. 启动（kick off）",
-      "off": "adv. 开始 / 离开", "sprint": "n. 项目迭代冲刺", "take": "v. 花费 / 采取 / 承担",
-      "five": "五", "make": "v. 确保 / 制作", "sure": "adj. 确定的", "same": "adj. 相同的",
-      "page": "n. 页面（同一页=共识）", "ownership": "n. 主人翁意识 / 全权责任",
-      "client": "n. 客户", "onboarding": "n. 新客户/新员工入驻流程", "flow": "n. 流程 / 流动",
-      "share": "v. 分享 / 同步", "updated": "adj. 更新后的", "timeline": "n. 时间表",
-      "please": "请", "keep": "v. 保持", "loop": "n. 圈子（in the loop=知情）",
-      "vendor": "n. 供应商", "flags": "v. 标记 / 提示（风险）", "potential": "adj. 潜在的",
-      "shipping": "n. 发货 / 物流", "delays": "n. 延误", "checking": "v. 跟进 / 查看",
-      "signed": "adj. 已签署的", "contract": "n. 合同", "contract—please": "n. 合同",
-      "let": "v. 让", "know": "v. 知道", "need": "v. 需要", "further": "adj. 进一步的",
-      "edits": "n. 修改 / 编辑", "thank": "v. 感谢", "prompt": "adj. 及时的 / 迅速的",
-      "response": "n. 回复 / 响应", "sharing": "v. 分享", "revised": "adj. 修订后的",
-      "pricing": "n. 定价 / 报价", "sheet": "n. 表格 / 单子", "quickly": "adv. 迅速地",
-      "recap": "v./n. 总结回顾", "call": "n. 电话会议", "action": "n. 行动", "items": "n. 事项 / 条目",
-      "owners": "n. 负责人", "review": "v. 审阅 / 复盘", "attached": "adj. 附上的（附件）",
-      "proposal": "n. 方案 / 建议书", "feedback": "n. 反馈意见", "earliest": "adj. 最早的",
-      "convenience": "n. 方便 / 便利", "drop": "v. 降低 / 下降", "fee": "n. 费用",
-      "happy": "adj. 乐意的 / 开心的", "meet": "v. 满足 / 折中", "halfway": "adv. 在半路 / 各退一步",
-      "term": "n. 合约期 / 学期", "lot": "n. 很多", "plate": "n. 盘子（手头任务）",
-      "push": "v. 推迟 / 推动", "feature": "n. 产品功能", "bottom": "adj. 底部的",
-      "line": "n. 线（bottom line=底线/核心）", "reliable": "adj. 可靠的", "support": "n. 支持",
-      "coverage": "n. 覆盖范围", "apac": "亚太地区（Asia-Pacific）", "zones": "n. 时区 / 区域",
-      "see": "v. 明白 / 看见", "coming": "v. 来（出发点）", "cost": "n. 成本",
-      "control": "n. 控制", "phased": "adj. 分阶段的", "rollout": "n. 上线 / 推广",
-      "lowers": "v. 降低", "upfront": "adj. 前期的 / 预付的", "risk": "n. 风险",
-      "takeaway": "n. 核心结论 / 收获", "data": "n. 数据", "retention": "n. 用户留存率",
-      "improved": "v. 提升 / 改善", "redesign": "n. 重新设计 / 改版", "ten": "十",
-      "walk": "v. 引导 / 讲解", "launch": "n./v. 发布 / 上线", "roadmap": "n. 路线图",
-      "risks": "n. 风险（复数）", "track": "n. 轨道（on track=按计划）", "hit": "v. 达成（目标）",
-      "annual": "adj. 年度的", "revenue": "n. 营收 / 收入", "target": "n. 目标",
-      "ahead": "adv. 提前", "schedule": "n. 日程 / 计划表", "want": "v. 想要",
-      "flag": "v. 提前标记 / 预警", "up": "adv. 起来 / 准备", "backup": "adj. 备用的",
-      "supplier": "n. 供应商", "needed": "v. 需要", "story": "n. 故事", "missed": "v. 错过",
-      "earlier": "adj. 更早的", "flight": "n. 航班", "made": "v. 赶上 / 做到",
-      "dinner": "n. 晚餐 / 晚宴", "touch": "v. 联系（touch base=碰头）", "base": "n. 基地 / 接触",
-      "briefly": "adv. 简短地", "settled": "v. 安顿下来", "trip": "n. 出差 / 旅行",
-      "may": "modal. 可以", "jump": "v. 跳（jump in=插话补充）", "legal": "adj. 法务的 / 法律的",
-      "team": "n. 团队", "cleared": "v. 审批通过 / 清除", "clause": "n. 条款",
-      "instead": "adv. 相反 / 而不是", "tweaking": "v. 微调", "minor": "adj. 次要的 / 小的",
-      "copy": "n. 文案", "focus": "v. 聚焦", "changes": "n. 改动", "truly": "adv. 真正地",
-      "move": "v. 移动 / 推动", "needle": "n. 指针（产生实质影响）", "conversion": "n. 转化率",
-      "significant": "adj. 重大的 / 显著的", "commitment": "n. 承诺 / 投入", "sleep": "v. 睡觉（考虑一晚）",
-      "reconvene": "v. 重新召集开会", "fresh": "adj. 清醒的 / 新鲜的", "eyes": "n. 眼睛 / 视角",
-      "defer": "v. 尊重并采纳", "judgment": "n. 判断力", "visual": "adj. 视觉的",
-      "direction": "n. 方向", "market": "n. 市场", "give": "v. 给予", "credit": "n. 功劳 / 认可",
-      "due": "adj. 应得的", "pulled": "v. 拉 / 完成（pull together=拼合）", "whole": "adj. 整个的",
-      "deck": "n. 演示文稿 PPT", "together": "adv. 一起", "overnight": "adv. 连夜 / 一夜之间",
-      "covered": "v. 涵盖 / 讨论完", "agenda": "n. 议程", "wrap": "v. 收尾（wrap up）",
-
-      // Editorial & TED words
-      "artificial": "adj. 人工的", "intelligence": "n. 智能", "quietly": "adv. 悄然地",
-      "reshaping": "v. 重塑", "white-collar": "adj. 白领的", "work": "n. 工作",
-      "automating": "v. 自动化", "routine": "adj. 日常例行的", "drafts": "n. 草稿 / 初稿",
-      "placing": "v. 放置 / 赋予", "premium": "n. 溢价 / 高度重视", "urban": "adj. 城市的",
-      "professionals": "n. 职场专业人士", "choosing": "v. 选择", "slow": "v. 放慢（slow down）",
-      "down": "adv. 下来 / 愿意", "willing": "adj. 愿意的", "trade": "v. 交换",
-      "bit": "n. 一点点", "quieter": "adj. 更安静的", "neighborhoods": "n. 街区 / 社区",
-      "community": "n. 社区 / 社群", "behind": "prep. 在……背后", "headline": "n. 头条新闻",
-      "numbers": "n. 数字", "lies": "v. 位于 / 存在", "mood": "n. 情绪 / 氛围",
-      "cautious": "adj. 谨慎的", "optimism": "n. 乐观", "households": "n. 家庭（复数）",
-      "spending": "v. 消费 / 花钱", "again": "adv. 再次", "close": "adj. 密切的",
-      "eye": "n. 眼睛（关注）", "savings": "n. 储蓄 / 存款", "remote": "adj. 远程的",
-      "meetings": "n. 会议", "blurred": "v. 模糊了", "boundary": "n. 边界",
-      "home": "n. 家", "office": "n. 办公室", "making": "v. 使得", "intentional": "adj. 有意识的 / 刻意的",
-      "rest": "n. 休息", "protect": "v. 保护", "daily": "adj. 每日的", "habits": "n. 习惯",
-      "rarely": "adv. 很少", "look": "v. 看起来", "dramatic": "adj. 引人注目的 / 惊人的",
-      "moment": "n. 时刻", "compounding": "adj. 复利的 / 叠加的", "effect": "n. 效应 / 影响",
-      "tends": "v. 往往 / 倾向于", "pay": "v. 支付（pay off=有回报）", "cities": "n. 城市（复数）",
-      "trying": "v. 试图", "curb": "v. 抑制 / 控制", "traffic": "n. 交通", "congestion": "n. 拥堵",
-      "strike": "v. 达成（平衡）", "delicate": "adj. 微妙的", "balance": "n. 平衡",
-      "stricter": "adj. 更严格的", "tolls": "n. 通行费", "public": "adj. 公共的",
-      "transit": "n. 公共交通", "conversation": "n. 对话", "feels": "v. 感觉",
-      "stuck": "adj. 卡住 / 陷入僵局", "try": "v. 尝试", "replacing": "v. 替换",
-      "certainty": "n. 笃定 / 确定感", "curiosity": "n. 好奇心", "ask": "v. 问",
-      "one": "一个", "genuine": "adj. 真诚的 / 真实的", "follow-up": "adj. 追问的 / 后续的",
-      "question": "n. 问题", "confidence": "n. 自信", "come": "v. 来", "grows": "v. 生长",
-      "showing": "v. 出现（show up=坚持到场）", "imperfectly": "adv. 不完美地", "habit": "n. 习惯",
-      "stick": "v. 坚持 / 固定下来", "shrink": "v. 缩小", "starting": "adj. 启动的",
-      "step": "n. 步骤", "until": "conj. 直到", "saying": "v. 说", "pause": "v. 停顿",
-      "name": "v. 命名", "feeling": "n. 情绪 / 感受", "anxiety": "n. 焦虑",
-      "loses": "v. 失去", "half": "n. 一半", "power": "n. 力量 / 掌控力",
-      "breakthrough": "n. 突破", "thinking": "n. 思维", "starts": "v. 开始",
-      "scratch": "n. 零（from scratch=从零开始）", "happens": "v. 发生", "borrow": "v. 借用",
-      "ideas": "n. 点子 / 想法", "unrelated": "adj. 不相关的", "worlds": "n. 领域 / 世界",
-      "attention": "n. 注意力", "valuable": "adj. 宝贵的", "currency": "n. 货币",
-      "spend": "v. 花费", "deliberately": "adv. 有意识地 / 审慎地", "matters": "v. 重要",
-
-      // TV Drama / Daily words
-      "guys": "n. 大家 / 伙计们", "grabbing": "v. 顺便吃点/拿点", "thai": "adj. 泰国的",
-      "food": "n. 食物", "totally": "adv. 完全 / 超级", "inviting": "v. 邀请",
-      "exhausted": "adj. 筋疲力尽的", "rain": "n. 雨（rain check=改期）", "check": "n. 票据 / 检查",
-      "spilled": "v. 洒出", "little": "adj. 一点点", "coffee": "n. 咖啡",
-      "seriously": "adv. 说真的", "biggie": "n. 大事（no biggie=没事）", "grab": "v. 拿 / 买",
-      "napkin": "n. 纸巾 / 餐巾", "sounds": "v. 听起来", "familiar": "adj. 熟悉的",
-      "definitely": "adv. 肯定 / 绝对", "rings": "v. 响（ring a bell=有印象）", "bell": "n. 铃",
-      "place": "v. 想起（出处）", "met": "v. 遇见（过去式）", "watched": "v. 观看",
-      "presentation": "n. 演讲 / 展示", "honestly": "adv. 说实话", "nailed": "v. 完美搞定",
-      "start": "n. 开始", "finish": "n. 结束", "strict": "adj. 严格的",
-      "itinerary": "n. 行程表", "play": "v. 玩（play by ear=随机应变）", "ear": "n. 耳朵",
-      "staring": "v. 盯着", "screen": "n. 屏幕", "talked": "v. 谈论", "guilty": "adj. 内疚的",
-      "resting": "v. 休息", "hey": "int. 嘿", "second": "adj. 第二", "cut": "v. 切（cut slack=宽容）",
-      "slack": "n. 松弛 / 宽容", "weekend": "n. 周末", "road": "n. 公路", "coast": "n. 海岸",
-      "count": "v. 算上（count me in=算我一个）", "catch": "v. 叙旧 / 赶上", "completely": "adv. 完全地",
-      "honest": "adj. 诚实的", "expecting": "v. 期待 / 预料", "movie": "n. 电影",
-
-      // IELTS words & example sentence words
-      "mitigate": "v. 减轻、缓和", "exacerbate": "v. 使恶化、加剧", "ubiquitous": "adj. 无处不在的",
-      "pragmatic": "adj. 务实的", "substantiate": "v. 证实", "unprecedented": "adj. 前所未有的",
-      "lucrative": "adj. 利润丰厚的", "incentive": "n. 激励措施", "disparity": "n. 明显差距",
-      "volatile": "adj. 动荡易变的", "allocate": "v. 分配、划拨", "stagnant": "adj. 停滞的",
-      "sustainable": "adj. 可持续的", "deplete": "v. 耗尽、枯竭", "irreversible": "adj. 不可逆转的",
-      "conservation": "n. 保护、节约", "deteriorate": "v. 恶化、退化", "resilient": "adj. 有韧性的",
-      "curriculum": "n. 课程体系", "foster": "v. 培养、促进", "obsolete": "adj. 过时的、被淘汰的",
-      "proficient": "adj. 熟练的、精通的", "indispensable": "adj. 不可或缺的", "prevalent": "adj. 盛行的、普遍的",
-      "demographic": "adj. 人口统计的", "cohesion": "n. 凝聚力", "sedentary": "adj. 久坐不动的",
-      "assimilate": "v. 融入、吸收", "altruistic": "adj. 利他的、无私的",
-      "planting": "v. 种植", "trees": "n. 树木", "significantly": "adv. 显著地",
-      "heat": "n. 热量", "island": "n. 岛", "densely": "adv. 密集地", "populated": "adj. 人口居住的",
-      "short-term": "adj. 短期的", "subsidies": "n. 补贴", "inadvertently": "adv. 无意中",
-      "inflation": "n. 通货膨胀", "supply": "n. 供应", "remains": "v. 保持 / 依然",
-      "constrained": "adj. 受限的", "smartphones": "n. 智能手机", "become": "v. 成为",
-      "modern": "adj. 现代的", "workplaces": "n. 职场", "teams": "n. 团队", "communicate": "v. 沟通",
-      "policymakers": "n. 政策制定者", "approach": "n. 方法 / 途径", "balances": "v. 平衡",
-      "rapid": "adj. 快速的", "economic": "adj. 经济的", "growth": "n. 增长", "well-being": "n. 福祉 / 健康幸福",
-      "researchers": "n. 研究人员", "failed": "v. 未能", "hypothesis": "n. 假设",
-      "due": "由于（due to）", "limited": "adj. 有限的", "sample": "n. 样本", "size": "n. 规模 / 大小",
-      "digital": "adj. 数字的", "automation": "n. 自动化", "transforming": "v. 转变 / 重塑",
-      "labor": "n. 劳动力", "markets": "n. 市场", "pace": "n. 速度 / 节奏",
-      "expanding": "v. 扩张", "renewable": "adj. 可再生的", "storage": "n. 储能 / 存储",
-      "proved": "v. 证明", "engineering": "n. 工程", "firm": "n. 公司 / 企业",
-      "tax": "n. 税收", "breaks": "n. 减免", "provide": "v. 提供", "startups": "n. 初创企业",
-      "invest": "v. 投资", "research": "n. 研究", "development": "n. 发展 / 研发",
-      "stark": "adj. 鲜明的 / 明显的", "funding": "n. 资金", "rural": "adj. 农村的",
-      "schools": "n. 学校", "export-oriented": "adj. 出口导向的", "economies": "n. 经济体",
-      "particularly": "adv. 尤其", "vulnerable": "adj. 脆弱的 / 易受影响的", "commodity": "n. 大宗商品",
-      "prices": "n. 价格", "governments": "n. 政府", "preventive": "adj. 预防性的",
-      "healthcare": "n. 医疗保健", "rather": "adv. 而不是（rather than）", "emergency": "n. 急诊 / 紧急",
-      "care": "n. 护理", "rising": "adj. 上涨的", "living": "adj. 生活的", "costs": "n. 成本",
-      "combined": "v. 结合 / 叠加", "wages": "n. 工资", "eroded": "v. 侵蚀 / 削弱",
-      "household": "n. 家庭", "transitioning": "v. 转型", "essential": "adj. 至关重要的",
-      "lowering": "v. 降低", "metropolitan": "adj. 大都市的", "emissions": "n. 排放量",
-      "overfishing": "n. 过度捕捞", "continues": "v. 持续", "marine": "adj. 海洋的",
-      "biodiversity": "n. 生物多样性", "coastal": "adj. 沿海的", "ecosystems": "n. 生态系统",
-      "scientists": "n. 科学家", "warn": "v. 警告", "unchecked": "adj. 不加控制的",
-      "deforestation": "n. 森林砍伐", "trigger": "v. 引发", "habitat": "n. 栖息地", "loss": "n. 丧失",
-      "water": "n. 水", "policies": "n. 政策", "helped": "v. 帮助", "region": "n. 地区",
-      "endure": "v. 经受 / 忍受", "prolonged": "adj. 漫长的 / 持续的", "drought": "n. 干旱",
-      "without": "prep. 没有", "industrial": "adj. 工业的", "regulations": "n. 监管 / 法规",
-      "air": "n. 空气", "quality": "n. 质量", "investing": "v. 投资", "heavily": "adv. 大力地",
-      "drainage": "n. 排水", "systems": "n. 系统", "cope": "v. 应对（cope with）",
-      "extreme": "adj. 极端的", "storms": "n. 暴风雨", "embed": "v. 嵌入 / 融入",
-      "critical": "adj. 批判性的 / 关键的", "core": "adj. 核心的", "project-based": "adj. 项目式的",
-      "learning": "n. 学习", "helps": "v. 帮助", "collaborative": "adj. 协作的",
-      "problem-solving": "n. 解决问题", "breakthroughs": "n. 突破", "render": "v. 使得",
-      "repetitive": "adj. 重复性的", "clerical": "adj. 文书的", "routines": "n. 常规流程",
-      "within": "prep. 在……之内", "decade": "n. 十年", "graduates": "n. 毕业生",
-      "analysis": "n. 分析", "enjoy": "v. 享有", "edge": "n. 优势", "job": "n. 工作",
-      "battery": "n. 电池", "chemistry": "n. 化学", "doubled": "v. 翻倍", "driving": "adj. 行驶的",
-      "range": "n. 续航里程 / 范围", "compact": "adj. 紧凑型的", "electric": "adj. 电动的",
-      "vehicles": "n. 车辆", "literacy": "n. 素养 / 读写能力", "skill": "n. 技能",
-      "virtually": "adv. 几乎", "profession": "n. 职业 / 行业", "knowledge": "n. 知识",
-      "workers": "n. 工作者", "worldwide": "adv. 全球", "aging": "adj. 老龄化的",
-      "shift": "n. 转变 / 趋势", "prompting": "v. 促使", "nations": "n. 国家",
-      "reform": "v. 改革", "pension": "n. 养老金", "accessible": "adj. 易到达的 / 便利的",
-      "spaces": "n. 空间", "vital": "adj. 至关重要的", "role": "n. 角色 / 作用",
-      "strengthening": "v. 增强", "social": "adj. 社会的", "lifestyle": "n. 生活方式",
-      "raises": "v. 提高 / 增加", "long-term": "adj. 长期的", "cardiovascular": "adj. 心血管的",
-      "disease": "n. 疾病", "language": "n. 语言", "programs": "n. 项目 / 课程",
-      "newcomers": "n. 新来者 / 新移民", "local": "adj. 当地的", "society": "n. 社会",
-      "volunteering": "n. 志愿服务", "often": "adv. 往往 / 经常", "reflects": "v. 反映",
-      "motives": "n. 动机", "desire": "n. 渴望", "personal": "adj. 个人的",
-      "moq": "最小起订量（Minimum Order Quantity）", "fob": "离岸价（船上交货）", "cif": "到岸价（成本+保险+运费）",
-      "ddp": "完税后交货（双清包税到门）", "exw": "工厂交货价", "oem": "贴牌代工生产", "odm": "原始设计制造",
-      "qc": "品控 / 质量检验", "sku": "库存量单位 / 单品", "hs": "海关商品编码", "b/l": "海运提单", "l/c": "信用证",
-      "freight": "n. 货运 / 运费", "ocean": "adj. 海运的 / 海洋", "insurance": "n. 保险",
-      "warehouse": "n. 仓库", "forwarder": "n. 货运代理（货代）", "pickup": "n. 提货",
-      "deposit": "n. 定金", "balance": "n. 尾款 / 余额", "irrevocable": "adj. 不可撤销的",
-      "vessel": "n. 船只", "departs": "v. 出发 / 离港", "invoice": "n. 商业发票",
-      "customs": "n. 海关", "clearance": "n. 清关", "itemized": "adj. 分项列明的",
-      "valid": "adj. 有效的", "tooling": "n. 模具制作", "tiered": "adj. 阶梯式的",
-      "retail": "adj./n. 零售", "margin": "n. 利润率 / 毛利", "sourcing": "n. 采购寻源",
-      "warranty": "n. 质保期", "partnership": "n. 合作关系", "refundable": "adj. 可退还的",
-      "shipment": "n. 发货 / 批次", "shipments": "n. 货物批次", "stream": "n. 直播 / 水流",
-      "apart": "adv. 分开（set apart=脱颖而出）", "clutter": "n. 杂乱 / 冗余", "texture": "n. 质感 / 纹理",
-      "durability": "n. 耐用性", "outperformed": "v. 表现优于", "lightweight": "adj. 轻便的",
-      "durable": "adj. 耐用的", "remarkably": "adv. 显著地 / 非常", "packaging": "n. 包装",
-      "customization": "n. 定制化", "middlemen": "n. 中间商", "catalog": "n. 产品目录",
-      "inquiry": "n. 询盘 / 咨询", "intuitive": "adj. 直观易用的", "withstand": "v. 承受 / 经受",
-      "rigorous": "adj. 严苛的 / 严谨的", "seamlessly": "adv. 无缝地", "specifications": "n. 规格参数",
-      "corners": "n. 角落（cut corners=偷工减料）", "reputation": "n. 口碑 / 声誉",
-      "sell-through": "n. 终端动销率", "restocks": "n. 补货", "minimal": "adj. 最小的",
-      "bridging": "v. 连接 / 架起桥梁", "measurable": "adj. 可衡量的", "outcomes": "n. 结果 / 成果",
-      "stakeholders": "n. 干系人 / 利益相关方", "bottlenecks": "n. 瓶颈", "adaptability": "n. 适应力",
-      "delegate": "v. 授权 / 委派", "clash": "v. 冲突 / 碰撞", "debate": "n. 争论",
-      "spontaneous": "adj. 即兴的 / 自发的", "standardizing": "v. 标准化", "articulates": "v. 清晰表达",
-      "articulate": "v. 清晰流利地表达", "persuasive": "adj. 有说服力的", "scarce": "adj. 稀缺的",
-      "negotiation": "n. 谈判", "dynamics": "n. 动态 / 气氛", "inspiring": "v. 激发",
-      "unplug": "v. 放松断网休息", "bookmarked": "v. 收藏了", "hectic": "adj. 忙乱的",
-      "booth": "n. 展位", "relocated": "v. 搬迁 / 移居", "jet": "n. 喷气机（jet lag=时差）",
-      "lag": "n. 滞后 / 时差", "thriving": "adj. 蓬勃发展的", "checkout": "n. 退房 / 结账",
-      "receipt": "n. 收据 / 报销水单", "cramming": "v. 死记硬背 / 突击", "repetitions": "n. 重复练习",
-      "compound": "v. 复利累积", "automatically": "adv. 自动地", "fluency": "n. 流利度",
-      "fluent": "adj. 流利的", "fluently": "adv. 流利地", "connected": "adj. 连贯的",
-
-    };
+    let MINI_DICT = [];
 
     function lookupWord(rawToken) {
       const clean = rawToken.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/gi, '');
@@ -1108,32 +265,7 @@
     // =========================================================================
     // GAMIFICATION: Ranks, Milestone Badges & Daily Positive Quotes
     // =========================================================================
-    const DAILY_QUOTES = [
-      { en: "We suffer more often in imagination than in reality.", zh: "我们在想象中承受的痛苦，远比现实中多得多。", author: "— Seneca 塞涅卡" },
-      { en: "You have power over your mind — not outside events. Realize this, and you will find strength.", zh: "你能掌控的是自己的心，而不是外界的风雨。悟透这一点，你就找到了力量。", author: "— Marcus Aurelius 马可·奥勒留" },
-      { en: "In the midst of winter, I found there was, within me, an invincible summer.", zh: "在隆冬之中，我终于发现自己内心藏着一个不可战胜的夏天。", author: "— Albert Camus 阿尔贝·加缪" },
-      { en: "Live the questions now. Perhaps you will then gradually live into the answer.", zh: "此刻就先认真活在问题里吧，也许有一天，你会不知不觉走进答案之中。", author: "— Rainer Maria Rilke 里尔克" },
-      { en: "How we spend our days is, of course, how we spend our lives.", zh: "我们如何度过每一天，自然就是我们如何度过这一生。", author: "— Annie Dillard 安妮·迪拉德" },
-      { en: "Between stimulus and response there is a space. In that space is our power to choose.", zh: "在刺激与回应之间存在一段空隙，我们选择如何生活的力量就在那里。", author: "— Viktor Frankl 维克多·弗兰克尔" },
-      { en: "Do not wait until the conditions are perfect to begin. Beginning makes the conditions perfect.", zh: "不要等一切条件完美才出发；出发本身，会让条件变得合适。", author: "— Alan Cohen 艾伦·科恩" },
-      { en: "Life shrinks or expands in proportion to one's courage.", zh: "生命是收缩还是舒展，取决于一个人的勇气有多大。", author: "— Anaïs Nin 阿娜伊斯·宁" },
-      { en: "One is not born, but rather becomes, a woman.", zh: "人不是天生定型的，而是在选择与行动中一步步成为自己的。", author: "— Simone de Beauvoir 西蒙娜·德·波伏娃" },
-      { en: "Nothing can dim the light which shines from within.", zh: "没有什么能够黯淡从你内心发出的光。", author: "— Maya Angelou 玛雅·安吉罗" },
-      { en: "Nature does not hurry, yet everything is accomplished.", zh: "自然从不匆忙，但万物皆如期成就。", author: "— Laozi 老子" },
-      { en: "The privilege of a lifetime is to become who you truly are.", zh: "这一生最大的特权，就是活成你真正所是的样子。", author: "— Carl Jung 卡尔·荣格" },
-      { en: "And now that you don't have to be perfect, you can be good.", zh: "既然不再强求自己完美，你终于可以安安心心地变得足够好了。", author: "— John Steinbeck 约翰·斯坦贝克" },
-      { en: "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.", zh: "在一个总想把你塑造成别样的世界里，依然做你自己，就是最了不起的成就。", author: "— Ralph Waldo Emerson 爱默生" },
-      { en: "What matters most is how well you walk through the fire.", zh: "真正重要的，不是是否遇到火焰，而是你穿越火焰时的姿态。", author: "— Charles Bukowski 查尔斯·布考斯基" },
-      { en: "Keep your face always toward the sunshine — and shadows will fall behind you.", zh: "始终把脸朝向阳光，阴影自然会落在你的身后。", author: "— Walt Whitman 沃尔特·惠特曼" },
-      { en: "It is not because things are difficult that we do not dare; it is because we do not dare that things are difficult.", zh: "事情不是因为难我们才不敢做，而是因为我们不敢，它才显得难。", author: "— Seneca 塞涅卡" },
-      { en: "Your calm mind is the ultimate weapon against your challenges.", zh: "一颗沉静的心，是你面对一切挑战时最强大的武器。", author: "— Bryant McGill" },
-      { en: "Even the darkest night will end and the sun will rise.", zh: "再漫长的黑夜也会结束，太阳终将升起。", author: "— Victor Hugo 维克多·雨果" },
-      { en: "You are allowed to be both a masterpiece and a work in progress simultaneously.", zh: "你可以同时是一幅杰作，也是一件仍在打磨的作品。", author: "— Sophia Bush" },
-      { en: "Do not go where the path may lead; go instead where there is no path and leave a trail.", zh: "不要只沿着现成的路走；去往没有路的地方，留下属于你的足迹。", author: "— Muriel Strode" },
-      { en: "We write to taste life twice, in the moment and in retrospect.", zh: "我们记录生活，是为了品尝人生两次：一次在当下，一次在回望。", author: "— Anaïs Nin 阿娜伊斯·宁" },
-      { en: "First say to yourself what you would be; and then do what you have to do.", zh: "先告诉自己你想成为什么样的人，然后去做好该做的事。", author: "— Epictetus 爱比克泰德" },
-      { en: "A ship in harbor is safe, but that is not what ships are built for.", zh: "停在港湾里的船很安全，但造船从来不是为了停靠。", author: "— John A. Shedd" }
-    ];
+    let DAILY_QUOTES = [];
 
     const RANKS = [
       { level: 1, name: '见习读者', icon: '🌱', minXp: 0, perk: '开启你的每日英文简报' },
@@ -1583,8 +715,11 @@
     }
 
     function getDayIndex() {
-      return Math.floor(Date.now() / 86400000);
+      // Local calendar day (the old UTC version flipped the deck at 08:00 in China)
+      const d = new Date();
+      return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
     }
+
 
     const defaultState = {
       checkedDates: [],
@@ -1606,6 +741,8 @@
       totalSessions: 0,
       totalShadowReps: 0,
       customItems: [],
+      seenLog: {},
+      todayDeck: null,
       soundEnabled: true
     };
 
@@ -1729,6 +866,7 @@
       deckSeedKey: '',
       homeDeckCache: null,
       activeSpeakIdx: -1,
+      karaokeDone: false,
       homeFilter: 'all'
     };
 
@@ -2030,25 +1168,48 @@
 
     function clearKaraokeHighlight() {
       if (karaokeFallbackTimer) { clearInterval(karaokeFallbackTimer); karaokeFallbackTimer = null; }
+      if (audioRaf) { cancelAnimationFrame(audioRaf); audioRaf = null; }
       ui.activeSpeakIdx = -1;
-      document.querySelectorAll('.speaking-word').forEach(el => el.classList.remove('speaking-word'));
+      ui.karaokeDone = false;
+      document.querySelectorAll('[data-tok-idx]').forEach(el => {
+        el.classList.remove('speaking-word');
+        el.classList.remove('read-word');
+      });
     }
 
+    // Cumulative karaoke: every word already spoken stays highlighted and the
+    // word being spoken right now gets the stronger marker.
     function highlightWordToken(idx) {
       ui.activeSpeakIdx = idx;
-      document.querySelectorAll('.speaking-word').forEach(el => el.classList.remove('speaking-word'));
-      if (idx >= 0) {
-        const el = document.querySelector(`[data-tok-idx="${idx}"]`);
-        if (el) {
-          el.classList.add('speaking-word');
-          // Keep active word softly visible inside long paragraphs
-          const rect = el.getBoundingClientRect();
-          if (rect.bottom > window.innerHeight - 130 || rect.top < 110) {
-            try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
-          }
+      ui.karaokeDone = false;
+      const nodes = document.querySelectorAll('[data-tok-idx]');
+      let activeEl = null;
+      nodes.forEach(el => {
+        const i = Number(el.getAttribute('data-tok-idx'));
+        const isPast = idx >= 0 && i < idx;
+        const isNow = i === idx;
+        el.classList.toggle('read-word', isPast);
+        el.classList.toggle('speaking-word', isNow);
+        if (isNow) activeEl = el;
+      });
+      if (activeEl) {
+        const rect = activeEl.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight - 130 || rect.top < 110) {
+          try { activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
         }
       }
     }
+
+    // Reading finished: the whole sentence stays marked up.
+    function finishKaraoke() {
+      ui.activeSpeakIdx = -1;
+      ui.karaokeDone = true;
+      document.querySelectorAll('[data-tok-idx]').forEach(el => {
+        el.classList.add('read-word');
+        el.classList.remove('speaking-word');
+      });
+    }
+
 
     function buildTokenOffsets(text) {
       const tokens = [];
@@ -2060,7 +1221,67 @@
       return tokens;
     }
 
+    function stopSpeechOnly() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      if (loopTimeout) { clearTimeout(loopTimeout); loopTimeout = null; }
+      if (currentPlaybackAudio) { try { currentPlaybackAudio.pause(); } catch (e) {} currentPlaybackAudio = null; }
+      clearKaraokeHighlight();
+    }
+
     function speakText(text, options = {}) {
+      if (!text) return;
+      stopSpeechOnly();
+      const entry = getAudioEntry(text);
+      if (entry) { playAudioEntry(entry, text, options); return; }
+      speakWithSynth(text, options);
+    }
+
+    // Pre-generated neural voice (Microsoft Edge neural TTS) with per-word timings.
+    function playAudioEntry(entry, text, options) {
+      const rate = options.rate || state.rate || 1.0;
+      const audio = new Audio('audio/' + entry.f);
+      audio.preload = 'auto';
+      audio.playbackRate = Math.max(0.6, Math.min(1.6, rate === 1.0 ? 0.96 : rate));
+      currentPlaybackAudio = audio;
+      const useKaraoke = Boolean(options.karaoke);
+      const tokens = useKaraoke ? buildTokenOffsets(text) : [];
+      const starts = Array.isArray(entry.s) ? entry.s : [];
+      let lastIdx = -2;
+
+      const tick = () => {
+        if (currentPlaybackAudio !== audio) return;
+        const t = audio.currentTime;
+        let idx = -1;
+        const n = Math.min(starts.length, tokens.length);
+        for (let i = 0; i < n; i++) { if (starts[i] <= t + 0.04) idx = i; else break; }
+        if (idx !== lastIdx) { lastIdx = idx; if (idx >= 0) highlightWordToken(idx); }
+        if (!audio.paused && !audio.ended) audioRaf = requestAnimationFrame(tick);
+      };
+
+      audio.addEventListener('play', () => {
+        if (options.onState) options.onState('playing');
+        if (useKaraoke && tokens.length) audioRaf = requestAnimationFrame(tick);
+      });
+      audio.addEventListener('ended', () => {
+        if (audioRaf) { cancelAnimationFrame(audioRaf); audioRaf = null; }
+        if (currentPlaybackAudio === audio) currentPlaybackAudio = null;
+        if (useKaraoke) finishKaraoke();
+        if (options.onState) options.onState('idle');
+        if (options.loop && ui.shadowLoop && ui.tab === 'shadow') {
+          loopTimeout = setTimeout(() => { if (ui.shadowLoop && ui.tab === 'shadow') speakText(text, options); }, 900);
+        }
+      });
+      audio.addEventListener('error', () => {
+        if (currentPlaybackAudio === audio) currentPlaybackAudio = null;
+        if (options.onState) options.onState('idle');
+        speakWithSynth(text, options);
+      });
+      const pr = audio.play();
+      if (pr && pr.catch) pr.catch(() => { if (options.onState) options.onState('idle'); });
+    }
+
+    function speakWithSynth(text, options = {}) {
+
       const rate = options.rate || state.rate || 1.0;
       const lang = options.lang || state.accent || 'en-US';
       if (!('speechSynthesis' in window)) { showToast('当前浏览器不支持语音朗读'); return; }
@@ -2116,7 +1337,8 @@
           if (useKaraoke) setTimeout(startFallback, 320);
         };
         utter.onend = () => {
-          clearKaraokeHighlight();
+          if (karaokeFallbackTimer) { clearInterval(karaokeFallbackTimer); karaokeFallbackTimer = null; }
+          if (useKaraoke) finishKaraoke(); else clearKaraokeHighlight();
           if (options.onState) options.onState('idle');
           if (options.loop && ui.shadowLoop && ui.tab === 'shadow') {
             loopTimeout = setTimeout(() => { if (ui.shadowLoop && ui.tab === 'shadow') speakText(text, options); }, 900);
@@ -2392,38 +1614,119 @@
     let LIVE_NEWS_ARCHIVE = [];
     let LIVE_NEWS_UPDATED = '';
 
+    function mapNewsToCard(n, isLive) {
+      const id = n.id || ('live-' + Math.random().toString(36).slice(2, 8));
+      const hl = Array.isArray(n.highlights) ? n.highlights : [];
+      return {
+        id,
+        cat: n.category || '今日热点',
+        date: n.date || LIVE_NEWS_UPDATED || getTodayStr(),
+        source: n.source || 'Overseas RSS',
+        url: n.url || '',
+        phrase: (hl[0] && hl[0].word) ? hl[0].word : (n.category || 'Daily News'),
+        title: n.title || '',
+        sentence: n.summary || '',
+        translation: n.translation || '',
+        note: hl.length ? hl.map(x => (x.word || '') + ': ' + (x.meaning || '')).join(' · ') : (n.source || ''),
+        isLive: !!isLive,
+        isArchive: !isLive
+      };
+    }
+
     async function loadLiveNews() {
       try {
         const res = await fetch('./daily-news.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
-        if (Array.isArray(data.latest) && data.latest.length) {
-          LIVE_NEWS_DATA = data.latest;
-          LIVE_NEWS_ARCHIVE = Array.isArray(data.archive) ? data.archive : [];
-          LIVE_NEWS_UPDATED = data.updatedAt || '';
-          LIVE_NEWS_DATA.forEach(n => {
-            if (!n || !n.summary) return;
-            const id = n.id || ('live-' + Math.random().toString(36).slice(2, 8));
-            if (!SCMP_DATA.some(x => x.id === id)) {
-              SCMP_DATA.unshift({
-                id,
-                cat: n.source || n.category || '今日热点',
-                date: n.date || LIVE_NEWS_UPDATED || getTodayStr(),
-                source: n.source || 'Overseas RSS',
-                url: n.url || '',
-                phrase: (n.highlights && n.highlights[0] && n.highlights[0].word) ? n.highlights[0].word : (n.category || 'Daily News'),
-                title: n.title || '',
-                sentence: n.summary,
-                translation: n.translation || '',
-                note: (n.highlights && n.highlights.length) ? n.highlights.map(h => `${h.word}: ${h.meaning}`).join(' · ') : (n.source || '')
-              });
-            }
+        const latest = Array.isArray(data.latest) ? data.latest : [];
+        if (!latest.length) return;
+        LIVE_NEWS_UPDATED = data.updatedAt || '';
+        LIVE_NEWS_DATA = latest;
+        LIVE_NEWS_ARCHIVE = (Array.isArray(data.archive) ? data.archive : []).map(n => mapNewsToCard(n, false));
+
+        latest.forEach(n => {
+          const card = mapNewsToCard(n, true);
+          if (!card.sentence) return;
+          if (!SCMP_DATA.some(x => x.id === card.id)) SCMP_DATA.unshift(card);
+        });
+
+        (Array.isArray(data.vocab) ? data.vocab : []).forEach(v => {
+          if (!v || !v.word || !v.sentence) return;
+          const id = v.id || ('v-' + String(v.word).toLowerCase());
+          if (IELTS_DATA.some(x => x.id === id)) return;
+          IELTS_DATA.unshift({
+            id, topic: v.topic || '今日热词', band: v.band || 'News', word: v.word, pos: v.pos || '',
+            ipa: v.ipa || '', meaning: v.meaning || '', synonyms: v.synonyms || '',
+            collocation: v.collocation || '', sentence: v.sentence, translation: v.translation || '',
+            isLive: true
           });
-          ui.deckSeedKey = '';
-          render();
+        });
+
+        const p = data.paragraph;
+        if (p && p.text) {
+          const id = p.id || ('p-' + (p.date || LIVE_NEWS_UPDATED));
+          if (!PARAGRAPHS_DATA.some(x => x.id === id)) {
+            PARAGRAPHS_DATA.unshift({
+              id, cat: p.cat || '今日长段', title: p.title || 'Daily Reading',
+              simple: p.simple || '', connectors: Array.isArray(p.connectors) ? p.connectors : [],
+              text: p.text, translation: p.translation || '', isLive: true
+            });
+          }
         }
+
+        ui.deckSeedKey = '';
+        ui.homeDeckCache = null;
+        render();
       } catch (e) {}
     }
+
+    function newsFreshCount() {
+      return SCMP_DATA.filter(x => x.isLive).length
+        + IELTS_DATA.filter(x => x.isLive).length
+        + PARAGRAPHS_DATA.filter(x => x.isLive).length;
+    }
+
+    function newsStaleDays() {
+      if (!LIVE_NEWS_UPDATED) return null;
+      const d = new Date(LIVE_NEWS_UPDATED + 'T00:00:00');
+      if (isNaN(d.getTime())) return null;
+      const now = new Date();
+      const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((today0 - d) / 86400000);
+    }
+
+    function markCardSeen(id) {
+      if (!id) return;
+      const today = getDayIndex();
+      if (!state.seenLog) state.seenLog = {};
+      if (state.seenLog[id] === today) return;
+      state.seenLog[id] = today;
+      saveState();
+    }
+
+    function openNewsModal(id) {
+      const item = SCMP_DATA.find(x => x.id === id) || (LIVE_NEWS_ARCHIVE || []).find(x => x.id === id);
+      if (!item) return;
+      showModal(`
+        <div class='text-[11px] tracking-widest uppercase text-[#8C7F70] mb-1'>${escapeHtml(item.source || item.cat || '')} · ${escapeHtml(item.date || '')}</div>
+        <h3 class='font-masthead text-lg font-extrabold text-[#1F1B18] leading-snug mb-2'>${escapeHtml(item.title || item.phrase || '')}</h3>
+        <p class='font-editorial text-[15px] leading-relaxed text-[#1F1B18] mb-2'>${escapeHtml(item.sentence || '')}</p>
+        <p class='text-[13px] text-[#5C5248] leading-relaxed mb-3'>${escapeHtml(item.translation || '')}</p>
+        ${item.note ? `<div class='text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] border border-[#1B5E3A]/20 rounded-lg px-2.5 py-1.5 mb-3'>${escapeHtml(item.note)}</div>` : ''}
+        <div class='flex items-center gap-2'>
+          <button type='button' onclick="closeModal(); openShadowWithNews('${item.id}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>🎙️ 去跟读</button>
+          ${item.url ? `<a href='${escapeHtml(item.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2.5 rounded-xl btn-paper text-xs font-bold'>原文↗</a>` : ''}
+        </div>
+      `);
+    }
+
+    function openShadowWithNews(id) {
+      const item = SCMP_DATA.find(x => x.id === id) || (LIVE_NEWS_ARCHIVE || []).find(x => x.id === id);
+      if (!item) return;
+      if (!SCMP_DATA.some(x => x.id === item.id)) SCMP_DATA.unshift(item);
+      openShadowWithItem(item.id, 'scmp');
+    }
+
 
     function seededRand(seed) {
       let x = Math.sin(seed++) * 10000;
@@ -2442,7 +1745,7 @@
         speakText: c.text
       }));
       SCMP_DATA.forEach(s => pool.push({
-        id: s.id, sourceHint: 'scmp', badge: 'SCMP 南早', badgeColor: 'bg-[#FEF3C7] text-[#92400E] border-[#D97706]/35',
+        id: s.id, sourceHint: 'scmp', isFresh: !!s.isLive, badge: s.isLive ? ('今日 · ' + (s.source || s.cat || '外媒')) : (s.source || 'SCMP 南早'), badgeColor: 'bg-[#FEF3C7] text-[#92400E] border-[#D97706]/35',
         kind: 'news', title: s.phrase, main: s.sentence, sub: s.translation, tip: s.note, speakText: s.sentence, url: s.url
       }));
       TRADE_VOCAB_DATA.forEach(t => pool.push({
@@ -2454,7 +1757,7 @@
         kind: 'sentence', title: g.phrase, main: g.sentence, sub: g.translation, tip: g.meaning, speakText: g.sentence
       }));
       IELTS_DATA.forEach(w => pool.push({
-        id: w.id, sourceHint: 'ielts', badge: `${w.topic} · ${w.band}`, badgeColor: 'bg-[#EFF7F2] text-[#1B5E3A] border-[#1B5E3A]/30',
+        id: w.id, sourceHint: 'ielts', isFresh: !!w.isLive, badge: `${w.topic} · ${w.band}`, badgeColor: 'bg-[#EFF7F2] text-[#1B5E3A] border-[#1B5E3A]/30',
         kind: 'word', title: `${w.word} (${w.pos})`, main: w.meaning, sub: w.sentence, tip: w.translation, speakText: w.word + '. ' + w.sentence
       }));
       EDITORIAL_DATA.forEach(e => pool.push({
@@ -2470,7 +1773,7 @@
         kind: 'sentence', title: b.phrase, main: b.sentence, sub: b.translation, tip: b.meaning, speakText: b.sentence
       }));
       PARAGRAPHS_DATA.forEach(p => pool.push({
-        id: p.id, sourceHint: 'paragraphs', badge: '连贯长段', badgeColor: 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30',
+        id: p.id, sourceHint: 'paragraphs', isFresh: !!p.isLive, badge: p.isLive ? '今日长段' : '连贯长段', badgeColor: 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30',
         kind: 'paragraph', title: p.title, main: p.text, sub: p.translation, tip: `衔接词：${p.connectors.join(' / ')}`, speakText: p.text
       }));
       return pool;
@@ -2510,18 +1813,42 @@
           }];
         }
       } else {
-        let seed = getDayIndex() * 131 + state.studyMinutes * 17;
-        for (let i = pool.length - 1; i > 0; i--) {
-          const j = Math.floor(seededRand(seed++) * (i + 1));
-          [pool[i], pool[j]] = [pool[j], pool[i]];
+        const today = getDayIndex();
+        const saved = state.todayDeck;
+        if (saved && saved.key === cacheKey && Array.isArray(saved.ids) && saved.ids.length) {
+          const byId = new Map(pool.map(x => [x.id, x]));
+          const restored = saved.ids.map(id => byId.get(id)).filter(Boolean);
+          if (restored.length >= Math.min(3, targetLen)) deck = restored;
         }
-        deck = pool.slice(0, targetLen);
-        if (!deck.some(x => x.sourceHint === 'scmp')) {
-          const scmpPick = pool.find(x => x.sourceHint === 'scmp');
-          if (scmpPick) deck[0] = scmpPick;
+        if (!deck) {
+          const seen = state.seenLog || {};
+          const mastery = state.wordMastery || {};
+          const scored = pool.map((item, i) => {
+            let s = seededRand(today * 131 + state.studyMinutes * 17 + i * 7) * 100;
+            const m = mastery[item.id];
+            if (m === 'mastered') s -= 55; else if (m === 'hard') s += 22; else s += 12;
+            const last = seen[item.id];
+            if (typeof last === 'number') s += Math.min(today - last, 21) * 2.5 - 18;
+            if (item.isFresh) s += 45;
+            return { item, s };
+          }).sort((a, b) => b.s - a.s).map(x => x.item);
+
+          const fresh = scored.filter(x => x.isFresh).slice(0, 3);
+          const rest = scored.filter(x => !x.isFresh).slice(0, Math.max(0, targetLen - fresh.length));
+          deck = rest.slice();
+          const slots = [0, Math.floor(targetLen / 3), Math.floor((targetLen * 2) / 3)];
+          fresh.forEach((card, i) => {
+            const at = Math.min(deck.length, slots[i] || 0);
+            deck.splice(at, 0, card);
+          });
+          if (!deck.some(x => x.sourceHint === 'scmp')) {
+            const scmpPick = pool.find(x => x.sourceHint === 'scmp');
+            if (scmpPick && deck.length) deck[deck.length - 1] = scmpPick;
+          }
+          state.todayDeck = { key: cacheKey, ids: deck.map(x => x.id) };
+          saveState();
         }
       }
-
       ui.deckSeedKey = cacheKey;
       ui.homeDeckCache = deck;
       if (ui.homeCardIdx >= deck.length) ui.homeCardIdx = 0;
@@ -2570,6 +1897,8 @@
         render();
       }
     }
+
+
 
     function goShadowCard(delta) {
       playFlipSound();
@@ -2677,6 +2006,26 @@
       const card = deck[idx];
       const isBookmarked = state.bookmarks.includes(card.id);
       const pct = Math.round(((idx + 1) / deck.length) * 100);
+      const freshCount = newsFreshCount();
+      const stale = newsStaleDays();
+      markCardSeen(card.id);
+      const archiveList = (LIVE_NEWS_ARCHIVE || []).slice(0, 12);
+      const archiveHtml = archiveList.length ? `
+        <section class='paper-card rounded-xl px-3.5 py-3 mb-3'>
+          <div class='flex items-center justify-between mb-2'>
+            <span class='text-[11px] font-bold uppercase tracking-wider text-[#5C5248]'>往期回顾</span>
+            <span class='text-[10.5px] text-[#8C7F70]'>共 ${LIVE_NEWS_ARCHIVE.length} 条</span>
+          </div>
+          <div class='divide-y divide-dashed divide-[#D5C9B4]'>
+            ${archiveList.map(n => `
+              <button type='button' onclick="openNewsModal('${n.id}')" class='w-full text-left py-2 flex items-baseline gap-2'>
+                <span class='text-[10px] text-[#8C7F70] shrink-0 w-16'>${escapeHtml(n.date || '')}</span>
+                <span class='text-[12.5px] text-[#1F1B18] leading-snug line-clamp-2'>${escapeHtml(n.title || n.phrase || '')}</span>
+              </button>
+            `).join('')}
+          </div>
+        </section>` : '';
+
 
       setTimeout(() => bindSwipeCard('homeSwipeCard', () => goHomeCard(1), () => goHomeCard(-1)), 0);
 
@@ -2726,7 +2075,14 @@
           `).join('')}
         </div>
 
+        <!-- Dateline: how fresh is today's material -->
+        <div class="flex items-center justify-between gap-2 text-[10.5px] tracking-wider uppercase text-[#8C7F70] mb-2">
+          <span>今日新鲜 ${freshCount} 条${LIVE_NEWS_UPDATED ? ' · 素材更新于 ' + escapeHtml(LIVE_NEWS_UPDATED) : ''}</span>
+          ${stale !== null && stale >= 2 ? `<span class="text-[#B42318] font-bold">已 ${stale} 天未更新</span>` : ''}
+        </div>
+
         <!-- Tinder-style Floating 3D Swipe Card Deck -->
+
         <div class="deck-stage">
           <div class="deck-ghost deck-ghost-2"></div>
           <div class="deck-ghost deck-ghost-1"></div>
@@ -2754,7 +2110,7 @@
                 <p class="text-[13.5px] text-[#5C5248] leading-relaxed">${escapeHtml(card.tip || '')}</p>
               ` : card.kind === 'paragraph' ? `
                 <div class="font-masthead text-[19px] font-extrabold text-[#1F1B18] mb-2.5">${escapeHtml(card.title)}</div>
-                <p class="font-editorial text-[16.5px] text-[#1F1B18] leading-[1.78] mb-3">${escapeHtml(card.main)}</p>
+                <p class="font-editorial text-[16.5px] text-[#1F1B18] leading-[1.78] mb-3 lead lead-drop">${escapeHtml(card.main)}</p>
                 <p class="text-[13.5px] text-[#5C5248] leading-relaxed pt-2 border-t border-dashed border-[#D5C9B4] mb-2">${escapeHtml(card.sub)}</p>
                 <div class="font-hand text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20">${escapeHtml(card.tip || '')}</div>
               ` : `
@@ -2806,7 +2162,11 @@
           </div>
         </section>
 
+        <!-- Past issues -->
+        ${archiveHtml}
+
         <!-- Humanistic & Philosophical Daily Energy Quote (Non-repeating) -->
+
         <section class="paper-card rounded-xl px-3.5 py-3 bg-[#FEF9EC] border-[#D8C7A2]">
           <div class="flex items-center justify-between gap-2 mb-1">
             <span class="font-hand text-[13px] font-bold text-[#9A3412]">✦ 今日能量签</span>
@@ -3287,11 +2647,15 @@
 
       // Tokenize sentence into clickable + karaoke-highlightable words
       const tokens = item.text.split(/\s+/).filter(Boolean);
+      const karaDone = !!ui.karaokeDone;
+      const karaIdx = ui.activeSpeakIdx;
       const interactiveSentenceHtml = tokens.map((tok, i) => {
         const isActive = ui.selectedWord && ui.selectedWord.tokenIndex === i;
-        const isSpeaking = ui.activeSpeakIdx === i;
-        return `<span role="button" tabindex="0" data-tok-idx="${i}" onclick="onTapSentenceWord(${i})" class="tap-word ${isActive ? 'active-word' : ''} ${isSpeaking ? 'speaking-word' : ''}">${escapeHtml(tok)}</span>`;
+        const isSpeaking = !karaDone && karaIdx === i;
+        const isRead = karaDone || (karaIdx >= 0 && i < karaIdx);
+        return `<span role='button' tabindex='0' data-tok-idx='${i}' onclick='onTapSentenceWord(${i})' class='tap-word ${isActive ? 'active-word' : ''} ${isRead ? 'read-word' : ''} ${isSpeaking ? 'speaking-word' : ''}'>${escapeHtml(tok)}</span>`;
       }).join(' ');
+
 
       const diffHtml = ui.wordDiff.length ? ui.wordDiff.map(d =>
         `<span class="inline-block mr-1 mb-1 px-1.5 py-0.5 rounded text-xs ${d.matched ? 'bg-[#EFF7F2] text-[#1B5E3A]' : 'bg-[#FDF2F2] text-[#B42318]'}">${escapeHtml(d.word)}</span>`
@@ -3726,9 +3090,27 @@
     document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
     if ('speechSynthesis' in window) { try { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => { if (ui.tab === 'me') render(); }; } catch (e) {} }
 
-    updateHeader();
-    render();
-    loadLiveNews();
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    (async function init() {
+      const c = document.getElementById('mainContent');
+      if (c) c.innerHTML = '<div class="py-16 text-center text-xs tracking-widest uppercase text-[#8C7F70]">正在取报…</div>';
+      try {
+        await Promise.all([loadStaticData(), loadAudioIndex()]);
+      } catch (e) {
+        const box = document.getElementById('mainContent');
+        if (box) box.innerHTML = '<div class="paper-card rounded-xl p-4 text-sm text-[#B42318]">素材加载失败，请检查网络后刷新页面。</div>';
+        return;
+      }
+      if (DATA_FAILED.length) showToast('部分素材未加载成功：' + DATA_FAILED.length + ' 项');
+      updateHeader();
+      render();
+      loadLiveNews();
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
   </script>
 </body>
 </html>

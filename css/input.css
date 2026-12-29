@@ -1,0 +1,572 @@
+/* Open Up · compiled stylesheet (Tailwind utilities + paper theme) */
+/* self-hosted variable fonts (latin subset) */
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/lora-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('../fonts/lora-italic-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url('../fonts/playfair-var.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+/* ---- original theme ---- */
+
+    :root {
+      --paper: #F5EFE3;
+      --paper-card: #FCF9F2;
+      --paper-dark: #E8DEC8;
+      --ink: #1F1B18;
+      --ink-soft: #5C5248;
+      --ink-faint: #8C7F70;
+      --crimson: #B42318;
+      --crimson-soft: #FDF2F2;
+      --navy: #1E3A5F;
+      --navy-soft: #EEF4FB;
+      --forest: #1B5E3A;
+      --forest-soft: #EFF7F2;
+      --tape: rgba(242, 224, 168, 0.72);
+      --highlight: #FDE68A;
+      --rule: #2D2620;
+      --rule-light: #D6CBB8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #DCD2BE;
+      background-image:
+        radial-gradient(rgba(31, 27, 24, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(31, 27, 24, 0.03) 1px, transparent 0);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      overscroll-behavior-y: none;
+    }
+
+    .font-masthead {
+      font-family: 'Playfair Display', Georgia, "Songti SC", serif;
+    }
+    .font-editorial {
+      font-family: 'Lora', Georgia, "Songti SC", "PingFang SC", serif;
+    }
+    .font-hand {
+      font-family: 'Patrick Hand', 'Inter', -apple-system, "PingFang SC", cursive, sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(62, 48, 34, 0.045) 0.75px, transparent 0),
+        linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(232,222,200,0.18) 100%);
+      background-size: 14px 14px, 100% 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 50px rgba(31, 27, 24, 0.16);
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 16px 0;
+      }
+      .app-shell {
+        min-height: calc(100vh - 32px);
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1.5px solid #C6B9A3;
+      }
+    }
+
+    .main-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 15px 96px 15px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Newspaper Rules */
+    .double-rule {
+      border-top: 2px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      height: 5px;
+    }
+    .dashed-rule {
+      border-top: 1px dashed #BDB09A;
+    }
+
+    /* Paper Clipping Card */
+    .paper-card {
+      background: var(--paper-card);
+      border: 1px solid #D5C9B4;
+      box-shadow: 2px 3px 0px rgba(45, 38, 32, 0.07);
+      position: relative;
+    }
+
+    /* Torn-paper bottom edge */
+    .torn-bottom {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .torn-bottom::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 8px;
+      background-image: linear-gradient(135deg, var(--paper-card) 50%, transparent 50%),
+                        linear-gradient(225deg, var(--paper-card) 50%, transparent 50%);
+      background-size: 12px 8px;
+      background-repeat: repeat-x;
+      filter: drop-shadow(0 1px 0px rgba(45, 38, 32, 0.14));
+    }
+
+    /* Masking Tape Strip */
+    .tape-strip {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 68px;
+      height: 17px;
+      background: var(--tape);
+      border-left: 1px dashed rgba(140, 120, 70, 0.3);
+      border-right: 1px dashed rgba(140, 120, 70, 0.3);
+      box-shadow: 0 1px 2px rgba(31, 27, 24, 0.08);
+      pointer-events: none;
+    }
+    .tape-left {
+      left: 18px;
+      transform: rotate(-4deg);
+      width: 54px;
+    }
+
+    /* Tilted Sticker Tag */
+    .sticker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      font-size: 11px;
+      line-height: 1.25;
+      border-radius: 4px;
+      border: 1px solid rgba(31, 27, 24, 0.22);
+      box-shadow: 1px 1.5px 0 rgba(31, 27, 24, 0.12);
+    }
+    .tilt-l { transform: rotate(-1.4deg); }
+    .tilt-r { transform: rotate(1.2deg); }
+
+    /* Vintage Rubber Stamp */
+    .stamp-seal {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 66px;
+      height: 66px;
+      border-radius: 9999px;
+      border: 2.5px double var(--crimson);
+      color: var(--crimson);
+      transform: rotate(-11deg);
+      background: rgba(180, 35, 24, 0.06);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    /* Interactive Tap-to-Define Word */
+    .tap-word {
+      display: inline-block;
+      padding: 0 2px;
+      margin: 0 -1px;
+      border-radius: 4px;
+      cursor: pointer;
+      border-bottom: 1.5px dotted rgba(92, 82, 72, 0.45);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .tap-word:hover,
+    .tap-word:active {
+      background-color: rgba(253, 230, 138, 0.65);
+      border-bottom-color: var(--ink);
+    }
+    .tap-word.active-word {
+      background-color: var(--highlight);
+      border-bottom: 2px solid var(--crimson);
+      color: var(--ink);
+    }
+
+    /* 3D Flashcard */
+    .flip-perspective { perspective: 1200px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 285px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      background: var(--paper-card);
+      border: 1.5px solid #CBBFA9;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 3px 4px 0 rgba(45, 38, 32, 0.09);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+
+    /* Recording Wave */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .rec-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      background: rgba(180, 35, 24, 0.32);
+      animation: pulse-ring 1.3s ease-out infinite;
+    }
+    @keyframes bar-bounce {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .wave-bar {
+      width: 3px;
+      border-radius: 99px;
+      animation: bar-bounce 0.8s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+
+    /* Toast */
+    .toast-enter {
+      animation: toastSlide 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes toastSlide {
+      from { transform: translate(-50%, 14px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      z-index: 30;
+      background: rgba(245, 239, 227, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 2px solid var(--rule);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-btn.is-active {
+      color: var(--ink);
+      background: #EAE0CC;
+      box-shadow: inset 0 -2.5px 0 var(--crimson);
+    }
+
+    /* Ink button */
+    .btn-ink {
+      background: var(--ink);
+      color: #FCF9F2;
+      border: 1px solid var(--ink);
+      box-shadow: 2px 2px 0 rgba(31, 27, 24, 0.18);
+    }
+    .btn-ink:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 rgba(31, 27, 24, 0.18);
+    }
+    .btn-crimson {
+      background: var(--crimson);
+      color: #FFFDF9;
+      border: 1px solid #8E1B12;
+      box-shadow: 2px 2px 0 rgba(142, 27, 18, 0.2);
+    }
+    .btn-paper {
+      background: var(--paper-card);
+      color: var(--ink);
+      border: 1px solid #C6B8A0;
+    }
+
+    /* Floating 3D Swipe Card Deck (Tinder-style) */
+    .deck-stage {
+      position: relative;
+      padding: 6px 2px 18px;
+      min-height: 360px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .deck-stage.shadow-deck-stage {
+      min-height: 0;
+      padding: 4px 2px 16px;
+    }
+    .deck-ghost {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 12px;
+      bottom: 8px;
+      border-radius: 22px;
+      background: #F4ECDC;
+      border: 1px solid #D3C5AE;
+      pointer-events: none;
+    }
+    .deck-ghost-1 {
+      transform: translateY(10px) scale(0.96) rotate(1.4deg);
+      box-shadow: 0 10px 24px rgba(31, 27, 24, 0.10);
+      z-index: 1;
+    }
+    .deck-ghost-2 {
+      transform: translateY(18px) scale(0.92) rotate(-1.6deg);
+      background: #EDE3CF;
+      box-shadow: 0 12px 26px rgba(31, 27, 24, 0.08);
+      z-index: 0;
+    }
+    .swipe-card {
+      position: relative;
+      z-index: 2;
+      background: #FFFDF8;
+      border: 1.5px solid #D6C9B2;
+      border-radius: 22px;
+      box-shadow:
+        0 18px 36px -10px rgba(31, 27, 24, 0.22),
+        0 6px 14px -4px rgba(31, 27, 24, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      will-change: transform, opacity;
+      touch-action: pan-y;
+    }
+    .swipe-card.is-dragging {
+      transition: none !important;
+      cursor: grabbing;
+    }
+    .swipe-card.fly-left {
+      transform: translateX(-118%) rotate(-12deg) !important;
+      opacity: 0 !important;
+    }
+    .swipe-card.fly-right {
+      transform: translateX(118%) rotate(12deg) !important;
+      opacity: 0 !important;
+    }
+    .swipe-hint-badge {
+      position: absolute;
+      top: 16px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      border: 2px solid;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+      transition: opacity 0.12s ease;
+    }
+    .swipe-hint-left {
+      right: 16px;
+      color: #1B5E3A;
+      border-color: #1B5E3A;
+      background: rgba(239, 247, 242, 0.92);
+      transform: rotate(8deg);
+    }
+    .swipe-hint-right {
+      left: 16px;
+      color: #1E3A5F;
+      border-color: #1E3A5F;
+      background: rgba(238, 244, 251, 0.92);
+      transform: rotate(-8deg);
+    }
+
+    /* Karaoke Word-by-Word Highlight ("读到哪画到哪") */
+    .tap-word.speaking-word {
+      background: linear-gradient(180deg, transparent 42%, #FDE047 42%, #FDE047 92%, transparent 92%);
+      color: #1F1B18 !important;
+      border-radius: 4px;
+      padding: 0 2px;
+      box-shadow: 0 2px 0 rgba(217, 119, 6, 0.35);
+      transition: background 0.12s ease;
+    }
+    audio.rec-player {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      outline: none;
+    }
+  
+/* ===================================================================
+   OPEN UP · newspaper v2 overrides
+   - two Latin families only: Playfair Display (display) + Lora (text)
+   - CJK: Songti/serif for body & headlines, system sans for tiny labels
+   - real paper grain, hairline frames, drop caps, justified body copy
+   =================================================================== */
+:root {
+  --font-display: 'Playfair Display', Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'STSong', 'SimSun', serif;
+  --font-body: 'Lora', Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'STSong', 'SimSun', serif;
+  --font-ui: 'Lora', Georgia, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .18 0 0 0 0 .13 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html, body {
+  font-family: var(--font-body);
+  background-color: #D8CDB7;
+  background-image:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 250, 240, 0.55) 0%, rgba(216, 205, 183, 0) 60%),
+    var(--grain);
+  background-size: 100% 100%, 220px 220px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-masthead { font-family: var(--font-display); }
+.font-editorial { font-family: var(--font-body); }
+.font-hand {
+  font-family: var(--font-body);
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+/* tiny labels stay legible: Latin serif, CJK sans */
+.sticker-tag, .nav-btn, .bottom-nav, button.text-\\[11px\\], .kicker {
+  font-family: var(--font-ui);
+}
+
+/* ---------- paper ---------- */
+.app-shell {
+  background-color: var(--paper);
+  background-image:
+    var(--grain),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(232, 222, 200, 0.26) 100%);
+  background-size: 220px 220px, 100% 100%;
+  box-shadow: 0 20px 60px rgba(31, 27, 24, 0.2), 0 0 0 1px rgba(45, 38, 32, 0.08);
+}
+
+.paper-card {
+  background-color: var(--paper-card);
+  background-image: var(--grain);
+  background-size: 220px 220px;
+  border: 1px solid #D5C9B4;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 2px 3px 0 rgba(45, 38, 32, 0.06);
+}
+
+/* rules */
+.double-rule {
+  border-top: 3px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  height: 6px;
+}
+.dashed-rule { border-top: 1px solid #C9BCA4; }
+.hairline { border-top: 1px solid #D9CDB8; }
+
+/* ---------- the clipping (swipe card) ---------- */
+.swipe-card {
+  background-color: #FFFDF8;
+  background-image: var(--grain);
+  background-size: 220px 220px;
+  border: 1px solid #D2C4AC;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 16px 30px -14px rgba(31, 27, 24, 0.32),
+    0 3px 0 rgba(45, 38, 32, 0.05);
+}
+.swipe-card::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(45, 38, 32, 0.10);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.deck-ghost { border-radius: 6px; }
+.deck-ghost-1 { background-color: #F4ECDC; }
+.deck-ghost-2 { background-color: #EDE3CF; }
+
+/* ---------- editorial typography ---------- */
+.font-editorial {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+.lead {
+  text-align: justify;
+  text-justify: inter-word;
+}
+.lead-drop::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.05em;
+  line-height: 0.84;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--ink);
+}
+.kicker {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- karaoke: cumulative highlighter ---------- */
+.tap-word.read-word {
+  background: linear-gradient(180deg, transparent 40%, rgba(253, 224, 71, 0.46) 40%, rgba(253, 224, 71, 0.46) 92%, transparent 92%);
+  color: var(--ink) !important;
+  border-bottom-color: rgba(180, 35, 24, 0.35);
+}
+.tap-word.speaking-word {
+  background: linear-gradient(180deg, transparent 40%, #FDE047 40%, #FDE047 92%, transparent 92%);
+  color: var(--ink) !important;
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(217, 119, 6, 0.4);
+  transition: background 0.1s ease;
+}
+.text-\[10px\], .text-\[10\.5px\], .text-\[11px\], .text-\[12px\] { font-family: var(--font-ui); }
+
+@tailwind utilities;
