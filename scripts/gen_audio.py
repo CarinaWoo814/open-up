@@ -131,6 +131,31 @@ def collect_texts(news_days=14):
         out.append(item.get('text'))
     for item in load('data/quotes.json'):
         out.append(item.get('en'))
+    for item in load('data/sentences.json'):
+        out.append(item.get('en'))
+
+    # phrase book: every line plus the whole card (the deck reads the card)
+    for card in load('data/phrases.json'):
+        lines = [l.get('en') for l in (card.get('lines') or []) if l.get('en')]
+        out.extend(lines)
+        if lines:
+            out.append(' '.join(lines))
+
+    # grouped cards mirror the chunking in index.html
+    def chunks(items, size):
+        return [items[i:i + size] for i in range(0, len(items), size)]
+
+    for rel, size, field in (
+        ('data/trade.json', 4, 'sentence'),
+        ('data/global-office.json', 4, 'sentence'),
+        ('data/business.json', 4, 'sentence'),
+        ('data/editorial.json', 4, 'sentence'),
+        ('data/daily.json', 4, 'sentence'),
+        ('data/scmp.json', 3, 'sentence'),
+    ):
+        items = [x.get(field) for x in load(rel) if x.get(field)]
+        for c in chunks(items, size):
+            out.append(' '.join(c))
 
     news = load('daily-news.json')
     for item in news.get('latest', []) or []:
@@ -146,6 +171,13 @@ def collect_texts(news_days=14):
     para = news.get('paragraph')
     if isinstance(para, dict):
         out.append(para.get('text'))
+    dlg = news.get('dialogue')
+    if isinstance(dlg, dict):
+        for line in dlg.get('lines', []) or []:
+            out.append(line.get('en'))
+    for item in news.get('translate', []) or []:
+        if item.get('dir') == 'zh2en':
+            out.append(item.get('reference'))
 
     seen = set()
     uniq = []

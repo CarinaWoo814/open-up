@@ -3,14 +3,15 @@
 Daily content refresh for Open Up.
 
 1. pulls fresh overseas headlines from public RSS feeds,
-2. optionally asks Gemini (GEMINI_API_KEY) to rewrite each item into a
-   shadowing-friendly paragraph with a Chinese translation and key phrases,
-3. derives a small daily vocabulary set and one long shadowing paragraph
-   from the same material,
+2. asks Gemini (GEMINI_API_KEY) to rewrite each item into a shadowing-friendly
+   paragraph with a Chinese translation and key phrases,
+3. derives a daily vocabulary set, one long shadowing paragraph, one business
+   dialogue and three translation exercises from the same material,
 4. keeps a rolling archive by date (365 days),
 5. never overwrites good data with an empty result.
 
-Run by .github/workflows/daily.yml; also fine to run locally.
+The Gemini model is discovered automatically (env GEMINI_MODEL wins if set),
+so a renamed or retired model does not silently break the pipeline.
 """
 import argparse
 import datetime
@@ -60,6 +61,16 @@ def norm_title(title):
     return re.sub(r'[^a-z0-9]+', '', (title or '').lower())[:80]
 
 
+def _usable(title, desc):
+    if not title or len(title) < 12 or len(title) > 220:
+        return False
+    if not desc or len(desc) < 60:
+        return False
+    if BOILERPLATE.search(desc[:120]):
+        return False
+    return True
+
+
 def fetch_feed(category, source, url, limit=3):
     items = []
     try:
@@ -90,32 +101,73 @@ def fetch_feed(category, source, url, limit=3):
     return items
 
 
-def _usable(title, desc):
-    if not title or len(title) < 12 or len(title) > 220:
-        return False
-    if not desc or len(desc) < 60:
-        return False
-    if BOILERPLATE.search(desc[:120]):
-        return False
-    return True
-
-
 # --------------------------------------------------------------------------- LLM
-def call_gemini(prompt, api_key, model):
-    endpoint = ('https://generativelanguage.googleapis.com/v1beta/models/'
-                + model + ':generateContent?key=' + api_key)
-    payload = json.dumps({
-        'contents': [{'parts': [{'text': prompt}]}],
-        'generationConfig': {'temperature': 0.4, 'responseMimeType': 'application/json'},
-    }).encode('utf-8')
-    req = urllib.request.Request(endpoint, data=payload, headers={'Content-Type': 'application/json'})
-    with urllib.request.urlopen(req, timeout=40) as resp:
-        data = json.loads(resp.read().decode('utf-8'))
-    text = data['candidates'][0]['content']['parts'][0]['text']
-    return json.loads(text)
+def list_models(api_key):
+    url = 'https://generativelanguage.googleapis.com/v1beta/models?key=' + api_key
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'OpenUpBot/1.0'})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode('utf-8'))
+        names = []
+        for m in data.get('models', []) or []:
+            if 'generateContent' not in (m.get('supportedGenerationMethods') or []):
+                continue
+            name = (m.get('name') or '').split('/')[-1]
+            if name:
+                names.append(name)
+        return names
+    except Exception as exc:
+        print('[warn] cannot list Gemini models:', exc)
+        return []
 
 
-def enrich_news(item, api_key, model):
+def model_candidates(api_key):
+    cands = []
+    env = (os.environ.get('GEMINI_MODEL') or '').strip()
+    if env:
+        cands.extend([x.strip() for x in env.split(',') if x.strip()])
+
+    def rank(name):
+        low = name.lower()
+        if 'flash' in low:
+            return 0
+        if 'lite' in low:
+            return 1
+        if 'pro' in low:
+            return 2
+        return 3
+
+    for name in sorted(list_models(api_key), key=rank):
+        if name not in cands:
+            cands.append(name)
+    for fallback in ('gemini-2.5-flash', 'gemini-2.0-flash'):
+        if fallback not in cands:
+            cands.append(fallback)
+    return cands
+
+
+def call_gemini(prompt, api_key, models):
+    last = None
+    for model in models:
+        try:
+            endpoint = ('https://generativelanguage.googleapis.com/v1beta/models/'
+                        + model + ':generateContent?key=' + api_key)
+            payload = json.dumps({
+                'contents': [{'parts': [{'text': prompt}]}],
+                'generationConfig': {'temperature': 0.4, 'responseMimeType': 'application/json'},
+            }).encode('utf-8')
+            req = urllib.request.Request(endpoint, data=payload, headers={'Content-Type': 'application/json'})
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                data = json.loads(resp.read().decode('utf-8'))
+            text = data['candidates'][0]['content']['parts'][0]['text']
+            return json.loads(text), model
+        except Exception as exc:
+            last = exc
+            print('[warn] model %s failed: %s' % (model, exc))
+    raise RuntimeError('every Gemini model failed: %s' % last)
+
+
+def enrich_news(item, api_key, models):
     prompt = (
         'You are an English coach for a Chinese professional who wants fluent business and daily English.\n'
         'Headline: ' + item['title'] + '\n'
@@ -126,7 +178,7 @@ def enrich_news(item, api_key, model):
         '- "highlights": array of 3 objects {"word": "...", "meaning": "..."} for useful phrases.\n'
         'Return ONLY valid JSON.'
     )
-    parsed = call_gemini(prompt, api_key, model)
+    parsed, _ = call_gemini(prompt, api_key, models)
     summary = (parsed.get('summary') or '').strip()
     if 200 <= len(summary) <= 900:
         item['summary'] = summary
@@ -139,7 +191,7 @@ def enrich_news(item, api_key, model):
     return item
 
 
-def build_vocab(items, api_key, model, today):
+def build_vocab(items, api_key, models, today):
     joined = '\n'.join('- ' + i['title'] + ': ' + i['summary'][:220] for i in items[:6])
     prompt = (
         'You are an English coach. From the news below, pick 4 words or short phrases that a Chinese '
@@ -151,7 +203,7 @@ def build_vocab(items, api_key, model, today):
         '"translation" its Chinese translation, "topic" a 2-4 character Chinese topic label. '
         'Return ONLY the JSON array.'
     )
-    parsed = call_gemini(prompt, api_key, model)
+    parsed, _ = call_gemini(prompt, api_key, models)
     if not isinstance(parsed, list):
         return []
     out = []
@@ -177,7 +229,7 @@ def build_vocab(items, api_key, model, today):
     return out if len(out) >= 3 else []
 
 
-def build_paragraph(items, api_key, model, today):
+def build_paragraph(items, api_key, models, today):
     seed = items[0]
     prompt = (
         'You are an English coach. Rewrite the news item below into ONE connected paragraph of '
@@ -188,7 +240,7 @@ def build_paragraph(items, api_key, model, today):
         '"connectors" lists 2-4 linking words actually used in the text (e.g. "however", "as a result"). '
         'Return ONLY valid JSON.'
     )
-    parsed = call_gemini(prompt, api_key, model)
+    parsed, _ = call_gemini(prompt, api_key, models)
     text = (parsed.get('text') or '').strip()
     words = len(text.split())
     if not (80 <= words <= 180):
@@ -204,6 +256,77 @@ def build_paragraph(items, api_key, model, today):
         'source': seed.get('source', ''),
         'url': seed.get('url', ''),
     }
+
+
+def build_dialogue(items, api_key, models, today):
+    seed = items[0]
+    prompt = (
+        'You are a business English coach. Write ONE short workplace dialogue of 6-8 lines inspired by '
+        'the news below, useful for a Chinese professional working in international teams.\n'
+        'News: ' + seed['title'] + '\n\n'
+        'Return strict JSON: {"title": "...", "scene": "...", "level": "B2", '
+        '"lines": [{"speaker": "A", "role": "...", "en": "...", "zh": "..."}]}. '
+        'Each English line must be natural spoken English of 8-25 words with a Chinese translation. '
+        'Return ONLY valid JSON.'
+    )
+    parsed, _ = call_gemini(prompt, api_key, models)
+    lines = parsed.get('lines')
+    if not isinstance(lines, list):
+        return None
+    clean = []
+    for line in lines[:10]:
+        if not isinstance(line, dict) or not line.get('en'):
+            continue
+        clean.append({
+            'speaker': str(line.get('speaker') or '')[:8],
+            'role': str(line.get('role') or '')[:24],
+            'en': str(line['en'])[:220],
+            'zh': str(line.get('zh') or '')[:220],
+        })
+    if len(clean) < 4:
+        return None
+    return {
+        'id': 'dlg-' + today,
+        'date': today,
+        'title': str(parsed.get('title') or 'Business Dialogue')[:60],
+        'scene': str(parsed.get('scene') or '商务场景')[:40],
+        'level': str(parsed.get('level') or 'B2')[:6],
+        'lines': clean,
+    }
+
+
+def build_translation(items, api_key, models, today):
+    joined = '\n'.join('- ' + i['title'] for i in items[:5])
+    prompt = (
+        'You are a translation coach. Create 3 short translation exercises inspired by the headlines below.\n'
+        + joined + '\n\n'
+        'Return strict JSON: an array of 3 objects with keys {"dir", "source", "reference", "keywords"}. '
+        'Two objects must use dir "zh2en" (source = a natural Chinese sentence of 15-30 characters, '
+        'reference = its English translation); one must use dir "en2zh" (source = an English sentence of '
+        '12-25 words, reference = its Chinese translation). "keywords" lists 2-3 key phrases worth remembering. '
+        'Return ONLY the JSON array.'
+    )
+    parsed, _ = call_gemini(prompt, api_key, models)
+    if not isinstance(parsed, list):
+        return []
+    out = []
+    for i, t in enumerate(parsed[:4]):
+        if not isinstance(t, dict):
+            continue
+        direction = t.get('dir')
+        source = (t.get('source') or '').strip()
+        reference = (t.get('reference') or '').strip()
+        if direction not in ('zh2en', 'en2zh') or not source or not reference:
+            continue
+        keywords = [k for k in (t.get('keywords') or []) if isinstance(k, str)][:3]
+        out.append({
+            'id': 'tr-' + today + '-' + str(i + 1),
+            'dir': direction,
+            'source': source[:300],
+            'reference': reference[:300],
+            'keywords': keywords,
+        })
+    return out
 
 
 # --------------------------------------------------------------------------- main
@@ -244,29 +367,38 @@ def main():
         return
 
     api_key = os.environ.get('GEMINI_API_KEY', '').strip()
-    model = (os.environ.get('GEMINI_MODEL') or 'gemini-2.0-flash').strip()
     placeholder = '（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）'
 
-    for item in picked:
-        item.setdefault('translation', placeholder)
-        item.setdefault('highlights', [])
-        if api_key:
+    vocab, paragraph, dialogue, translate = [], None, None, []
+    if api_key:
+        models = model_candidates(api_key)
+        print('Gemini model candidates:', models[:6])
+        for item in picked:
+            item.setdefault('translation', placeholder)
+            item.setdefault('highlights', [])
             try:
-                enrich_news(item, api_key, model)
+                enrich_news(item, api_key, models)
             except Exception as exc:
                 print('[warn] enrich failed for', item['title'][:40], exc)
-
-    vocab = []
-    paragraph = None
-    if api_key:
-        try:
-            vocab = build_vocab(picked, api_key, model, today)
-        except Exception as exc:
-            print('[warn] vocab failed:', exc)
-        try:
-            paragraph = build_paragraph(picked, api_key, model, today)
-        except Exception as exc:
-            print('[warn] paragraph failed:', exc)
+        for name, fn in (('vocab', build_vocab), ('paragraph', build_paragraph),
+                         ('dialogue', build_dialogue), ('translation', build_translation)):
+            try:
+                result = fn(picked, api_key, models, today)
+            except Exception as exc:
+                print('[warn] %s failed: %s' % (name, exc))
+                result = None
+            if name == 'vocab':
+                vocab = result or []
+            elif name == 'paragraph':
+                paragraph = result
+            elif name == 'dialogue':
+                dialogue = result
+            else:
+                translate = result or []
+    else:
+        for item in picked:
+            item.setdefault('translation', placeholder)
+            item.setdefault('highlights', [])
 
     old_latest = [x for x in existing.get('latest', []) if not str(x.get('id', '')).startswith('n-seed-')]
     archive = old_latest + existing.get('archive', [])
@@ -280,15 +412,18 @@ def main():
         'latest': picked,
         'vocab': vocab or existing.get('vocab', []),
         'paragraph': paragraph or existing.get('paragraph'),
+        'dialogue': dialogue or existing.get('dialogue'),
+        'translate': translate or existing.get('translate', []),
         'archive': archive,
     }
     if args.dry_run:
-        print(json.dumps(out, ensure_ascii=False, indent=2)[:2000])
+        print(json.dumps(out, ensure_ascii=False, indent=2)[:2500])
         return
     with open(OUT_PATH, 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
-    print('updated daily-news.json: %d fresh items, %d vocab, paragraph=%s, archive=%d' % (
-        len(picked), len(out['vocab']), bool(out['paragraph']), len(archive)))
+    print('updated daily-news.json: %d news, %d vocab, paragraph=%s, dialogue=%s, translate=%d, archive=%d' % (
+        len(picked), len(out['vocab']), bool(out['paragraph']), bool(out['dialogue']),
+        len(out['translate']), len(archive)))
 
 
 if __name__ == '__main__':
