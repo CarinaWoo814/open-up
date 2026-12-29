@@ -1,8 +1,347 @@
 {
-  "updatedAt": "2026-12-29",
-  "generatedAt": "2026-12-29T21:56:18+08:00",
+  "updatedAt": "2026-12-30",
+  "generatedAt": "2026-12-30T00:21:59+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒经济",
+      "source": "SCMP Economy",
+      "title": "SCMP Plus’ year in review 2026: artificial intelligence",
+      "summary": "In 2026, artificial intelligence successfully transitioned from experimental research labs into the real world. Start-ups shifted their primary focus from chasing benchmark scores to confronting immediate financial realities. Autonomous agents utilizing advanced large language models began writing software code, completely transforming enterprise workflows and powering innovative applications. Meanwhile, global equity markets absorbed a significant surge of artificial intelligence company listings. The rapid expansion of essential AI infrastructure continued unabated, driving profound technological integration across various global industries.",
+      "url": "https://www.scmp.com/plus/economy/china-economy/article/3378492/scmp-plus-year-review-2026-artificial-intelligence",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-1",
+      "translation": "2026年，人工智能成功从实验研究实验室走向现实世界。初创企业的主要焦点从追求基准分数转向直面迫切的财务现实。利用先进大语言模型的自主智能体开始编写软件代码，彻底重塑了企业工作流程并为创新应用提供动力。同时，全球股票市场吸纳了大量人工智能公司的上市浪潮。关键人工智能基础设施的快速扩张仍在继续，推动了全球各行业深刻的技术融合。",
+      "highlights": [
+        {
+          "word": "transitioned from",
+          "meaning": "从……转变/过渡到……"
+        },
+        {
+          "word": "financial reality",
+          "meaning": "财务现实 / 经济压力"
+        },
+        {
+          "word": "enterprise workflows",
+          "meaning": "企业工作流程"
+        }
+      ]
+    },
+    {
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "Moore Threads targets US-China computing gap with new 256-chip AI system",
+      "summary": "Chinese GPU manufacturer Moore Threads Technology has introduced a next-generation artificial intelligence chip alongside a powerful supernode system. This hardware is specifically engineered to train massive ten-trillion-parameter models. Unveiled by founder and CEO Zhang Jianzhong at the company's annual developer conference in Beijing, the launch highlights China's ongoing efforts to accelerate domestic technological self-reliance. By creating robust alternatives to foreign hardware like Nvidia, the company aims to bridge the computing gap and strengthen the nation's competitive edge in the rapidly evolving global AI landscape.",
+      "url": "https://www.scmp.com/tech/tech-war/article/3379696/moore-threads-targets-us-china-computing-gap-new-256-chip-ai-system",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-2",
+      "translation": "中国图形处理器制造商摩尔线程技术公司推出了一款新一代人工智能芯片以及强大的超级节点系统。该硬件专门用于训练庞大的十万亿参数模型。在公司于北京举行的年度开发者大会上，创始人兼首席执行官张建中公布了这一消息，凸显了中国加速发展国内技术自立的持续努力。通过打造英伟达等外国硬件的强劲替代品，该公司旨在缩小计算差距，并在瞬息万变的全球人工智能格局中增强国家的竞争优势。",
+      "highlights": [
+        {
+          "word": "next-generation",
+          "meaning": "新一代的，先进的"
+        },
+        {
+          "word": "technological self-reliance",
+          "meaning": "技术自立，技术自主"
+        },
+        {
+          "word": "competitive edge",
+          "meaning": "竞争优势"
+        }
+      ]
+    },
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "Air China’s Cuba flight remains on track despite US strikes. Will it take off?",
+      "summary": "Despite recent United States air strikes on the Caribbean nation of Cuba, Air China's scheduled flights appear to remain on track. While several international carriers have chosen to cancel or suspend their operations to the region, this major Chinese airline has not yet altered its timetable. As of Tuesday afternoon, the carrier confirmed that its upcoming departure, flight CA865, was still scheduled to take off. This situation highlights how geopolitical tensions and sudden conflicts can significantly impact global aviation schedules and force international airlines to make difficult operational decisions.",
+      "url": "https://www.scmp.com/economy/policy/article/3379663/air-chinas-cuba-flight-remains-track-despite-us-strikes-will-it-take",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-3",
+      "translation": "尽管美国最近对加勒比国家古巴发动了空袭，中国国际航空公司的航班计划似乎仍在按计划推进。虽然几家国际航空公司已选择取消或暂停其飞往该地区的航班，但这家中国主要航空公司尚未修改其时刻表。截至周二下午，该航司确认其即将起飞的CA865航班仍按计划执行。这一情况凸显了地缘政治紧张局势和突发冲突如何显著影响全球航空时刻表，并迫使国际航司做出艰难的运营决策。",
+      "highlights": [
+        {
+          "word": "remain on track",
+          "meaning": "保持按计划进行，进展顺利"
+        },
+        {
+          "word": "alter its schedule",
+          "meaning": "修改或调整航班时刻表"
+        },
+        {
+          "word": "geopolitical tensions",
+          "meaning": "地缘政治紧张局势"
+        }
+      ]
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "US strike on Havana in maps and images",
+      "summary": "Recent reporting regarding a United States military strike on Havana has revealed significant structural damage. According to visual evidence provided by high-resolution satellite imagery, at least one major building within the targeted area was almost entirely destroyed. This visual confirmation highlights the severe impact of the operation, drawing widespread international attention. For professionals discussing current global events, understanding how to describe physical destruction and analyze geopolitical news using precise vocabulary is essential. Clear communication about such sensitive topics requires both accurate terminology and a calm, objective tone during business or casual conversations.",
+      "url": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-4",
+      "translation": "关于美国对哈瓦那进行军事打击的最新报道显示了重大的结构性破坏。根据高分辨率卫星图像提供的视觉证据，目标区域内至少有一栋主要建筑几乎完全被毁。这一视觉证实凸显了该行动的严重影响，引起了广泛的国际关注。对于讨论当前全球事件的专业人士来说，学习如何使用精确的词汇来描述物理破坏并分析地缘政治新闻至关重要。就此类敏感话题进行清晰的沟通，在商务或日常对话中既需要准确的术语，也需要冷静客观的语气。",
+      "highlights": [
+        {
+          "word": "military strike",
+          "meaning": "军事打击"
+        },
+        {
+          "word": "structural damage",
+          "meaning": "结构性破坏"
+        },
+        {
+          "word": "geopolitical news",
+          "meaning": "地缘政治新闻"
+        }
+      ]
+    },
+    {
+      "category": "商业财经",
+      "source": "BBC Business",
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "summary": "Donald Trump has announced his decision not to sign a new bill aimed at imposing strict restrictions on the export of AI chips. While he expressed concerns that the legislation could potentially harm the diplomatic relationship between the United States and China, he clarified that he will not veto the measure. Instead, he intends to let the bill proceed and become law without his formal signature. This strategic move highlights the ongoing tension between maintaining national security through technological control and managing delicate international trade relations with a major global power.",
+      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-5",
+      "translation": "唐纳德·特朗普宣布决定不签署一项旨在对人工智能芯片出口实施严格限制的新法案。尽管他担心该立法可能会损害美中外交关系，但他澄清说不会否决该项措施。相反，他打算让法案在没有他正式签署的情况下继续推进并成为法律。这一战略举措凸显了在通过技术管控维护国家安全与处理同主要大国之间微妙的国际贸易关系之间，始终存在的紧张局势。",
+      "highlights": [
+        {
+          "word": "Move forward",
+          "meaning": "To progress or proceed with a plan, process, or piece of legislation."
+        },
+        {
+          "word": "Impose restrictions",
+          "meaning": "To officially establish and enforce rules that limit or control what can be done."
+        },
+        {
+          "word": "Veto the measure",
+          "meaning": "To exercise a constitutional right to reject a decision or proposal made by a law-making body."
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "The Verge",
+      "title": "Wooting’s 100HE is its next full-size keyboard, coming in 2027",
+      "summary": "Wooting has announced its upcoming full-size mechanical keyboard, the 100HE, which serves as the long-awaited successor to the Wooting Two HE released nearly six years ago. Currently slated for a Q3 2027 release, the company has not yet revealed the official pricing details. However, an initial teaser video has given enthusiasts a sneak peek at its sleek design, generating excitement among fans who prefer a traditional number pad alongside advanced performance features for gaming and professional productivity.",
+      "url": "https://www.theverge.com/tech/1063259/wooting-100he-gaming-keyboard",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-6",
+      "translation": "Wooting近日宣布推出其下一款全尺寸机械键盘100HE，该键盘是近六年前发布的Wooting Two HE的备受期待的后继产品。目前计划于2027年第三季度上市，该公司尚未透露具体的官方定价细节。不过，一段先导预告片让发烧友们率先一窥其时尚的设计，在偏爱传统数字小键盘以及追求游戏和专业生产力高性能的用户中引发了热烈反响。",
+      "highlights": [
+        {
+          "word": "successor",
+          "meaning": "继承者，接替的型号或产品"
+        },
+        {
+          "word": "slated to",
+          "meaning": "预定于，计划在（某个时间发生）"
+        },
+        {
+          "word": "sneak peek",
+          "meaning": "抢先看，先睹为快"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "Why nuclear startups are supersizing their small modular reactors",
+      "summary": "The nuclear energy industry is experiencing a fascinating shift as several innovative startups decide to supersize their small modular reactors. Traditionally, these smaller designs were intended to reduce manufacturing costs and shorten construction timelines compared to massive, conventional power plants. However, industry experts remain skeptical about whether scaling up these compact designs will actually deliver the promised economic advantages. As global demand for clean, reliable power continues to surge, companies must carefully balance ambitious engineering goals with the harsh economic realities of the energy market to prove their long-term commercial viability.",
+      "url": "https://techcrunch.com/2026/12/29/why-nuclear-startups-are-supersizing-their-small-modular-reactors/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-7",
+      "translation": "核能行业正在经历一个有趣的转变，几家创新初创公司决定扩大其小型模块化反应堆的规模。传统上，与巨型传统发电厂相比，这些较小的设计旨在降低制造成本并缩短建设时间。然而，行业专家对于扩大这些紧凑型设计的规模是否真能带来预期的经济优势仍持怀疑态度。随着全球对清洁、可靠电力的需求持续激增，各大公司必须在雄心勃勃的工程目标与能源市场严峻的经济现实之间仔细权衡，以证明其长期的商业可行性。",
+      "highlights": [
+        {
+          "word": "supersize",
+          "meaning": "增大尺寸，使规模变得更大"
+        },
+        {
+          "word": "remain skeptical",
+          "meaning": "保持怀疑态度"
+        },
+        {
+          "word": "commercial viability",
+          "meaning": "商业可行性"
+        }
+      ]
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "'Bigger than Barack Obama's election': Scholars reflect on Mississippi Senate race",
+      "summary": "In this insightful discussion, prominent scholars and Mississippi natives Eddie Glaude Jr. and Kiese Laymon reflect on a monumental political milestone. They analyze the historic election of Scott Colom, who became the state's first Black U.S. senator in nearly one hundred and fifty years. The speakers draw profound parallels, describing the event as an achievement even larger than Barack Obama's presidential election due to its deep regional context. Originally broadcast in November 2026, this conversation offers a powerful look at representation, civil rights history, and modern political progress in the American South.",
+      "url": "https://www.npr.org/2026/12/29/nx-s1-6094020/bigger-than-barack-obamas-election-scholars-reflect-on-mississippi-senate-race",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-8",
+      "translation": "在这场意味深长的讨论中，知名学者兼密西西比州本地人埃迪·格洛德（Eddie Glaude Jr.）和基斯·莱蒙（Kiese Laymon）共同回顾了一个重大的政治里程碑。他们分析了斯科特·科洛姆（Scott Colom）的历史性当选，他成为该州近一百五十年来首位非洲裔美国参议员。演讲者们进行了深刻的类比，鉴于其深厚的区域背景，他们将这一事件形容为一项甚至比巴拉克·奥巴马当选总统还要伟大的成就。该节目最初于2026年11月播出，为我们深入了解美国南部的代表权、民权历史和现代政治进步提供了强有力的视角。",
+      "highlights": [
+        {
+          "word": "weigh in on",
+          "meaning": "对……发表意见，权衡"
+        },
+        {
+          "word": "monumental political milestone",
+          "meaning": "重大的政治里程碑"
+        },
+        {
+          "word": "draw profound parallels",
+          "meaning": "做出深刻的类比"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2026-12-30-1",
+      "word": "transition",
+      "pos": "verb",
+      "ipa": "/trænˈzɪʃ.ən/",
+      "meaning": "To change from one state, condition, or stage to another.",
+      "sentence": "Our company needs to transition from traditional manufacturing to high-tech automation to stay competitive globally.",
+      "translation": "我们的公司需要从传统制造转型为高科技自动化，以保持全球竞争力。",
+      "topic": "业务转型",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-2",
+      "word": "next-generation",
+      "pos": "adjective",
+      "ipa": "/ˌnekst.dʒen.əˈreɪ.ʃən/",
+      "meaning": "Representing the latest stage of development in a particular field or technology.",
+      "sentence": "We are excited to launch our next-generation software that significantly improves data processing efficiency for clients.",
+      "translation": "我们很高兴推出下一代软件，它显著提高了客户的数据处理效率。",
+      "topic": "技术创新",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-3",
+      "word": "remain on track",
+      "pos": "phrase",
+      "ipa": "/rɪˈmeɪn ɒn træk/",
+      "meaning": "To continue to progress as planned or expected without delays.",
+      "sentence": "Despite the recent supply chain disruptions, our expansion project in Southeast Asia remains on track for completion.",
+      "translation": "尽管最近供应链中断，我们在东南亚的扩张项目仍按计划推进。",
+      "topic": "项目管理",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-4",
+      "word": "impose",
+      "pos": "verb",
+      "ipa": "/ɪmˈpəʊz/",
+      "meaning": "To officially force a rule, tax, or restriction to be obeyed or put into action.",
+      "sentence": "The government decided to impose new trade tariffs, which could affect our export strategy for the coming year.",
+      "translation": "政府决定征收新的贸易关税，这可能会影响我们明年的出口战略。",
+      "topic": "国际贸易",
+      "band": "News",
+      "date": "2026-12-30"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2026-12-30",
+    "date": "2026-12-30",
+    "cat": "今日长段",
+    "title": "SCMP Plus’ Year in Review 2026: The AI Revolution",
+    "text": "In 2026, artificial intelligence successfully transitioned from experimental labs into the real world, marking a pivotal shift in global technology. During this period, start-ups moved away from chasing benchmark scores to focus on immediate financial sustainability. Consequently, autonomous agents powered by advanced language models began writing software code, which completely transformed enterprise workflows and fueled innovative applications. Meanwhile, global equity markets experienced a massive surge in AI company listings as investors recognized the sector's potential. Furthermore, the rapid expansion of essential infrastructure continued unabated, driving deep technological integration across various industries worldwide. This evolution signifies that AI is no longer just a futuristic concept but a fundamental pillar of the modern economy, reshaping how we live and work every day.",
+    "translation": "2026年，人工智能成功地从实验研究室转向现实世界，标志着全球技术的关键转变。在此期间，初创企业不再单纯追求基准测试分数，而是转向关注眼前的财务可持续性。因此，由先进语言模型驱动的自主代理开始编写软件代码，彻底改变了企业工作流程并推动了创新应用。与此同时，由于投资者认可了该领域的潜力，全球股票市场迎来了人工智能公司上市的热潮。此外，基础架构的快速扩张势头不减，推动了全球各行各业的深度技术整合。这一演变表明，人工智能不再仅仅是一个未来的概念，而是现代经济的基石，每天都在重塑我们的生活和工作方式。",
+    "connectors": [
+      "Consequently",
+      "Meanwhile",
+      "Furthermore"
+    ],
+    "source": "SCMP Economy",
+    "url": "https://www.scmp.com/plus/economy/china-economy/article/3378492/scmp-plus-year-review-2026-artificial-intelligence"
+  },
+  "dialogue": {
+    "id": "dlg-2026-12-30",
+    "date": "2026-12-30",
+    "title": "Reviewing AI Strategy",
+    "scene": "Two colleagues discussing the annual AI ",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Have you had a chance to look over the SCMP year-end review on artificial intelligence trends?",
+        "zh": "你有没有时间看一下关于人工智能趋势的南华早报年终回顾？"
+      },
+      {
+        "speaker": "B",
+        "role": "Tech Lead",
+        "en": "Yes, I read it this morning. The insights on how AI transformed global workplaces this year were fascinating.",
+        "zh": "是的，我今天早上读了。关于今年人工智能如何改变全球职场的见解非常精彩。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Exactly. We should definitely incorporate some of those workflow automation strategies into our next quarter planning.",
+        "zh": "确实如此。我们绝对应该将其中一些工作流自动化策略纳入我们下一季度的规划中。"
+      },
+      {
+        "speaker": "B",
+        "role": "Tech Lead",
+        "en": "Agreed. Let's schedule a brief sync with the regional team tomorrow to discuss how we can implement them.",
+        "zh": "同意。我们明天安排一个与区域团队的简短同步会议，讨论如何落实这些策略。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Sounds like a solid plan. I will draft a quick agenda and share it with everyone before the meeting.",
+        "zh": "听起来是个稳妥的计划。我会在会前草拟一份简短的议程并分享给所有人。"
+      },
+      {
+        "speaker": "B",
+        "role": "Tech Lead",
+        "en": "Perfect. Make sure to highlight the key takeaways from the article so everyone stays aligned.",
+        "zh": "太好了。确保突出文章中的关键要点，以便每个人都能保持步调一致。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2026-12-30-1",
+      "dir": "zh2en",
+      "source": "人工智能将在二零二六年重塑我们的工作方式与日常生活。",
+      "reference": "Artificial intelligence will reshape our work and daily life in 2026.",
+      "keywords": [
+        "人工智能",
+        "重塑",
+        "日常生活"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-2",
+      "dir": "zh2en",
+      "source": "这家中国芯片企业正致力于缩小中美之间的算力差距。",
+      "reference": "The Chinese chip company is working to narrow the computing power gap between China and the US.",
+      "keywords": [
+        "芯片企业",
+        "算力差距",
+        "致力于"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-3",
+      "dir": "en2zh",
+      "source": "Despite escalating geopolitical tensions, the international flight to Havana remains on track for next month.",
+      "reference": "尽管地缘政治紧张局势不断升级，飞往哈瓦那的国际航班仍按计划将在下个月起飞。",
+      "keywords": [
+        "geopolitical tensions",
+        "remains on track",
+        "international flight"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
@@ -90,11 +429,7 @@
       "id": "n-2026-12-29-8",
       "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
       "highlights": []
-    }
-  ],
-  "vocab": [],
-  "paragraph": null,
-  "archive": [
+    },
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
