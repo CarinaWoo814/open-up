@@ -1668,6 +1668,15 @@
     let LIVE_NEWS_ARCHIVE = [];
     let LIVE_NEWS_UPDATED = '';
 
+    // Only real Chinese is ever shown: Korean/Japanese output from the model
+    // (or a stale file in the repo) is dropped instead of being displayed.
+    function zhOrEmpty(t) {
+      const s = String(t || '').trim();
+      if (!s) return '';
+      if (/[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f\u3040-\u30ff]/.test(s)) return '';
+      return /[\u4e00-\u9fff]/.test(s) ? s : '';
+    }
+
     function mapNewsToCard(n, isLive) {
       const id = n.id || ('live-' + Math.random().toString(36).slice(2, 8));
       const hl = Array.isArray(n.highlights) ? n.highlights : [];
@@ -1680,8 +1689,8 @@
         phrase: (hl[0] && hl[0].word) ? hl[0].word : (n.category || 'Daily News'),
         title: n.title || '',
         sentence: n.summary || '',
-        translation: n.translation || '',
-        note: hl.length ? hl.map(x => (x.word || '') + ': ' + (x.meaning || '')).join(' · ') : (n.source || ''),
+        translation: zhOrEmpty(n.translation),
+        note: hl.length ? hl.filter(x => zhOrEmpty(x.meaning)).map(x => (x.word || '') + ': ' + x.meaning).join(' · ') : (n.source || ''),
         isLive: !!isLive,
         isArchive: !isLive
       };
@@ -1697,7 +1706,10 @@
         LIVE_NEWS_UPDATED = data.updatedAt || '';
         LIVE_NEWS_DATA = latest;
         LIVE_NEWS_ARCHIVE = (Array.isArray(data.archive) ? data.archive : []).map(n => mapNewsToCard(n, false));
-        DAILY_TRANSLATION = Array.isArray(data.translate) ? data.translate : [];
+        DAILY_TRANSLATION = (Array.isArray(data.translate) ? data.translate : []).filter(t => {
+          if (!t || !t.source || !t.reference) return false;
+          return t.dir === 'zh2en' ? !!zhOrEmpty(t.source) : !!zhOrEmpty(t.reference);
+        });
 
         latest.forEach(n => {
           const card = mapNewsToCard(n, true);
@@ -1712,7 +1724,7 @@
           IELTS_DATA.unshift({
             id, topic: v.topic || '今日热词', band: v.band || 'News', word: v.word, pos: v.pos || '',
             ipa: v.ipa || '', meaning: v.meaning || '', synonyms: v.synonyms || '',
-            collocation: v.collocation || '', sentence: v.sentence, translation: v.translation || '',
+            collocation: v.collocation || '', sentence: v.sentence, translation: zhOrEmpty(v.translation), meaning: zhOrEmpty(v.meaning) || v.meaning || '',
             isLive: true
           });
         });
@@ -1724,7 +1736,7 @@
             PARAGRAPHS_DATA.unshift({
               id, cat: p.cat || '今日长段', title: p.title || 'Daily Reading',
               simple: p.simple || '', connectors: Array.isArray(p.connectors) ? p.connectors : [],
-              text: p.text, translation: p.translation || '', isLive: true
+              text: p.text, translation: zhOrEmpty(p.translation), isLive: true
             });
           }
         }
@@ -1742,7 +1754,7 @@
                 speaker: l.speaker || '',
                 role: l.role || '',
                 en: l.en || '',
-                zh: l.zh || ''
+                zh: zhOrEmpty(l.zh)
               })),
               isLive: true
             });
@@ -1787,7 +1799,7 @@
         <div class='text-[11px] tracking-widest uppercase text-[#8C7F70] mb-1'>${escapeHtml(item.source || item.cat || '')} · ${escapeHtml(item.date || '')}</div>
         <h3 class='font-masthead text-lg font-extrabold text-[#1F1B18] leading-snug mb-2'>${escapeHtml(item.title || item.phrase || '')}</h3>
         <p class='font-editorial text-[15px] leading-relaxed text-[#1F1B18] mb-2'>${escapeHtml(item.sentence || '')}</p>
-        <p class='text-[13px] text-[#5C5248] leading-relaxed mb-3'>${escapeHtml(item.translation || '')}</p>
+        <p class='text-[13px] text-[#5C5248] leading-relaxed mb-3'>${escapeHtml(zhOrEmpty(item.translation) || '（暂无中文翻译）')}</p>
         ${item.note ? `<div class='text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] border border-[#1B5E3A]/20 rounded-lg px-2.5 py-1.5 mb-3'>${escapeHtml(item.note)}</div>` : ''}
         <div class='flex items-center gap-2'>
           <button type='button' onclick="closeModal(); openShadowWithNews('${item.id}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>🎙️ 去跟读</button>
@@ -2330,7 +2342,7 @@
               <button type='button' onclick="ui.dictationReveal = !ui.dictationReveal; render();" class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>${ui.dictationReveal ? '隐藏原文' : '看原文'}</button>
             </div>
             ${res ? `<div class='mb-2'><div class='text-xs font-bold ${res.score >= 60 ? 'text-[#1B5E3A]' : 'text-[#B42318]'} mb-1'>匹配度 ${res.score}%${res.score >= 60 ? ' · +10 XP' : ''}</div><div>${diffHtml}</div></div>` : ''}
-            ${ui.dictationReveal ? `<div class='p-3 rounded-lg bg-[#F8F3E8] border border-[#E2D6C0] mb-2'><div class='font-editorial text-[15px] text-[#1F1B18] leading-relaxed'>${escapeHtml(item.text)}</div><div class='text-[12.5px] text-[#5C5248] mt-1.5'>${escapeHtml(item.translation || '')}</div></div>` : ''}
+            ${ui.dictationReveal ? `<div class='p-3 rounded-lg bg-[#F8F3E8] border border-[#E2D6C0] mb-2'><div class='font-editorial text-[15px] text-[#1F1B18] leading-relaxed'>${escapeHtml(item.text)}</div><div class='text-[12.5px] text-[#5C5248] mt-1.5'>${escapeHtml(zhOrEmpty(item.translation) || '（暂无中文翻译）')}</div></div>` : ''}
           </section>
         </div>
         <div class='flex items-center justify-between gap-2 mt-1'>
@@ -2747,8 +2759,8 @@
             <div class='font-editorial text-[16px] text-[#1F1B18] leading-[1.6]'>${renderTapText(l.en, '', 'phrase')}</div>
             <button type='button' onclick="speakPhraseLine('${card.id}', ${i})" class='text-xs font-bold text-[#5C5248] shrink-0 mt-1'>🔊</button>
           </div>
-          <div class='text-[13.5px] text-[#5C5248] mt-1 leading-relaxed'>${escapeHtml(l.zh)}</div>
-          ${ui.phraseWord && ui.phraseWord.word ? `<div class='mt-1.5 p-2 rounded bg-[#FEF3C7] border border-[#D97706]/45 text-[12.5px] text-[#1F1B18]'><span class='font-bold'>${escapeHtml(ui.phraseWord.word)}</span> ${escapeHtml(ui.phraseWord.def || '')}</div>` : ''}
+          <div class='text-[13.5px] text-[#5C5248] mt-1 leading-relaxed'>${escapeHtml(zhOrEmpty(l.zh))}</div>
+
         </div>`).join('');
       return `
         <article class='journal-card p-4 mb-3.5'>
@@ -2825,7 +2837,8 @@
         ${cards.map(phraseCardHtml).join('')}
         <div class='text-center pt-1 pb-2'>
           <button type='button' onclick="setTab('library')" class='text-[12px] font-bold text-[#8C7F70] underline decoration-dotted'>查看全部素材（新闻 / 长段 / 句库 / 对话）</button>
-        </div>`;
+        </div>
+        ${wordSheetHtml('phrase')}`;
     }
     function cardBodyHtml(card) {
       if (card.kind === 'group') {
@@ -2835,7 +2848,7 @@
           ${card.lines.map(l => `
             <div class='pb-2 mb-2 border-b border-dashed border-[#D5C9B4] last:border-none last:mb-0 last:pb-0'>
               <div class='font-editorial text-[16px] text-[#1F1B18] leading-[1.6]'>${renderTapText(l.en, card.title, 'card')}</div>
-              <div class='text-[13px] text-[#5C5248] mt-0.5'>${escapeHtml(l.zh)}</div>
+              <div class='text-[13px] text-[#5C5248] mt-0.5'>${escapeHtml(zhOrEmpty(l.zh))}</div>
             </div>`).join('')}
         </div>`;
       }
@@ -2850,27 +2863,36 @@
         return `
         <div class='font-masthead text-[19px] font-extrabold text-[#1F1B18] mb-2.5'>${escapeHtml(card.title)}</div>
         <p class='font-editorial text-[16.5px] text-[#1F1B18] leading-[1.78] mb-3 lead lead-drop'>${renderTapText(card.main, card.title, 'card')}</p>
-        <p class='text-[13.5px] text-[#5C5248] leading-relaxed pt-2 border-t border-dashed border-[#D5C9B4] mb-2'>${escapeHtml(card.sub)}</p>
+        <p class='text-[13.5px] text-[#5C5248] leading-relaxed pt-2 border-t border-dashed border-[#D5C9B4] mb-2'>${escapeHtml(zhOrEmpty(card.sub))}</p>
         <div class='font-hand text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20'>${escapeHtml(card.tip || '')}</div>`;
       }
       return `
         <div class='text-[13px] font-bold text-[#B42318] tracking-wide mb-1.5'>${escapeHtml(card.title)}</div>
         <p class='font-editorial text-[21px] font-semibold text-[#1F1B18] leading-[1.58] mb-3'>${renderTapText(card.main, card.title, 'card')}</p>
-        <p class='text-[15px] text-[#5C5248] leading-[1.6] pt-2.5 border-t border-dashed border-[#D5C9B4] mb-2.5'>${escapeHtml(card.sub)}</p>
+        <p class='text-[15px] text-[#5C5248] leading-[1.6] pt-2.5 border-t border-dashed border-[#D5C9B4] mb-2.5'>${escapeHtml(zhOrEmpty(card.sub))}</p>
         ${card.tip ? `<div class='font-hand text-[13.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20'>✎ ${escapeHtml(card.tip)}</div>` : ''}`;
     }
 
+    function wordSheetHtml(src) {
+      const w = src === 'phrase' ? ui.phraseWord : ui.cardWord;
+      if (!w || !w.word) return '';
+      const closer = src === 'phrase' ? "ui.phraseWord=null; render();" : "ui.cardWord=null; render();";
+      return `
+        <div class='fixed left-1/2 -translate-x-1/2 bottom-[86px] z-40 w-[92%] max-w-[440px] px-3.5 py-3 rounded-xl bg-[#FEF3C7] border border-[#D97706]/60 shadow-lg flex items-start justify-between gap-2'>
+          <div class='min-w-0'>
+            <span class='font-masthead text-[16px] font-extrabold text-[#1F1B18]'>${escapeHtml(w.word)}</span>
+            ${w.ipa ? `<span class='text-[11px] text-[#5C5248] ml-1'>${escapeHtml(w.ipa)}</span>` : ''}
+            <div class='text-[13.5px] text-[#1F1B18] mt-0.5 leading-snug'>${escapeHtml(zhOrEmpty(w.def) || '（暂无释义）')}</div>
+          </div>
+          <div class='flex items-center gap-1.5 shrink-0'>
+            <button type='button' onclick="speakText('${escapeHtml(w.word)}')" class='px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold'>🔊</button>
+            <button type='button' onclick="${closer}" class='w-6 h-6 rounded bg-black/10 text-[#1F1B18] text-xs'>✕</button>
+          </div>
+        </div>`;
+    }
     function cardInnerHtml(card, isTop) {
       const isBookmarked = state.bookmarks.includes(card.id);
-      const wordBox = isTop && ui.cardWord ? `
-        <div class='p-2.5 rounded-lg bg-[#FEF3C7] border border-[#D97706]/45 mb-2.5 flex items-start justify-between gap-2'>
-          <div>
-            <span class='font-masthead text-[15px] font-extrabold text-[#1F1B18]'>${escapeHtml(ui.cardWord.word)}</span>
-            ${ui.cardWord.ipa ? `<span class='text-[11px] text-[#5C5248] ml-1'>${escapeHtml(ui.cardWord.ipa)}</span>` : ''}
-            <div class='text-[12.5px] text-[#1F1B18] mt-0.5'>${escapeHtml(ui.cardWord.def)}</div>
-          </div>
-          <button type='button' onclick="speakText('${escapeHtml(ui.cardWord.word)}')" class='px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold shrink-0'>🔊</button>
-        </div>` : '';
+      const wordBox = '';
       return `
         <div>
           <div class='flex items-center justify-between gap-2 mb-4'>
@@ -2995,6 +3017,7 @@
           <p class='text-[12.5px] text-[#4A4036] mt-1 leading-relaxed'>${escapeHtml(getCurrentQuote().zh)}</p>
           <p class='text-[11px] text-[#8C7F70] text-right mt-0.5'>${escapeHtml(getCurrentQuote().author)}</p>
         </section>
+        ${wordSheetHtml('card')}
       `;
     }
 
@@ -3580,7 +3603,7 @@
               </div>
             ` : ''}
 
-            <div class="text-[13.5px] text-[#5C5248] leading-relaxed pt-2 border-t border-dashed border-[#CBBFA9]">${escapeHtml(item.translation)}</div>
+            <div class="text-[13.5px] text-[#5C5248] leading-relaxed pt-2 border-t border-dashed border-[#CBBFA9]">${escapeHtml(zhOrEmpty(item.translation) || '（暂无中文翻译）')}</div>
 
             <!-- Accent & Speed Controls -->
             <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 border-t border-[#EAE0CC]">
