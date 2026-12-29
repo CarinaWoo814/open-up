@@ -654,5 +654,81 @@
  {
   "w": "freight",
   "zh": "运费"
+ },
+ {
+  "w": "keep me in the loop",
+  "zh": "保持同步"
+ },
+ {
+  "w": "get back to you",
+  "zh": "回复你"
+ },
+ {
+  "w": "follow up",
+  "zh": "跟进"
+ },
+ {
+  "w": "end of day",
+  "zh": "今天下班前"
+ },
+ {
+  "w": "in the pipeline",
+  "zh": "在推进中"
+ },
+ {
+  "w": "push back",
+  "zh": "提出反对"
+ },
+ {
+  "w": "sign off",
+  "zh": "签核；最终确认"
+ },
+ {
+  "w": "next steps",
+  "zh": "下一步"
+ },
+ {
+  "w": "moving forward",
+  "zh": "接下来"
+ },
+ {
+  "w": "on track",
+  "zh": "按计划推进"
+ },
+ {
+  "w": "play it by ear",
+  "zh": "见机行事"
+ },
+ {
+  "w": "cut to the chase",
+  "zh": "开门见山"
+ },
+ {
+  "w": "at the end of the day",
+  "zh": "归根结底"
+ },
+ {
+  "w": "run it by you",
+  "zh": "给你过目"
+ },
+ {
+  "w": "out of the loop",
+  "zh": "不知情"
+ },
+ {
+  "w": "take it offline",
+  "zh": "会后再聊"
+ },
+ {
+  "w": "close the loop",
+  "zh": "把事情闭环"
+ },
+ {
+  "w": "boil the ocean",
+  "zh": "把事情搞太大"
+ },
+ {
+  "w": "low hanging fruit",
+  "zh": "容易拿到的成果"
  }
 ]
