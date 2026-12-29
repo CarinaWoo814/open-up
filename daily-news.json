@@ -1,8 +1,322 @@
 {
   "updatedAt": "2026-12-30",
-  "generatedAt": "2026-12-30T01:09:29+08:00",
+  "generatedAt": "2026-12-30T01:31:04+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "One dead and five injured after California Sikh temple shooting",
+      "summary": "Following a tragic shooting at a California Sikh temple that left one person dead and five others injured, local law enforcement officials have stepped forward to reassure the public. According to police reports, Sunday's violent incident appears to be an isolated event rather than a coordinated attack. Authorities have explicitly stated that there is currently no evidence to suggest the local Sikh community was intentionally targeted. Investigators are continuing to examine the circumstances surrounding the case to provide clarity and ensure community safety during this difficult time.",
+      "url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-1",
+      "translation": "在加州一座锡克教寺庙发生的一起导致一人死亡、五人受伤的悲惨枪击事件后，当地执法官员挺身而出向公众保证。根据警方报告，周日的这起暴力事件似乎是一起孤立事件，而不是有组织的袭击。当局明确表示，目前没有任何证据表明当地锡克教社群是故意被针对的目标。调查人员正在继续审查与该案件相关的情况，以便在这个艰难时刻澄清事实并确保社区安全。",
+      "highlights": [
+        {
+          "word": "isolated event",
+          "meaning": "孤立事件（指偶然发生、不具普遍性或关联性的事件）"
+        },
+        {
+          "word": "intentionally targeted",
+          "meaning": "故意针对 /蓄意瞄准"
+        },
+        {
+          "word": "law enforcement officials",
+          "meaning": "执法官员 / 警方人员"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "The Verge",
+      "title": "The Aeon Pro is an elite controller for the gamer who has everything else",
+      "summary": "SteelSeries has recently made a comeback in the hardware market with the Aeon Pro, an elite gaming controller that surprised many industry observers. After focusing heavily on high-end audio equipment over the past few years, the company has successfully returned to gamepad manufacturing. Reviewers note that the controller nails the fundamental design elements, delivering exceptional performance. The buttons, joysticks, and triggers all feel remarkably responsive and precise, proving that SteelSeries has not lost its touch even after a significant hiatus from producing controllers.",
+      "url": "https://www.theverge.com/tech/1059344/steelseries-aeon-pro-xbox-pc-controller-review",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-2",
+      "translation": "赛睿最近携Aeon Pro重返硬件市场，这款精英级游戏手柄让许多行业观察人士感到意外。在过去几年里，该公司将主要精力集中在高端音频设备上，如今成功重返游戏手柄制造领域。评论人士指出，这款手柄完美把握了基础设计要素，展现出卓越的性能。其按键、摇杆和扳机键都给人以极其灵敏和精准的触感，这证明赛睿在阔别手柄制造一段时间后，依然宝刀未老。",
+      "highlights": [
+        {
+          "word": "came as a bit of a surprise",
+          "meaning": "感到有点意外"
+        },
+        {
+          "word": "nails the fundamentals",
+          "meaning": "基础部分做得非常到位"
+        },
+        {
+          "word": "significant hiatus",
+          "meaning": "长时间的中断/暂停"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "The 18 top logistics and industrial startups from Disrupt Startup Battlefield",
+      "summary": "Every year, TechCrunch hosts the prestigious Startup Battlefield pitch contest, attracting thousands of hopeful applicants from around the globe. This competitive event showcases groundbreaking innovation across various sectors, including supply chain management and manufacturing. Recently, the organizers released the official list featuring the top eighteen logistics and industrial startups chosen from the competitive Battlefield two hundred selection pool. Each selected company stands out for its unique technological approach, creative business model, and potential to disrupt traditional industry standards. Following these rising stars provides invaluable insight into where modern commercial technology and global trade infrastructure are heading.",
+      "url": "https://techcrunch.com/2026/12/29/the-18-top-logistics-and-industrial-startups-from-disrupt-startup-battlefield/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-3",
+      "translation": "每年，TechCrunch都会举办负盛名的Startup Battlefield路演比赛，吸引了全球数千名充满希望的申请者。这项竞争激烈的活动展示了包括供应链管理和制造在内的各个领域的突破性创新。最近，主办方公布了官方名单，其中包含从竞争激烈的Battlefield两百强选拔池中挑选出的前十八家物流和工业初创公司。每家入选公司都以其独特的Топовый技术方法、创新的商业模式以及颠覆传统行业标准的潜力而脱颖而出。关注这些新星，能为我们了解现代商业技术和全球贸易基础设施的发展方向提供宝贵的见解。",
+      "highlights": [
+        {
+          "word": "pitch contest",
+          "meaning": "路演比赛（创业者向投资人推销项目和创意的竞赛）"
+        },
+        {
+          "word": "stands out",
+          "meaning": "脱颖而出，表现突出"
+        },
+        {
+          "word": "invaluable insight",
+          "meaning": "宝贵的见解，深刻的理解"
+        }
+      ]
+    },
+    {
+      "category": "商业洞察",
+      "source": "Quartz",
+      "title": "Musk, Zuckerberg and Altman agree to testify to Congress on AI as Democrats push for rules",
+      "summary": "Tech giants Elon Musk, Mark Zuckerberg, and Sam Altman have agreed to testify before the United States Congress regarding artificial intelligence. This high-profile hearing comes as Democratic lawmakers actively push for stricter federal regulations to govern the rapidly evolving technology sector. Joining them on February ninth will be other industry leaders, including Dario Amodei from Anthropic and Sundar Pichai from Google. This gathering highlights the growing urgency among legislators to address safety, ethical concerns, and potential risks associated with advanced AI development before the technology advances too quickly.",
+      "url": "https://qz.com/musk-zuckerberg-altman-testify-congress-ai-hearing-122926",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-4",
+      "translation": "科技巨头埃隆·马斯克、马克·扎克伯格和萨姆·奥尔特曼已同意就人工智能问题在美国国会作证。这次备受瞩目的听证会召开之际，民主党议员正积极推动制定更严格的联邦法规来规范快速发展的科技行业。将于2月9日与他们一同出席的还有其他行业领袖，包括Anthropic公司的达里奥·阿莫代伊和谷歌公司的桑达尔·皮查伊。这次聚会凸显了立法者们越来越迫切地希望在人工智能技术发展过快之前，解决与其发展相关的安全、伦理担忧和潜在风险。",
+      "highlights": [
+        {
+          "word": "testify to Congress",
+          "meaning": "在国会作证"
+        },
+        {
+          "word": "push for rules",
+          "meaning": "推动制定规则/法规"
+        },
+        {
+          "word": "high-profile hearing",
+          "meaning": "备受瞩目的听证会"
+        }
+      ]
+    },
+    {
+      "category": "管理思想",
+      "source": "McKinsey Insights",
+      "title": "2026: The year in charts—UK edition",
+      "summary": "As we look ahead to 2026, a series of compelling charts offers a clear and revealing snapshot of the UK economy. These visual data points highlight key performance metrics, exploring how the nation stacks up against fellow G7 countries in critical areas like innovation and emerging technology. Furthermore, the analysis sheds light on the transformative potential of artificial intelligence and identifies specific sectors where AI is poised to generate substantial economic value in the coming years.",
+      "url": "https://www.mckinsey.com/uk/our-insights/2026-the-year-in-charts-uk-edition",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-5",
+      "translation": "展望2026年，一系列引人注目的图表为我们清晰且深刻地展现了英国经济的现状。这些可视化数据突出了关键的绩效指标，探讨了该国在创新和新兴技术等关键领域与七国集团（G7）其他国家的对比情况。此外，该分析还揭示了人工智能的变革潜力，并确定了未来几年人工智能有望产生巨大经济价值的具体行业。",
+      "highlights": [
+        {
+          "word": "look ahead",
+          "meaning": "展望未来，向前看"
+        },
+        {
+          "word": "stacks up against",
+          "meaning": "相比之下表现如何，与……相比"
+        },
+        {
+          "word": "poised to",
+          "meaning": "准备好，即将，蓄势待发"
+        }
+      ]
+    },
+    {
+      "category": "全球视野",
+      "source": "Monocle",
+      "title": "A year on from Nicolás Maduro’s capture, Trump’s latest power play in Cuba carries different risks",
+      "summary": "One year after the dramatic capture of Nicolás Maduro, Donald Trump has initiated a new geopolitical strategy targeting Cuba, introducing a distinct set of high-stakes risks for international relations. Political analysts and diplomats are closely monitoring the situation to determine how the regional dynamics will unfold. The immediate and critical question centers on whether the persistent threat of United States military or economic pressure will effectively compel Cuba's entrenched Communist leadership to negotiate a voluntary transition of power. This developing situation highlights the ongoing volatility of US foreign policy in Latin America and its profound implications for the global political landscape.",
+      "url": "https://monocle.com/affairs/donald-trump-strikes-in-cuba/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-6",
+      "translation": "在尼古拉斯·马杜罗被捕一年后，唐纳德·特朗普针对古巴启动了新的地缘政治战略，为国际关系带来了独特的高风险。政治分析人士和外交官正在密切关注局势，以确定地区动态将如何演变。当前最关键的问题在于，美国持续的军事或经济施压威胁，是否能真正迫使古巴根深蒂固的共产党领导层通过谈判实现权力自愿交接。这一事态的发展突显了美国拉丁美洲外交政策持续的动荡性及其对全球政治格局的深远影响。",
+      "highlights": [
+        {
+          "word": "geopolitical strategy",
+          "meaning": "地缘政治战略"
+        },
+        {
+          "word": "high-stakes risks",
+          "meaning": "高风险"
+        },
+        {
+          "word": "transition of power",
+          "meaning": "权力交接"
+        }
+      ]
+    },
+    {
+      "category": "科技商业",
+      "source": "MIT Technology Review",
+      "title": "Four predictions for cybersecurity in 2027",
+      "summary": "As 2026 drew to a close, a relentless wave of outages, data breaches, and cyberattacks dominated the news daily. No organization, regardless of its size or status, proved immune to these digital disruptions. In just one single week during November, major technological failures struck global giants like Microsoft, Amazon Web Services, JPMorgan Chase, and Apple. Alarmingly, many of these critical system outages stemmed from rushed software updates hastily deployed to patch vulnerabilities discovered by artificial intelligence. This chaotic period highlighted the growing fragility of our interconnected digital infrastructure and set a concerning tone for future technological resilience.",
+      "url": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-7",
+      "translation": "随着2026年接近尾声，一波又一波不间断的系统中断、数据泄露和网络攻击每日占据着新闻头条。无论是规模还是地位，没有任何机构能够免受这些数字混乱的影响。仅在11月的一个星期里，重大的技术故障就袭击了微软、亚马逊云科技、摩根大通和苹果等全球巨头。令人担忧的是，许多此类关键系统故障都源于仓促发布的软件更新，这些更新是为了修复人工智能发现的漏洞而匆忙部署的。这段混乱时期凸显出我们互联数字基础设施日益脆弱的现状，也为未来的技术韧性敲响了警钟。",
+      "highlights": [
+        {
+          "word": "final stretch",
+          "meaning": "最后阶段，冲刺期"
+        },
+        {
+          "word": "immune",
+          "meaning": "免疫的，不受影响的"
+        },
+        {
+          "word": "stem from",
+          "meaning": "源于，由……引起"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2026-12-30-1",
+      "word": "industry observers",
+      "pos": "noun phrase",
+      "ipa": "/ˈɪndəstri əbˈzɜːrvərz/",
+      "meaning": "Experts who watch and analyze a specific business sector.",
+      "sentence": "Many industry observers believe that the new trade policy will significantly impact global supply chains next year.",
+      "translation": "许多行业观察人士认为，新的贸易政策将对明年的全球供应链产生重大影响。",
+      "topic": "行业分析",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-2",
+      "word": "groundbreaking innovation",
+      "pos": "noun phrase",
+      "ipa": "/ˈɡraʊndˌbreɪkɪŋ ˌɪnəˈveɪʃən/",
+      "meaning": "A completely new and original idea or method that changes how things are done.",
+      "sentence": "Our company is committed to groundbreaking innovation to maintain a competitive edge in the fast-growing tech market.",
+      "translation": "我们公司致力于突破性创新，以在快速增长的科技市场中保持竞争优势。",
+      "topic": "科技创新",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-3",
+      "word": "high-profile",
+      "pos": "adjective",
+      "ipa": "/ˌhaɪ ˈproʊfaɪl/",
+      "meaning": "Attracting a lot of attention and interest from the public or media.",
+      "sentence": "The CEO will attend a high-profile meeting in London to discuss the upcoming merger with international partners.",
+      "translation": "首席执行官将参加在伦敦举行的一场备受瞩目的会议，与国际合作伙伴讨论即将进行的合并。",
+      "topic": "商务会议",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-4",
+      "word": "key performance metrics",
+      "pos": "noun phrase",
+      "ipa": "/kiː pərˈfɔːrməns ˈmetrɪks/",
+      "meaning": "Quantifiable measures used to evaluate the success of an organization or activity.",
+      "sentence": "We need to review our key performance metrics every quarter to ensure the project remains on schedule.",
+      "translation": "我们需要每季度审查我们的关键绩效指标，以确保项目按计划进行。",
+      "topic": "企业管理",
+      "band": "News",
+      "date": "2026-12-30"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2026-12-30",
+    "date": "2026-12-30",
+    "cat": "今日长段",
+    "title": "California Sikh Temple Shooting",
+    "text": "Following a tragic shooting at a California Sikh temple that left one person dead and five others injured, local law enforcement officials have stepped forward to reassure the public. According to recent police reports, Sunday's violent incident appears to be an isolated event rather than a coordinated attack. Furthermore, authorities have explicitly stated that there is currently no evidence to suggest the local community was intentionally targeted. Investigators are continuing to examine the surrounding circumstances to provide clarity and ensure safety during this very difficult time.",
+    "translation": "加利福尼亚州锡克教庙宇发生枪击事件，造成一人死亡、五人受伤，此后当地执法官员站出来向公众保证。根据警方报告，周日的暴力事件似乎是一起孤立事件，而不是有组织的袭击。此外，当局明确表示，目前没有证据表明当地社区遭到蓄意针对。调查人员正在继续审查相关情况，以便在此艰难时期澄清事实并确保安全。",
+    "connectors": [
+      "rather than",
+      "Furthermore"
+    ],
+    "source": "BBC World",
+    "url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss"
+  },
+  "dialogue": {
+    "id": "dlg-2026-12-30",
+    "date": "2026-12-30",
+    "title": "Addressing Community Tragedy at Work",
+    "scene": "Two colleagues discussing a recent tragi",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Did you catch the terrible news about the shooting at the California temple this morning?",
+        "zh": "你看到今天早上加州寺庙发生枪击案的可怕新闻了吗？"
+      },
+      {
+        "speaker": "B",
+        "role": "Team Lead",
+        "en": "Yes, I did. It is absolutely heartbreaking to see such senseless violence happening again.",
+        "zh": "是的，我看到了。看到这种毫无意义的暴力再次发生，真的让人心碎。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Several people were injured, and sadly one person lost their life in the incident.",
+        "zh": "有几个人受伤了，不幸的是有一人在事件中失去了生命。"
+      },
+      {
+        "speaker": "B",
+        "role": "Team Lead",
+        "en": "We should check in on our teammates from that community to see if they need any support.",
+        "zh": "我们应该关心一下来自那个社群的队友，看看他们是否需要任何支持。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "That is a very thoughtful idea. Let us send them a gentle message after our meeting.",
+        "zh": "这是一个非常体贴的想法。我们在会后给他们发个温馨的问候吧。"
+      },
+      {
+        "speaker": "B",
+        "role": "Team Lead",
+        "en": "Agreed. Mental health and mutual support are extremely important during difficult times like this.",
+        "zh": "同意。在这样艰难的时期，心理健康和守望相助是非常重要的。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2026-12-30-1",
+      "dir": "zh2en",
+      "source": "加州锡克教寺庙发生枪击事件，造成一人死亡、五人受伤。",
+      "reference": "One dead and five injured after a shooting at a California Sikh temple.",
+      "keywords": [
+        "枪击事件",
+        "造成一人死亡、五人受伤",
+        "锡克教寺庙"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-2",
+      "dir": "zh2en",
+      "source": "马斯克、扎克伯格和奥特曼同意就人工智能问题向国会作证。",
+      "reference": "Musk, Zuckerberg, and Altman agree to testify to Congress on artificial intelligence.",
+      "keywords": [
+        "向国会作证",
+        "人工智能",
+        "同意"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-3",
+      "dir": "en2zh",
+      "source": "The Aeon Pro is an elite controller designed for the dedicated gamer who already has everything else.",
+      "reference": "Aeon Pro 是一款高端手柄，专为拥有一切的其他硬核玩家而设计。",
+      "keywords": [
+        "elite controller",
+        "dedicated gamer",
+        "高端手柄"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "科技趋势",
       "source": "The Verge",
@@ -146,153 +460,7 @@
           "meaning": "一丝不苟的，缜密严谨的"
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2026-12-30-1",
-      "word": "expand its footprint",
-      "pos": "phrase",
-      "ipa": "/ɪkˈspænd ɪts ˈfʊtˌprɪnt/",
-      "meaning": "To increase the presence or influence of a business in a particular area or market.",
-      "sentence": "Our company plans to expand its footprint in the Southeast Asian market by opening three new regional offices.",
-      "translation": "我们公司计划通过开设三个新的区域办事处来扩大在东南亚市场的业务版图。",
-      "topic": "业务扩张",
-      "band": "News",
-      "date": "2026-12-30"
     },
-    {
-      "id": "v-2026-12-30-2",
-      "word": "capitalize on",
-      "pos": "phrasal verb",
-      "ipa": "/ˈkæpɪtəlaɪz ɒn/",
-      "meaning": "To take advantage of a situation or resource to gain a benefit or profit.",
-      "sentence": "We need to capitalize on the current market trends to increase our brand awareness among younger consumers.",
-      "translation": "我们需要利用当前的市场趋势，提高年轻消费者对我们品牌的认知度。",
-      "topic": "商业策略",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-3",
-      "word": "radical transformation",
-      "pos": "noun phrase",
-      "ipa": "/ˈrædɪkəl ˌtrænsfəˈmeɪʃən/",
-      "meaning": "A complete and fundamental change in the nature or appearance of something.",
-      "sentence": "The integration of artificial intelligence has led to a radical transformation of our supply chain management system.",
-      "translation": "人工智能的整合使我们的供应链管理系统发生了彻底的变革。",
-      "topic": "行业变革",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-4",
-      "word": "high-stakes",
-      "pos": "adjective",
-      "ipa": "/ˌhaɪˈsteɪks/",
-      "meaning": "Involving serious risks or the possibility of losing a large amount of money or prestige.",
-      "sentence": "Both legal teams are preparing thoroughly for the high-stakes negotiations that will determine the future of the merger.",
-      "translation": "两个法律团队都在为这场决定合并未来的高风险谈判做充分准备。",
-      "topic": "商务谈判",
-      "band": "News",
-      "date": "2026-12-30"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2026-12-30",
-    "date": "2026-12-30",
-    "cat": "今日长段",
-    "title": "Beats Powerbeats Pro 2 Sale",
-    "text": "If getting in shape tops your list of New Year resolutions, this fantastic tech deal will definitely catch your attention. The popular Beats Powerbeats Pro 2 fitness earbuds have recently hit an all-time low price, dropping by eighty dollars to just under one hundred and seventy dollars at Best Buy. Furthermore, this limited-time promotion runs through December thirty-first, offering a substantial discount on the sleek black-and-gray model. Renowned for their secure fit and reliable battery life during intense workouts, these premium earbuds represent an enticing upgrade for anyone looking to kickstart their fitness goals in the coming year.",
-    "translation": "如果保持体形是你的新年愿望清单上的首要任务，那么这个绝佳的科技促销活动绝对会吸引你的注意力。备受欢迎的Beats Powerbeats Pro 2运动耳机最近创下了历史最低价，在百思买降价80美元，至170美元以下。此外，这项限时促销活动将持续到12月31日，为时尚的黑灰色款式提供大幅折扣。凭借在剧烈运动中稳固的佩戴感和可靠的电池续航而闻名，这些高端耳机对于任何希望在来年启动健身目标的人来说，都是一次诱人的升级。",
-    "connectors": [
-      "furthermore",
-      "while"
-    ],
-    "source": "The Verge",
-    "url": "https://www.theverge.com/gadgets/1063007/beats-powerbeats-pro-2-google-nest-thermostat-deal-sale"
-  },
-  "dialogue": {
-    "id": "dlg-2026-12-30",
-    "date": "2026-12-30",
-    "title": "Grabbing a Discount",
-    "scene": "Two colleagues chatting before a virtual",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Hey David, I heard the Powerbeats Pro 2 are currently eighty dollars off right now.",
-        "zh": "嘿，大卫，我听说Powerbeats Pro 2现在降价了八十美元。"
-      },
-      {
-        "speaker": "B",
-        "role": "Software Engineer",
-        "en": "Really? That sounds like a new historic low price for such popular wireless fitness earbuds.",
-        "zh": "真的吗？对这么受欢迎的无线运动耳机来说，这听起来像是创纪录的新低价。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Exactly, and I am thinking about grabbing a pair before the discount expires tonight.",
-        "zh": "确实如此，我正考虑今晚优惠结束前入手一副。"
-      },
-      {
-        "speaker": "B",
-        "role": "Software Engineer",
-        "en": "You definitely should, because they are fantastic for taking calls during our remote team meetings.",
-        "zh": "你绝对应该买一个，因为它们非常适合在我们远程团队会议中接听电话。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "That is a great point, especially since the battery life and noise cancellation are top notch.",
-        "zh": "说得好，特别是它们的电池续航和降噪功能都是顶级的。"
-      },
-      {
-        "speaker": "B",
-        "role": "Software Engineer",
-        "en": "Let me know if you need help finding the direct link to that special online promotion.",
-        "zh": "如果你需要帮忙找那个特别线上促销的直达链接，随时告诉我。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2026-12-30-1",
-      "dir": "zh2en",
-      "source": "随着代理式人工智能重塑购物方式，2027年的电子商务将呈现出五大核心趋势。",
-      "reference": "As agentic AI reshapes the way we shop, ecommerce in 2027 will exhibit five core trends.",
-      "keywords": [
-        "agentic AI",
-        "reshape the way",
-        "ecommerce trends"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-2",
-      "dir": "zh2en",
-      "source": "乌米特·贝南致力于设计能反映穿着者个性而非设计师风格的服装，让人们穿出自我。",
-      "reference": "Umit Benan focuses on creating clothes that reflect the wearer's personality rather than the designer's style, letting people be themselves.",
-      "keywords": [
-        "reflect the wearer",
-        "rather than",
-        "be yourself"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-3",
-      "dir": "en2zh",
-      "source": "Since 2023, Nvidia has made its biggest startup bets on various sectors ranging from advanced AI laboratories to cutting-edge robotics technology.",
-      "reference": "自2023年以来，英伟达在从高级人工智能实验室到尖端机器人技术的各个领域进行了最大规模的初创企业投资。",
-      "keywords": [
-        "startup bets",
-        "ranging from",
-        "cutting-edge"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
