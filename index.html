@@ -181,6 +181,20 @@
       return (pick && pick.f) ? pick : null;
     }
 
+    const PREFETCHED = new Set();
+
+    // Warm the cache for a card's narration so pressing 听 starts immediately.
+    function prefetchAudio(text) {
+      try {
+        const e = getAudioEntry(text);
+        if (!e || !e.f) return;
+        const url = 'audio/' + e.f;
+        if (PREFETCHED.has(url)) return;
+        PREFETCHED.add(url);
+        fetch(url, { cache: 'force-cache' }).catch(() => {});
+      } catch (err) {}
+    }
+
     async function loadAudioIndex() {
       try {
         const res = await fetch('audio/index.json', { cache: 'no-cache' });
@@ -2900,6 +2914,10 @@
       const nextCard = deck.length > 1 ? deck[(idx + 1) % deck.length] : null;
 
       setTimeout(() => bindSwipeCard('homeSwipeCard', () => goHomeCard(1), () => goHomeCard(-1)), 0);
+      setTimeout(() => {
+        prefetchAudio(card.speakText || card.main);
+        if (nextCard) prefetchAudio(nextCard.speakText || nextCard.main);
+      }, 80);
 
       return `
         <div class='flex items-center justify-between gap-2 mb-2'>
@@ -3481,6 +3499,7 @@
       const isPlaying = ui.shadowStatus === 'playing';
       const repCount = state.shadowCounts[item.id] || 0;
 
+      setTimeout(() => prefetchAudio(item.text), 80);
       if (ui.shadowMode === 'dictation') return renderDictation(list, item);
 
       // Tokenize sentence into clickable + karaoke-highlightable words
