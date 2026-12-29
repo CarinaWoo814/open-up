@@ -742,6 +742,7 @@
       totalShadowReps: 0,
       customItems: [],
       seenLog: {},
+      srs: {},
       todayDeck: null,
       soundEnabled: true
     };
@@ -867,6 +868,10 @@
       homeDeckCache: null,
       activeSpeakIdx: -1,
       karaokeDone: false,
+      shadowMode: 'shadow',
+      dictationText: '',
+      dictationResult: null,
+      dictationReveal: false,
       homeFilter: 'all'
     };
 
@@ -1611,6 +1616,7 @@
     // =========================================================================
 
     let LIVE_NEWS_DATA = [];
+    let DAILY_TRANSLATION = [];
     let LIVE_NEWS_ARCHIVE = [];
     let LIVE_NEWS_UPDATED = '';
 
@@ -1643,6 +1649,7 @@
         LIVE_NEWS_UPDATED = data.updatedAt || '';
         LIVE_NEWS_DATA = latest;
         LIVE_NEWS_ARCHIVE = (Array.isArray(data.archive) ? data.archive : []).map(n => mapNewsToCard(n, false));
+        DAILY_TRANSLATION = Array.isArray(data.translate) ? data.translate : [];
 
         latest.forEach(n => {
           const card = mapNewsToCard(n, true);
@@ -1674,11 +1681,32 @@
           }
         }
 
+        const d = data.dialogue;
+        if (d && Array.isArray(d.lines) && d.lines.length) {
+          const id = d.id || ('dlg-' + (d.date || LIVE_NEWS_UPDATED));
+          if (!DIALOGUES_DATA.some(x => x.id === id)) {
+            DIALOGUES_DATA.unshift({
+              id,
+              title: d.title || 'Business Dialogue',
+              scene: d.scene || '商务场景',
+              level: d.level || 'B2',
+              lines: d.lines.map(l => ({
+                speaker: l.speaker || '',
+                role: l.role || '',
+                en: l.en || '',
+                zh: l.zh || ''
+              })),
+              isLive: true
+            });
+          }
+        }
+
         ui.deckSeedKey = '';
         ui.homeDeckCache = null;
         render();
       } catch (e) {}
     }
+
 
     function newsFreshCount() {
       return SCMP_DATA.filter(x => x.isLive).length
@@ -1829,6 +1857,8 @@
             if (m === 'mastered') s -= 55; else if (m === 'hard') s += 22; else s += 12;
             const last = seen[item.id];
             if (typeof last === 'number') s += Math.min(today - last, 21) * 2.5 - 18;
+            const sr = (state.srs || {})[item.id];
+            if (sr) { if (sr.due <= today) s += 60; else s -= Math.min(40, (sr.due - today) * 4); }
             if (item.isFresh) s += 45;
             return { item, s };
           }).sort((a, b) => b.s - a.s).map(x => x.item);
@@ -1912,6 +1942,9 @@
         ui.accuracyScore = null;
         ui.wordDiff = [];
         ui.recordedAudioUrl = null;
+        ui.dictationText = '';
+        ui.dictationResult = null;
+        ui.dictationReveal = false;
         render();
       };
       if (cardEl) {
@@ -1996,6 +2029,265 @@
       });
     }
 
+    // =========================================================================
+    // SPACED REPETITION (simplified SM-2)
+    // =========================================================================
+    function srsDueCount() {
+      const today = getDayIndex();
+      const map = state.srs || {};
+      return Object.keys(map).filter(k => (map[k].due || 0) <= today).length;
+    }
+
+    function rateCard(id, q) {
+      const today = getDayIndex();
+      if (!state.srs) state.srs = {};
+      const r = state.srs[id] || { ease: 2.5, interval: 0, reps: 0, due: today };
+      if (q === 0) {
+        r.reps = 0;
+        r.interval = 0;
+        r.ease = Math.max(1.3, r.ease - 0.2);
+        r.due = today;
+      } else {
+        r.reps += 1;
+        if (r.reps === 1) r.interval = q === 1 ? 1 : (q === 2 ? 1 : 2);
+        else if (r.reps === 2) r.interval = q === 1 ? 3 : (q === 2 ? 3 : 5);
+        else r.interval = Math.max(1, Math.round(r.interval * r.ease * (q === 1 ? 0.8 : (q === 3 ? 1.3 : 1))));
+        r.ease = Math.max(1.3, Math.min(3.0, r.ease + (q === 1 ? -0.15 : (q === 3 ? 0.1 : 0))));
+        r.due = today + r.interval;
+      }
+      state.srs[id] = r;
+      state.wordMastery[id] = q >= 2 ? 'mastered' : (q === 1 ? 'hard' : 'learning');
+      state.xp += q === 0 ? 1 : 3;
+      saveState();
+      showToast(q === 0 ? '记住了，今天会再出现一次' : '下次复习：' + r.interval + ' 天后');
+      goHomeCard(1);
+    }
+    // =========================================================================
+    // TODAY'S BRIEFING (news + hot words + paragraph + dialogue + translation)
+    // =========================================================================
+    function renderBriefing() {
+      const news = SCMP_DATA.filter(x => x.isLive);
+      const words = IELTS_DATA.filter(x => x.isLive);
+      const para = PARAGRAPHS_DATA.find(x => x.isLive);
+      const dlg = DIALOGUES_DATA.find(x => x.isLive);
+      const trans = Array.isArray(DAILY_TRANSLATION) ? DAILY_TRANSLATION : [];
+      if (!news.length && !words.length && !para && !dlg && !trans.length) return '';
+      const rows = news.slice(0, 4).map(n => `
+        <button type='button' onclick="openNewsModal('${n.id}')" class='w-full text-left py-1.5 flex items-baseline gap-2 border-b border-dashed border-[#D5C9B4] last:border-none'>
+          <span class='text-[10px] uppercase tracking-wider text-[#8C7F70] shrink-0 w-20 truncate'>${escapeHtml(n.source || '')}</span>
+          <span class='text-[12.5px] text-[#1F1B18] leading-snug line-clamp-1'>${escapeHtml(n.title || n.phrase || '')}</span>
+        </button>`).join('');
+      return `
+        <section class='paper-card rounded-xl px-3.5 py-3 mb-3'>
+          <div class='flex items-center justify-between gap-2 mb-2'>
+            <span class='font-masthead text-[15px] font-extrabold text-[#1F1B18]'>今日简报</span>
+            ${news.length ? `<button type='button' onclick="openBriefingModal()" class='text-[11px] font-bold text-[#B42318] underline decoration-dotted'>全部 ${news.length} 条 →</button>` : ''}
+          </div>
+          ${rows ? `<div class='mb-2'>${rows}</div>` : ''}
+          ${words.length ? `<div class='flex flex-wrap gap-1.5 mb-2'>${words.map(w => `<button type='button' onclick="openShadowWithItem('${w.id}','ielts')" class='px-2 py-1 rounded bg-[#EFF7F2] border border-[#1B5E3A]/25 text-[11px] font-bold text-[#1B5E3A]'>${escapeHtml(w.word)}</button>`).join('')}</div>` : ''}
+          <div class='flex flex-wrap gap-2'>
+            ${para ? `<button type='button' onclick="openShadowWithItem('${para.id}','paragraphs')" class='px-2.5 py-1.5 rounded-lg btn-paper text-[11px] font-bold'>今日长段</button>` : ''}
+            ${dlg ? `<button type='button' onclick="ui.libMode='dialogue'; setTab('library');" class='px-2.5 py-1.5 rounded-lg btn-paper text-[11px] font-bold'>今日商务对话</button>` : ''}
+            ${trans.length ? `<button type='button' onclick="openTranslateModal(0)" class='px-2.5 py-1.5 rounded-lg btn-paper text-[11px] font-bold'>今日翻译 ${trans.length} 题</button>` : ''}
+          </div>
+        </section>`;
+    }
+
+    function openBriefingModal() {
+      const news = SCMP_DATA.filter(x => x.isLive);
+      if (!news.length) { showToast('今天还没有抓到新闻'); return; }
+      showModal(`
+        <div class='flex items-center justify-between mb-2'>
+          <span class='text-[11px] tracking-widest uppercase text-[#8C7F70]'>今日简报 · ${escapeHtml(LIVE_NEWS_UPDATED || '')}</span>
+          <button type='button' onclick='closeModal()' class='text-sm text-[#8C7F70]'>✕</button>
+        </div>
+        <div class='divide-y divide-dashed divide-[#D5C9B4]'>
+          ${news.map(n => `
+            <button type='button' onclick="closeModal(); openNewsModal('${n.id}')" class='w-full text-left py-2.5'>
+              <div class='text-[10px] uppercase tracking-wider text-[#8C7F70] mb-0.5'>${escapeHtml(n.source || '')}</div>
+              <div class='font-editorial text-[14px] text-[#1F1B18] leading-snug'>${escapeHtml(n.title || n.phrase || '')}</div>
+            </button>`).join('')}
+        </div>`);
+    }
+    // =========================================================================
+    // DAILY TRANSLATION DRILL
+    // =========================================================================
+    function openTranslateModal(idx) {
+      const list = Array.isArray(DAILY_TRANSLATION) ? DAILY_TRANSLATION : [];
+      if (!list.length) { showToast('今天还没有翻译练习'); return; }
+      const i = Math.max(0, Math.min(list.length - 1, idx || 0));
+      const t = list[i];
+      const answers = ui.transAnswers || {};
+      const reveal = ui.transReveal || {};
+      const scores = ui.transScores || {};
+      const isEn = t.dir === 'zh2en';
+      const score = scores[t.id];
+      showModal(`
+        <div class='flex items-center justify-between mb-2'>
+          <span class='text-[11px] tracking-widest uppercase text-[#8C7F70]'>今日翻译 ${i + 1}/${list.length} · ${isEn ? '中译英' : '英译中'}</span>
+          <button type='button' onclick='closeModal()' class='text-sm text-[#8C7F70]'>✕</button>
+        </div>
+        <p class='font-editorial text-[15px] text-[#1F1B18] leading-relaxed mb-3'>${escapeHtml(t.source || '')}</p>
+        <textarea id='transInput' oninput="ui.transAnswers = ui.transAnswers || {}; ui.transAnswers['${t.id}'] = this.value;"
+          class='w-full h-24 p-2.5 rounded-lg border border-[#CBBFA9] bg-[#FFFDF8] text-[14px] text-[#1F1B18] mb-2'
+          placeholder='${isEn ? '在这里写英文译文…' : '在这里写中文译文…'}'>${escapeHtml(answers[t.id] || '')}</textarea>
+        <div class='flex flex-wrap items-center gap-2 mb-2'>
+          <button type='button' onclick="submitTranslate(${i})" class='px-3 py-2 rounded-xl btn-ink text-xs font-bold'>提交批改</button>
+          <button type='button' onclick="revealTranslate(${i})" class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>看参考译文</button>
+          <button type='button' onclick="speakTranslateItem(${i})" class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>🔊 听</button>
+        </div>
+        ${score != null ? `<div class='text-xs font-bold text-[#1B5E3A] mb-2'>英文匹配度 ${score}%</div>` : ''}
+        ${reveal[t.id] ? `
+          <div class='p-3 rounded-lg bg-[#EFF7F2] border border-[#1B5E3A]/25 mb-2'>
+            <div class='text-[10.5px] uppercase tracking-wider text-[#1B5E3A] mb-1'>参考译文</div>
+            <div class='font-editorial text-[14px] text-[#1F1B18] leading-relaxed'>${escapeHtml(t.reference || '')}</div>
+            ${(t.keywords || []).length ? `<div class='text-[11.5px] text-[#5C5248] mt-1.5'>要点：${escapeHtml((t.keywords || []).join(' · '))}</div>` : ''}
+          </div>
+          ${isEn ? '' : `<div class='flex gap-2 mb-2'>
+            <button type='button' onclick="selfRateTranslate(${i}, true)" class='px-3 py-1.5 rounded-lg btn-paper text-xs font-bold'>我译对了</button>
+            <button type='button' onclick="selfRateTranslate(${i}, false)" class='px-3 py-1.5 rounded-lg btn-paper text-xs font-bold'>还差不少</button>
+          </div>`}` : ''}
+        <div class='flex items-center justify-between pt-2 border-t border-dashed border-[#D5C9B4]'>
+          <button type='button' onclick="openTranslateModal(${i - 1})" ${i === 0 ? 'disabled' : ''} class='px-3 py-1.5 rounded-lg btn-paper text-xs font-bold ${i === 0 ? 'opacity-40' : ''}'>← 上一题</button>
+          <button type='button' onclick="openTranslateModal(${i + 1})" ${i === list.length - 1 ? 'disabled' : ''} class='px-3 py-1.5 rounded-lg btn-paper text-xs font-bold ${i === list.length - 1 ? 'opacity-40' : ''}'>下一题 →</button>
+        </div>`);
+    }
+
+    function submitTranslate(i) {
+      const t = (DAILY_TRANSLATION || [])[i];
+      if (!t) return;
+      const el = document.getElementById('transInput');
+      const val = el ? el.value : '';
+      ui.transAnswers = ui.transAnswers || {};
+      ui.transAnswers[t.id] = val;
+      ui.transScores = ui.transScores || {};
+      if (t.dir === 'zh2en') {
+        const res = evaluateShadowText(t.reference || '', val);
+        ui.transScores[t.id] = res.score;
+        if (res.score >= 60) { state.xp += 10; saveState(); }
+      } else {
+        ui.transScores[t.id] = null;
+      }
+      openTranslateModal(i);
+    }
+
+    function revealTranslate(i) {
+      const t = (DAILY_TRANSLATION || [])[i];
+      if (!t) return;
+      ui.transReveal = ui.transReveal || {};
+      ui.transReveal[t.id] = true;
+      openTranslateModal(i);
+    }
+
+    function speakTranslateItem(i) {
+      const t = (DAILY_TRANSLATION || [])[i];
+      if (!t) return;
+      speakText(t.dir === 'zh2en' ? (t.reference || '') : (t.source || ''));
+    }
+
+    function selfRateTranslate(i, good) {
+      const t = (DAILY_TRANSLATION || [])[i];
+      if (!t) return;
+      state.xp += good ? 10 : 3;
+      saveState();
+      showToast(good ? '很好，+10 XP' : '记下来了，+3 XP');
+      openTranslateModal(i);
+    }
+    // =========================================================================
+    // DICTATION MODE (listen and type, then auto-correct)
+    // =========================================================================
+    function toggleShadowMode(mode) {
+      stopAllAudio();
+      ui.shadowMode = mode || (ui.shadowMode === 'dictation' ? 'shadow' : 'dictation');
+      ui.dictationText = '';
+      ui.dictationResult = null;
+      ui.dictationReveal = false;
+      render();
+    }
+
+    function playDictation(rate) {
+      const list = getShadowList();
+      const item = list[ui.shadowIndex % list.length];
+      if (!item) return;
+      speakText(item.text, {
+        rate: rate || undefined,
+        onState: st => { ui.shadowStatus = st; render(); }
+      });
+    }
+
+    function submitDictation() {
+      const list = getShadowList();
+      const item = list[ui.shadowIndex % list.length];
+      if (!item) return;
+      const el = document.getElementById('dictationInput');
+      const typed = el ? el.value : (ui.dictationText || '');
+      ui.dictationText = typed;
+      const res = evaluateShadowText(item.text, typed);
+      ui.dictationResult = res;
+      if (res.score >= 60) {
+        logShadowPractice(item.id, true);
+        state.xp += 10;
+        saveState();
+      }
+      render();
+    }
+
+    function renderDictation(list, item) {
+      const repCount = state.shadowCounts[item.id] || 0;
+      const res = ui.dictationResult;
+      const diffHtml = res && res.diff ? res.diff.map(d =>
+        `<span class='inline-block mr-1 mb-1 px-1.5 py-0.5 rounded text-xs ${d.matched ? 'bg-[#EFF7F2] text-[#1B5E3A]' : 'bg-[#FDF2F2] text-[#B42318]'}'>${escapeHtml(d.word)}</span>`
+      ).join('') : '';
+      setTimeout(() => bindSwipeCard('shadowSwipeCard', () => goShadowCard(1), () => goShadowCard(-1)), 0);
+      return `
+        <div class='flex items-center justify-between gap-2 mb-2'>
+          <div class='flex gap-1.5'>
+            <button type='button' onclick="toggleShadowMode('shadow')" class='px-3 py-1.5 rounded-lg text-[11px] font-bold border bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'>跟读</button>
+            <button type='button' onclick="toggleShadowMode('dictation')" class='px-3 py-1.5 rounded-lg text-[11px] font-bold border bg-[#1F1B18] text-[#FCF9F2] border-[#1F1B18]'>听写</button>
+          </div>
+          <span class='text-[11px] text-[#8C7F70]'>${ui.shadowIndex + 1}/${list.length} · 已练${repCount}次</span>
+        </div>
+        <div class='deck-stage shadow-deck-stage mb-2'>
+          <section id='shadowSwipeCard' class='swipe-card p-4 sm:p-5'>
+            <div class='flex items-center gap-2 mb-2'>
+              <span class='sticker-tag bg-[#EAE0CC] text-[#1F1B18] font-bold text-[11px]'>${escapeHtml(item.type)}</span>
+              <span class='text-[11px] text-[#8C7F70]'>听写 · 先听再写，写完点提交</span>
+            </div>
+            <div class='flex items-center gap-2 mb-3'>
+              <button type='button' onclick='playDictation()' class='px-4 py-2.5 rounded-xl btn-ink text-sm font-bold'>🔊 播放</button>
+              <button type='button' onclick='playDictation(0.75)' class='px-3 py-2.5 rounded-xl btn-paper text-xs font-bold'>慢放 0.75x</button>
+            </div>
+            <textarea id='dictationInput' oninput='ui.dictationText = this.value;' class='w-full h-28 p-3 rounded-lg border border-[#CBBFA9] bg-[#FFFDF8] text-[15px] text-[#1F1B18] leading-relaxed mb-2' placeholder='听到什么就写什么…'>${escapeHtml(ui.dictationText || '')}</textarea>
+            <div class='flex items-center gap-2 mb-2'>
+              <button type='button' onclick='submitDictation()' class='px-3 py-2 rounded-xl btn-crimson text-xs font-bold'>提交批改</button>
+              <button type='button' onclick="ui.dictationReveal = !ui.dictationReveal; render();" class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>${ui.dictationReveal ? '隐藏原文' : '看原文'}</button>
+            </div>
+            ${res ? `<div class='mb-2'><div class='text-xs font-bold ${res.score >= 60 ? 'text-[#1B5E3A]' : 'text-[#B42318]'} mb-1'>匹配度 ${res.score}%${res.score >= 60 ? ' · +10 XP' : ''}</div><div>${diffHtml}</div></div>` : ''}
+            ${ui.dictationReveal ? `<div class='p-3 rounded-lg bg-[#F8F3E8] border border-[#E2D6C0] mb-2'><div class='font-editorial text-[15px] text-[#1F1B18] leading-relaxed'>${escapeHtml(item.text)}</div><div class='text-[12.5px] text-[#5C5248] mt-1.5'>${escapeHtml(item.translation || '')}</div></div>` : ''}
+          </section>
+        </div>
+        <div class='flex items-center justify-between gap-2 mt-1'>
+          <button type='button' onclick='goShadowCard(-1)' class='px-4 py-2 rounded-xl btn-paper text-xs font-bold'>← 上一句</button>
+          <button type='button' onclick='goShadowCard(1)' class='px-4 py-2 rounded-xl btn-crimson text-xs font-bold'>下一句 →</button>
+        </div>`;
+    }
+    function ratingRowHtml(id) {
+      const btn = (q, label, cls) => `<button type='button' onclick="rateCard('${id}', ${q})" class='py-1.5 rounded-lg text-[11px] font-bold border ${cls}'>${label}</button>`;
+      return `
+            <div class='grid grid-cols-4 gap-1.5 pt-3'>
+              ${btn(0, '忘了', 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30')}
+              ${btn(1, '有点难', 'bg-[#FEF3C7] text-[#92400E] border-[#D97706]/30')}
+              ${btn(2, '记得', 'bg-[#EFF7F2] text-[#1B5E3A] border-[#1B5E3A]/30')}
+              ${btn(3, '太简单', 'bg-[#EEF4FB] text-[#1E3A5F] border-[#1E3A5F]/30')}
+            </div>`;
+    }
+
+    function shadowHintHtml() {
+      return `<div class='flex items-center justify-between gap-2 mb-2'>
+          <div class='font-hand text-[13px] text-[#B42318]'>✎ 轻点单词查中文 · 听示范会跟着读到哪画到哪</div>
+          <button type='button' onclick="toggleShadowMode('dictation')" class='shrink-0 px-2.5 py-1 rounded-lg btn-paper text-[11px] font-bold'>听写模式</button>
+        </div>`;
+    }
     function renderToday() {
       const streak = getStreak();
       const todayStr = getTodayStr();
@@ -2009,6 +2301,8 @@
       const freshCount = newsFreshCount();
       const stale = newsStaleDays();
       markCardSeen(card.id);
+      const briefingHtml = renderBriefing();
+      const dueCount = srsDueCount();
       const archiveList = (LIVE_NEWS_ARCHIVE || []).slice(0, 12);
       const archiveHtml = archiveList.length ? `
         <section class='paper-card rounded-xl px-3.5 py-3 mb-3'>
@@ -2075,9 +2369,11 @@
           `).join('')}
         </div>
 
+        ${briefingHtml}
+
         <!-- Dateline: how fresh is today's material -->
         <div class="flex items-center justify-between gap-2 text-[10.5px] tracking-wider uppercase text-[#8C7F70] mb-2">
-          <span>今日新鲜 ${freshCount} 条${LIVE_NEWS_UPDATED ? ' · 素材更新于 ' + escapeHtml(LIVE_NEWS_UPDATED) : ''}</span>
+          <span>今日新鲜 ${freshCount} 条${LIVE_NEWS_UPDATED ? ' · 素材更新于 ' + escapeHtml(LIVE_NEWS_UPDATED) : ''} · 待复习 ${dueCount} 张</span>
           ${stale !== null && stale >= 2 ? `<span class="text-[#B42318] font-bold">已 ${stale} 天未更新</span>` : ''}
         </div>
 
@@ -2130,6 +2426,7 @@
               }
               ${card.url ? `<a href="${escapeHtml(card.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl btn-paper text-xs font-bold shrink-0">原文↗</a>` : ''}
             </div>
+            ${ratingRowHtml(card.id)}
           </article>
         </div>
 
@@ -2645,6 +2942,8 @@
       const isPlaying = ui.shadowStatus === 'playing';
       const repCount = state.shadowCounts[item.id] || 0;
 
+      if (ui.shadowMode === 'dictation') return renderDictation(list, item);
+
       // Tokenize sentence into clickable + karaoke-highlightable words
       const tokens = item.text.split(/\s+/).filter(Boolean);
       const karaDone = !!ui.karaokeDone;
@@ -2700,7 +2999,7 @@
               <span class="text-[11.5px] font-bold text-[#5C5248]">${ui.shadowIndex + 1}/${list.length} · 已练${repCount}次</span>
             </div>
 
-            <div class="font-hand text-[13px] text-[#B42318] mb-2">✎ 轻点单词查中文 · 听示范会跟着读到哪画到哪 · 左右滑换句</div>
+            ${shadowHintHtml()}
 
             ${item.isParagraph ? `<div class="text-[12px] font-bold text-[#1E3A5F] mb-1.5">${escapeHtml(item.keyword)}</div>` : ''}
             <div class="font-editorial ${item.isParagraph ? 'text-[17px] leading-[1.85]' : 'text-[21px] leading-[1.68]'} font-semibold text-[#1F1B18] mb-3">${interactiveSentenceHtml}</div>
