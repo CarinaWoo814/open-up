@@ -40,6 +40,13 @@ FEEDS = [
     ('科学文化', 'NPR News', 'https://feeds.npr.org/1001/rss.xml'),
     ('慢速英语', 'VOA Learning English', 'https://learningenglish.voanews.com/api/epiqq'),
     ('学习英语', 'BBC Learning English', 'https://feeds.bbci.co.uk/learningenglish/english/features/6-minute-english/rss'),
+    ('国际财经', 'Reuters Business', 'https://www.reuters.com/business/rss'),
+    ('国际新闻', 'AP News', 'https://apnews.com/hub/ap-top-news.rss'),
+    ('商业洞察', 'Quartz', 'https://qz.com/rss'),
+    ('管理思想', 'McKinsey Insights', 'https://www.mckinsey.com/insights/rss'),
+    ('管理思想', 'HBR', 'https://feeds.hbr.org/harvardbusiness'),
+    ('全球视野', 'Monocle', 'https://monocle.com/feed/'),
+    ('科技商业', 'MIT Technology Review', 'https://www.technologyreview.com/feed/'),
 ]
 
 BOILERPLATE = re.compile(r'(sign up|subscribe|newsletter|read more|click here|advertisement)', re.I)
