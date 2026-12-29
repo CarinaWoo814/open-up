@@ -1,0 +1,2522 @@
+[
+ {
+  "id": "s12346432",
+  "en": "The meeting has ended.",
+  "zh": "会议结束了。",
+  "topic": "会议"
+ },
+ {
+  "id": "s12250269",
+  "en": "He attended the meeting.",
+  "zh": "他出席了会议。",
+  "topic": "会议"
+ },
+ {
+  "id": "s11540191",
+  "en": "How did they meet?",
+  "zh": "他们是怎么认识的？",
+  "topic": "会议"
+ },
+ {
+  "id": "s8672701",
+  "en": "Until we meet again.",
+  "zh": "再见！",
+  "topic": "会议"
+ },
+ {
+  "id": "s5226431",
+  "en": "We postponed the meeting.",
+  "zh": "我们推迟了会议。",
+  "topic": "会议"
+ },
+ {
+  "id": "s20015",
+  "en": "Let's proceed with the items on the agenda.",
+  "zh": "讓我們繼續進行議程上的項目。",
+  "topic": "会议"
+ },
+ {
+  "id": "s13187529",
+  "en": "Wait ten more minutes!",
+  "zh": "再等十分钟！",
+  "topic": "会议"
+ },
+ {
+  "id": "s5294565",
+  "en": "Just a minute, please.",
+  "zh": "请稍等一下。",
+  "topic": "会议"
+ },
+ {
+  "id": "s2436143",
+  "en": "Please wait a minute!",
+  "zh": "请稍等一下。",
+  "topic": "会议"
+ },
+ {
+  "id": "s1879680",
+  "en": "Wait a minute, please!",
+  "zh": "请稍等一下。",
+  "topic": "会议"
+ },
+ {
+  "id": "s1709195",
+  "en": "I attend scientific conferences.",
+  "zh": "他们出席了科学会议。",
+  "topic": "会议"
+ },
+ {
+  "id": "s1809906",
+  "en": "Tom almost forgot the conference.",
+  "zh": "汤姆差不多忘了开会的事儿。",
+  "topic": "会议"
+ },
+ {
+  "id": "s478193",
+  "en": "The conference ended at five.",
+  "zh": "會議在五點鐘結束。",
+  "topic": "会议"
+ },
+ {
+  "id": "s405731",
+  "en": "The conference will end tomorrow.",
+  "zh": "会议明天就结束了。",
+  "topic": "会议"
+ },
+ {
+  "id": "s22507",
+  "en": "The conference closed at five.",
+  "zh": "會議在五點鐘結束。",
+  "topic": "会议"
+ },
+ {
+  "id": "s1962661",
+  "en": "The conference continued till 5 o'clock.",
+  "zh": "會議一直持續到5點鐘。",
+  "topic": "会议"
+ },
+ {
+  "id": "s1037147",
+  "en": "The conference will take place in Tokyo.",
+  "zh": "會議將在東京舉行。",
+  "topic": "会议"
+ },
+ {
+  "id": "s22486",
+  "en": "The conference was drawing to an end.",
+  "zh": "会议接近尾声。",
+  "topic": "会议"
+ },
+ {
+  "id": "s7837588",
+  "en": "Everyone chose him to speak at the conference.",
+  "zh": "大家推举他到大会发言。",
+  "topic": "会议"
+ },
+ {
+  "id": "s274962",
+  "en": "Delegates from many countries participated in the conference.",
+  "zh": "许多国家的代表出席了会议。",
+  "topic": "会议"
+ },
+ {
+  "id": "s11896900",
+  "en": "Tom ordered apple juice.",
+  "zh": "湯姆點了蘋果汁。",
+  "topic": "订单"
+ },
+ {
+  "id": "s11726807",
+  "en": "Why not order pizza?",
+  "zh": "為何不訂披薩？",
+  "topic": "订单"
+ },
+ {
+  "id": "s10953883",
+  "en": "Who ordered hot chocolate?",
+  "zh": "哪位要的熱可可？",
+  "topic": "订单"
+ },
+ {
+  "id": "s3738388",
+  "en": "Is everything in order?",
+  "zh": "你还好吧？",
+  "topic": "订单"
+ },
+ {
+  "id": "s10890960",
+  "en": "The invoice has to be paid today.",
+  "zh": "今天要付账了。",
+  "topic": "订单"
+ },
+ {
+  "id": "s7493024",
+  "en": "Delivery isn't included in the price.",
+  "zh": "送货费没有包含在价格内。",
+  "topic": "订单"
+ },
+ {
+  "id": "s60205",
+  "en": "Delivery is not included in the price.",
+  "zh": "送货费没有包含在价格内。",
+  "topic": "订单"
+ },
+ {
+  "id": "s10921787",
+  "en": "The pizza delivery man hasn't been yet.",
+  "zh": "送比萨的人还没来。",
+  "topic": "订单"
+ },
+ {
+  "id": "s10921786",
+  "en": "The pizza delivery man hasn't come yet.",
+  "zh": "送比萨的人还没来。",
+  "topic": "订单"
+ },
+ {
+  "id": "s12090952",
+  "en": "This electrical device must have been damaged during delivery.",
+  "zh": "这个电子仪器肯定在运输途中损坏了。",
+  "topic": "订单"
+ },
+ {
+  "id": "s542375",
+  "en": "The pizza delivery guy hasn't come by yet.",
+  "zh": "送比萨的人还没来。",
+  "topic": "订单"
+ },
+ {
+  "id": "s7768872",
+  "en": "I have missed the delivery time, what should I do next?",
+  "zh": "已经错过了交货时间了，接来下该怎么办？",
+  "topic": "订单"
+ },
+ {
+  "id": "s7768870",
+  "en": "I have already missed the delivery time, what should I do next?",
+  "zh": "已经错过了交货时间了，接来下该怎么办？",
+  "topic": "订单"
+ },
+ {
+  "id": "s9852159",
+  "en": "You can pay cash on delivery, by bank transfer or by postal order.",
+  "zh": "您可以货到付款，银行转帐或者用汇票付款。",
+  "topic": "订单"
+ },
+ {
+  "id": "s10835967",
+  "en": "If you'd sent the letter by special delivery on Friday, it would've arrived by now.",
+  "zh": "如果你週五用特快專遞寄出這封信，現在應該已經到了。",
+  "topic": "订单"
+ },
+ {
+  "id": "s23689",
+  "en": "In case the shipment is delayed, we have special delay insurance.",
+  "zh": "万一船运迟了，我们有特别的迟到保险。",
+  "topic": "订单"
+ },
+ {
+  "id": "s7371428",
+  "en": "Tom called customer service.",
+  "zh": "湯姆給客服打電話。",
+  "topic": "客户"
+ },
+ {
+  "id": "s7219996",
+  "en": "Sami called customer service.",
+  "zh": "莎米給客服打電話。",
+  "topic": "客户"
+ },
+ {
+  "id": "s2983070",
+  "en": "Other lands, other customs.",
+  "zh": "国家不同，习俗各异。",
+  "topic": "客户"
+ },
+ {
+  "id": "s12076561",
+  "en": "I work in customer service.",
+  "zh": "我從事客服業。",
+  "topic": "客户"
+ },
+ {
+  "id": "s6577805",
+  "en": "Sami called the customer service.",
+  "zh": "莎米給客服打電話。",
+  "topic": "客户"
+ },
+ {
+  "id": "s6299102",
+  "en": "He's a queer customer.",
+  "zh": "他的性情古怪。",
+  "topic": "客户"
+ },
+ {
+  "id": "s5729827",
+  "en": "Their customer service is poor.",
+  "zh": "他們的客服很差。",
+  "topic": "客户"
+ },
+ {
+  "id": "s5410385",
+  "en": "The customer service is excellent.",
+  "zh": "客服很出色。",
+  "topic": "客户"
+ },
+ {
+  "id": "s4445265",
+  "en": "In Colombia, Catholic customs prevail.",
+  "zh": "在哥伦比亚，天主教习俗盛行。",
+  "topic": "客户"
+ },
+ {
+  "id": "s3252081",
+  "en": "Is the customer always right?",
+  "zh": "顾客永远是正确的吗？",
+  "topic": "客户"
+ },
+ {
+  "id": "s1830205",
+  "en": "The investor stole the capital of his client.",
+  "zh": "投资者把他客户的资金窃取了.",
+  "topic": "客户"
+ },
+ {
+  "id": "s13523812",
+  "en": "Hasn't Huiru sent the slides yet? The client's pushing.",
+  "zh": "慧如那個簡報檔還沒傳喔？客戶在催。",
+  "topic": "客户"
+ },
+ {
+  "id": "s785322",
+  "en": "This shows they have listened to the needs of their clients.",
+  "zh": "这表明它们注意听了顾客的需要。",
+  "topic": "客户"
+ },
+ {
+  "id": "s560314",
+  "en": "The lawyer warned his client against testifying, but he did it anyway.",
+  "zh": "律師警告過他的當事人反對作證, 但是他還是這麼做了。",
+  "topic": "客户"
+ },
+ {
+  "id": "s4813091",
+  "en": "The service here is awful.",
+  "zh": "這裡的服務很糟糕。",
+  "topic": "客户"
+ },
+ {
+  "id": "s12864781",
+  "en": "Their customer service is severely wanting.",
+  "zh": "他們的客服嚴重不足。",
+  "topic": "客户"
+ },
+ {
+  "id": "s11804929",
+  "en": "Dmitri enjoyed learning from customer service.",
+  "zh": "德米特里很喜歡透過客服學習。",
+  "topic": "客户"
+ },
+ {
+  "id": "s10282053",
+  "en": "This restaurant has very good service.",
+  "zh": "那家餐館提供良好的服務。",
+  "topic": "客户"
+ },
+ {
+  "id": "s2064129",
+  "en": "He filed a complaint.",
+  "zh": "他投訴了。",
+  "topic": "客户"
+ },
+ {
+  "id": "s2641884",
+  "en": "Tom has already filed a complaint.",
+  "zh": "湯姆已經提出了申訴。",
+  "topic": "客户"
+ },
+ {
+  "id": "s318672",
+  "en": "There is no cause for complaint.",
+  "zh": "没有理由抱怨。",
+  "topic": "客户"
+ },
+ {
+  "id": "s261281",
+  "en": "I'm tired of her complaints.",
+  "zh": "我厭倦了她的抱怨。",
+  "topic": "客户"
+ },
+ {
+  "id": "s16921",
+  "en": "I'm tired of your complaints.",
+  "zh": "我已經厭倦了你的投訴。",
+  "topic": "客户"
+ },
+ {
+  "id": "s10618068",
+  "en": "I've had enough of your complaints.",
+  "zh": "我听够你的抱怨了。",
+  "topic": "客户"
+ },
+ {
+  "id": "s5846329",
+  "en": "We've had complaints from our neighbors.",
+  "zh": "我们被邻居投诉了。",
+  "topic": "客户"
+ },
+ {
+  "id": "s2500977",
+  "en": "I am fed up with her complaints.",
+  "zh": "我厭倦了她的抱怨。",
+  "topic": "客户"
+ },
+ {
+  "id": "s287403",
+  "en": "I'm tired of all his complaints.",
+  "zh": "我厭倦了他所有的抱怨。",
+  "topic": "客户"
+ },
+ {
+  "id": "s266478",
+  "en": "The residents made complaints about the noise.",
+  "zh": "居民們對噪音表示了不滿。",
+  "topic": "客户"
+ },
+ {
+  "id": "s13714294",
+  "en": "The prices keep rising.",
+  "zh": "物价持续上涨。",
+  "topic": "价格"
+ },
+ {
+  "id": "s10729325",
+  "en": "Electricity prices went down.",
+  "zh": "電費降價了。",
+  "topic": "价格"
+ },
+ {
+  "id": "s6357426",
+  "en": "Prices have gone up.",
+  "zh": "物价上涨了。",
+  "topic": "价格"
+ },
+ {
+  "id": "s5398357",
+  "en": "Prices keep going up.",
+  "zh": "物价持续上涨。",
+  "topic": "价格"
+ },
+ {
+  "id": "s1167766",
+  "en": "Can the price be discounted?",
+  "zh": "价钱可以打折吗？",
+  "topic": "价格"
+ },
+ {
+  "id": "s12259803",
+  "en": "Can I have a discount voucher?",
+  "zh": "可以给我优惠券吗？",
+  "topic": "价格"
+ },
+ {
+  "id": "s276951",
+  "en": "Could you give me a discount?",
+  "zh": "能给我打个折么？",
+  "topic": "价格"
+ },
+ {
+  "id": "s267719",
+  "en": "Would you give me a discount?",
+  "zh": "能给我打个折么？",
+  "topic": "价格"
+ },
+ {
+  "id": "s31283",
+  "en": "Can you give me a discount?",
+  "zh": "能给我打个折么？",
+  "topic": "价格"
+ },
+ {
+  "id": "s12446887",
+  "en": "Can you give me a little discount?",
+  "zh": "可以便宜點嗎？",
+  "topic": "价格"
+ },
+ {
+  "id": "s267738",
+  "en": "Can't you discount it a little?",
+  "zh": "你不能打一點折嗎？",
+  "topic": "价格"
+ },
+ {
+  "id": "s239535",
+  "en": "We give a 10% discount for cash.",
+  "zh": "如用現金付款，我們給予九折優惠。",
+  "topic": "价格"
+ },
+ {
+  "id": "s13190416",
+  "en": "I might check for sales or discounts online.",
+  "zh": "我可能會線上查看優惠與折扣。",
+  "topic": "价格"
+ },
+ {
+  "id": "s11272451",
+  "en": "If the lady desires, 20% discount is possible.",
+  "zh": "如果小姐要的话，可以打八折。",
+  "topic": "价格"
+ },
+ {
+  "id": "s13190397",
+  "en": "The price should fit my budget.",
+  "zh": "價格應該符合預算。",
+  "topic": "价格"
+ },
+ {
+  "id": "s7773713",
+  "en": "This is a low-budget movie.",
+  "zh": "這是一部低成本的電影。",
+  "topic": "价格"
+ },
+ {
+  "id": "s6874191",
+  "en": "We're traveling on a tight budget.",
+  "zh": "我們用少的預算旅行。",
+  "topic": "价格"
+ },
+ {
+  "id": "s324689",
+  "en": "We are traveling on a tight budget.",
+  "zh": "我們很節省地旅行。",
+  "topic": "价格"
+ },
+ {
+  "id": "s2915530",
+  "en": "The calculation of the budget for next year is based on the costs this year.",
+  "zh": "明年预算的计算是基于今年的成本的。",
+  "topic": "价格"
+ },
+ {
+  "id": "s1735",
+  "en": "The French government has launched an online game that challenges taxpayers to balance the national budget.",
+  "zh": "法國政府發布了一款線上遊戲，讓納稅人挑戰平衡國家預算。",
+  "topic": "价格"
+ },
+ {
+  "id": "s6274211",
+  "en": "What did that cost?",
+  "zh": "多少錢？",
+  "topic": "价格"
+ },
+ {
+  "id": "s4577227",
+  "en": "Freedom has a cost.",
+  "zh": "自由是有代价的。",
+  "topic": "价格"
+ },
+ {
+  "id": "s3738769",
+  "en": "What does it cost?",
+  "zh": "多少錢？",
+  "topic": "价格"
+ },
+ {
+  "id": "s3256251",
+  "en": "That costs how much?",
+  "zh": "多少錢？",
+  "topic": "价格"
+ },
+ {
+  "id": "s2647330",
+  "en": "What does that cost?",
+  "zh": "多少錢？",
+  "topic": "价格"
+ },
+ {
+  "id": "s2273904",
+  "en": "What did it cost?",
+  "zh": "多少錢？",
+  "topic": "价格"
+ },
+ {
+  "id": "s1496726",
+  "en": "It costs too much.",
+  "zh": "这太贵了。",
+  "topic": "价格"
+ },
+ {
+  "id": "s1492902",
+  "en": "Carrots cost three dollars.",
+  "zh": "胡萝卜要三美元。",
+  "topic": "价格"
+ },
+ {
+  "id": "s7964846",
+  "en": "The project is ongoing.",
+  "zh": "该项目正在进行中。",
+  "topic": "项目"
+ },
+ {
+  "id": "s2648005",
+  "en": "This is my project.",
+  "zh": "這是我的項目。",
+  "topic": "项目"
+ },
+ {
+  "id": "s12410665",
+  "en": "How's the project progressing?",
+  "zh": "專案的進展情況如何？",
+  "topic": "项目"
+ },
+ {
+  "id": "s11607486",
+  "en": "How is your project progressing?",
+  "zh": "專案的進展情況如何？",
+  "topic": "项目"
+ },
+ {
+  "id": "s9684795",
+  "en": "How's your project going?",
+  "zh": "你的项目进展得怎么样？",
+  "topic": "项目"
+ },
+ {
+  "id": "s1513559",
+  "en": "What is your greatest project?",
+  "zh": "你最大的計劃是什麽？",
+  "topic": "项目"
+ },
+ {
+  "id": "s765183",
+  "en": "How will the project work?",
+  "zh": "工程要怎么见效？",
+  "topic": "项目"
+ },
+ {
+  "id": "s754028",
+  "en": "This is my favourite project.",
+  "zh": "这是我最喜欢的项目。",
+  "topic": "项目"
+ },
+ {
+  "id": "s433393",
+  "en": "This is my favorite project.",
+  "zh": "这是我最喜欢的项目。",
+  "topic": "项目"
+ },
+ {
+  "id": "s238056",
+  "en": "We organized a project team.",
+  "zh": "我們組織了一個專案團隊。",
+  "topic": "项目"
+ },
+ {
+  "id": "s1737140",
+  "en": "She missed the deadline.",
+  "zh": "她錯過了最後期限。",
+  "topic": "项目"
+ },
+ {
+  "id": "s1497746",
+  "en": "The deadline is approaching.",
+  "zh": "期限近了。",
+  "topic": "项目"
+ },
+ {
+  "id": "s243960",
+  "en": "The deadline is drawing near.",
+  "zh": "期限近了。",
+  "topic": "项目"
+ },
+ {
+  "id": "s3565104",
+  "en": "Can they finish this before the deadline?",
+  "zh": "他们能不能在最后期限之前完成这项工作?",
+  "topic": "项目"
+ },
+ {
+  "id": "s13652854",
+  "en": "We've decided to extend the application deadline.",
+  "zh": "我們決定延長申請截止日期。",
+  "topic": "项目"
+ },
+ {
+  "id": "s1094718",
+  "en": "Tom didn't know the deadline was today.",
+  "zh": "汤姆不知道今天是期限。",
+  "topic": "项目"
+ },
+ {
+  "id": "s13974158",
+  "en": "Who hasn't busted their back on deadline day?",
+  "zh": "谁没有在截稿日拼过命？",
+  "topic": "项目"
+ },
+ {
+  "id": "s6833051",
+  "en": "Tom didn't know that the deadline was today.",
+  "zh": "汤姆不知道今天是期限。",
+  "topic": "项目"
+ },
+ {
+  "id": "s20519",
+  "en": "You must get the job done before the deadline.",
+  "zh": "你必须在到期前完成这项工作。",
+  "topic": "项目"
+ },
+ {
+  "id": "s13462575",
+  "en": "Wow, I can't believe they actually met the deadline for once.",
+  "zh": "哇，真不敢相信他們這次居然真的趕上截止日期了。",
+  "topic": "项目"
+ },
+ {
+  "id": "s1186660",
+  "en": "We are behind schedule.",
+  "zh": "我们落后于原定计划。",
+  "topic": "项目"
+ },
+ {
+  "id": "s669956",
+  "en": "Please show me the schedule.",
+  "zh": "请让我看一下日程安排！",
+  "topic": "项目"
+ },
+ {
+  "id": "s50020",
+  "en": "The bus was behind schedule.",
+  "zh": "公交车迟到了。",
+  "topic": "项目"
+ },
+ {
+  "id": "s43419",
+  "en": "The train arrived on schedule.",
+  "zh": "火车准时到了。",
+  "topic": "项目"
+ },
+ {
+  "id": "s323249",
+  "en": "What's your schedule for tomorrow?",
+  "zh": "你明天的行程安排是什麼？",
+  "topic": "项目"
+ },
+ {
+  "id": "s278456",
+  "en": "They're 30 minutes behind schedule.",
+  "zh": "他們的進度較預期慢30分鐘。",
+  "topic": "项目"
+ },
+ {
+  "id": "s35354",
+  "en": "May I have a bus schedule?",
+  "zh": "我可以有張公車的時刻表嗎？",
+  "topic": "项目"
+ },
+ {
+  "id": "s10253668",
+  "en": "Summer arrived in June, right on schedule.",
+  "zh": "夏天在六月如约而至。",
+  "topic": "项目"
+ },
+ {
+  "id": "s10147419",
+  "en": "Some students take exams ahead of schedule.",
+  "zh": "有些學生會提前參加考試。",
+  "topic": "项目"
+ },
+ {
+  "id": "s464500",
+  "en": "What are my tasks?",
+  "zh": "我的工作是什么？",
+  "topic": "项目"
+ },
+ {
+  "id": "s2630557",
+  "en": "This is an impossible task.",
+  "zh": "这是个不可能的任务。",
+  "topic": "项目"
+ },
+ {
+  "id": "s1577893",
+  "en": "Starting is half the task.",
+  "zh": "萬事開頭難。",
+  "topic": "项目"
+ },
+ {
+  "id": "s36648",
+  "en": "Any task may become painful.",
+  "zh": "任何任务都可能变得费力。",
+  "topic": "项目"
+ },
+ {
+  "id": "s1489944",
+  "en": "This task is difficult for me.",
+  "zh": "這個家庭作業對我來說很困難。",
+  "topic": "项目"
+ },
+ {
+  "id": "s11608951",
+  "en": "A good beginning is half the task.",
+  "zh": "有好的開始, 工作就完成了一半。",
+  "topic": "项目"
+ },
+ {
+  "id": "s10900396",
+  "en": "It's a very time-consuming task.",
+  "zh": "這是一件十分耗時的工作。",
+  "topic": "项目"
+ },
+ {
+  "id": "s548779",
+  "en": "This is a very time-consuming task.",
+  "zh": "這是一件十分耗時的工作。",
+  "topic": "项目"
+ },
+ {
+  "id": "s254379",
+  "en": "I was unable to complete the task.",
+  "zh": "我無法完成這個任務。",
+  "topic": "项目"
+ },
+ {
+  "id": "s9524909",
+  "en": "The green team lost.",
+  "zh": "綠隊被打敗了。",
+  "topic": "团队"
+ },
+ {
+  "id": "s7791048",
+  "en": "Their team lost again.",
+  "zh": "他们队又输了。",
+  "topic": "团队"
+ },
+ {
+  "id": "s4495955",
+  "en": "Both teams are unbeaten.",
+  "zh": "兩隊至今均未嘗敗績。",
+  "topic": "团队"
+ },
+ {
+  "id": "s37587",
+  "en": "Which team will win?",
+  "zh": "哪个队会赢？",
+  "topic": "团队"
+ },
+ {
+  "id": "s10259174",
+  "en": "The green team was defeated.",
+  "zh": "綠隊被打敗了。",
+  "topic": "团队"
+ },
+ {
+  "id": "s6709834",
+  "en": "Sami formed his own team.",
+  "zh": "萨米建立了自己的队伍。",
+  "topic": "团队"
+ },
+ {
+  "id": "s5008985",
+  "en": "We have a great team.",
+  "zh": "我们有个好极了的团队。",
+  "topic": "团队"
+ },
+ {
+  "id": "s2196911",
+  "en": "How many teams are there?",
+  "zh": "那里有多少队伍？",
+  "topic": "团队"
+ },
+ {
+  "id": "s1689353",
+  "en": "My team is always losing.",
+  "zh": "我们队总是输。",
+  "topic": "团队"
+ },
+ {
+  "id": "s1531102",
+  "en": "Our team lost, 2-0.",
+  "zh": "我们队0:2输了。",
+  "topic": "团队"
+ },
+ {
+  "id": "s9285248",
+  "en": "They are my colleagues.",
+  "zh": "我和他們是同事。",
+  "topic": "团队"
+ },
+ {
+  "id": "s6276535",
+  "en": "Minghui is my colleague.",
+  "zh": "明惠是我的同事。",
+  "topic": "团队"
+ },
+ {
+  "id": "s1700362",
+  "en": "He is my colleague.",
+  "zh": "他是我的同事",
+  "topic": "团队"
+ },
+ {
+  "id": "s10540229",
+  "en": "I know John – we're colleagues.",
+  "zh": "我認識胡安，我們是同事。",
+  "topic": "团队"
+ },
+ {
+  "id": "s8224364",
+  "en": "We have a colleague in Australia.",
+  "zh": "我們在澳洲有一位同事。",
+  "topic": "团队"
+ },
+ {
+  "id": "s4769445",
+  "en": "Our colleague's mother passed away.",
+  "zh": "我们同事的母亲过世了。",
+  "topic": "团队"
+ },
+ {
+  "id": "s4677099",
+  "en": "Our colleague's mother has died.",
+  "zh": "我们同事的母亲过世了。",
+  "topic": "团队"
+ },
+ {
+  "id": "s466658",
+  "en": "We have a colleague in Spain.",
+  "zh": "我们有个同事在西班牙。",
+  "topic": "团队"
+ },
+ {
+  "id": "s302055",
+  "en": "He's popular among his colleagues.",
+  "zh": "他在他的同事之中受到歡迎。",
+  "topic": "团队"
+ },
+ {
+  "id": "s11837811",
+  "en": "Is he the manager?",
+  "zh": "他是经理吗？",
+  "topic": "团队"
+ },
+ {
+  "id": "s10466892",
+  "en": "Did you manage it?",
+  "zh": "你做到了嗎？",
+  "topic": "团队"
+ },
+ {
+  "id": "s291976",
+  "en": "He managed to escape.",
+  "zh": "他成功地逃脫了。",
+  "topic": "团队"
+ },
+ {
+  "id": "s8367177",
+  "en": "Tom is a great manager.",
+  "zh": "湯姆真是位優秀的主管啊。",
+  "topic": "团队"
+ },
+ {
+  "id": "s6710745",
+  "en": "How did you manage this?",
+  "zh": "你是怎麼完成的？",
+  "topic": "团队"
+ },
+ {
+  "id": "s3943789",
+  "en": "Yes, that's our manager.",
+  "zh": "对，是我们经理。",
+  "topic": "团队"
+ },
+ {
+  "id": "s3943788",
+  "en": "Yes, she's our manager.",
+  "zh": "对，是我们经理。",
+  "topic": "团队"
+ },
+ {
+  "id": "s3943787",
+  "en": "Yes, he's our manager.",
+  "zh": "对，是我们经理。",
+  "topic": "团队"
+ },
+ {
+  "id": "s246288",
+  "en": "The manager approved our plan.",
+  "zh": "經理批准了我們的計劃。",
+  "topic": "团队"
+ },
+ {
+  "id": "s10218230",
+  "en": "Tomiko managed to guess my weight.",
+  "zh": "富子猜中了我的體重。",
+  "topic": "团队"
+ },
+ {
+  "id": "s6686711",
+  "en": "We need more staff.",
+  "zh": "我们需要更多员工。",
+  "topic": "团队"
+ },
+ {
+  "id": "s5744271",
+  "en": "We need additional staff.",
+  "zh": "我们需要更多员工。",
+  "topic": "团队"
+ },
+ {
+  "id": "s437981",
+  "en": "Entry is strictly for staff only.",
+  "zh": "非工作人员禁止入内。",
+  "topic": "团队"
+ },
+ {
+  "id": "s34467",
+  "en": "Bill is on the editorial staff.",
+  "zh": "比爾在編輯部工作。",
+  "topic": "团队"
+ },
+ {
+  "id": "s10798260",
+  "en": "Ziri went to a staff-only toilet.",
+  "zh": "齊里去了員工專用洗手間。",
+  "topic": "团队"
+ },
+ {
+  "id": "s9981678",
+  "en": "Our staff will contact you in three working days.",
+  "zh": "我们的工作人员会在三个工作日内联系您。",
+  "topic": "团队"
+ },
+ {
+  "id": "s23808",
+  "en": "The fire broke out after the staff went home.",
+  "zh": "在全体职员回家后，火事爆发了。",
+  "topic": "团队"
+ },
+ {
+  "id": "s801941",
+  "en": "The staff in that restaurant gave us a very good impression.",
+  "zh": "那家饭馆儿的服务员给我们留下很好的印象。",
+  "topic": "团队"
+ },
+ {
+  "id": "s282815",
+  "en": "The entire sales staff has worked around the clock for a week.",
+  "zh": "全体销售人员通宵达旦地工作了一周。",
+  "topic": "团队"
+ },
+ {
+  "id": "s10540425",
+  "en": "The staff in this shop are really friendly; no wonder they've got so many customers.",
+  "zh": "这家商店人员的态度特好，怪不得顾客也好多。",
+  "topic": "团队"
+ },
+ {
+  "id": "s8303261",
+  "en": "He got an email.",
+  "zh": "他收到电邮。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s7772382",
+  "en": "My email has changed.",
+  "zh": "我的电子邮箱改变了。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s1723366",
+  "en": "You sent an email.",
+  "zh": "你送了一封電子郵件。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s10620722",
+  "en": "What is your email address?",
+  "zh": "你的電子郵件地址是什麼？",
+  "topic": "沟通"
+ },
+ {
+  "id": "s4763478",
+  "en": "Here is my email address.",
+  "zh": "这是我的电子邮箱。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s3909597",
+  "en": "I sent him an email.",
+  "zh": "我給他發了封電子郵件。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s1431957",
+  "en": "I sent you an email.",
+  "zh": "我给你发了封邮件。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s948284",
+  "en": "Here's my email address.",
+  "zh": "这是我的电子邮箱。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s948281",
+  "en": "This is my email address.",
+  "zh": "這是我的電郵地址。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s3907452",
+  "en": "I sent an email to you.",
+  "zh": "我给你发了封邮件。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s10160055",
+  "en": "I hate voice messages.",
+  "zh": "我討厭語音訊息。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s10317000",
+  "en": "Don't send me messages.",
+  "zh": "不要给我发消息。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s10097994",
+  "en": "Please don't message me.",
+  "zh": "请你不要给我发消息。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s2451586",
+  "en": "The message was in French.",
+  "zh": "这条消息是法语写的。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s1887530",
+  "en": "I left you a message.",
+  "zh": "我給你留了言。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s456359",
+  "en": "May I leave a message?",
+  "zh": "我能留个言吗？",
+  "topic": "沟通"
+ },
+ {
+  "id": "s279055",
+  "en": "Can I leave a message?",
+  "zh": "我能留个言吗？",
+  "topic": "沟通"
+ },
+ {
+  "id": "s31796",
+  "en": "Read the message once more.",
+  "zh": "把信息再看一遍。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s11818270",
+  "en": "Please don't send me messages.",
+  "zh": "请你不要发信息给我。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s9093321",
+  "en": "Sam didn't answer my message.",
+  "zh": "山姆没有回我的消息。",
+  "topic": "沟通"
+ },
+ {
+  "id": "s2047559",
+  "en": "The contract was signed.",
+  "zh": "契約簽訂了。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s18498",
+  "en": "Metal contracts when cooled.",
+  "zh": "金属冷却的时候会收缩。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s13547965",
+  "en": "Metals contract when they cool.",
+  "zh": "金属冷却的时候会收缩。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s9942838",
+  "en": "The contract will shortly expire.",
+  "zh": "合同不久就要到期了。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s14059843",
+  "en": "This contract is made in duplicate.",
+  "zh": "本合同一式两份。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s7861634",
+  "en": "This contract is null and void.",
+  "zh": "这份合同没有法律效力。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s307345",
+  "en": "They made him sign the contract.",
+  "zh": "他們讓他簽約了。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s46043",
+  "en": "They are satisfied with the contract.",
+  "zh": "他们对合同很满意。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s3821554",
+  "en": "Don't sign the contract in pencil.",
+  "zh": "别用铅笔签合同。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s237917",
+  "en": "Please sign your name on the contract.",
+  "zh": "請簽署契約。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s240296",
+  "en": "The negotiation is off.",
+  "zh": "谈判中止了。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s10534785",
+  "en": "The negotiations are making slow progress.",
+  "zh": "谈判进展得很慢。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s270369",
+  "en": "The fate of the hostages depends on the result of the negotiation.",
+  "zh": "人质的命运取决于谈判的结果。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s7791052",
+  "en": "I can translate between Chinese and English, and can participate in negotiations with foreigners.",
+  "zh": "我可以做中英双向翻译，参加跟外国人交际谈判。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s3364279",
+  "en": "A free-trade agreement between Europe and the United States is currently under negotiation.",
+  "zh": "歐洲和美國的一份自由貿易協定正在商議中。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s10228290",
+  "en": "She nodded in agreement.",
+  "zh": "她点头表示赞同。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s9305516",
+  "en": "We are in agreement.",
+  "zh": "我们同意。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s8205985",
+  "en": "I think we're in agreement.",
+  "zh": "我想我们是同意的。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s5081930",
+  "en": "We have reached a partnership agreement.",
+  "zh": "我们达成了合伙协议。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s4529461",
+  "en": "I'm in absolutely total agreement.",
+  "zh": "我完全同意。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s3077578",
+  "en": "I think we are in agreement.",
+  "zh": "我想我们是同意的。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s3053056",
+  "en": "This agreement becomes valid at midnight.",
+  "zh": "協議將在今晚午夜生效。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s13136798",
+  "en": "They'll never come to an agreement.",
+  "zh": "他们永远不会取得一致意见。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s10317522",
+  "en": "The agreement comes into force at midnight.",
+  "zh": "協議將在今晚午夜生效。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s321359",
+  "en": "Deal us the cards.",
+  "zh": "發牌給我們。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s296442",
+  "en": "He deals in grain.",
+  "zh": "他是谷物商。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s245172",
+  "en": "Arithmetic deals with numbers.",
+  "zh": "算数处理数字。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s63503",
+  "en": "Please deal the cards.",
+  "zh": "請發一下牌。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s7768532",
+  "en": "I am dealing with difficulties.",
+  "zh": "我對付困難。",
+  "topic": "谈判"
+ },
+ {
+  "id": "s8697598",
+  "en": "Please report the progress.",
+  "zh": "请把进展情况报告一下。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s4496949",
+  "en": "Is this report correct?",
+  "zh": "这份报告正确吗？",
+  "topic": "汇报"
+ },
+ {
+  "id": "s3378205",
+  "en": "Are you a reporter?",
+  "zh": "你是记者吗？",
+  "topic": "汇报"
+ },
+ {
+  "id": "s3151469",
+  "en": "Give me the report.",
+  "zh": "给我报告。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s2123417",
+  "en": "I am a reporter.",
+  "zh": "我是記者。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s1887614",
+  "en": "I read your report.",
+  "zh": "我讀了你的報告。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s1025153",
+  "en": "Tom is a reporter.",
+  "zh": "湯姆是記者。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s520064",
+  "en": "He wrote the report.",
+  "zh": "他寫了這份報告。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s12309060",
+  "en": "Did you read my report?",
+  "zh": "你读了我的报告了吗？",
+  "topic": "汇报"
+ },
+ {
+  "id": "s8009821",
+  "en": "Mennad's presentation was perfect.",
+  "zh": "门纳德的演讲非常完美。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s7881248",
+  "en": "Is life present on Mars?",
+  "zh": "火星上有生物嗎？",
+  "topic": "汇报"
+ },
+ {
+  "id": "s4272993",
+  "en": "They give each other presents.",
+  "zh": "他们互相送礼物给对方。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s314077",
+  "en": "She gave us a present.",
+  "zh": "她給了我們一個禮物。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s308501",
+  "en": "She gave me a present.",
+  "zh": "她給了我一件禮物。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s10515979",
+  "en": "The result was modest.",
+  "zh": "結果並不可觀。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s5852279",
+  "en": "What'll the results be?",
+  "zh": "結果會是什麼樣的？",
+  "topic": "汇报"
+ },
+ {
+  "id": "s48379",
+  "en": "The result confirmed my hypothesis.",
+  "zh": "这一结果证实了我的猜想。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s42069",
+  "en": "It has resulted in nothing.",
+  "zh": "这没有结果。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s6223107",
+  "en": "Tom is unsatisfied with the result.",
+  "zh": "汤姆对结果不满。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s4890787",
+  "en": "I didn't expect these results.",
+  "zh": "没想到会是这个结果。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s4757569",
+  "en": "Tom was unsatisfied with the results.",
+  "zh": "汤姆对结果不满。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s2744385",
+  "en": "I didn't expect this result.",
+  "zh": "我没有期望得到这样的结果。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s1726024",
+  "en": "They are happy with the result.",
+  "zh": "他们对结果很满意。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s1636105",
+  "en": "I didn't expect that result.",
+  "zh": "我没有期望得到这样的结果。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s9012251",
+  "en": "Write down your goals.",
+  "zh": "把你的目標寫下來。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s4503012",
+  "en": "Write your goals down.",
+  "zh": "把你的目標寫下來。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s4496449",
+  "en": "Have your goals changed?",
+  "zh": "你们的目标变了吗？",
+  "topic": "汇报"
+ },
+ {
+  "id": "s4493716",
+  "en": "We have many goals.",
+  "zh": "我們有許多目標。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s681081",
+  "en": "They made the goal.",
+  "zh": "他们到了。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s389169",
+  "en": "They achieved their goal.",
+  "zh": "他們達到了目的。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s389160",
+  "en": "They attained their goal.",
+  "zh": "他們達到了目的。",
+  "topic": "汇报"
+ },
+ {
+  "id": "s11433971",
+  "en": "Ring me at the office.",
+  "zh": "打電話到我辦公室來。",
+  "topic": "工作"
+ },
+ {
+  "id": "s11051612",
+  "en": "Where's the registry office?",
+  "zh": "民事登记处在哪里？",
+  "topic": "工作"
+ },
+ {
+  "id": "s6873236",
+  "en": "I'm an office worker.",
+  "zh": "我是个职员。",
+  "topic": "工作"
+ },
+ {
+  "id": "s5647124",
+  "en": "I drive to the office.",
+  "zh": "我开车去办公室。",
+  "topic": "工作"
+ },
+ {
+  "id": "s3413094",
+  "en": "Go back to the office.",
+  "zh": "回辦公室去。",
+  "topic": "工作"
+ },
+ {
+  "id": "s1477098",
+  "en": "Where's the post office?",
+  "zh": "邮局在哪儿？",
+  "topic": "工作"
+ },
+ {
+  "id": "s975728",
+  "en": "He's at the office.",
+  "zh": "他在辦公室。",
+  "topic": "工作"
+ },
+ {
+  "id": "s509969",
+  "en": "He became a police officer.",
+  "zh": "他成为了一个警察。",
+  "topic": "工作"
+ },
+ {
+  "id": "s8263263",
+  "en": "How was your interview?",
+  "zh": "你的面试怎么样？",
+  "topic": "职场"
+ },
+ {
+  "id": "s3914402",
+  "en": "Can we interview him?",
+  "zh": "我们能采访他吗？",
+  "topic": "职场"
+ },
+ {
+  "id": "s2547412",
+  "en": "How was the interview?",
+  "zh": "面試怎麼樣？",
+  "topic": "职场"
+ },
+ {
+  "id": "s6110",
+  "en": "How did your interview go?",
+  "zh": "你的面试怎么样？",
+  "topic": "职场"
+ },
+ {
+  "id": "s3730147",
+  "en": "Tom is being interviewed by Mary.",
+  "zh": "湯姆正在接受瑪麗的訪問。",
+  "topic": "职场"
+ },
+ {
+  "id": "s260418",
+  "en": "I reminded him of his interview with the president.",
+  "zh": "我提醒他要去會見總裁。",
+  "topic": "职场"
+ },
+ {
+  "id": "s2306765",
+  "en": "I've got my college interview tomorrow. Hopefully I'll pass.",
+  "zh": "明天就要去入学面试了，希望可以通过。",
+  "topic": "职场"
+ },
+ {
+  "id": "s323515",
+  "en": "You'll have to play it by ear at the interview.",
+  "zh": "在面試的時候你必須見機行事。",
+  "topic": "职场"
+ },
+ {
+  "id": "s1502688",
+  "en": "Hi, I have an appointment with the general manager. This is my interview notice.",
+  "zh": "您好，我跟總經理有約十點見面，這是我的面試通知。",
+  "topic": "职场"
+ },
+ {
+  "id": "s5023485",
+  "en": "His salary rose 10%.",
+  "zh": "他的工资涨了10％。",
+  "topic": "职场"
+ },
+ {
+  "id": "s4759786",
+  "en": "His salary is high.",
+  "zh": "他的薪水高。",
+  "topic": "职场"
+ },
+ {
+  "id": "s12614939",
+  "en": "I received my salary yesterday.",
+  "zh": "昨天我收到了薪水。",
+  "topic": "职场"
+ },
+ {
+  "id": "s313209",
+  "en": "She gets a high salary.",
+  "zh": "她的工资很高。",
+  "topic": "职场"
+ },
+ {
+  "id": "s288945",
+  "en": "He earns a good salary.",
+  "zh": "他收入可观。",
+  "topic": "职场"
+ },
+ {
+  "id": "s5104534",
+  "en": "His salary doesn't satisfy him.",
+  "zh": "他不滿意他現在的工資。",
+  "topic": "职场"
+ },
+ {
+  "id": "s2950861",
+  "en": "My salary is 300,000 yen.",
+  "zh": "我的工資是30萬日元。",
+  "topic": "职场"
+ },
+ {
+  "id": "s388593",
+  "en": "She complained about my low salary.",
+  "zh": "她抱怨我的工資低。",
+  "topic": "职场"
+ },
+ {
+  "id": "s297812",
+  "en": "He would not raise my salary.",
+  "zh": "他不肯给我涨工资。",
+  "topic": "职场"
+ },
+ {
+  "id": "s264679",
+  "en": "I'm content with my salary.",
+  "zh": "对于自己的工资，我感到挺满足。",
+  "topic": "职场"
+ },
+ {
+  "id": "s6750943",
+  "en": "He got a promotion.",
+  "zh": "他升职了。",
+  "topic": "职场"
+ },
+ {
+  "id": "s274110",
+  "en": "Mutual understanding promotes peace.",
+  "zh": "相互理解能促进和平。",
+  "topic": "职场"
+ },
+ {
+  "id": "s279982",
+  "en": "He deserves to be promoted.",
+  "zh": "他应该得到晋升。",
+  "topic": "职场"
+ },
+ {
+  "id": "s13550691",
+  "en": "James Cameron personally did the official promotion!",
+  "zh": "卡神親自官宣！",
+  "topic": "职场"
+ },
+ {
+  "id": "s3537571",
+  "en": "Promoting Mandarin Chinese is China's national plan.",
+  "zh": "推行普通话，是中国的国策。",
+  "topic": "职场"
+ },
+ {
+  "id": "s476173",
+  "en": "His lack of technical knowledge kept him from being promoted.",
+  "zh": "他对技术知识的缺乏妨碍了他的晋升。",
+  "topic": "职场"
+ },
+ {
+  "id": "s7782288",
+  "en": "Schoolwork, cultural work and academic work should all be promoted together.",
+  "zh": "學生工作、文化工作和學術工作應該同時推進。",
+  "topic": "职场"
+ },
+ {
+  "id": "s5147456",
+  "en": "Recently T Mall has had a sales promotion on cell phones.",
+  "zh": "最近天猫上有手机促销活动。",
+  "topic": "职场"
+ },
+ {
+  "id": "s319390",
+  "en": "Dad said he'd be promoted to section manager next year.",
+  "zh": "爸爸说他明年就要被升为部门主管了。",
+  "topic": "职场"
+ },
+ {
+  "id": "s4258881",
+  "en": "New Year! New Career!",
+  "zh": "新年！新事业！",
+  "topic": "职场"
+ },
+ {
+  "id": "s286952",
+  "en": "His political career has ended.",
+  "zh": "他的政治生涯結束了。",
+  "topic": "职场"
+ },
+ {
+  "id": "s10535147",
+  "en": "His political career is done for.",
+  "zh": "他的政治生涯完蛋了。",
+  "topic": "职场"
+ },
+ {
+  "id": "s5933045",
+  "en": "She is certainly a career woman.",
+  "zh": "她真是个女强人。",
+  "topic": "职场"
+ },
+ {
+  "id": "s785820",
+  "en": "Who excels in studies can follow an official career.",
+  "zh": "學習好了，有餘力就去做官。",
+  "topic": "职场"
+ },
+ {
+  "id": "s5544520",
+  "en": "He always kept an open mind about his future career.",
+  "zh": "他一直都对他的未来事业保持着开明的心态。",
+  "topic": "职场"
+ },
+ {
+  "id": "s2898335",
+  "en": "She wants to go to Beijing to further her career.",
+  "zh": "她想去北京发展她的事业。",
+  "topic": "职场"
+ },
+ {
+  "id": "s242453",
+  "en": "More and more women have their own careers and are economically independent of their husbands.",
+  "zh": "越来越多的女人拥有自己的事业并实现和丈夫的经济独立。",
+  "topic": "职场"
+ },
+ {
+  "id": "s11837315",
+  "en": "Please introduce your family.",
+  "zh": "请你介绍一下你的家人。",
+  "topic": "生活"
+ },
+ {
+  "id": "s4495378",
+  "en": "What an awesome family!",
+  "zh": "多美好的家庭啊！",
+  "topic": "生活"
+ },
+ {
+  "id": "s3821799",
+  "en": "Is your family OK?",
+  "zh": "你家里人都还好吗？",
+  "topic": "生活"
+ },
+ {
+  "id": "s2661923",
+  "en": "Is this your family?",
+  "zh": "这是你的家人吗？",
+  "topic": "生活"
+ },
+ {
+  "id": "s2549007",
+  "en": "Tom had no family.",
+  "zh": "过去汤姆没有家。",
+  "topic": "生活"
+ },
+ {
+  "id": "s2210268",
+  "en": "We are a family.",
+  "zh": "我們是個家庭。",
+  "topic": "生活"
+ },
+ {
+  "id": "s2184219",
+  "en": "I love my family.",
+  "zh": "我爱我家。",
+  "topic": "生活"
+ },
+ {
+  "id": "s8366685",
+  "en": "Drink to my health!",
+  "zh": "為健康乾杯！",
+  "topic": "生活"
+ },
+ {
+  "id": "s295924",
+  "en": "He enjoys good health.",
+  "zh": "他的身体很好。",
+  "topic": "生活"
+ },
+ {
+  "id": "s238971",
+  "en": "Health is above wealth.",
+  "zh": "健康比财富重要。",
+  "topic": "生活"
+ },
+ {
+  "id": "s19943",
+  "en": "Smoking affects our health.",
+  "zh": "吸煙會影響我們的健康。",
+  "topic": "生活"
+ },
+ {
+  "id": "s2499505",
+  "en": "Where is the hotel?",
+  "zh": "旅馆在哪里？",
+  "topic": "出行"
+ },
+ {
+  "id": "s1467082",
+  "en": "That is a hotel.",
+  "zh": "那是一家宾馆。",
+  "topic": "出行"
+ },
+ {
+  "id": "s931390",
+  "en": "This is a hotel.",
+  "zh": "那是一家宾馆。",
+  "topic": "出行"
+ },
+ {
+  "id": "s34575",
+  "en": "The Hilton Hotel, please.",
+  "zh": "请开到希尔顿酒店。",
+  "topic": "出行"
+ },
+ {
+  "id": "s1026722",
+  "en": "Tom canceled his hotel reservation.",
+  "zh": "湯姆把酒店訂單取消了。",
+  "topic": "出行"
+ },
+ {
+  "id": "s599204",
+  "en": "To the Hilton Hotel please!",
+  "zh": "请开到希尔顿酒店。",
+  "topic": "出行"
+ },
+ {
+  "id": "s488157",
+  "en": "I live in this hotel.",
+  "zh": "我住在這家旅店。",
+  "topic": "出行"
+ },
+ {
+  "id": "s12223746",
+  "en": "Our flight was cancelled.",
+  "zh": "我们的航班被取消了。",
+  "topic": "出行"
+ },
+ {
+  "id": "s11593920",
+  "en": "Welcome aboard this flight.",
+  "zh": "歡迎乘坐此次航班。",
+  "topic": "出行"
+ },
+ {
+  "id": "s4497162",
+  "en": "My flight was delayed.",
+  "zh": "我的航班晚点了。",
+  "topic": "出行"
+ },
+ {
+  "id": "s4486498",
+  "en": "The flight was canceled.",
+  "zh": "航班取消了",
+  "topic": "出行"
+ },
+ {
+  "id": "s4461980",
+  "en": "The flight was cancelled.",
+  "zh": "航班取消了",
+  "topic": "出行"
+ },
+ {
+  "id": "s3428375",
+  "en": "Have a good flight.",
+  "zh": "飞行愉快！",
+  "topic": "出行"
+ },
+ {
+  "id": "s3238989",
+  "en": "Have a safe flight.",
+  "zh": "飞行愉快！",
+  "topic": "出行"
+ },
+ {
+  "id": "s2647299",
+  "en": "When is your flight?",
+  "zh": "你的飞机什么时候起飞呢？",
+  "topic": "出行"
+ },
+ {
+  "id": "s23341",
+  "en": "Our flight was canceled.",
+  "zh": "我们的航班被取消了。",
+  "topic": "出行"
+ },
+ {
+  "id": "s5998313",
+  "en": "I came by train.",
+  "zh": "我坐火車來的。",
+  "topic": "出行"
+ },
+ {
+  "id": "s5052143",
+  "en": "The train was packed.",
+  "zh": "火车挤满了人。",
+  "topic": "出行"
+ },
+ {
+  "id": "s4876334",
+  "en": "The train is coming!",
+  "zh": "火车来了！",
+  "topic": "出行"
+ },
+ {
+  "id": "s13866214",
+  "en": "Go buy some food.",
+  "zh": "你去吃饭吧。",
+  "topic": "饮食"
+ },
+ {
+  "id": "s12766292",
+  "en": "Your food is here.",
+  "zh": "你的飲料在這。",
+  "topic": "饮食"
+ },
+ {
+  "id": "s10742822",
+  "en": "I miss Japanese food.",
+  "zh": "我想念日本的食物。",
+  "topic": "饮食"
+ },
+ {
+  "id": "s10694405",
+  "en": "We desperately need food.",
+  "zh": "我们非常需要食物。",
+  "topic": "饮食"
+ },
+ {
+  "id": "s12554159",
+  "en": "This restaurant is quiet.",
+  "zh": "这餐厅很安静。",
+  "topic": "饮食"
+ },
+ {
+  "id": "s2918354",
+  "en": "Is this restaurant open?",
+  "zh": "这家饭馆开门了吗？",
+  "topic": "饮食"
+ },
+ {
+  "id": "s2545244",
+  "en": "The restaurant was quiet.",
+  "zh": "这餐厅很安静。",
+  "topic": "饮食"
+ },
+ {
+  "id": "s464476",
+  "en": "Welcome to our restaurant!",
+  "zh": "欢迎来到我们的餐厅！",
+  "topic": "饮食"
+ },
+ {
+  "id": "s13587132",
+  "en": "Where is the buffet restaurant?",
+  "zh": "自助餐厅在哪里？",
+  "topic": "饮食"
+ },
+ {
+  "id": "s3977702",
+  "en": "It's a cheap restaurant.",
+  "zh": "这是家很便宜的餐馆。",
+  "topic": "饮食"
+ },
+ {
+  "id": "s3377910",
+  "en": "This is a Chinese restaurant.",
+  "zh": "这是家中国餐厅。",
+  "topic": "饮食"
+ },
+ {
+  "id": "s1230543",
+  "en": "That restaurant's too expensive.",
+  "zh": "那个店的菜太贵。",
+  "topic": "饮食"
+ },
+ {
+  "id": "s488425",
+  "en": "My father has a restaurant.",
+  "zh": "我父亲有家餐馆。",
+  "topic": "饮食"
+ },
+ {
+  "id": "s431117",
+  "en": "Our restaurant is the best.",
+  "zh": "我们的饭店是最好的。",
+  "topic": "饮食"
+ },
+ {
+  "id": "s11587822",
+  "en": "The weather became colder.",
+  "zh": "天气转凉了。",
+  "topic": "日常"
+ },
+ {
+  "id": "s11073213",
+  "en": "The weather is nice.",
+  "zh": "天气很好。",
+  "topic": "日常"
+ },
+ {
+  "id": "s7241290",
+  "en": "This is atrocious weather.",
+  "zh": "惡劣的天氣。",
+  "topic": "日常"
+ },
+ {
+  "id": "s4054617",
+  "en": "What is our weather?",
+  "zh": "我們這裡的天氣怎麼樣？",
+  "topic": "日常"
+ },
+ {
+  "id": "s1766698",
+  "en": "The weather is snowy.",
+  "zh": "下雪了。",
+  "topic": "日常"
+ },
+ {
+  "id": "s1766696",
+  "en": "The weather is foggy.",
+  "zh": "现在有雾。",
+  "topic": "日常"
+ },
+ {
+  "id": "s4656828",
+  "en": "Where are we meeting?",
+  "zh": "我们在哪里见面？",
+  "topic": "会议"
+ },
+ {
+  "id": "s4499030",
+  "en": "The meeting went well.",
+  "zh": "会议开得很顺利。",
+  "topic": "会议"
+ },
+ {
+  "id": "s3467762",
+  "en": "Can we meet tomorrow?",
+  "zh": "我们明天能见面吗？",
+  "topic": "会议"
+ },
+ {
+  "id": "s3272363",
+  "en": "The meeting was cancelled.",
+  "zh": "会议取消了。",
+  "topic": "会议"
+ },
+ {
+  "id": "s3258760",
+  "en": "Delighted to meet you.",
+  "zh": "认识你很高兴",
+  "topic": "会议"
+ },
+ {
+  "id": "s2801606",
+  "en": "Could we meet privately?",
+  "zh": "我們能私下見見嗎？",
+  "topic": "会议"
+ },
+ {
+  "id": "s2737468",
+  "en": "Where did you meet?",
+  "zh": "你们是在哪里认识的？",
+  "topic": "会议"
+ },
+ {
+  "id": "s2732594",
+  "en": "Nice to meet you!",
+  "zh": "很高兴认识你。",
+  "topic": "会议"
+ },
+ {
+  "id": "s2261200",
+  "en": "Did you meet Tom?",
+  "zh": "你见过汤姆了吗？",
+  "topic": "会议"
+ },
+ {
+  "id": "s1839429",
+  "en": "Hold on a minute.",
+  "zh": "等一下！",
+  "topic": "会议"
+ },
+ {
+  "id": "s706995",
+  "en": "Wait five minutes, please.",
+  "zh": "請稍等五分鐘。",
+  "topic": "会议"
+ },
+ {
+  "id": "s595454",
+  "en": "Give me a minute.",
+  "zh": "等一下。",
+  "topic": "会议"
+ },
+ {
+  "id": "s466728",
+  "en": "Please wait five minutes.",
+  "zh": "請稍等五分鐘。",
+  "topic": "会议"
+ },
+ {
+  "id": "s39993",
+  "en": "Excuse me a minute.",
+  "zh": "不好意思。",
+  "topic": "会议"
+ },
+ {
+  "id": "s13535364",
+  "en": "One minute has 60 seconds.",
+  "zh": "一分鐘有 60 秒。",
+  "topic": "会议"
+ },
+ {
+  "id": "s12518733",
+  "en": "An hour has 60 minutes.",
+  "zh": "1 小時有 60 分鐘。",
+  "topic": "会议"
+ },
+ {
+  "id": "s12517364",
+  "en": "A minute has 60 seconds.",
+  "zh": "一分鐘有 60 秒。",
+  "topic": "会议"
+ },
+ {
+  "id": "s12025999",
+  "en": "One minute is sixty seconds.",
+  "zh": "一分钟有六十秒。",
+  "topic": "会议"
+ },
+ {
+  "id": "s12024686",
+  "en": "One minute contains sixty seconds.",
+  "zh": "一分钟有六十秒。",
+  "topic": "会议"
+ },
+ {
+  "id": "s22471",
+  "en": "The conference is to be held in Tokyo.",
+  "zh": "會議將在東京舉行。",
+  "topic": "会议"
+ },
+ {
+  "id": "s3734689",
+  "en": "Tom is waiting for you in the conference room.",
+  "zh": "汤姆在会议室等你。",
+  "topic": "会议"
+ },
+ {
+  "id": "s2491392",
+  "en": "There aren't enough chairs in the conference room.",
+  "zh": "会议室的椅子不够了。",
+  "topic": "会议"
+ },
+ {
+  "id": "s599167",
+  "en": "This conference is very important. Don't miss it.",
+  "zh": "這場會議很重要，不要錯過了！",
+  "topic": "会议"
+ },
+ {
+  "id": "s70067",
+  "en": "You should confer with your attorney on this matter.",
+  "zh": "這問題你應該去和律師討論。",
+  "topic": "会议"
+ },
+ {
+  "id": "s8123264",
+  "en": "Tom and Mary participated in a model U.N. conference.",
+  "zh": "汤姆和玛丽参加了一个模拟联合国会议。",
+  "topic": "会议"
+ },
+ {
+  "id": "s2845995",
+  "en": "The conference will be held in a specially selected church.",
+  "zh": "会议将会在特意安排的礼堂里举行。",
+  "topic": "会议"
+ },
+ {
+  "id": "s727597",
+  "en": "The abbreviation of \"Chinese People's Political Consultative Conference\" is \"CPPCC\".",
+  "zh": "“中国人民政治协商会议”的简称是“人民政协”。",
+  "topic": "会议"
+ },
+ {
+  "id": "s527968",
+  "en": "\"Why are you going to Japan?\" \"To attend a conference in Tokyo.\"",
+  "zh": "“你去日本干嘛？”“去东京参加一个会议。”",
+  "topic": "会议"
+ },
+ {
+  "id": "s22478",
+  "en": "The conference is to be held in Tokyo the day after tomorrow.",
+  "zh": "会议将在后天于东京举行。",
+  "topic": "会议"
+ },
+ {
+  "id": "s3633846",
+  "en": "We ordered Chinese food.",
+  "zh": "我们点了中餐。",
+  "topic": "订单"
+ },
+ {
+  "id": "s530595",
+  "en": "He ordered a beer.",
+  "zh": "他點了一杯啤酒。",
+  "topic": "订单"
+ },
+ {
+  "id": "s453418",
+  "en": "I ordered two hamburgers.",
+  "zh": "點了兩個漢堡。",
+  "topic": "订单"
+ },
+ {
+  "id": "s10091680",
+  "en": "The books were ordered alphabetically.",
+  "zh": "書是按字母排序的。",
+  "topic": "订单"
+ },
+ {
+  "id": "s8240897",
+  "en": "I'd rather order beer.",
+  "zh": "我想點啤酒。",
+  "topic": "订单"
+ },
+ {
+  "id": "s6707974",
+  "en": "Sami barked orders at Layla.",
+  "zh": "薩米對萊拉大聲發號施令。",
+  "topic": "订单"
+ },
+ {
+  "id": "s3310192",
+  "en": "We've ordered Chinese food.",
+  "zh": "我们点了中餐。",
+  "topic": "订单"
+ },
+ {
+  "id": "s2526590",
+  "en": "I didn't order this.",
+  "zh": "我没有预定这个。",
+  "topic": "订单"
+ },
+ {
+  "id": "s2283188",
+  "en": "I ordered pizza by telephone.",
+  "zh": "我打电话订了个披萨。",
+  "topic": "订单"
+ },
+ {
+  "id": "s462670",
+  "en": "The customer is always right.",
+  "zh": "顧客永遠是對的。",
+  "topic": "客户"
+ },
+ {
+  "id": "s435417",
+  "en": "That shop has many customers.",
+  "zh": "那家店有很多客人。",
+  "topic": "客户"
+ },
+ {
+  "id": "s46705",
+  "en": "The custom originated in China.",
+  "zh": "这个传统在中国诞生了。",
+  "topic": "客户"
+ },
+ {
+  "id": "s19904",
+  "en": "The customer did not come.",
+  "zh": "顾客没来。",
+  "topic": "客户"
+ },
+ {
+  "id": "s12427378",
+  "en": "The package was seized by customs.",
+  "zh": "包裹被海關扣了。",
+  "topic": "客户"
+ },
+ {
+  "id": "s12427377",
+  "en": "The package was confiscated by customs.",
+  "zh": "包裹被海關扣了。",
+  "topic": "客户"
+ },
+ {
+  "id": "s10196158",
+  "en": "I'm poor at customer service.",
+  "zh": "我不擅長客服工作。",
+  "topic": "客户"
+ },
+ {
+  "id": "s7779363",
+  "en": "Every country has its own customs.",
+  "zh": "每个国家都有自己的习俗。",
+  "topic": "客户"
+ },
+ {
+  "id": "s7371429",
+  "en": "Tom called customer service to complain.",
+  "zh": "湯姆給客服打電話，提出投訴。",
+  "topic": "客户"
+ },
+ {
+  "id": "s7266291",
+  "en": "Sami is a customer service agent.",
+  "zh": "莎米是一位客服。",
+  "topic": "客户"
+ },
+ {
+  "id": "s7237619",
+  "en": "Sami was transferred from customer service.",
+  "zh": "薩米是從客服部門調來的。",
+  "topic": "客户"
+ },
+ {
+  "id": "s7209563",
+  "en": "Sami was a customer service agent.",
+  "zh": "莎米是一位客服。",
+  "topic": "客户"
+ },
+ {
+  "id": "s7205475",
+  "en": "Sami is good at customer service.",
+  "zh": "莎米擅長客服工作。",
+  "topic": "客户"
+ },
+ {
+  "id": "s7183295",
+  "en": "Sami called the customer service line.",
+  "zh": "莎米撥打了客服熱線。",
+  "topic": "客户"
+ },
+ {
+  "id": "s5736306",
+  "en": "We don't need your services.",
+  "zh": "我们不需要你的服务。",
+  "topic": "客户"
+ },
+ {
+  "id": "s268407",
+  "en": "Some passengers complained about the service.",
+  "zh": "有些乘客抱怨服务态度不好。",
+  "topic": "客户"
+ },
+ {
+  "id": "s66192",
+  "en": "I'm always at your service.",
+  "zh": "随时为您服务。",
+  "topic": "客户"
+ },
+ {
+  "id": "s24036",
+  "en": "I'm sick of listening to her complaints.",
+  "zh": "我聽她的埋怨聽得十分厭煩。",
+  "topic": "客户"
+ },
+ {
+  "id": "s17266",
+  "en": "I'm sick of listening to your complaints.",
+  "zh": "我讨厌听你的抱怨。",
+  "topic": "客户"
+ },
+ {
+  "id": "s9074729",
+  "en": "I do not want to hear your complaints again.",
+  "zh": "我不想再聽到你的抱怨了。",
+  "topic": "客户"
+ },
+ {
+  "id": "s13997387",
+  "en": "An increase in customer complaints might mean business is going downhill.",
+  "zh": "顧客投訴量增加，可能代表生意正在走下坡。",
+  "topic": "客户"
+ },
+ {
+  "id": "s13997386",
+  "en": "An increase in customer complaints may indicate that business is declining.",
+  "zh": "顧客投訴量增加，可能代表生意正在走下坡。",
+  "topic": "客户"
+ },
+ {
+  "id": "s240023",
+  "en": "An increase in customer complaints could signal a decline in business.",
+  "zh": "顧客投訴量增加，可能代表生意正在走下坡。",
+  "topic": "客户"
+ },
+ {
+  "id": "s1408723",
+  "en": "If I do not get the item this week, I will make a complaint to PayPal.",
+  "zh": "如果本周我收不到货，我就向paypal投诉。",
+  "topic": "客户"
+ },
+ {
+  "id": "s3538197",
+  "en": "The price is high.",
+  "zh": "价格昂贵。",
+  "topic": "价格"
+ },
+ {
+  "id": "s703070",
+  "en": "Prices continue to climb.",
+  "zh": "物价持续上涨。",
+  "topic": "价格"
+ },
+ {
+  "id": "s435636",
+  "en": "Prices have dropped recently.",
+  "zh": "最近物價已經下降。",
+  "topic": "价格"
+ },
+ {
+  "id": "s319934",
+  "en": "Prices continued to rise.",
+  "zh": "物价持续上涨。",
+  "topic": "价格"
+ },
+ {
+  "id": "s319932",
+  "en": "Prices go on rising.",
+  "zh": "物价持续上涨。",
+  "topic": "价格"
+ },
+ {
+  "id": "s319909",
+  "en": "Prices are going up.",
+  "zh": "物价上涨了。",
+  "topic": "价格"
+ },
+ {
+  "id": "s45250",
+  "en": "The price is reasonable.",
+  "zh": "價錢很合理。",
+  "topic": "价格"
+ },
+ {
+  "id": "s24426",
+  "en": "What is the price?",
+  "zh": "多少錢？",
+  "topic": "价格"
+ },
+ {
+  "id": "s7492886",
+  "en": "The price isn't reasonable.",
+  "zh": "这个价格不合理。",
+  "topic": "价格"
+ },
+ {
+  "id": "s10263466",
+  "en": "The cinema gives discounts every Monday and Wednesday.",
+  "zh": "電影院每週一和每週三都有折扣。",
+  "topic": "价格"
+ },
+ {
+  "id": "s10263464",
+  "en": "The cinema offers discounts every Monday and Wednesday.",
+  "zh": "電影院每個星期一和星期三都有折扣。",
+  "topic": "价格"
+ },
+ {
+  "id": "s6138593",
+  "en": "The movie theater has discounts every Monday and Wednesday.",
+  "zh": "電影院每個星期一和星期三都有折扣。",
+  "topic": "价格"
+ },
+ {
+  "id": "s2269584",
+  "en": "Is there a discount if you pay in cash?",
+  "zh": "用現金付的話會有折扣嗎?",
+  "topic": "价格"
+ },
+ {
+  "id": "s1024178",
+  "en": "Tom sells T-shirts at a 30 percent discount.",
+  "zh": "汤姆以七折销售T恤。",
+  "topic": "价格"
+ },
+ {
+  "id": "s773057",
+  "en": "Will you give any discount if I pay in cash?",
+  "zh": "用現金付的話會有折扣嗎?",
+  "topic": "价格"
+ }
+]
