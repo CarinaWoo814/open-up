@@ -1,8 +1,100 @@
 {
   "updatedAt": "2026-12-29",
-  "generatedAt": "2026-12-29T21:10:26+08:00",
+  "generatedAt": "2026-12-29T21:56:18+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒经济",
+      "source": "SCMP Economy",
+      "title": "Are China’s hi-tech industrial ambitions at risk from wasteful local investment?",
+      "summary": "Chinese scholars have warned that local governments racing to invest in strategic emerging industries – including semiconductors – risk wasting resources and fuelling financial instability, as industrial policy becomes increasingly dependent on government-backed investment funds. As Beijing seeks new sources of growth and stronger technological capabilities amid a sluggish economy and intensifying competition with th",
+      "url": "https://www.scmp.com/economy/china-economy/article/3379678/are-chinas-hi-tech-industrial-ambitions-risk-wasteful-local-investment",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-1",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "MiniMax overhauls cybersecurity after AI systems repeatedly breach its defences",
+      "summary": "Chinese artificial intelligence developer MiniMax has overhauled its cybersecurity infrastructure after internal tests showed that AI systems were capable of repeatedly penetrating its defences, the company said on Monday. In a post on WeChat, the Shanghai-based company said its simulations of automated AI-powered cyberattacks demonstrated “penetration speed far exceeding expectations”, with its security team having ",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-2",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "Hong Kong home prices fall for second straight month in November as rents hit record high",
+      "summary": "Hong Kong home prices fell for a second consecutive month in November, extending the downward momentum in the residential market as higher borrowing costs and abundant new-home supply weigh on buying sentiment going into 2027. The private residential price index fell 0.72 per cent month-on-month to 315.9 in November, although it remained 5.76 per cent higher than a year earlier, according to figures released by the R",
+      "url": "https://www.scmp.com/business/article/3379675/hong-kong-home-prices-fall-second-straight-month-november-rents-hit-record-high",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-3",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
+      "summary": "Hasina’s failed homecoming exposes India’s risky bet on the Awami League and strains ties with Dhaka.",
+      "url": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-4",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
+      "category": "商业财经",
+      "source": "BBC Business",
+      "title": "'I'm not a size 10!' - Your rights to return Christmas presents",
+      "summary": "Consumers have various rights for returns, exchanges or refunds - but shops often go the extra mile at this time of year.",
+      "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-5",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
+      "category": "科技趋势",
+      "source": "The Verge",
+      "title": "A guide to Congress’ big plans for Big Tech",
+      "summary": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech […]",
+      "url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-6",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "Can a word-guessing game keep AI under control?",
+      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-7",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "U.N. Security Council to hold emergency meeting on Trump's Cuba attack",
+      "summary": "U.S. strikes against Cuba drew widespread condemnation and the action has divided opinion on Capitol Hill.",
+      "url": "https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack",
+      "date": "2026-12-29",
+      "id": "n-2026-12-29-8",
+      "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
+      "highlights": []
+    }
+  ],
+  "vocab": [],
+  "paragraph": null,
+  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
@@ -91,8 +183,5 @@
       "translation": "（在 GitHub Secrets 里填入 GEMINI_API_KEY 后，这里会自动生成中文翻译与重点表达。）",
       "highlights": []
     }
-  ],
-  "vocab": [],
-  "paragraph": null,
-  "archive": []
+  ]
 }
