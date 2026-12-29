@@ -1,6 +1,6 @@
 // Open Up · offline service worker
 // Bump VERSION when you ship a new build so old caches are dropped.
-const VERSION = 'openup-v7';
+const VERSION = 'openup-v8';
 
 const CORE = [
   './',
@@ -11,6 +11,7 @@ const CORE = [
   './fonts/lora-var.woff2',
   './fonts/lora-italic-var.woff2',
   './fonts/playfair-var.woff2',
+  './fonts/blackletter.woff2',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
@@ -25,6 +26,9 @@ const CORE = [
   './data/paragraphs.json',
   './data/quotes.json',
   './data/dict.json',
+  './data/phrases.json',
+  './data/keywords.json',
+  './data/sentences.json',
   './audio/index.json',
   './daily-news.json'
 ];
@@ -57,8 +61,14 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Daily news: always try the network first, fall back to the last copy.
-  if (url.pathname.endsWith('/daily-news.json')) {
+  // Files that change when we deploy: always try the network first, fall back
+  // to the cache only when offline. (Serving these from cache first is what
+  // made new audio and new styles invisible after an update.)
+  const volatile = url.pathname.endsWith('/daily-news.json')
+    || url.pathname.endsWith('/audio/index.json')
+    || url.pathname.endsWith('/css/app.css')
+    || /\/data\/[^/]+\.json$/.test(url.pathname);
+  if (volatile) {
     event.respondWith(
       fetch(req)
         .then(res => { putInCache(req, res); return res; })
@@ -77,15 +87,15 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Audio, fonts and icons never change once generated: cache first.
-  if (/\/(audio|fonts|icons)\//.test(url.pathname)) {
+  // Media never changes once generated: cache first.
+  if (/\/(audio|fonts|icons|img)\//.test(url.pathname)) {
     event.respondWith(
       caches.match(req).then(hit => hit || fetch(req).then(res => { putInCache(req, res); return res; }))
     );
     return;
   }
 
-  // Data files and everything else: serve fast, refresh in the background.
+  // Everything else: serve fast, refresh in the background.
   event.respondWith(
     caches.match(req).then(hit => {
       const net = fetch(req)
