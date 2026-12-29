@@ -1,8 +1,298 @@
 {
   "updatedAt": "2026-12-30",
-  "generatedAt": "2026-12-30T00:21:59+08:00",
+  "generatedAt": "2026-12-30T01:09:29+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "科技趋势",
+      "source": "The Verge",
+      "title": "The Beats Powerbeats Pro 2 are $80 off, marking a new low price",
+      "summary": "If getting in shape tops your list of New Year's resolutions, this seasonal tech deal might catch your attention. Beats Powerbeats Pro 2 fitness earbuds have recently hit an all-time low price, dropping by eighty dollars to just under one hundred and seventy dollars at Best Buy. This limited-time promotion runs through December 31st, offering a substantial discount on the black-and-gray model, while other color options also feature modest markdowns. Renowned for their secure fit and reliable battery life during workouts, these premium earbuds represent an enticing upgrade for anyone looking to kickstart their fitness goals in the coming year.",
+      "url": "https://www.theverge.com/gadgets/1063007/beats-powerbeats-pro-2-google-nest-thermostat-deal-sale",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-1",
+      "translation": "如果强身健体位列您的新年计划清单首位，那么这则应季的数码优惠可能会吸引您的目光。Beats Powerbeats Pro 2 运动耳机最近跌至历史最低价，在百思买直降 80 美元，售价仅不到 170 美元。这项限时促销活动将持续至 12 月 31 日，为黑灰配色款式提供大幅折扣，而其他颜色也有一定幅度的降价。这款高端耳机以运动时佩戴稳固和续航可靠而著称，对于任何希望在新年开启健身目标的人来说，都是一次极具吸引力的升级之选。",
+      "highlights": [
+        {
+          "word": "hit an all-time low",
+          "meaning": "跌至历史最低点（商业分析、财报或购物折扣中常用于描述价格、指数创下新低）"
+        },
+        {
+          "word": "limited-time promotion",
+          "meaning": "限时促销（市场营销与商务日常沟通中的高频短语）"
+        },
+        {
+          "word": "kickstart",
+          "meaning": "迅速启动、开始推动（常用于表示快速启动某个项目、习惯或工作计划）"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+      "summary": "Over the past few years, Nvidia has capitalized on its surging market valuation to aggressively expand its footprint across the tech landscape. Flush with cash from the generative AI boom, the semiconductor titan has poured resources into more than one hundred emerging startups since 2023. These high-stakes bets span cutting-edge foundational AI research labs to next-generation robotics ventures. By strategically backing innovative pioneers, Nvidia is not merely securing lucrative equity returns; it is systematically cementing its chips and software ecosystem as the indispensable backbone of the future global artificial intelligence industry.",
+      "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-2",
+      "translation": "过去几年来，英伟达凭借飙升的市场估值，积极扩大其在科技领域的版图。依托生成式人工智能浪潮带来的充沛资金，这家半导体巨头自2023年以来已向100多家新兴初创企业倾注资源。这些高规格投资涵盖了从尖端的人工智能基础研究实验室到下一代机器人项目。通过战略性地支持创新先锋，英伟达不仅是为了获取丰厚的股权回报，更是在有系统地将其芯片和软件生态系统打造成未来全球人工智能产业不可或缺的核心支柱。",
+      "highlights": [
+        {
+          "word": "capitalize on",
+          "meaning": "利用……（机会、优势）为自己谋利"
+        },
+        {
+          "word": "flush with cash",
+          "meaning": "资金非常充裕；手头极阔绰"
+        },
+        {
+          "word": "cement ... as ...",
+          "meaning": "巩固/确立……作为……的地位"
+        }
+      ]
+    },
+    {
+      "category": "商业洞察",
+      "source": "Quartz",
+      "title": "6 dogs given as gifts to world leaders, from Putin's puppies to the Obamas' Bo",
+      "summary": "Presenting animals as diplomatic gifts is a time-honored tradition that often softens the rigid nature of high-stakes politics. Over the years, several world leaders have received canine companions, each carrying a unique backstory and symbolic weight. From Vladimir Putin's famous puppies to John F. Kennedy's Cold War gift Pushinka, and the Obamas' beloved Portuguese Water Dog, Bo, these four-legged ambassadors do more than keep their owners company. They humanize powerful leaders, ease international tensions, and capture the public's imagination, proving that diplomacy extends beyond boardroom tables.",
+      "url": "https://qz.com/dogs-given-as-gifts-to-world-leaders",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-3",
+      "translation": "将动物作为外交礼物是一项历史悠久的传统，往往能缓和高风险政治中严肃刻板的氛围。多年来，多位世界领导人都曾收到过犬类作为礼物，每一只背后都有着独特的故事和象征意义。从弗拉基米尔·普京著名的小狗，到约翰·F·肯尼迪在冷战时期收到的礼物“普欣卡”，再到奥巴马一家心爱的葡萄牙水犬“波”，这些四面四足的“外交大使”远不止陪伴主人。它们让位高权重的领导人更具人情味，缓解了国际紧张局势，也激发了公众的想象力，证明外交绝不仅限于会议室谈判桌。",
+      "highlights": [
+        {
+          "word": "time-honored tradition",
+          "meaning": "历史悠久的传统；经受住时间检验的惯例"
+        },
+        {
+          "word": "high-stakes",
+          "meaning": "高风险的；利害关系重大的（常用于商业谈判、战略决策等场景）"
+        },
+        {
+          "word": "capture the public's imagination",
+          "meaning": "引起公众的广泛兴趣与关注；引发大众想象"
+        }
+      ]
+    },
+    {
+      "category": "管理思想",
+      "source": "McKinsey Insights",
+      "title": "Five ecommerce trends in 2027: How agentic AI will reshape the way we shop",
+      "summary": "By 2027, the e-commerce landscape is set for a radical transformation driven by agentic AI. Instead of browsing through endless product pages, consumers will rely on sophisticated AI agents that understand their personal preferences and budget constraints. These autonomous assistants will not only recommend items but also handle the entire purchasing process, from price negotiation to logistics tracking. This shift represents a move toward a more proactive, frictionless shopping experience where technology anticipates our needs before we even express them, making the traditional manual search process feel largely obsolete.",
+      "url": "https://www.mckinsey.com/cn/our-insights/our-insights/five-ecommerce-trends-in-2027-how-agentic-ai-will-reshape-the-way-we-shop",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-4",
+      "translation": "到2027年，在代理式AI的推动下，电子商务领域将迎来彻底的变革。消费者将不再需要翻阅无穷无尽的商品页面，而是依靠能够理解个人偏好和预算限制的高级AI代理。这些自主助手不仅会推荐商品，还会处理从价格谈判到物流跟踪的整个购买流程。这一转变标志着我们正迈向一种更主动、无摩擦的购物体验，技术在我们表达需求之前就能预见需求，使传统的繁琐搜索过程在很大程度上变得过时。",
+      "highlights": [
+        {
+          "word": "Agentic AI",
+          "meaning": "AI systems capable of taking autonomous actions to achieve specific goals rather than just generating text."
+        },
+        {
+          "word": "Frictionless",
+          "meaning": "Achieved with a minimum of difficulty; smooth and efficient without any obstacles."
+        },
+        {
+          "word": "Obsolete",
+          "meaning": "No longer produced or used; out of date and replaced by something newer or better."
+        }
+      ]
+    },
+    {
+      "category": "全球视野",
+      "source": "Monocle",
+      "title": "‘When you wear my clothes, you become yourself’: Umit Benan on creating clothes that reflect the wearer, not the designer",
+      "summary": "Umit Benan, the Turkish designer often hailed as the 'king of cashmere,' is redefining luxury fashion with a deeply personal philosophy. Unlike many designers who impose their own aesthetic onto the consumer, Benan believes that clothing should serve as a mirror for the individual. His designs are rooted in high-quality materials and his cultural heritage, aiming to empower people to feel like their true selves. By prioritizing the wearer's identity over the designer's ego, Benan creates timeless pieces that resonate on a human level, proving that true style is about authenticity rather than just following trends.",
+      "url": "https://monocle.com/fashion/umit-benan-kind-of-cashmere-interview/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-5",
+      "translation": "被称为“羊绒之王”的土耳其设计师 Umit Benan 正在用一种深刻的个人哲学重新定义奢华时尚。与许多将自己的审美强加给消费者的设计师不同，Benan 认为服装应该成为展现个人特质的镜子。他的设计植根于高品质材料和他的文化传承，旨在让人们感受到真实的自我。通过将穿着者的身份置于设计师的自我之上，Benan 创作出了在人性层面产生共鸣的永恒作品，证明了真正的风格关乎真实，而非仅仅追随潮流。",
+      "highlights": [
+        {
+          "word": "Hailed as",
+          "meaning": "被誉为；被称颂为"
+        },
+        {
+          "word": "Impose onto",
+          "meaning": "将（想法、审美等）强加于"
+        },
+        {
+          "word": "Resonate on a human level",
+          "meaning": "在人性层面产生共鸣"
+        }
+      ]
+    },
+    {
+      "category": "科技商业",
+      "source": "MIT Technology Review",
+      "title": "How will we know when we’ve found life beyond Earth?",
+      "summary": "Half a century ago, a robotic lander gathered soil on the barren plains of Mars, marking an early step in humanity's quest to detect extraterrestrial life. Since then, technology has advanced dramatically, yet identifying undeniable signs of life beyond Earth remains remarkably complex. Scientists must untangle ambiguous chemical signals and rule out false positives before making historic announcements. As new missions venture deeper into our solar system and gaze at distant exoplanets, establishing clear criteria for proof is essential. Recognizing alien life will not simply be a single moment of discovery, but a meticulous scientific process.",
+      "url": "https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-6",
+      "translation": "半个世纪前，一台着陆器机器人在火星荒凉的平原上采集土壤，开启了人类探索地外生命的早期征程。自那以来，技术飞速发展，但要在地球之外确认不可辩驳的生命迹象依然极其复杂。科学家在做出历史性声明之前，必须理清模棱两可的化学信号，并排除假阳性可能。随着新探测任务不断深入太阳系并观测遥远的系外行星，确立明确的判定标准至关重要。确认外星生命绝非某一瞬间的单一发现，而是一个严谨细致的科学求证过程。",
+      "highlights": [
+        {
+          "word": "untangle",
+          "meaning": "理清，解决（错综复杂的问题或局面）"
+        },
+        {
+          "word": "rule out",
+          "meaning": "排除（可能性、障碍或选项）"
+        },
+        {
+          "word": "meticulous",
+          "meaning": "一丝不苟的，缜密严谨的"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2026-12-30-1",
+      "word": "expand its footprint",
+      "pos": "phrase",
+      "ipa": "/ɪkˈspænd ɪts ˈfʊtˌprɪnt/",
+      "meaning": "To increase the presence or influence of a business in a particular area or market.",
+      "sentence": "Our company plans to expand its footprint in the Southeast Asian market by opening three new regional offices.",
+      "translation": "我们公司计划通过开设三个新的区域办事处来扩大在东南亚市场的业务版图。",
+      "topic": "业务扩张",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-2",
+      "word": "capitalize on",
+      "pos": "phrasal verb",
+      "ipa": "/ˈkæpɪtəlaɪz ɒn/",
+      "meaning": "To take advantage of a situation or resource to gain a benefit or profit.",
+      "sentence": "We need to capitalize on the current market trends to increase our brand awareness among younger consumers.",
+      "translation": "我们需要利用当前的市场趋势，提高年轻消费者对我们品牌的认知度。",
+      "topic": "商业策略",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-3",
+      "word": "radical transformation",
+      "pos": "noun phrase",
+      "ipa": "/ˈrædɪkəl ˌtrænsfəˈmeɪʃən/",
+      "meaning": "A complete and fundamental change in the nature or appearance of something.",
+      "sentence": "The integration of artificial intelligence has led to a radical transformation of our supply chain management system.",
+      "translation": "人工智能的整合使我们的供应链管理系统发生了彻底的变革。",
+      "topic": "行业变革",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-4",
+      "word": "high-stakes",
+      "pos": "adjective",
+      "ipa": "/ˌhaɪˈsteɪks/",
+      "meaning": "Involving serious risks or the possibility of losing a large amount of money or prestige.",
+      "sentence": "Both legal teams are preparing thoroughly for the high-stakes negotiations that will determine the future of the merger.",
+      "translation": "两个法律团队都在为这场决定合并未来的高风险谈判做充分准备。",
+      "topic": "商务谈判",
+      "band": "News",
+      "date": "2026-12-30"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2026-12-30",
+    "date": "2026-12-30",
+    "cat": "今日长段",
+    "title": "Beats Powerbeats Pro 2 Sale",
+    "text": "If getting in shape tops your list of New Year resolutions, this fantastic tech deal will definitely catch your attention. The popular Beats Powerbeats Pro 2 fitness earbuds have recently hit an all-time low price, dropping by eighty dollars to just under one hundred and seventy dollars at Best Buy. Furthermore, this limited-time promotion runs through December thirty-first, offering a substantial discount on the sleek black-and-gray model. Renowned for their secure fit and reliable battery life during intense workouts, these premium earbuds represent an enticing upgrade for anyone looking to kickstart their fitness goals in the coming year.",
+    "translation": "如果保持体形是你的新年愿望清单上的首要任务，那么这个绝佳的科技促销活动绝对会吸引你的注意力。备受欢迎的Beats Powerbeats Pro 2运动耳机最近创下了历史最低价，在百思买降价80美元，至170美元以下。此外，这项限时促销活动将持续到12月31日，为时尚的黑灰色款式提供大幅折扣。凭借在剧烈运动中稳固的佩戴感和可靠的电池续航而闻名，这些高端耳机对于任何希望在来年启动健身目标的人来说，都是一次诱人的升级。",
+    "connectors": [
+      "furthermore",
+      "while"
+    ],
+    "source": "The Verge",
+    "url": "https://www.theverge.com/gadgets/1063007/beats-powerbeats-pro-2-google-nest-thermostat-deal-sale"
+  },
+  "dialogue": {
+    "id": "dlg-2026-12-30",
+    "date": "2026-12-30",
+    "title": "Grabbing a Discount",
+    "scene": "Two colleagues chatting before a virtual",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Hey David, I heard the Powerbeats Pro 2 are currently eighty dollars off right now.",
+        "zh": "嘿，大卫，我听说Powerbeats Pro 2现在降价了八十美元。"
+      },
+      {
+        "speaker": "B",
+        "role": "Software Engineer",
+        "en": "Really? That sounds like a new historic low price for such popular wireless fitness earbuds.",
+        "zh": "真的吗？对这么受欢迎的无线运动耳机来说，这听起来像是创纪录的新低价。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Exactly, and I am thinking about grabbing a pair before the discount expires tonight.",
+        "zh": "确实如此，我正考虑今晚优惠结束前入手一副。"
+      },
+      {
+        "speaker": "B",
+        "role": "Software Engineer",
+        "en": "You definitely should, because they are fantastic for taking calls during our remote team meetings.",
+        "zh": "你绝对应该买一个，因为它们非常适合在我们远程团队会议中接听电话。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "That is a great point, especially since the battery life and noise cancellation are top notch.",
+        "zh": "说得好，特别是它们的电池续航和降噪功能都是顶级的。"
+      },
+      {
+        "speaker": "B",
+        "role": "Software Engineer",
+        "en": "Let me know if you need help finding the direct link to that special online promotion.",
+        "zh": "如果你需要帮忙找那个特别线上促销的直达链接，随时告诉我。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2026-12-30-1",
+      "dir": "zh2en",
+      "source": "随着代理式人工智能重塑购物方式，2027年的电子商务将呈现出五大核心趋势。",
+      "reference": "As agentic AI reshapes the way we shop, ecommerce in 2027 will exhibit five core trends.",
+      "keywords": [
+        "agentic AI",
+        "reshape the way",
+        "ecommerce trends"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-2",
+      "dir": "zh2en",
+      "source": "乌米特·贝南致力于设计能反映穿着者个性而非设计师风格的服装，让人们穿出自我。",
+      "reference": "Umit Benan focuses on creating clothes that reflect the wearer's personality rather than the designer's style, letting people be themselves.",
+      "keywords": [
+        "reflect the wearer",
+        "rather than",
+        "be yourself"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-3",
+      "dir": "en2zh",
+      "source": "Since 2023, Nvidia has made its biggest startup bets on various sectors ranging from advanced AI laboratories to cutting-edge robotics technology.",
+      "reference": "自2023年以来，英伟达在从高级人工智能实验室到尖端机器人技术的各个领域进行了最大规模的初创企业投资。",
+      "keywords": [
+        "startup bets",
+        "ranging from",
+        "cutting-edge"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
@@ -194,154 +484,7 @@
           "meaning": "做出深刻的类比"
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2026-12-30-1",
-      "word": "transition",
-      "pos": "verb",
-      "ipa": "/trænˈzɪʃ.ən/",
-      "meaning": "To change from one state, condition, or stage to another.",
-      "sentence": "Our company needs to transition from traditional manufacturing to high-tech automation to stay competitive globally.",
-      "translation": "我们的公司需要从传统制造转型为高科技自动化，以保持全球竞争力。",
-      "topic": "业务转型",
-      "band": "News",
-      "date": "2026-12-30"
     },
-    {
-      "id": "v-2026-12-30-2",
-      "word": "next-generation",
-      "pos": "adjective",
-      "ipa": "/ˌnekst.dʒen.əˈreɪ.ʃən/",
-      "meaning": "Representing the latest stage of development in a particular field or technology.",
-      "sentence": "We are excited to launch our next-generation software that significantly improves data processing efficiency for clients.",
-      "translation": "我们很高兴推出下一代软件，它显著提高了客户的数据处理效率。",
-      "topic": "技术创新",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-3",
-      "word": "remain on track",
-      "pos": "phrase",
-      "ipa": "/rɪˈmeɪn ɒn træk/",
-      "meaning": "To continue to progress as planned or expected without delays.",
-      "sentence": "Despite the recent supply chain disruptions, our expansion project in Southeast Asia remains on track for completion.",
-      "translation": "尽管最近供应链中断，我们在东南亚的扩张项目仍按计划推进。",
-      "topic": "项目管理",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-4",
-      "word": "impose",
-      "pos": "verb",
-      "ipa": "/ɪmˈpəʊz/",
-      "meaning": "To officially force a rule, tax, or restriction to be obeyed or put into action.",
-      "sentence": "The government decided to impose new trade tariffs, which could affect our export strategy for the coming year.",
-      "translation": "政府决定征收新的贸易关税，这可能会影响我们明年的出口战略。",
-      "topic": "国际贸易",
-      "band": "News",
-      "date": "2026-12-30"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2026-12-30",
-    "date": "2026-12-30",
-    "cat": "今日长段",
-    "title": "SCMP Plus’ Year in Review 2026: The AI Revolution",
-    "text": "In 2026, artificial intelligence successfully transitioned from experimental labs into the real world, marking a pivotal shift in global technology. During this period, start-ups moved away from chasing benchmark scores to focus on immediate financial sustainability. Consequently, autonomous agents powered by advanced language models began writing software code, which completely transformed enterprise workflows and fueled innovative applications. Meanwhile, global equity markets experienced a massive surge in AI company listings as investors recognized the sector's potential. Furthermore, the rapid expansion of essential infrastructure continued unabated, driving deep technological integration across various industries worldwide. This evolution signifies that AI is no longer just a futuristic concept but a fundamental pillar of the modern economy, reshaping how we live and work every day.",
-    "translation": "2026年，人工智能成功地从实验研究室转向现实世界，标志着全球技术的关键转变。在此期间，初创企业不再单纯追求基准测试分数，而是转向关注眼前的财务可持续性。因此，由先进语言模型驱动的自主代理开始编写软件代码，彻底改变了企业工作流程并推动了创新应用。与此同时，由于投资者认可了该领域的潜力，全球股票市场迎来了人工智能公司上市的热潮。此外，基础架构的快速扩张势头不减，推动了全球各行各业的深度技术整合。这一演变表明，人工智能不再仅仅是一个未来的概念，而是现代经济的基石，每天都在重塑我们的生活和工作方式。",
-    "connectors": [
-      "Consequently",
-      "Meanwhile",
-      "Furthermore"
-    ],
-    "source": "SCMP Economy",
-    "url": "https://www.scmp.com/plus/economy/china-economy/article/3378492/scmp-plus-year-review-2026-artificial-intelligence"
-  },
-  "dialogue": {
-    "id": "dlg-2026-12-30",
-    "date": "2026-12-30",
-    "title": "Reviewing AI Strategy",
-    "scene": "Two colleagues discussing the annual AI ",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Have you had a chance to look over the SCMP year-end review on artificial intelligence trends?",
-        "zh": "你有没有时间看一下关于人工智能趋势的南华早报年终回顾？"
-      },
-      {
-        "speaker": "B",
-        "role": "Tech Lead",
-        "en": "Yes, I read it this morning. The insights on how AI transformed global workplaces this year were fascinating.",
-        "zh": "是的，我今天早上读了。关于今年人工智能如何改变全球职场的见解非常精彩。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Exactly. We should definitely incorporate some of those workflow automation strategies into our next quarter planning.",
-        "zh": "确实如此。我们绝对应该将其中一些工作流自动化策略纳入我们下一季度的规划中。"
-      },
-      {
-        "speaker": "B",
-        "role": "Tech Lead",
-        "en": "Agreed. Let's schedule a brief sync with the regional team tomorrow to discuss how we can implement them.",
-        "zh": "同意。我们明天安排一个与区域团队的简短同步会议，讨论如何落实这些策略。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Sounds like a solid plan. I will draft a quick agenda and share it with everyone before the meeting.",
-        "zh": "听起来是个稳妥的计划。我会在会前草拟一份简短的议程并分享给所有人。"
-      },
-      {
-        "speaker": "B",
-        "role": "Tech Lead",
-        "en": "Perfect. Make sure to highlight the key takeaways from the article so everyone stays aligned.",
-        "zh": "太好了。确保突出文章中的关键要点，以便每个人都能保持步调一致。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2026-12-30-1",
-      "dir": "zh2en",
-      "source": "人工智能将在二零二六年重塑我们的工作方式与日常生活。",
-      "reference": "Artificial intelligence will reshape our work and daily life in 2026.",
-      "keywords": [
-        "人工智能",
-        "重塑",
-        "日常生活"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-2",
-      "dir": "zh2en",
-      "source": "这家中国芯片企业正致力于缩小中美之间的算力差距。",
-      "reference": "The Chinese chip company is working to narrow the computing power gap between China and the US.",
-      "keywords": [
-        "芯片企业",
-        "算力差距",
-        "致力于"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-3",
-      "dir": "en2zh",
-      "source": "Despite escalating geopolitical tensions, the international flight to Havana remains on track for next month.",
-      "reference": "尽管地缘政治紧张局势不断升级，飞往哈瓦那的国际航班仍按计划将在下个月起飞。",
-      "keywords": [
-        "geopolitical tensions",
-        "remains on track",
-        "international flight"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
