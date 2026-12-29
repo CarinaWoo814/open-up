@@ -2322,32 +2322,101 @@
     // =========================================================================
     // CARD TEXT WITH TAPPABLE KEY WORDS
     // =========================================================================
-    function isTargetWord(w, keyPhrase) {
-      const n = String(w || '').toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/gi, '').replace(/[\u2019]/g, "'");
-      if (!n || n.length < 3) return false;
-      if (keyPhrase) {
-        const key = String(keyPhrase).toLowerCase();
-        if (key.split(/\s+/).some(part => { const p = part.replace(/[^a-z0-9']/g, ''); return p.length >= 4 && p === n; })) return true;
-      }
-      if (KEYWORDS_DATA.some(x => String(x.w || '').toLowerCase() === n)) return true;
-      return IELTS_DATA.some(x => String(x.word || '').toLowerCase() === n);
+    // =========================================================================
+    // KEY WORDS & PHRASES ON CARDS (clickable, with definitions)
+    // =========================================================================
+    const SIMPLE_WORDS = new Set(('own drive handle manage support assist lead work time plan team meet call send give make take get put set run use need want help show tell ask think know see look come go say do have be will can just like good new old first last next more most some any all one two three day week month year people thing way point part case number group problem question answer idea change start stop move keep let us we you they it this that there here now then also very much many few both each other same different right left back down up out in on at to for from with about into over under again still only even than because if when while before after during until since').split(' '));
+
+    let KEYWORD_CACHE = null;
+
+    function normToken(t) {
+      return String(t || '').toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '').replace(/[\u2019]/g, "'");
+    }
+
+    function normPhrase(s) {
+      return String(s || '').toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function keywordMap() {
+      if (KEYWORD_CACHE) return KEYWORD_CACHE;
+      const map = new Map();
+      KEYWORDS_DATA.forEach(k => {
+        const key = normPhrase(k.w);
+        if (key) map.set(key, { word: k.w, def: k.zh, phrase: key.includes(' ') });
+      });
+      IELTS_DATA.forEach(w => {
+        const key = normPhrase(w.word);
+        if (key && !map.has(key)) {
+          map.set(key, { word: w.word, def: ((w.pos ? w.pos + ' ' : '') + (w.meaning || '')).trim(), ipa: w.ipa, phrase: key.includes(' ') });
+        }
+      });
+      KEYWORD_CACHE = map;
+      return map;
+    }
+
+    function phraseList() {
+      return [...keywordMap().keys()].filter(k => k.includes(' ')).sort((a, b) => b.split(' ').length - a.split(' ').length);
+    }
+
+    function keyPhraseHit(keyPhrase, norm) {
+      if (!keyPhrase || !norm || norm.length < 4) return false;
+      return normPhrase(keyPhrase).split(' ').some(part => part === norm);
     }
 
     function renderTapText(text, keyPhrase, ctx) {
+      const map = keywordMap();
+      const phrases = phraseList();
       const parts = String(text || '').split(/(\s+)/);
-      let idx = 0;
-      return parts.map(tok => {
-        if (!tok || /^\s+$/.test(tok)) return tok;
-        const i = idx++;
-        if (!isTargetWord(tok, keyPhrase)) return escapeHtml(tok);
-        return `<button type='button' data-w='${escapeHtml(tok)}' data-src='${ctx}' onclick="onTapWordEl(this)" class='card-word'>${escapeHtml(tok)}</button>`;
-      }).join('');
+      const wordIdx = [];
+      parts.forEach((t, i) => { if (t && !/^\s+$/.test(t)) wordIdx.push(i); });
+      const out = parts.slice();
+      const wrap = (from, to, isPhrase) => {
+        const raw = parts.slice(from, to + 1).join('');
+        const lead = raw.match(/^[^A-Za-z0-9']+/);
+        const trail = raw.match(/[^A-Za-z0-9']+$/);
+        const leadStr = lead ? lead[0] : '';
+        const trailStr = trail ? trail[0] : '';
+        const core = raw.slice(leadStr.length, raw.length - trailStr.length);
+        out[from] = leadStr + `<button type='button' data-w='${escapeHtml(core)}'${isPhrase ? " data-ph='1'" : ''} data-src='${ctx || 'card'}' onclick="onTapWordEl(this)" class='card-word'>${escapeHtml(core)}</button>` + trailStr;
+        for (let i = from + 1; i <= to; i++) out[i] = '';
+      };
+      let wi = 0;
+      while (wi < wordIdx.length) {
+        let matchedLen = 0;
+        for (const ph of phrases) {
+          const n = ph.split(' ').length;
+          if (n < 2 || wi + n > wordIdx.length) continue;
+          const raw = parts.slice(wordIdx[wi], wordIdx[wi + n - 1] + 1).join('');
+          if (normPhrase(raw) === ph) { matchedLen = n; break; }
+        }
+        if (matchedLen) {
+          wrap(wordIdx[wi], wordIdx[wi + matchedLen - 1], true);
+          wi += matchedLen;
+          continue;
+        }
+        const tok = parts[wordIdx[wi]];
+        const norm = normToken(tok);
+        const asPhrase = normPhrase(tok);
+        const single = asPhrase && map.has(asPhrase) && asPhrase.includes(' ');
+        const isHit = single || (norm && norm.length >= 3 && !SIMPLE_WORDS.has(norm) && (map.has(norm) || keyPhraseHit(keyPhrase, norm)));
+        if (isHit) wrap(wordIdx[wi], wordIdx[wi], single);
+        wi++;
+      }
+      return out.join('');
     }
 
+
     function onTapWordEl(el) {
-      const w = el.getAttribute('data-w') || '';
+      const raw = el.getAttribute('data-w') || '';
+      const isPhrase = el.getAttribute('data-ph') === '1';
       const src = el.getAttribute('data-src') || 'card';
-      const info = lookupWord(w);
+      let info;
+      if (isPhrase) {
+        const m = keywordMap().get(normPhrase(raw));
+        info = m ? { word: m.word, def: m.def } : { word: raw, def: '' };
+      } else {
+        info = lookupWord(raw);
+      }
       if (!info) return;
       if (src === 'phrase') {
         if (ui.phraseWord && ui.phraseWord.word === info.word) ui.phraseWord = null;
@@ -2358,12 +2427,6 @@
       }
       render();
     }
-
-    function speakSentence(id) {
-      const s = SENTENCES_DATA.find(x => x.id === id);
-      if (s) speakText(s.en);
-    }
-
     function ratingRowHtml(id) {
       const btn = (q, label, cls) => `<button type='button' onclick="rateCard('${id}', ${q})" class='py-1.5 rounded-lg text-[12px] font-bold border ${cls}'>${label}</button>`;
       return `
@@ -2538,11 +2601,7 @@
             <div class='font-blackletter text-[40px] leading-[1.05] text-[#1F1B18]'>The Open Up Dispatch</div>
             <div class='text-[10px] uppercase tracking-[0.22em] text-[#5C5248] mt-1'>每日简报 · 英文原文 + 中文对照</div>
           </div>
-          <div class='np-dateline mb-3.5'>
-            <div><div class='text-[9px] uppercase tracking-wider text-[#8C7F70]'>日期</div><div class='font-masthead text-[13px] font-bold text-[#1F1B18]'>${escapeHtml(dateLabel)}</div></div>
-            <div><div class='text-[9px] uppercase tracking-wider text-[#8C7F70]'>期号</div><div class='font-masthead text-[13px] font-bold text-[#1F1B18]'>No ${issue}</div></div>
-            <div><div class='text-[9px] uppercase tracking-wider text-[#8C7F70]'>更新时间</div><div class='font-masthead text-[13px] font-bold text-[#1F1B18]'>${timeLabel}</div></div>
-          </div>
+          <div class='text-center text-[11px] uppercase tracking-[0.2em] text-[#5C5248] border-y border-[#2D2620] py-1.5 mb-3.5'>${escapeHtml(dateLabel)}</div>
           ${stale !== null && stale >= 2 ? `<div class='text-[11px] font-bold text-[#B42318] mb-2'>已 ${stale} 天未更新</div>` : ''}
           ${leadHtml}
           ${restHtml}
@@ -2716,6 +2775,13 @@
     }
 
     function renderPhrases() {
+      if (!PHRASES_DATA.length) {
+        return `
+          <div class='paper-card rounded-xl p-5 text-center'>
+            <div class='font-masthead text-[17px] font-extrabold text-[#1F1B18] mb-1'>短句本还没有内容</div>
+            <div class='text-[13px] text-[#5C5248] leading-relaxed'>请把 <span class='font-bold'>data/phrases.json</span> 上传到仓库的 data 文件夹里，刷新即可。</div>
+          </div>`;
+      }
       const scenes = [...new Set(PHRASES_DATA.map(c => c.scene))];
       const cur = ui.phraseScene && scenes.includes(ui.phraseScene) ? ui.phraseScene : scenes[0];
       const cards = PHRASES_DATA.filter(c => c.scene === cur);
@@ -2736,22 +2802,42 @@
           <button type='button' onclick="setTab('library')" class='text-[12px] font-bold text-[#8C7F70] underline decoration-dotted'>查看全部素材（新闻 / 长段 / 句库 / 对话）</button>
         </div>`;
     }
-    function renderToday() {
-      const streak = getStreak();
-      const todayStr = getTodayStr();
-      const isChecked = state.checkedDates.includes(todayStr);
-      const rankInfo = getRankInfo(state.xp);
-      const deck = getHomeDeck();
-      const idx = ui.homeCardIdx % deck.length;
-      const card = deck[idx];
+    function cardBodyHtml(card) {
+      if (card.kind === 'group') {
+        return `
+        <div class='font-masthead text-[17px] font-extrabold text-[#1F1B18] mb-2.5'>${escapeHtml(card.title)}</div>
+        <div>
+          ${card.lines.map(l => `
+            <div class='pb-2 mb-2 border-b border-dashed border-[#D5C9B4] last:border-none last:mb-0 last:pb-0'>
+              <div class='font-editorial text-[16px] text-[#1F1B18] leading-[1.6]'>${renderTapText(l.en, card.title, 'card')}</div>
+              <div class='text-[13px] text-[#5C5248] mt-0.5'>${escapeHtml(l.zh)}</div>
+            </div>`).join('')}
+        </div>`;
+      }
+      if (card.kind === 'word') {
+        return `
+        <div class='font-masthead text-[30px] font-extrabold text-[#1F1B18] leading-tight mb-2'>${escapeHtml(card.title)}</div>
+        <div class='text-[19px] font-bold text-[#1B5E3A] mb-3'>${escapeHtml(card.main)}</div>
+        <p class='font-editorial text-[16.5px] text-[#2D2620] leading-[1.65] bg-[#F8F3E8] rounded-xl p-3.5 border border-[#E2D6C0] mb-2'>${renderTapText(card.sub, card.title, 'card')}</p>
+        <p class='text-[13.5px] text-[#5C5248] leading-relaxed'>${escapeHtml(card.tip || '')}</p>`;
+      }
+      if (card.kind === 'paragraph') {
+        return `
+        <div class='font-masthead text-[19px] font-extrabold text-[#1F1B18] mb-2.5'>${escapeHtml(card.title)}</div>
+        <p class='font-editorial text-[16.5px] text-[#1F1B18] leading-[1.78] mb-3 lead lead-drop'>${renderTapText(card.main, card.title, 'card')}</p>
+        <p class='text-[13.5px] text-[#5C5248] leading-relaxed pt-2 border-t border-dashed border-[#D5C9B4] mb-2'>${escapeHtml(card.sub)}</p>
+        <div class='font-hand text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20'>${escapeHtml(card.tip || '')}</div>`;
+      }
+      return `
+        <div class='text-[13px] font-bold text-[#B42318] tracking-wide mb-1.5'>${escapeHtml(card.title)}</div>
+        <p class='font-editorial text-[21px] font-semibold text-[#1F1B18] leading-[1.58] mb-3'>${renderTapText(card.main, card.title, 'card')}</p>
+        <p class='text-[15px] text-[#5C5248] leading-[1.6] pt-2.5 border-t border-dashed border-[#D5C9B4] mb-2.5'>${escapeHtml(card.sub)}</p>
+        ${card.tip ? `<div class='font-hand text-[13.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20'>✎ ${escapeHtml(card.tip)}</div>` : ''}`;
+    }
+
+    function cardInnerHtml(card, isTop) {
       const isBookmarked = state.bookmarks.includes(card.id);
-      const pct = Math.round(((idx + 1) / deck.length) * 100);
-      const dueCount = srsDueCount();
-      markCardSeen(card.id);
-
-      setTimeout(() => bindSwipeCard('homeSwipeCard', () => goHomeCard(1), () => goHomeCard(-1)), 0);
-
-      const wordBox = ui.cardWord ? `
+      const wordBox = isTop && ui.cardWord ? `
         <div class='p-2.5 rounded-lg bg-[#FEF3C7] border border-[#D97706]/45 mb-2.5 flex items-start justify-between gap-2'>
           <div>
             <span class='font-masthead text-[15px] font-extrabold text-[#1F1B18]'>${escapeHtml(ui.cardWord.word)}</span>
@@ -2760,45 +2846,47 @@
           </div>
           <button type='button' onclick="speakText('${escapeHtml(ui.cardWord.word)}')" class='px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold shrink-0'>🔊</button>
         </div>` : '';
-
-      const nextCard = deck.length > 1 ? deck[(idx + 1) % deck.length] : null;
-      const nextPreview = nextCard ? (nextCard.kind === 'group' ? ((nextCard.lines[0] || {}).en || '') : (nextCard.main || '')) : '';
-      const nextCardHtml = nextCard ? `
-        <article id='homeNextCard' class='swipe-card next-card px-5 pt-2 pb-4'>
-          <div class='flex items-center justify-between gap-2'>
-            <span class='text-[10px] uppercase tracking-[0.18em] text-[#8C7F70]'>下一张</span>
-            <span class='text-[10px] font-bold text-[#8C7F70] truncate max-w-[60%]'>${escapeHtml(nextCard.badge)}</span>
-          </div>
-          <div class='font-masthead text-[16px] font-extrabold text-[#1F1B18] mt-1'>${escapeHtml(nextCard.title || '')}</div>
-          <div class='font-editorial text-[14px] text-[#5C5248] leading-relaxed line-clamp-2 mt-1'>${escapeHtml(nextPreview)}</div>
-        </article>` : '';
-
-      const groupHtml = card.kind === 'group' ? `
-        <div class='font-masthead text-[17px] font-extrabold text-[#1F1B18] mb-2.5'>${escapeHtml(card.title)}</div>
+      return `
         <div>
-          ${card.lines.map(l => `
-            <div class='pb-2 mb-2 border-b border-dashed border-[#D5C9B4] last:border-none last:mb-0 last:pb-0'>
-              <div class='font-editorial text-[16px] text-[#1F1B18] leading-[1.6]'>${renderTapText(l.en, card.title)}</div>
-              <div class='text-[13px] text-[#5C5248] mt-0.5'>${escapeHtml(l.zh)}</div>
-            </div>`).join('')}
-        </div>` : '';
+          <div class='flex items-center justify-between gap-2 mb-4'>
+            <span class='sticker-tag ${card.badgeColor} text-[12px] font-bold px-2.5 py-1 rounded-lg'>${escapeHtml(card.badge)}</span>
+            <div class='flex items-center gap-1.5'>
+              <button type='button' onclick='toggleFlipSound()' class='px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#5C5248] bg-[#F5EFE3] border-[#D5C9B4]'}'>${state.soundEnabled === false ? '🔇' : '🔈'}</button>
+              <button type='button' onclick='reshuffleHomeDeck()' class='px-2 py-1 rounded-lg text-[11px] font-bold text-[#5C5248] bg-[#F5EFE3] border border-[#D5C9B4]'>🎲</button>
+              <button type='button' onclick="toggleBookmark('${card.id}')" class='w-8 h-8 rounded-lg flex items-center justify-center text-lg border ${isBookmarked ? 'bg-[#FDF2F2] border-[#B42318]/40 text-[#B42318]' : 'bg-[#F5EFE3] border-[#D5C9B4] text-[#9C8E7A]'}'>${isBookmarked ? '★' : '☆'}</button>
+            </div>
+          </div>
+          ${cardBodyHtml(card)}
+          ${wordBox}
+        </div>
+        <div>
+          <div class='flex items-center gap-2 pt-4 mt-4 border-t border-[#EAE0CC]'>
+            <button type='button' onclick='speakHomeCard()' class='px-4 py-2.5 rounded-xl btn-paper text-sm font-bold shrink-0'>🔊 听</button>
+            ${card.isEmptyPrompt
+              ? `<button type='button' onclick="ui.libMode='custom'; setTab('library');" class='flex-1 py-2.5 rounded-xl btn-crimson text-sm font-bold'>＋ 去添加我的弹药</button>`
+              : card.kind === 'group'
+                ? `<button type='button' onclick="openShadowWithCard('${card.id}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>🎙️ 跟读这一组</button>`
+                : `<button type='button' onclick="openShadowWithItem('${card.id}', '${card.sourceHint}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>🎙️ 去跟读</button>`}
+            ${card.url ? `<a href='${escapeHtml(card.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2.5 rounded-xl btn-paper text-xs font-bold shrink-0'>原文↗</a>` : ''}
+          </div>
+          ${card.isEmptyPrompt ? '' : ratingRowHtml(card.id)}
+        </div>`;
+    }
 
-      const bodyHtml = card.kind === 'group' ? groupHtml
-      : card.kind === 'word' ? `
-        <div class='font-masthead text-[30px] font-extrabold text-[#1F1B18] leading-tight mb-2'>${escapeHtml(card.title)}</div>
-        <div class='text-[19px] font-bold text-[#1B5E3A] mb-3'>${escapeHtml(card.main)}</div>
-        <p class='font-editorial text-[16.5px] text-[#2D2620] leading-[1.65] bg-[#F8F3E8] rounded-xl p-3.5 border border-[#E2D6C0] mb-2'>${renderTapText(card.sub, card.title)}</p>
-        <p class='text-[13.5px] text-[#5C5248] leading-relaxed'>${escapeHtml(card.tip || '')}</p>`
-      : card.kind === 'paragraph' ? `
-        <div class='font-masthead text-[19px] font-extrabold text-[#1F1B18] mb-2.5'>${escapeHtml(card.title)}</div>
-        <p class='font-editorial text-[16.5px] text-[#1F1B18] leading-[1.78] mb-3 lead lead-drop'>${renderTapText(card.main, card.title)}</p>
-        <p class='text-[13.5px] text-[#5C5248] leading-relaxed pt-2 border-t border-dashed border-[#D5C9B4] mb-2'>${escapeHtml(card.sub)}</p>
-        <div class='font-hand text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20'>${escapeHtml(card.tip || '')}</div>`
-      : `
-        <div class='text-[13px] font-bold text-[#B42318] tracking-wide mb-1.5'>${escapeHtml(card.title)}</div>
-        <p class='font-editorial text-[21px] font-semibold text-[#1F1B18] leading-[1.58] mb-3'>${renderTapText(card.main, card.title)}</p>
-        <p class='text-[15px] text-[#5C5248] leading-[1.6] pt-2.5 border-t border-dashed border-[#D5C9B4] mb-2.5'>${escapeHtml(card.sub)}</p>
-        ${card.tip ? `<div class='font-hand text-[13.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20'>✎ ${escapeHtml(card.tip)}</div>` : ''}`;
+    function renderToday() {
+      const streak = getStreak();
+      const todayStr = getTodayStr();
+      const isChecked = state.checkedDates.includes(todayStr);
+      const rankInfo = getRankInfo(state.xp);
+      const deck = getHomeDeck();
+      const idx = ui.homeCardIdx % deck.length;
+      const card = deck[idx];
+      const pct = Math.round(((idx + 1) / deck.length) * 100);
+      const dueCount = srsDueCount();
+      markCardSeen(card.id);
+      const nextCard = deck.length > 1 ? deck[(idx + 1) % deck.length] : null;
+
+      setTimeout(() => bindSwipeCard('homeSwipeCard', () => goHomeCard(1), () => goHomeCard(-1)), 0);
 
       return `
         <div class='flex items-center justify-between gap-2 mb-2'>
@@ -2812,39 +2900,31 @@
           <span class='font-hand text-[12px] text-[#9A3412] shrink-0'>${rankInfo.current.icon} Lv.${rankInfo.current.level} · ${streak}天</span>
         </div>
 
+        <div class='flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-1'>
+          ${[
+            { k: 'all', l: '全部随机' },
+            { k: 'phrase', l: '短句' },
+            { k: 'paragraphs', l: '长段' },
+            { k: 'business', l: '商务' },
+            { k: 'editorial', l: '外刊' },
+            { k: 'scmp', l: '新闻' },
+            { k: 'trade', l: '外贸' },
+            { k: 'global', l: '外企' },
+            { k: 'daily', l: '美剧' },
+            { k: 'custom', l: `我的弹药(${(state.customItems || []).length})` }
+          ].map(p => `
+            <button type='button' onclick="setHomeFilter('${p.k}')"
+              class='shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${
+                (ui.homeFilter || 'all') === p.k
+                  ? 'bg-[#B42318] text-white border-[#B42318]'
+                  : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'
+              }'>${p.l}</button>
+          `).join('')}
+        </div>
+
         <div class='deck-stage'>
-          ${nextCardHtml}
-
-          <article id='homeSwipeCard' class='swipe-card p-5 min-h-[340px] flex flex-col justify-between'>
-            <span class='swipe-hint-badge swipe-hint-left'>下一张 →</span>
-            <span class='swipe-hint-badge swipe-hint-right'>← 上一张</span>
-
-            <div>
-              <div class='flex items-center justify-between gap-2 mb-4'>
-                <span class='sticker-tag ${card.badgeColor} text-[12px] font-bold px-2.5 py-1 rounded-lg'>${escapeHtml(card.badge)}</span>
-                <div class='flex items-center gap-1.5'>
-                  <button type='button' onclick='toggleFlipSound()' class='px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#5C5248] bg-[#F5EFE3] border-[#D5C9B4]'}' title='开关翻页声'>${state.soundEnabled === false ? '🔇' : '🔈'}</button>
-                  <button type='button' onclick='reshuffleHomeDeck()' class='px-2 py-1 rounded-lg text-[11px] font-bold text-[#5C5248] bg-[#F5EFE3] border border-[#D5C9B4]' title='随机洗牌'>🎲</button>
-                  <button type='button' onclick="toggleBookmark('${card.id}')" class='w-8 h-8 rounded-lg flex items-center justify-center text-lg border ${isBookmarked ? 'bg-[#FDF2F2] border-[#B42318]/40 text-[#B42318]' : 'bg-[#F5EFE3] border-[#D5C9B4] text-[#9C8E7A]'}'>${isBookmarked ? '★' : '☆'}</button>
-                </div>
-              </div>
-              ${bodyHtml}
-              ${wordBox}
-            </div>
-
-            <div>
-              <div class='flex items-center gap-2 pt-4 mt-4 border-t border-[#EAE0CC]'>
-                <button type='button' onclick='speakHomeCard()' class='px-4 py-2.5 rounded-xl btn-paper text-sm font-bold shrink-0'>🔊 听</button>
-                ${card.isEmptyPrompt
-                  ? `<button type='button' onclick="ui.libMode='custom'; setTab('library');" class='flex-1 py-2.5 rounded-xl btn-crimson text-sm font-bold'>＋ 去添加我的弹药</button>`
-                  : card.kind === 'group'
-                    ? `<button type='button' onclick="openShadowWithCard('${card.id}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>🎙️ 跟读这一组</button>`
-                    : `<button type='button' onclick="openShadowWithItem('${card.id}', '${card.sourceHint}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>🎙️ 去跟读</button>`}
-                ${card.url ? `<a href='${escapeHtml(card.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2.5 rounded-xl btn-paper text-xs font-bold shrink-0'>原文↗</a>` : ''}
-              </div>
-              ${card.isEmptyPrompt ? '' : ratingRowHtml(card.id)}
-            </div>
-          </article>
+          ${nextCard ? `<article id='homeNextCard' class='swipe-card next-card p-5 min-h-[340px] flex flex-col justify-between'>${cardInnerHtml(nextCard, false)}</article>` : ''}
+          <article id='homeSwipeCard' class='swipe-card p-5 min-h-[340px] flex flex-col justify-between'>${cardInnerHtml(card, true)}</article>
         </div>
 
         <div class='flex flex-col items-center gap-2.5 mt-1 mb-4'>
@@ -2861,36 +2941,13 @@
           </div>
         </div>
 
-        <div class='flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3'>
-          ${[
-            { k: 'all', l: '全部随机' },
-            { k: 'phrase', l: '短句' },
-            { k: 'extra', l: '实用句库' },
-            { k: 'scmp', l: '新闻' },
-            { k: 'paragraphs', l: '长段' },
-            { k: 'trade', l: '外贸' },
-            { k: 'global', l: '外企' },
-            { k: 'business', l: '商务' },
-            { k: 'editorial', l: '外刊' },
-            { k: 'daily', l: '美剧' },
-            { k: 'custom', l: `我的弹药(${(state.customItems || []).length})` }
-          ].map(p => `
-            <button type='button' onclick="setHomeFilter('${p.k}')"
-              class='shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${
-                (ui.homeFilter || 'all') === p.k
-                  ? 'bg-[#B42318] text-white border-[#B42318]'
-                  : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'
-              }'>${p.l}</button>
-          `).join('')}
-        </div>
-
         <section class='paper-card rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 mb-3'>
           <div class='min-w-0'>
             <div class='text-xs font-bold text-[#1F1B18]'>完成今日卡片后盖章打卡</div>
             <div class='font-hand text-[12px] text-[#5C5248] truncate'>已连续 ${streak} 天 · 累计 ${state.xp} XP</div>
           </div>
           <div class='flex items-center gap-1.5 shrink-0'>
-            <button type='button' onclick='openSharePosterModal()' class='px-2.5 py-1.5 rounded-lg btn-paper text-xs font-bold active:scale-95' title='生成打卡海报'>📸 海报</button>
+            <button type='button' onclick='openSharePosterModal()' class='px-2.5 py-1.5 rounded-lg btn-paper text-xs font-bold active:scale-95'>📸 海报</button>
             <button type='button' onclick='checkInToday(true)' class='active:scale-95 transition'>
               ${isChecked ? `<span class='px-3 py-1.5 rounded-lg bg-[#EFF7F2] border border-[#1B5E3A]/40 text-[#1B5E3A] text-xs font-bold inline-block'>✓ 已盖章</span>` : `<span class='px-3 py-1.5 rounded-lg btn-crimson text-xs font-bold inline-block'>盖章 +50</span>`}
             </button>
@@ -2911,6 +2968,7 @@
         </section>
       `;
     }
+
 
 
 
