@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4EDE0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="语脉简报" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>The Daily Pulse · 语脉英文简报 &amp; 跟读打卡</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Patrick+Hand&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F5EFE3;
+      --paper-card: #FCF9F2;
+      --paper-dark: #E8DEC8;
+      --ink: #1F1B18;
+      --ink-soft: #5C5248;
+      --ink-faint: #8C7F70;
+      --crimson: #B42318;
+      --crimson-soft: #FDF2F2;
+      --navy: #1E3A5F;
+      --navy-soft: #EEF4FB;
+      --forest: #1B5E3A;
+      --forest-soft: #EFF7F2;
+      --tape: rgba(242, 224, 168, 0.72);
+      --highlight: #FDE68A;
+      --rule: #2D2620;
+      --rule-light: #D6CBB8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #DCD2BE;
+      background-image:
+        radial-gradient(rgba(31, 27, 24, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(31, 27, 24, 0.03) 1px, transparent 0);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      overscroll-behavior-y: none;
+    }
+
+    .font-masthead {
+      font-family: 'Playfair Display', Georgia, "Songti SC", serif;
+    }
+    .font-editorial {
+      font-family: 'Lora', Georgia, "Songti SC", "PingFang SC", serif;
+    }
+    .font-hand {
+      font-family: 'Patrick Hand', 'Inter', -apple-system, "PingFang SC", cursive, sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(62, 48, 34, 0.045) 0.75px, transparent 0),
+        linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(232,222,200,0.18) 100%);
+      background-size: 14px 14px, 100% 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 50px rgba(31, 27, 24, 0.16);
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 16px 0;
+      }
+      .app-shell {
+        min-height: calc(100vh - 32px);
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1.5px solid #C6B9A3;
+      }
+    }
+
+    .main-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 15px 96px 15px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Newspaper Rules */
+    .double-rule {
+      border-top: 2px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      height: 5px;
+    }
+    .dashed-rule {
+      border-top: 1px dashed #BDB09A;
+    }
+
+    /* Paper Clipping Card */
+    .paper-card {
+      background: var(--paper-card);
+      border: 1px solid #D5C9B4;
+      box-shadow: 2px 3px 0px rgba(45, 38, 32, 0.07);
+      position: relative;
+    }
+
+    /* Torn-paper bottom edge */
+    .torn-bottom {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .torn-bottom::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 8px;
+      background-image: linear-gradient(135deg, var(--paper-card) 50%, transparent 50%),
+                        linear-gradient(225deg, var(--paper-card) 50%, transparent 50%);
+      background-size: 12px 8px;
+      background-repeat: repeat-x;
+      filter: drop-shadow(0 1px 0px rgba(45, 38, 32, 0.14));
+    }
+
+    /* Masking Tape Strip */
+    .tape-strip {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 68px;
+      height: 17px;
+      background: var(--tape);
+      border-left: 1px dashed rgba(140, 120, 70, 0.3);
+      border-right: 1px dashed rgba(140, 120, 70, 0.3);
+      box-shadow: 0 1px 2px rgba(31, 27, 24, 0.08);
+      pointer-events: none;
+    }
+    .tape-left {
+      left: 18px;
+      transform: rotate(-4deg);
+      width: 54px;
+    }
+
+    /* Tilted Sticker Tag */
+    .sticker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      font-size: 11px;
+      line-height: 1.25;
+      border-radius: 4px;
+      border: 1px solid rgba(31, 27, 24, 0.22);
+      box-shadow: 1px 1.5px 0 rgba(31, 27, 24, 0.12);
+    }
+    .tilt-l { transform: rotate(-1.4deg); }
+    .tilt-r { transform: rotate(1.2deg); }
+
+    /* Vintage Rubber Stamp */
+    .stamp-seal {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 66px;
+      height: 66px;
+      border-radius: 9999px;
+      border: 2.5px double var(--crimson);
+      color: var(--crimson);
+      transform: rotate(-11deg);
+      background: rgba(180, 35, 24, 0.06);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    /* Interactive Tap-to-Define Word */
+    .tap-word {
+      display: inline-block;
+      padding: 0 2px;
+      margin: 0 -1px;
+      border-radius: 4px;
+      cursor: pointer;
+      border-bottom: 1.5px dotted rgba(92, 82, 72, 0.45);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .tap-word:hover,
+    .tap-word:active {
+      background-color: rgba(253, 230, 138, 0.65);
+      border-bottom-color: var(--ink);
+    }
+    .tap-word.active-word {
+      background-color: var(--highlight);
+      border-bottom: 2px solid var(--crimson);
+      color: var(--ink);
+    }
+
+    /* 3D Flashcard */
+    .flip-perspective { perspective: 1200px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 285px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      background: var(--paper-card);
+      border: 1.5px solid #CBBFA9;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 3px 4px 0 rgba(45, 38, 32, 0.09);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+
+    /* Recording Wave */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .rec-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      background: rgba(180, 35, 24, 0.32);
+      animation: pulse-ring 1.3s ease-out infinite;
+    }
+    @keyframes bar-bounce {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .wave-bar {
+      width: 3px;
+      border-radius: 99px;
+      animation: bar-bounce 0.8s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+
+    /* Toast */
+    .toast-enter {
+      animation: toastSlide 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes toastSlide {
+      from { transform: translate(-50%, 14px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      z-index: 30;
+      background: rgba(245, 239, 227, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 2px solid var(--rule);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-btn.is-active {
+      color: var(--ink);
+      background: #EAE0CC;
+      box-shadow: inset 0 -2.5px 0 var(--crimson);
+    }
+
+    /* Ink button */
+    .btn-ink {
+      background: var(--ink);
+      color: #FCF9F2;
+      border: 1px solid var(--ink);
+      box-shadow: 2px 2px 0 rgba(31, 27, 24, 0.18);
+    }
+    .btn-ink:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 rgba(31, 27, 24, 0.18);
+    }
+    .btn-crimson {
+      background: var(--crimson);
+      color: #FFFDF9;
+      border: 1px solid #8E1B12;
+      box-shadow: 2px 2px 0 rgba(142, 27, 18, 0.2);
+    }
+    .btn-paper {
+      background: var(--paper-card);
+      color: var(--ink);
+      border: 1px solid #C6B8A0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Newspaper Masthead Header -->
+    <header class="sticky top-0 z-20 px-4 pt-2.5 pb-2" style="background: rgba(245, 239, 227, 0.96); backdrop-filter: blur(10px);">
+      <div class="flex items-center justify-between text-[10px] tracking-widest uppercase text-[#5C5248] mb-1">
+        <span id="mastheadIssue">VOL. 01 · ISSUE 01</span>
+        <span id="mastheadDate">2026-12-29</span>
+        <button id="headerInstallBtn" type="button" class="underline decoration-dotted hover:text-[#1F1B18] font-semibold">装到手机</button>
+      </div>
+      <div class="flex items-center justify-between gap-2 pb-1.5">
+        <div>
+          <h1 class="font-masthead text-[22px] font-black tracking-tight text-[#1F1B18] leading-none">The Daily Pulse</h1>
+          <p class="font-hand text-[13px] text-[#5C5248] leading-tight mt-0.5" id="headerSubtitle">语脉英文简报 · 日常与商务双流利</p>
+        </div>
+        <button id="headerStreakBtn" type="button" class="sticker-tag tilt-r bg-[#FDF2F2] text-[#B42318] border-[#B42318]/40 px-2.5 py-1 active:scale-95 transition">
+          <span class="font-hand text-[14px] font-bold">🔥 <span id="headerStreakNum">0</span>天</span>
+        </button>
+      </div>
+      <div class="double-rule"></div>
+    </header>
+
+    <!-- Main Scroll Area -->
+    <main class="main-scroll no-scrollbar" id="mainContent"></main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="主导航">
+      <div class="grid grid-cols-5 gap-1">
+        <button type="button" data-tab="today" class="nav-btn is-active flex flex-col items-center justify-center py-1.5 rounded-lg transition text-[#7A6E61]">
+          <svg class="w-4.5 h-4.5 mb-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+            <path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>
+          </svg>
+          <span class="text-[11px] font-bold">简报</span>
+        </button>
+        <button type="button" data-tab="library" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition text-[#7A6E61]">
+          <svg width="18" height="18" class="mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+          <span class="text-[11px] font-semibold">素材库</span>
+        </button>
+        <button type="button" data-tab="ielts" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition text-[#7A6E61]">
+          <svg width="18" height="18" class="mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          <span class="text-[11px] font-semibold">雅思</span>
+        </button>
+        <button type="button" data-tab="shadow" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition text-[#7A6E61]">
+          <svg width="18" height="18" class="mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+          <span class="text-[11px] font-semibold">跟读</span>
+        </button>
+        <button type="button" data-tab="me" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition text-[#7A6E61]">
+          <svg width="18" height="18" class="mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span class="text-[11px] font-semibold">档案</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F1B18] text-[#FCF9F2] text-xs font-medium shadow-lg whitespace-nowrap max-w-[90vw] truncate"></div>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div id="modalContent" class="w-full max-w-md bg-[#FCF9F2] border-t-2 sm:border-2 border-[#2D2620] rounded-t-2xl sm:rounded-2xl p-5 max-h-[85vh] overflow-y-auto shadow-2xl"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA 1: Business English Expressions (24)
+    // =========================================================================
+    const BUSINESS_DATA = [
+      { id: 'b1', cat: '会议沟通', tone: '委婉推进', phrase: 'circle back on this', ipa: '/ˈsɜːrkl bæk ɒn ðɪs/', meaning: '稍后再回头讨论/跟进这件事', sentence: "We're running short on time, so let's circle back on the budget breakdown tomorrow morning.", translation: '我们时间有点紧，明天早上再回头细谈预算拆分吧。', basic: 'talk about this later', tip: '比 "talk later" 更专业，常用于会议控时。' },
+      { id: 'b2', cat: '会议沟通', tone: '高效对齐', phrase: 'get on the same page', ipa: '/ɡet ɒn ðə seɪm peɪdʒ/', meaning: '达成共识、信息对齐', sentence: 'Before we kick off the sprint, let’s take five minutes to make sure everyone is on the same page.', translation: '在开始这个迭代前，我们花五分钟确保大家信息完全对齐。', basic: 'agree with each other', tip: '用于跨团队协作开场，显得很有条理。' },
+      { id: 'b3', cat: '会议沟通', tone: '主动担责', phrase: 'take ownership of', ipa: '/teɪk ˈoʊnərʃɪp ʌv/', meaning: '全权负责、主动承担……', sentence: 'I’ll take ownership of the client onboarding flow and share an updated timeline by Friday.', translation: '我来全权负责客户入驻流程，周五前同步更新后的时间表。', basic: 'be responsible for', tip: '传达“我会端到端盯到底”的信任感。' },
+      { id: 'b4', cat: '会议沟通', tone: '聚焦核心', phrase: 'keep us in the loop', ipa: '/kiːp ʌs ɪn ðə luːp/', meaning: '随时同步最新进展', sentence: 'Please keep us in the loop if the vendor flags any potential shipping delays.', translation: '如果供应商提示可能发货延迟，请随时同步我们。', basic: 'tell us the news', tip: '相关搭配还有 loop someone in（拉某人进讨论）。' },
+      { id: 'b5', cat: '邮件写作', tone: '礼貌催办', phrase: 'just checking in on', ipa: '/dʒʌst ˈtʃekɪŋ ɪn ɒn/', meaning: '礼貌地跟进/确认一下……的进度', sentence: 'I’m just checking in on the signed contract—please let me know if you need any further edits.', translation: '礼貌跟进一下已签署的合同，如需任何修改请随时告诉我。', basic: 'where is the contract?', tip: '比直接问 "Have you finished?" 更柔和。' },
+      { id: 'b6', cat: '邮件写作', tone: '正式致谢', phrase: 'your prompt response', ipa: '/jɔːr prɒmpt rɪˈspɒns/', meaning: '您及时的回复', sentence: 'Thank you for your prompt response and for sharing the revised pricing sheet so quickly.', translation: '感谢您如此迅速的回复，并第一时间发来修订后的报价单。', basic: 'fast reply', tip: '写给合作伙伴或高管的经典开场。' },
+      { id: 'b7', cat: '邮件写作', tone: '明确行动', phrase: 'action items', ipa: '/ˈækʃən ˈaɪtəmz/', meaning: '待办事项 / 行动项', sentence: 'To recap our call, here are the key action items and owners for next week.', translation: '总结一下今天的通话，以下是下周的核心待办事项和负责人。', basic: 'things to do', tip: '会后纪要（meeting recap）必备词组。' },
+      { id: 'b8', cat: '邮件写作', tone: '礼貌提醒', phrase: 'at your earliest convenience', ipa: '/æt jɔːr ˈɜːrliɪst kənˈviːniəns/', meaning: '在您方便时尽快', sentence: 'Could you please review the attached proposal and share feedback at your earliest convenience?', translation: '麻烦您方便时尽快审阅附件方案并反馈意见，谢谢！', basic: 'as soon as possible', tip: '比 "ASAP" 更委婉专业。' },
+      { id: 'b9', cat: '谈判协商', tone: '寻找共赢', phrase: 'meet someone halfway', ipa: '/miːt ˈsʌmwʌn ˌhæfˈweɪ/', meaning: '各退一步、折中妥协', sentence: 'We can’t drop the fee by 30%, but we’re happy to meet you halfway at 15% for a two-year term.', translation: '我们无法降价30%，但若签两年合约，我们愿意各退一步给到15%的优惠。', basic: 'compromise', tip: '先肯定底线再抛出折中方案。' },
+      { id: 'b10', cat: '谈判协商', tone: '委婉拒绝', phrase: 'have a lot on our plate', ipa: '/hæv ə lɒt ɒn aʊər pleɪt/', meaning: '手头工作已经排得很满', sentence: 'We have a lot on our plate this quarter, so we’ll need to push the new feature to Q2.', translation: '我们本季度排期非常满，因此新功能需要顺延到第二季度。', basic: 'we are very busy', tip: '用客观资源限制替代生硬的拒绝。' },
+      { id: 'b11', cat: '谈判协商', tone: '边界清晰', phrase: 'bottom line', ipa: '/ˈbɒtəm laɪn/', meaning: '底线 / 最核心的结论', sentence: 'The bottom line is that we need reliable support coverage across all APAC time zones.', translation: '最核心的一点是，我们需要覆盖所有亚太时区的稳定技术支持。', basic: 'most important point', tip: '在财务里也指“净利润”。' },
+      { id: 'b12', cat: '谈判协商', tone: '理性反驳', phrase: 'see where you’re coming from', ipa: '/siː weər jʊər ˈkʌmɪŋ frɒm/', meaning: '理解你的出发点/考量', sentence: 'I see where you’re coming from on cost control, and here’s how phased rollout lowers upfront risk.', translation: '我理解您在成本控制上的考量，以下是分阶段上线如何降低前期风险的方案。', basic: 'I understand you', tip: '先共情再提方案，降低对方防备。' },
+      { id: 'b13', cat: '汇报演讲', tone: '数据驱动', phrase: 'key takeaway', ipa: '/kiː ˈteɪkəweɪ/', meaning: '核心结论 / 最关键的收获', sentence: 'The key takeaway from this quarter’s data is that retention improved by 12% after the redesign.', translation: '本季度数据的核心结论是，改版后用户留存率提升了12%。', basic: 'main conclusion', tip: 'PPT 结尾或管理层汇报黄金开场。' },
+      { id: 'b14', cat: '汇报演讲', tone: '承上启下', phrase: 'walk you through', ipa: '/wɔːk juː θruː/', meaning: '带大家逐一过一遍/详细讲解', sentence: 'In the next ten minutes, I’ll walk you through our launch roadmap and potential risks.', translation: '接下来十分钟，我将带大家过一遍上线路线图和潜在风险。', basic: 'explain to you', tip: '比 "show you" 更有引导感。' },
+      { id: 'b15', cat: '汇报演讲', tone: '坦诚风险', phrase: 'on track to', ipa: '/ɒn træk tuː/', meaning: '按计划稳步推进', sentence: 'We’re on track to hit our annual revenue target two weeks ahead of schedule.', translation: '我们正按计划稳步推进，预计将提前两周达成年度营收目标。', basic: 'going well', tip: '反义表达为 behind schedule / off track。' },
+      { id: 'b16', cat: '汇报演讲', tone: '风险预警', phrase: 'flag a potential risk', ipa: '/flæɡ ə pəˈtenʃəl rɪsk/', meaning: '提前预警一个潜在风险', sentence: 'I want to flag a potential risk early so we can line up a backup supplier if needed.', translation: '我想提前预警一个潜在风险，以便必要时联系备用供应商。', basic: 'tell you a problem', tip: '早预警 + 给备选方案，高情商汇报标配。' },
+      { id: 'b17', cat: '职场闲聊', tone: '自然破冰', phrase: 'long story short', ipa: '/lɒŋ ˈstɔːri ʃɔːrt/', meaning: '长话短说 / 简单来讲', sentence: 'Long story short, we missed the earlier flight, but we still made it to the client dinner in time.', translation: '长话短说，我们没赶上前一班飞机，但还是及时赶上了客户晚宴。', basic: 'in short', tip: '讲故事或解释小插曲时非常地道。' },
+      { id: 'b18', cat: '职场闲聊', tone: '建立信任', phrase: 'touch base', ipa: '/tʌtʃ beɪs/', meaning: '简短碰个头/联系一下', sentence: 'Let’s touch base briefly next Tuesday after you’ve settled back in from your trip.', translation: '等你出差回来安顿好，我们下周二简短碰个头吧。', basic: 'talk briefly', tip: '适合同事或熟络客户间约短会。' },
+      { id: 'b19', cat: '会议沟通', tone: '礼貌插话', phrase: 'if I may jump in here', ipa: '/ɪf aɪ meɪ dʒʌmp ɪn hɪər/', meaning: '不好意思我补充一点', sentence: 'If I may jump in here, the legal team has already cleared that clause yesterday.', translation: '不好意思我补充一句，法务团队昨天已经审批通过那个条款了。', basic: 'sorry, wait', tip: '线上会议切入发言非常得体。' },
+      { id: 'b20', cat: '汇报演讲', tone: '量化价值', phrase: 'move the needle', ipa: '/muːv ðə ˈniːdl/', meaning: '产生实质性影响', sentence: 'Instead of tweaking minor copy, let’s focus on changes that truly move the needle on conversion.', translation: '与其微调次要文案，不如聚焦真正能拉动转化率的改动。', basic: 'make a big difference', tip: '产品与增长团队高频表达。' },
+      { id: 'b21', cat: '谈判协商', tone: '争取时间', phrase: 'sleep on it', ipa: '/sliːp ɒn ɪt/', meaning: '考虑一晚再做决定', sentence: 'It’s a significant commitment—let’s sleep on it and reconvene tomorrow with fresh eyes.', translation: '这是一个重要承诺，大家晚上再想想，明天清醒时再碰头。', basic: 'think overnight', tip: '体面地为自己争取思考时间。' },
+      { id: 'b22', cat: '邮件写作', tone: '授权协作', phrase: 'defer to someone’s judgment', ipa: '/dɪˈfɜːr tuː ˈdʒʌdʒmənt/', meaning: '尊重并采纳某人的专业判断', sentence: 'I’ll defer to your judgment on the final visual direction since you know this market best.', translation: '最终的视觉方向我听你的专业判断，毕竟你最了解这个市场。', basic: 'you decide', tip: '既给足尊重，又明确决策权归属。' },
+      { id: 'b23', cat: '职场闲聊', tone: '肯定贡献', phrase: 'give credit where credit is due', ipa: '/ɡɪv ˈkredɪt weər ˈkredɪt ɪz djuː/', meaning: '实事求是地肯定功劳', sentence: 'Let’s give credit where credit is due—Maya pulled the whole deck together overnight.', translation: '有一说一，Maya 连夜把整份演示文稿拼了出来，功劳归她。', basic: 'thank her fairly', tip: '公开肯定同事贡献的加分句式。' },
+      { id: 'b24', cat: '会议沟通', tone: '高效收尾', phrase: 'give you back some time', ipa: '/ɡɪv juː bæk sʌm taɪm/', meaning: '提前散会，把时间还给大家', sentence: 'Since we’ve covered all agenda items, I’ll wrap up here and give you back ten minutes.', translation: '议程都过完了，今天就到这里，把十分钟时间还给大家。', basic: 'finish early', tip: '会议主持人最讨喜的结束语。' }
+    ];
+
+    // =========================================================================
+    // DATA 2: Business English Mini Dialogues (3)
+    // =========================================================================
+    const DIALOGUES_DATA = [
+      {
+        id: 'd1', title: '项目延期向上汇报', scene: '与总监 1:1 沟通', level: '进阶实战',
+        lines: [
+          { speaker: 'You', role: '项目负责人', en: "I want to flag a potential risk early regarding Friday's release.", zh: '我想就周五的上线提前预警一个潜在风险。' },
+          { speaker: 'Manager', role: '总监', en: 'Thanks for letting me know. What’s causing the bottleneck?', zh: '谢谢你提前说，目前瓶颈在哪里？' },
+          { speaker: 'You', role: '项目负责人', en: 'The payment gateway failed a compliance check. We have a lot on our plate, so pushing to Tuesday keeps quality intact.', zh: '支付网关没通过合规校验。我们手头排期较满，顺延到周二能保证质量。' },
+          { speaker: 'Manager', role: '总监', en: 'I see where you’re coming from. Please keep us in the loop once the fix is live.', zh: '我理解你的考量。修复上线后请随时同步我们。' }
+        ]
+      },
+      {
+        id: 'd2', title: '合同价格折中谈判', scene: '与大客户续约', level: '商务谈判',
+        lines: [
+          { speaker: 'Client', role: '客户采购', en: 'Our budget is tight this year. Can you match a 25% discount?', zh: '我们今年预算紧张，能给到 75 折吗？' },
+          { speaker: 'You', role: '客户经理', en: 'I appreciate your transparency. The bottom line is our standard floor is 10% for an annual plan.', zh: '感谢您的坦诚。我们的底线是年度方案最多优惠 10%。' },
+          { speaker: 'You', role: '客户经理', en: 'However, if you sign a two-year term, I can meet you halfway at 18%.', zh: '不过，如果您签两年合约，我可以各退一步给到 18% 的折扣。' },
+          { speaker: 'Client', role: '客户采购', en: 'That sounds fair. Let me sleep on it and get back to you tomorrow.', zh: '听起来很合理，让我考虑一晚明天回复你。' }
+        ]
+      },
+      {
+        id: 'd3', title: '高效跨部门同步会', scene: '周例会开场与收尾', level: '日常高频',
+        lines: [
+          { speaker: 'Host', role: '主持人', en: "Before we dive in, let's get on the same page about today’s key takeaway.", zh: '开始前，我们先对今天的核心目标达成共识。' },
+          { speaker: 'Design', role: '设计负责人', en: "If I may jump in here, the mobile mockups are on track to finish by Thursday.", zh: '我补充一句，移动端设计稿按计划周四就能完成。' },
+          { speaker: 'Host', role: '主持人', en: 'Awesome. I’ll send out the action items right after this call and give you back five minutes.', zh: '太棒了，会后我立刻发出待办事项，提前五分钟把时间还给大家。' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA 3: Editorial & TED-Style Excerpts (12)
+    // Clearly labeled as 风格精选 (original editorial practice sentences)
+    // =========================================================================
+    const EDITORIAL_DATA = [
+      { id: 'e1', source: 'NYT 外刊风', tag: '科技商业', phrase: 'quietly reshaping', sentence: 'Artificial intelligence is quietly reshaping white-collar work, automating routine drafts while placing a higher premium on clear judgment.', translation: '人工智能正在悄然重塑白领工作：它自动化了日常初稿，却让清晰的判断力变得更加稀缺珍贵。', note: '句型亮点：place a higher premium on（更加看重/赋予更高溢价）。' },
+      { id: 'e2', source: 'NYT 外刊风', tag: '城市生活', phrase: 'trade convenience for', sentence: 'More urban professionals are choosing to slow down, willing to trade a bit of convenience for quieter neighborhoods and real community.', translation: '越来越多的城市职场人选择慢下来，愿意用一点便利换取更安静的社区和真实的邻里联结。', note: '句型亮点：trade A for B（用 A 交换 B），写作与口语都极具画面感。' },
+      { id: 'e3', source: 'NYT 外刊风', tag: '经济观察', phrase: 'cautious optimism', sentence: 'Behind the headline numbers lies a mood of cautious optimism: households are spending again, yet still keeping a close eye on savings.', translation: '亮眼的数据背后是一种谨慎乐观的情绪：家庭恢复了消费，但仍密切关注着储蓄。', note: '句型亮点：倒装结构 Behind X lies Y，经典外刊评论开篇。' },
+      { id: 'e4', source: 'NYT 外刊风', tag: '职场文化', phrase: 'blur the boundary', sentence: 'Remote meetings have blurred the boundary between home and office, making intentional rest harder to protect.', translation: '远程会议模糊了家庭与办公室的边界，让刻意的休息变得更难守住。', note: '句型亮点：blur the boundary between A and B（模糊 A 与 B 的界限）。' },
+      { id: 'e5', source: 'NYT 外刊风', tag: '消费心理', phrase: 'pay off in the long run', sentence: 'Small daily habits rarely look dramatic in the moment, yet their compounding effect tends to pay off in the long run.', translation: '微小的日常习惯在当下很少显得惊人，但它们的复利效应往往会在长期带来回报。', note: '句型亮点：compounding effect（复利效应）+ pay off（获得回报）。' },
+      { id: 'e6', source: 'NYT 外刊风', tag: '公共议题', phrase: 'strike a balance', sentence: 'Cities trying to curb traffic congestion must strike a delicate balance between stricter tolls and reliable public transit.', translation: '试图缓解交通拥堵的城市，必须在更严格的收费与可靠的公共交通之间取得微妙平衡。', note: '句型亮点：strike a delicate balance between（在……间取得微妙平衡）。' },
+      { id: 'e7', source: 'TED 风格', tag: '沟通演讲', phrase: 'start with curiosity', sentence: 'Whenever a conversation feels stuck, try replacing certainty with curiosity and ask one genuine follow-up question.', translation: '每当对话陷入僵局，试着用好奇心取代笃定，真诚地追问一个问题。', note: '演讲技巧：contrast 对仗（certainty vs. curiosity）让观点立刻记住。' },
+      { id: 'e8', source: 'TED 风格', tag: '个人成长', phrase: 'progress over perfection', sentence: 'Confidence does not come before action; it grows quietly from showing up imperfectly day after day.', translation: '自信并不会出现在行动之前；它是在日复一日并不完美的坚持中悄悄生长出来的。', note: '演讲技巧：短句否定 + 分号转折，节奏感非常适合跟读练习。' },
+      { id: 'e9', source: 'TED 风格', tag: '习惯养成', phrase: 'make it effortless', sentence: 'If you want a new habit to stick, shrink the starting step until saying no feels harder than saying yes.', translation: '如果你想让一个新习惯坚持下去，就把第一步缩小到“拒绝”比“开始”更难。', note: '演讲亮点：shrink the starting step（缩小启动门槛），非常契合每日打卡！' },
+      { id: 'e10', source: 'TED 风格', tag: '情绪韧性', phrase: 'name the feeling', sentence: 'When you pause to name what you are actually feeling, the anxiety loses half of its power over you.', translation: '当你停下来给自己的真实情绪命名时，焦虑就失去了一半控制你的力量。', note: '核心词：lose half of its power over you（失去对你的掌控力）。' },
+      { id: 'e11', source: 'TED 风格', tag: '创造力', phrase: 'borrow ideas from', sentence: 'Breakthrough thinking rarely starts from scratch; it happens when you borrow ideas from two unrelated worlds.', translation: '突破性思维很少从零开始；它往往发生在你把两个毫无关联领域的点子借用融合时。', note: '核心词组：start from scratch（从零开始）。' },
+      { id: 'e12', source: 'TED 风格', tag: '专注力', phrase: 'protect your attention', sentence: 'Your attention is the most valuable currency you own, so spend it deliberately on what actually matters to you.', translation: '你的注意力是你拥有最宝贵的货币，所以请有意识地把它花在真正重要的事情上。', note: '演讲技巧：把 attention 比作 currency，生动的隐喻让人印象深刻。' }
+    ];
+
+    // =========================================================================
+    // DATA 4: Everyday / TV Drama Expressions (12)
+    // =========================================================================
+    const DAILY_DATA = [
+      { id: 'l1', scene: '朋友聚餐', tone: '超自然口语', phrase: 'I’m down for that', sentence: "If you guys are grabbing Thai food after work, I’m totally down for that.", translation: '如果你们下班要去吃泰国菜，我超级愿意一起！', tip: '比 "I agree" 或 "I want to go" 地道得多，美剧里出镜率极高。' },
+      { id: 'l2', scene: '轻松婉拒', tone: '高情商日常', phrase: 'take a rain check', sentence: "Thanks for inviting me tonight, but I’m exhausted—can I take a rain check?", translation: '谢谢你今晚叫我，但我实在太累了——下次再约好吗？', tip: '委婉改期但表达“下次一定”，不会显得扫兴。' },
+      { id: 'l3', scene: '化解尴尬', tone: '美剧高频', phrase: 'no biggie', sentence: "Oh, you spilled a little coffee? Seriously, no biggie—I’ll grab a napkin.", translation: '啊，洒了一点咖啡吗？真没什么大不了的，我拿张纸巾就行。', tip: '相当于 no big deal，语气特别轻松友好。' },
+      { id: 'l4', scene: '灵光一闪', tone: '聊天反应', phrase: 'it rings a bell', sentence: "Her name sounds familiar—it definitely rings a bell, though I can’t place where we met.", translation: '她的名字听着很熟——肯定听过，但我想不起来在哪儿见过了。', tip: '表达“好像听过/有点印象”的满分口语。' },
+      { id: 'l5', scene: '真心夸赞', tone: '社交加分', phrase: 'you nailed it', sentence: "I just watched your presentation—honestly, you nailed it from start to finish!", translation: '我刚看了你的演讲——说真的，你从头到尾表现得太完美了！', tip: '比 "Good job" 更有情绪价值，夸朋友或同事超合适。' },
+      { id: 'l6', scene: '随性安排', tone: '周末计划', phrase: 'play it by ear', sentence: "We don’t need a strict itinerary for Saturday; let’s just play it by ear.", translation: '周六不用把行程定那么死，我们到时候看情况随机应变吧。', tip: '计划还没敲定时的万能句。' },
+      { id: 'l7', scene: '下班收工', tone: '轻松日常', phrase: 'call it a day', sentence: "We’ve been staring at this screen for hours—let’s call it a day and grab dinner.", translation: '我们盯着屏幕好几个小时了——今天就到这儿，去吃晚饭吧。', tip: '收工、结束学习或工作的绝佳表达。' },
+      { id: 'l8', scene: '深有共鸣', tone: '谈心聊天', phrase: 'that really hit home', sentence: "When she talked about feeling guilty for resting, that really hit home for me.", translation: '当她说到一休息就有负罪感时，真的说到我心坎里去了。', tip: '表达“被戳中/特别有共鸣”，比 "I feel the same" 走心很多。' },
+      { id: 'l9', scene: '请求理解', tone: '幽默吐槽', phrase: 'cut me some slack', sentence: "Hey, it’s only my second week here—cut me some slack!", translation: '嘿，我才来第二周呢——对我宽容一点嘛！', tip: '美剧职场与家庭喜剧里的经典台词，既撒娇又有边界。' },
+      { id: 'l10', scene: '意外惊喜', tone: '热情回应', phrase: 'count me in', sentence: "A weekend road trip to the coast? Count me in!", translation: '周末开车去海边玩？算我一个！', tip: '想立刻加入某个活动时脱口而出的表达。' },
+      { id: 'l11', scene: '分享近况', tone: '闺蜜/好友', phrase: 'catch up soon', sentence: "It’s been way too long—we definitely need to catch up over coffee soon.", translation: '好久没见啦，我们最近一定要约杯咖啡好好聊聊近况。', tip: 'catch up 既指“叙旧”，也可以指“补上落下的进度”。' },
+      { id: 'l12', scene: '坦诚相告', tone: '轻松表达', phrase: 'to be completely honest', sentence: "To be completely honest, I wasn’t expecting the movie to be that good.", translation: '老实说，我本来真没想到这部电影这么好看。', tip: '口语里常简短说 TBH，用于引出真实想法。' }
+    ];
+
+    // =========================================================================
+    // DATA 5: IELTS High-Frequency Vocabulary (30)
+    // =========================================================================
+    const IELTS_DATA = [
+      { id: 'i1', topic: '学术通用', band: 'Band 7+', word: 'mitigate', pos: 'v.', ipa: '/ˈmɪtɪɡeɪt/', meaning: '减轻、缓和（负面影响）', synonyms: 'alleviate, lessen, ease', collocation: 'mitigate the impact of climate change', sentence: 'Planting urban trees can significantly mitigate the heat island effect in densely populated cities.', translation: '种植城市树木能够显著缓解人口密集城市的热岛效应。' },
+      { id: 'i2', topic: '学术通用', band: 'Band 7+', word: 'exacerbate', pos: 'v.', ipa: '/ɪɡˈzæsərbeɪt/', meaning: '使恶化、加剧', synonyms: 'worsen, aggravate, intensify', collocation: 'exacerbate inequality / the problem', sentence: 'Short-term subsidies may inadvertently exacerbate inflation if supply remains constrained.', translation: '如果供应依然受限，短期补贴可能会无意中加剧通货膨胀。' },
+      { id: 'i3', topic: '学术通用', band: 'Band 7+', word: 'ubiquitous', pos: 'adj.', ipa: '/juːˈbɪkwɪtəs/', meaning: '无处不在的、非常普遍的', synonyms: 'pervasive, omnipresent, widespread', collocation: 'become ubiquitous in daily life', sentence: 'Smartphones have become ubiquitous in modern workplaces, reshaping how teams communicate.', translation: '智能手机在现代职场中已无处不在，重塑了团队的沟通方式。' },
+      { id: 'i4', topic: '学术通用', band: 'Band 8', word: 'pragmatic', pos: 'adj.', ipa: '/præɡˈmætɪk/', meaning: '务实的、讲求实效的', synonyms: 'practical, realistic, sensible', collocation: 'take a pragmatic approach', sentence: 'Policymakers need a pragmatic approach that balances rapid economic growth with public well-being.', translation: '政策制定者需要务实的方法，在快速经济增长与公众福祉之间取得平衡。' },
+      { id: 'i5', topic: '学术通用', band: 'Band 7+', word: 'substantiate', pos: 'v.', ipa: '/səbˈstænʃieɪt/', meaning: '证实、提供证据支持', synonyms: 'verify, prove, corroborate', collocation: 'substantiate a claim with data', sentence: 'The researchers failed to substantiate their hypothesis due to a limited sample size.', translation: '由于样本量有限，研究人员未能证实他们的假设。' },
+      { id: 'i6', topic: '学术通用', band: 'Band 8', word: 'unprecedented', pos: 'adj.', ipa: '/ʌnˈpresɪdentɪd/', meaning: '前所未有的、空前的', synonyms: 'unparalleled, unmatched, novel', collocation: 'at an unprecedented rate', sentence: 'Digital automation is transforming labor markets at an unprecedented pace.', translation: '数字自动化正以前所未有的速度重塑劳动力市场。' },
+      { id: 'i7', topic: '经济商业', band: 'Band 7+', word: 'lucrative', pos: 'adj.', ipa: '/ˈluːkrətɪv/', meaning: '利润丰厚的、赚钱的', synonyms: 'profitable, rewarding, high-yielding', collocation: 'a lucrative market / contract', sentence: 'Expanding into renewable storage proved to be a lucrative move for the engineering firm.', translation: '进军可再生能源储能领域对这家工程公司来说是一项利润丰厚的举措。' },
+      { id: 'i8', topic: '经济商业', band: 'Band 7+', word: 'incentive', pos: 'n.', ipa: '/ɪnˈsentɪv/', meaning: '激励措施、动机、诱因', synonyms: 'motivation, stimulus, encouragement', collocation: 'offer financial incentives', sentence: 'Tax breaks provide a strong incentive for startups to invest in research and development.', translation: '税收减免为初创企业投资研发提供了强有力的激励。' },
+      { id: 'i9', topic: '经济商业', band: 'Band 8', word: 'disparity', pos: 'n.', ipa: '/dɪˈspærəti/', meaning: '（明显的）差距、不平等', synonyms: 'inequality, gap, imbalance', collocation: 'bridge the income disparity', sentence: 'There remains a stark disparity in funding between urban and rural schools.', translation: '城乡学校在资金投入上仍然存在巨大的差距。' },
+      { id: 'i10', topic: '经济商业', band: 'Band 7+', word: 'volatile', pos: 'adj.', ipa: '/ˈvɒlətaɪl/', meaning: '动荡的、易变的、波动剧烈的', synonyms: 'unstable, unpredictable, turbulent', collocation: 'volatile financial markets', sentence: 'Export-oriented economies are particularly vulnerable to volatile commodity prices.', translation: '出口导向型经济体尤其容易受到大宗商品价格剧烈波动的影响。' },
+      { id: 'i11', topic: '经济商业', band: 'Band 7+', word: 'allocate', pos: 'v.', ipa: '/ˈæləkeɪt/', meaning: '分配、划拨（资源或资金）', synonyms: 'assign, distribute, earmark', collocation: 'allocate resources efficiently', sentence: 'Governments must allocate more funding to preventive healthcare rather than emergency care.', translation: '政府应将更多资金划拨给预防性医疗，而非仅仅用于急诊救治。' },
+      { id: 'i12', topic: '经济商业', band: 'Band 8', word: 'stagnant', pos: 'adj.', ipa: '/ˈstæɡnənt/', meaning: '停滞的、不景气的', synonyms: 'sluggish, static, inactive', collocation: 'stagnant wage growth', sentence: 'Rising living costs combined with stagnant wages have eroded household savings.', translation: '生活成本上升叠加工资增长停滞，削弱了家庭储蓄。' },
+      { id: 'i13', topic: '环境能源', band: 'Band 7+', word: 'sustainable', pos: 'adj.', ipa: '/səˈsteɪnəbl/', meaning: '可持续的、环保的', synonyms: 'eco-friendly, renewable, viable', collocation: 'sustainable urban development', sentence: 'Transitioning to sustainable public transit is essential for lowering metropolitan emissions.', translation: '向可持续的公共交通转型对于降低大都市碳排放至关重要。' },
+      { id: 'i14', topic: '环境能源', band: 'Band 7+', word: 'deplete', pos: 'v.', ipa: '/dɪˈpliːt/', meaning: '耗尽、使枯竭', synonyms: 'exhaust, drain, diminish', collocation: 'deplete natural resources', sentence: 'Overfishing continues to deplete marine biodiversity in coastal ecosystems.', translation: '过度捕捞持续消耗着沿海生态系统的海洋生物多样性。' },
+      { id: 'i15', topic: '环境能源', band: 'Band 8', word: 'irreversible', pos: 'adj.', ipa: '/ˌɪrɪˈvɜːrsəbl/', meaning: '不可逆转的', synonyms: 'permanent, irrevocable, lasting', collocation: 'cause irreversible damage', sentence: 'Scientists warn that unchecked deforestation could trigger irreversible habitat loss.', translation: '科学家警告说，放任不管的森林砍伐可能引发不可逆转的栖息地丧失。' },
+      { id: 'i16', topic: '环境能源', band: 'Band 7+', word: 'conservation', pos: 'n.', ipa: '/ˌkɒnsərˈveɪʃən/', meaning: '保护、节约（资源与环境）', synonyms: 'preservation, protection', collocation: 'wildlife conservation efforts', sentence: 'Strict water conservation policies helped the region endure a prolonged drought.', translation: '严格的节水政策帮助该地区挺过了漫长的干旱。' },
+      { id: 'i17', topic: '环境能源', band: 'Band 7+', word: 'deteriorate', pos: 'v.', ipa: '/dɪˈtɪəriəreɪt/', meaning: '恶化、变坏、退化', synonyms: 'decline, worsen, degrade', collocation: 'air quality deteriorates rapidly', sentence: 'Without stricter industrial regulations, urban air quality will continue to deteriorate.', translation: '若没有更严格的工业监管，城市空气质量将继续恶化。' },
+      { id: 'i18', topic: '环境能源', band: 'Band 8', word: 'resilient', pos: 'adj.', ipa: '/rɪˈzɪliənt/', meaning: '有韧性的、能迅速恢复的', synonyms: 'adaptable, robust, flexible', collocation: 'build resilient infrastructure', sentence: 'Coastal cities are investing heavily in resilient drainage systems to cope with extreme storms.', translation: '沿海城市正在大力投资建设有韧性的排水系统以应对极端暴雨。' },
+      { id: 'i19', topic: '教育科技', band: 'Band 7+', word: 'curriculum', pos: 'n.', ipa: '/kəˈrɪkjələm/', meaning: '课程设置、教学大纲', synonyms: 'syllabus, course of study', collocation: 'integrate coding into the curriculum', sentence: 'Modern schools should embed critical thinking directly into the core curriculum.', translation: '现代学校应将批判性思维直接融入核心课程体系。' },
+      { id: 'i20', topic: '教育科技', band: 'Band 7+', word: 'foster', pos: 'v.', ipa: '/ˈfɒstər/', meaning: '培养、促进、孕育', synonyms: 'cultivate, nurture, encourage', collocation: 'foster creativity and teamwork', sentence: 'Project-based learning helps foster genuine curiosity and collaborative problem-solving.', translation: '项目式学习有助于培养真正的好奇心和协作解决问题的能力。' },
+      { id: 'i21', topic: '教育科技', band: 'Band 8', word: 'obsolete', pos: 'adj.', ipa: '/ˌɒbsəˈliːt/', meaning: '过时的、被淘汰的', synonyms: 'outdated, antiquated, redundant', collocation: 'render certain skills obsolete', sentence: 'Rapid breakthroughs in AI could render repetitive clerical routines obsolete within a decade.', translation: '人工智能的飞速突破可能在十年内淘汰重复性的文书工作流程。' },
+      { id: 'i22', topic: '教育科技', band: 'Band 7+', word: 'proficient', pos: 'adj.', ipa: '/prəˈfɪʃənt/', meaning: '熟练的、精通的', synonyms: 'skilled, adept, competent', collocation: 'proficient in spoken English', sentence: 'Graduates who are proficient in data analysis enjoy a clear edge in the job market.', translation: '精通数据分析的毕业生在就业市场上拥有明显优势。' },
+      { id: 'i23', topic: '教育科技', band: 'Band 7+', word: 'breakthrough', pos: 'n.', ipa: '/ˈbreɪkθruː/', meaning: '重大突破、新进展', synonyms: 'advancement, leap, discovery', collocation: 'a major medical breakthrough', sentence: 'A breakthrough in battery chemistry has doubled the driving range of compact electric vehicles.', translation: '电池化学领域的一项突破使紧凑型电动车的续航里程翻了一倍。' },
+      { id: 'i24', topic: '教育科技', band: 'Band 8', word: 'indispensable', pos: 'adj.', ipa: '/ˌɪndɪˈspensəbl/', meaning: '不可或缺的、必不可少的', synonyms: 'essential, vital, irreplaceable', collocation: 'an indispensable tool for', sentence: 'Digital literacy has become an indispensable skill across virtually every profession.', translation: '数字素养几乎在所有行业中都已成为不可或缺的技能。' },
+      { id: 'i25', topic: '社会文化', band: 'Band 7+', word: 'prevalent', pos: 'adj.', ipa: '/ˈprevələnt/', meaning: '盛行的、普遍存在的', synonyms: 'widespread, common, prevailing', collocation: 'a prevalent trend among youth', sentence: 'Remote work has become increasingly prevalent among knowledge workers worldwide.', translation: '远程办公在全球知识型工作者中变得越来越普遍。' },
+      { id: 'i26', topic: '社会文化', band: 'Band 7+', word: 'demographic', pos: 'n./adj.', ipa: '/ˌdeməˈɡræfɪk/', meaning: '人口统计的；特定群体', synonyms: 'population-based, age group', collocation: 'a major demographic shift', sentence: 'An aging demographic shift is prompting many nations to reform pension policies.', translation: '人口老龄化趋势正促使许多国家改革养老金政策。' },
+      { id: 'i27', topic: '社会文化', band: 'Band 8', word: 'cohesion', pos: 'n.', ipa: '/koʊˈhiːʒən/', meaning: '凝聚力、团结一致', synonyms: 'unity, solidarity, togetherness', collocation: 'strengthen social cohesion', sentence: 'Accessible community spaces play a vital role in strengthening neighborhood social cohesion.', translation: '便利的公共空间在增强社区凝聚力方面发挥着关键作用。' },
+      { id: 'i28', topic: '社会文化', band: 'Band 7+', word: 'sedentary', pos: 'adj.', ipa: '/ˈsedəntəri/', meaning: '久坐不动的', synonyms: 'inactive, desk-bound, stationary', collocation: 'lead a sedentary lifestyle', sentence: 'A sedentary lifestyle significantly raises the long-term risk of cardiovascular disease.', translation: '久坐不动的生活方式会显著增加患心血管疾病的长期风险。' },
+      { id: 'i29', topic: '社会文化', band: 'Band 7+', word: 'assimilate', pos: 'v.', ipa: '/əˈsɪməleɪt/', meaning: '融入、同化；吸收（知识）', synonyms: 'integrate, absorb, adapt', collocation: 'assimilate into a new culture', sentence: 'Language programs make it much easier for newcomers to assimilate into local society.', translation: '语言课程让新移民更容易融入当地社会。' },
+      { id: 'i30', topic: '社会文化', band: 'Band 8', word: 'altruistic', pos: 'adj.', ipa: '/ˌæltruˈɪstɪk/', meaning: '利他的、无私奉献的', synonyms: 'selfless, philanthropic, generous', collocation: 'altruistic behavior', sentence: 'Volunteering often reflects both altruistic motives and a desire for personal growth.', translation: '志愿服务往往同时体现了利他动机与个人成长的愿望。' }
+    ];
+
+
+    // =========================================================================
+    // DATA 6: Foreign Trade Vocab (20) & Livestream Product Pitch (10)
+    // =========================================================================
+    const TRADE_VOCAB_DATA = [
+      { id: 't1', cat: '贸易条款', phrase: 'MOQ (Minimum Order Quantity)', meaning: '最小起订量', sentence: 'Our standard MOQ is 500 units per color, though we can negotiate a smaller trial order for new partners.', translation: '我们的标准起订量是每色 500 件，不过新合作伙伴可以商量小批量试单。', tip: '外贸报价单第一高频词，通常配合 trial order（试单）灵活沟通。' },
+      { id: 't2', cat: '贸易条款', phrase: 'FOB (Free On Board)', meaning: '船上交货价（离岸价）', sentence: 'All prices quoted in this sheet are FOB Shenzhen, excluding ocean freight and insurance.', translation: '报价单上所有价格均为深圳离岸价，不含海运费和保险费。', tip: '卖方负责货到装运港上船，之后的运费和风险由买方承担。' },
+      { id: 't3', cat: '贸易条款', phrase: 'CIF (Cost, Insurance & Freight)', meaning: '成本加保险费加运费（到岸价）', sentence: 'If you prefer a simpler quote, we can also offer CIF terms straight to your destination port.', translation: '如果您希望报价更省心，我们也可以提供直达目的港的 CIF 条款。', tip: '很多海外中小买家更喜欢 CIF 或 DDP，省去自己找货代的麻烦。' },
+      { id: 't4', cat: '贸易条款', phrase: 'DDP (Delivered Duty Paid)', meaning: '完税后交货（双清包税到门）', sentence: 'For sample shipments and urgent restocks, DDP air freight lets your team receive goods directly at the warehouse.', translation: '对于样品寄送和紧急补货，DDP 空运可以让贵司在仓库直接收货。', tip: '跨境电商和亚马逊卖家最常问的门到门条款。' },
+      { id: 't5', cat: '贸易条款', phrase: 'EXW (Ex Works)', meaning: '工厂交货价', sentence: 'Under EXW terms, your freight forwarder handles pickup directly from our factory gate.', translation: '在工厂交货条款下，由贵司货代直接到我们工厂门口提货。', tip: '卖方责任最小、价格最低的贸易术语。' },
+      { id: 't6', cat: '生产交付', phrase: 'Lead Time', meaning: '交货周期 / 生产周期', sentence: 'Our typical lead time is 15 to 20 business days after we receive the deposit and confirm the packaging.', translation: '收到定金并确认包装后，我们的常规交货周期为 15 至 20 个工作日。', tip: '一定要说明起算点（收到定金/确认产前样后）。' },
+      { id: 't7', cat: '生产交付', phrase: 'OEM / ODM', meaning: '贴牌代工 / 原始设计制造', sentence: 'We support both OEM logo printing and full ODM customization based on your target market.', translation: '我们既支持 OEM 印制品牌标，也支持针对贵司目标市场的完整 ODM 定制。', tip: '展示工厂综合实力的必备缩写。' },
+      { id: 't8', cat: '生产交付', phrase: 'Quality Control (QC)', meaning: '质量检验 / 品控', sentence: 'Every batch goes through three rounds of strict QC inspection before being packed for export.', translation: '每批货在出口装箱前都要经过三轮严格的品控检验。', tip: '打消海外客户品质顾虑的关键卖点。' },
+      { id: 't9', cat: '生产交付', phrase: 'Sample Fee', meaning: '样品费', sentence: 'We charge a small sample fee upfront, which is fully refundable once you place a bulk order.', translation: '我们前期会收取少量样品费，您正式下大货单后将全额退还。', tip: '筛选意向客户的标准专业说法。' },
+      { id: 't10', cat: '生产交付', phrase: 'Bulk Order', meaning: '大货订单 / 批量订单', sentence: 'Once your team approves the pre-production sample, we can move smoothly into the bulk order.', translation: '一旦贵司确认产前样，我们就能顺利转入大货生产。', tip: '对应小单试水叫 trial order。' },
+      { id: 't11', cat: '结算单证', phrase: 'T/T (Telegraphic Transfer)', meaning: '电汇付款', sentence: 'Our standard payment term is 30% T/T deposit in advance and the 70% balance before shipment.', translation: '我们的常规付款方式是预付 30% 电汇定金，发货前付清 70% 尾款。', tip: '外贸最常见的收款结构：30/70。' },
+      { id: 't12', cat: '结算单证', phrase: 'L/C (Letter of Credit)', meaning: '信用证', sentence: 'For first-time high-value orders, we also accept an irrevocable L/C at sight from a reputable bank.', translation: '对于首次大额订单，我们也接受知名银行开具的即期不可撤销信用证。', tip: '体现公司财务合规与抗风险能力。' },
+      { id: 't13', cat: '结算单证', phrase: 'Bill of Lading (B/L)', meaning: '海运提单', sentence: 'We will email you a scan of the B/L within 24 hours after the vessel departs.', translation: '船只离港后 24 小时内，我们会把提单扫描件邮件发给您。', tip: '物权凭证，客户凭正本提单或电放提货。' },
+      { id: 't14', cat: '结算单证', phrase: 'Customs Clearance', meaning: '清关 / 报关', sentence: 'Please double-check the HS code on the commercial invoice to avoid delays during customs clearance.', translation: '请复核商业发票上的海关编码，以免清关时产生延误。', tip: '配合 commercial invoice（商业发票）和 packing list（装箱单）。' },
+      { id: 't15', cat: '结算单证', phrase: 'Quotation / Quote', meaning: '报价 / 报价单', sentence: 'I’ve attached an itemized quotation that stays valid for thirty days.', translation: '我已附上分项报价单，有效期为 30 天。', tip: '务必加上 valid for X days（报价有效期），应对汇率或原料波动。' },
+      { id: 't16', cat: '销售增长', phrase: 'Competitive Edge', meaning: '竞争优势 / 差异化卖点', sentence: 'Our in-house tooling team gives us a clear competitive edge on both speed and unit cost.', translation: '我们自有模具团队，在交付速度和单件成本上都具备明显竞争优势。', tip: '比简单说 "our price is cheap" 高级得多。' },
+      { id: 't17', cat: '销售增长', phrase: 'Profit Margin', meaning: '利润率 / 毛利空间', sentence: 'This tiered pricing structure protects your retail profit margin even during promotional seasons.', translation: '这套阶梯定价方案即便在促销季也能保住贵司的零售利润空间。', tip: '帮客户算账（帮他赚钱），成交率翻倍。' },
+      { id: 't18', cat: '销售增长', phrase: 'Supply Chain', meaning: '供应链', sentence: 'With dual raw-material sourcing, our supply chain remains resilient against seasonal shortages.', translation: '凭借原材料双渠道采购，我们的供应链在旺季缺货时依然稳健。', tip: '欧美采购总监非常看重供应链稳定性。' },
+      { id: 't19', cat: '销售增长', phrase: 'After-sales Support', meaning: '售后支持', sentence: 'Every shipment comes with responsive after-sales support and a twelve-month quality warranty.', translation: '每批出货均配有快速响应的售后支持与 12 个月质保。', tip: '打消远程跨国采购的“找不到人”顾虑。' },
+      { id: 't20', cat: '销售增长', phrase: 'Long-term Partnership', meaning: '长期合作伙伴关系', sentence: 'We aren’t just chasing a one-off deal—we aim to build a reliable long-term partnership with you.', translation: '我们追求的不是一锤子买卖，而是与贵司建立可靠的长期合作。', tip: '邮件收尾与谈判破冰的万能真诚金句。' },
+      { id: 't21', cat: '直播带货', phrase: 'Welcome back to the stream!', meaning: '欢迎来到直播间（开场暖场）', sentence: 'Welcome in, everyone! If you’re just joining the stream, drop your country in the chat so I can say hi.', translation: '欢迎大家！刚进直播间的朋友可以在公屏打一下你所在的国家，我跟大家打声招呼。', tip: '直播前 10 秒抓互动、拉停留率的标准话术。' },
+      { id: 't22', cat: '直播带货', phrase: 'built to solve a real pain point', meaning: '专为解决真实痛点而设计', sentence: 'What sets this product apart is that it’s built to solve a real everyday pain point—no wasted steps, no clutter.', translation: '这款产品与众不同之处在于它解决了真实的日常痛点——没有多余步骤，毫不累赘。', tip: '万能产品开场，任何品类都能套用。' },
+      { id: 't23', cat: '直播带货', phrase: 'take a closer look at the finish', meaning: '拉近镜头看工艺与细节', sentence: 'Let me bring this closer to the camera so you can really appreciate the texture and clean finish.', translation: '我把它拿近镜头，让大家真正看看它的质感与精细做工。', tip: '搭配手势展示细节，增强真实信任感。' },
+      { id: 't24', cat: '直播带货', phrase: 'outperform standard alternatives', meaning: '性能优于市面普通款', sentence: 'In our side-by-side durability test, this upgraded design outperformed standard alternatives by over 30%.', translation: '在我们的对比耐用测试中，这款升级设计的表现优于市面普通款 30% 以上。', tip: '用“对比 + 量化”代替空洞的 "very good quality"。' },
+      { id: 't25', cat: '直播带货', phrase: 'lightweight yet remarkably durable', meaning: '轻便却非常耐用', sentence: 'It feels remarkably lightweight in the hand, yet it’s durable enough for heavy daily use.', translation: '它拿在手里非常轻便，但又足够结实，经得起高强度日常使用。', tip: '万能材质/手感形容组合：lightweight yet durable。' },
+      { id: 't26', cat: '直播带货', phrase: 'tailor it to your brand', meaning: '按您的品牌需求灵活定制', sentence: 'Whether you need custom colors, retail packaging, or private labeling, we can tailor it to your brand.', translation: '无论是定制配色、零售包装还是贴牌，我们都可以根据您的品牌灵活定制。', tip: 'B2B 直播间吸引批发商留资的核心钩子。' },
+      { id: 't27', cat: '直播带货', phrase: 'factory-direct pricing', meaning: '工厂直供价（无中间商）', sentence: 'Because you’re dealing directly with our manufacturing team, you get factory-direct pricing without middlemen.', translation: '因为您直接对接我们的制造团队，所以能拿到没有中间商的工厂直供价。', tip: '一句话解释清楚“为什么你们既有品质又有价格优势”。' },
+      { id: 't28', cat: '直播带货', phrase: 'fast-moving SKU', meaning: '高周转爆款单品', sentence: 'This has been a fast-moving SKU across both European and Southeast Asian buyers this season.', translation: '这款单品本季在欧洲和东南亚买家中都非常畅销、周转很快。', tip: '向经销商推介选品时的加分词汇。' },
+      { id: 't29', cat: '直播带货', phrase: 'great question from the chat', meaning: '接住公屏提问的自然过渡', sentence: 'Great question from the chat—let me show you right now how it holds up when I switch modes.', translation: '公屏问得特别好——我现在就现场演示一下切换模式时的表现。', tip: '让直播显得真实有互动感，而不是干念稿。' },
+      { id: 't30', cat: '直播带货', phrase: 'send us a quick inquiry', meaning: '引导私信询盘与索样（CTA）', sentence: 'If you’d like our full catalog or a sample quote, just send us a quick inquiry and my team will reply within two hours.', translation: '如果您想要完整产品目录或样品报价，发一条简短询盘即可，我们团队会在两小时内回复。', tip: '直播间结尾清晰的行动号召（Call to Action）。' }
+    ];
+
+    // =========================================================================
+    // DATA 7: Global Office — Small Talk (10), Travel/Expo (8), Interview (10)
+    // =========================================================================
+    const GLOBAL_OFFICE_DATA = [
+      { id: 'g1', cat: '同事闲聊', phrase: 'How was your weekend?', meaning: '周末过得怎么样？（万能开场）', sentence: 'Morning! How was your weekend—did you get a chance to unwind or try anywhere new?', translation: '早啊！周末过得怎么样——有好好放松或者去什么新地方吗？', tip: '加一个轻松追问，对话不会停在 "Good, you?"。' },
+      { id: 'g2', cat: '同事闲聊', phrase: 'grabbing a quick coffee', meaning: '顺便买杯咖啡聊聊', sentence: "I’m grabbing a quick coffee down the hall—want to tag along for ten minutes?", translation: '我去楼道那头买杯咖啡，要不要一起走走聊十分钟？', tip: '外企建立非正式跨部门信任的黄金 10 分钟。' },
+      { id: 'g3', cat: '同事闲聊', phrase: 'How are you finding the city?', meaning: '觉得这座城市怎么样？', sentence: "Since you just relocated here last month, how are you finding the food and pace of the city?", translation: '你上个月刚搬过来，觉得这里的美食和生活节奏怎么样？', tip: '跟外派或新入职外籍同事破冰特别自然。' },
+      { id: 'g4', cat: '下班社交', phrase: 'count me in for happy hour', meaning: '下班小酌算我一个', sentence: "Team happy hour at six? Count me in—I’ll just wrap up one quick email first.", translation: '六点团队小酌？算我一个——我先快速发完一封邮件就过去。', tip: '下班后融入团队轻松又显得靠谱。' },
+      { id: 'g5', cat: '下班社交', phrase: 'I should probably head out', meaning: '礼貌告别先走一步', sentence: "It’s been so fun catching up with everyone, though I should probably head out to beat the traffic.", translation: '和大家聊天特别开心，不过我得先走了，免得路上堵车。', tip: '想早点回家又不失礼貌的满分句型。' },
+      { id: 'g6', cat: '下班社交', phrase: 'What do you do outside of work?', meaning: '工作之余有什么爱好？', sentence: "We talk shop all week—what do you actually enjoy doing outside of work to recharge?", translation: '我们整周都在聊工作——你下班后喜欢做什么来充电呀？', tip: 'talk shop 指“三句不离本行/只聊工作”。' },
+      { id: 'g7', cat: '同事闲聊', phrase: 'I appreciate your help with', meaning: '真诚肯定并感谢同事', sentence: "I really appreciate you jumping on that call last minute—it saved us a ton of back-and-forth.", translation: '真的很感谢你临时加入那个通话——帮我们省了好多来回沟通。', tip: '具体的感谢比泛泛的 "Thanks!" 更打动人。' },
+      { id: 'g8', cat: '同事闲聊', phrase: 'no rush at all', meaning: '一点都不着急（体贴边界）', sentence: "Whenever you get a free moment tomorrow, could you glance at this draft? No rush at all.", translation: '明天你有空时帮忙扫一眼这份草稿就行，一点也不着急。', tip: '跨文化办公中尊重他人时间边界非常加分。' },
+      { id: 'g9', cat: '下班社交', phrase: 'have you been to…', meaning: '聊餐厅/旅行推荐', sentence: "If you haven’t tried that noodle spot around the corner yet, we should definitely go for lunch next week.", translation: '如果你还没试过拐角那家面馆，我们下周中午一定要去吃一次。', tip: '顺理成章把一次性闲聊变成下次约饭。' },
+      { id: 'g10', cat: '同事闲聊', phrase: 'mind if I ask a quick question', meaning: '礼貌打扰问个小问题', sentence: "Hey, do you have two minutes? Mind if I ask a quick question about how the team handles approvals?", translation: '嘿，有两分钟吗？介意我问个关于团队审批流程的小问题吗？', tip: '先确认对方是否有时间，极显专业素养。' },
+      { id: 'g11', cat: '出差展会', phrase: 'I’m here for a trade show', meaning: '海关/酒店常用说明来意', sentence: "I’m here on a five-day business trip to attend the trade show and meet a few prospective partners.", translation: '我这次来出差五天，参加行业展会并拜访几位潜在合作伙伴。', tip: '过海关回答目的简洁清晰即可。' },
+      { id: 'g12', cat: '出差展会', phrase: 'welcome to our booth', meaning: '展会展位热情破冰', sentence: "Welcome to our booth! Are you currently sourcing for retail, e-commerce, or a specific custom project?", translation: '欢迎来到我们展位！您目前是为零售、电商还是特定定制项目选品呢？', tip: '直接用选择性问题帮买家定位，避免干聊。' },
+      { id: 'g13', cat: '出差展会', phrase: 'let’s exchange contacts', meaning: '展会交换名片/联系方式', sentence: "Let’s exchange contacts so I can send over the digital catalog and follow up cleanly after the show.", translation: '我们交换一下联系方式吧，展会结束后我把电子目录发您方便跟进。', tip: '展会后 24 小时内发跟进邮件效果最好。' },
+      { id: 'g14', cat: '出差展会', phrase: 'jet lag is catching up', meaning: '倒时差小自嘲破冰', sentence: "Excuse the extra coffee—jet lag is finally catching up with me after the overnight flight.", translation: '见谅我多喝了杯咖啡——坐完红眼航班，时差终于找上门了。', tip: '跨国出差早餐会或见客户时非常自然的暖场话。' },
+      { id: 'g15', cat: '出差展会', phrase: 'here’s to a great partnership', meaning: '客户晚宴祝酒词', sentence: "Thank you for hosting us tonight—here’s to a great year ahead and a thriving partnership!", translation: '感谢今晚盛情款待——敬顺利的新一年和蒸蒸日上的合作！', tip: '简短大方、不啰嗦的商务祝酒句。' },
+      { id: 'g16', cat: '出差展会', phrase: 'could I confirm my checkout', meaning: '酒店退房/发票沟通', sentence: "Could I check out a bit late around 2 p.m. and have the receipt emailed under our company name?", translation: '请问我可以延迟到下午两点退房，并把报销水单按公司抬头邮件发我吗？', tip: '出差报销非常实用的酒店前台句子。' },
+      { id: 'g17', cat: '出差展会', phrase: 'follow up after the trip', meaning: '出差返程后跟进承诺', sentence: "Once I’m back in the office on Monday, I’ll compile all specs we discussed and send a tailored proposal.", translation: '周一我回到办公室后，会整理好我们聊过的所有规格并发送定制方案。', tip: '给客户明确的时间预期。' },
+      { id: 'g18', cat: '出差展会', phrase: 'navigate the time zone difference', meaning: '协调跨国时差会议', sentence: "To navigate the time zone difference smoothly, I’m happy to take an early morning slot twice a week.", translation: '为了顺利协调时差，我很乐意每周两次安排早间的会议时段。', tip: '跨国团队协作里最加分的“主动体贴”。' },
+      { id: 'g19', cat: '英语面试', phrase: 'Tell me about yourself (Structure)', meaning: '自我介绍通用结构（无个人信息）', sentence: "I’ve built my career around bridging customer needs and business execution, turning complex requirements into clear, measurable outcomes.", translation: '我的职业经历围绕着连接客户需求与业务执行展开，擅长把复杂需求转化为清晰可衡量的结果。', tip: '通用模板：过去积累 → 核心优势 → 为什么匹配当前岗位。' },
+      { id: 'g20', cat: '英语面试', phrase: 'Why this role & company?', meaning: '为什么想加入我们？', sentence: "What excites me most about this role is the chance to work in an international environment where ownership and cross-cultural collaboration truly matter.", translation: '这个岗位最吸引我的是有机会在重视主人翁意识和跨文化协作的国际化环境中工作。', tip: '把个人成长诉求与公司特点扣在一起。' },
+      { id: 'g21', cat: '英语面试', phrase: 'Biggest strength', meaning: '谈核心优势', sentence: "My biggest strength is staying calm under pressure while breaking messy problems down into actionable steps everyone can follow.", translation: '我最大的优势是在高压下保持冷静，把复杂混乱的问题拆解成大家都能执行的清晰步骤。', tip: '尽量紧跟一个简短案例（STAR 法则）证明。' },
+      { id: 'g22', cat: '英语面试', phrase: 'Area for growth (Weakness)', meaning: '体面回答“缺点是什么”', sentence: "In the past I sometimes tried to polish every detail myself, so I’ve been learning to delegate earlier and align on priorities upfront.", translation: '过去我有时会想亲自把每个细节都打磨好，所以我一直在练习更早授权并提前对齐优先级。', tip: '结构：真实的轻度习惯 + 已采取的改进动作。' },
+      { id: 'g23', cat: '英语面试', phrase: 'Handling disagreement', meaning: '如何处理与同事/上级的分歧', sentence: "Whenever viewpoints clash, I focus on shared goals and objective data first rather than making the debate personal.", translation: '每当观点碰撞时，我会先聚焦共同目标和客观数据，而不是把争论变成情绪化对立。', tip: '外企面试最看重理性沟通与团队合作。' },
+      { id: 'g24', cat: '英语面试', phrase: 'Cross-border communication', meaning: '跨国/英文办公适应力', sentence: "I’m comfortable switching between formal written updates and spontaneous spoken calls to keep global stakeholders aligned.", translation: '我能够自如地在正式书面同步和即时口头通话间切换，让全球干系人保持信息对齐。', tip: '强调“既能写邮件也能开会”，直接命中外企痛点。' },
+      { id: 'g25', cat: '英语面试', phrase: 'Driving results (Impact)', meaning: '用结果说话（替换具体数字）', sentence: "By standardizing our follow-up process, our team shortened response times noticeably and lifted repeat cooperation rates.", translation: '通过标准化跟进流程，我们团队明显缩短了响应时间，并提升了复购合作率。', tip: '真实面试时，把 noticeably 换成你简历里的具体百分比。' },
+      { id: 'g26', cat: '英语面试', phrase: 'Learning fast', meaning: '体现快速学习与适应力', sentence: "When stepping into unfamiliar territory, I ask targeted questions early, document key takeaways, and iterate based on feedback.", translation: '进入陌生领域时，我会尽早提精准的问题，记录核心要点，并根据反馈快速迭代。', tip: '证明你有“自驱力 + 可复用方法论”。' },
+      { id: 'g27', cat: '英语面试', phrase: 'Smart question to ask interviewer', meaning: '反问面试官的高分问题', sentence: "Looking six months ahead, what would make you feel confident that the person in this role truly succeeded?", translation: '展望六个月后，什么样的成果会让您觉得这个岗位的人选确实做得非常成功？', tip: '比只问 "When will I hear back?" 高级十倍。' },
+      { id: 'g28', cat: '英语面试', phrase: 'Closing statement', meaning: '面试结尾真诚收尾', sentence: "Thank you for the thoughtful conversation today—I’m genuinely excited about the team’s direction and look forward to next steps.", translation: '感谢今天很有深度的交流——我对团队的方向非常期待，也盼望后续进展。', tip: '留下温暖、自信且职业化的最后印象。' }
+    ];
+
+    // =========================================================================
+    // DATA 8: Continuous Fluent Paragraphs (10)
+    // =========================================================================
+    const PARAGRAPHS_DATA = [
+      { id: 'p1', cat: '直播产品介绍', title: '直播间开场 & 万能产品亮点连贯推介', simple: 'Hello. This product is good. It is light and strong. You can use it every day. Buy it now.', connectors: ['Whether you are', 'what really sets it apart', 'not only… but also', 'on top of that'], text: "Welcome in, everyone! Whether you are watching from Europe, the Americas, or right here in Asia, I’m excited to walk you through our latest upgrade. What really sets this product apart is that it is not only remarkably lightweight in daily use, but also durable enough to withstand rigorous testing. On top of that, we kept the operation intuitive so your customers can start enjoying it straight out of the box—no complicated setup required.", translation: '欢迎大家！无论您是在欧洲、美洲还是亚洲观看，我都很高兴带大家了解我们的最新升级款。这款产品真正脱颖而出的地方在于：它不仅在日常使用中极其轻便，而且足够耐用，经得起严苛测试。除此之外，我们保持了直观的操作体验，让您的客户开箱即用——无需任何复杂安装。' },
+      { id: 'p2', cat: '直播产品介绍', title: '公司实力、品控与定制合作推介', simple: 'We have a factory. Quality is good. We can make your logo. Please contact us.', connectors: ['Behind every product', 'which means', 'as a result', 'when it comes to'], text: "Behind every product you see on screen is our own manufacturing team, which means you benefit from factory-direct pricing without sacrificing reliability. Before any shipment leaves the floor, it goes through three rounds of quality inspection, and as a result our repeat-order rate remains consistently strong. When it comes to customization, we flexibly support logo printing, retail packaging, and tailored specifications so the line fits seamlessly into your brand.", translation: '你在屏幕上看到的每一款产品背后，都是我们自有的制造团队，这意味着你能享受工厂直供价而无需妥协品质。每批货出厂前都要经过三轮质检，因此我们的复购率始终保持稳健。在定制方面，我们灵活支持印标、零售包装以及定制规格，让产品线无缝融入您的品牌。' },
+      { id: 'p3', cat: '外贸合作', title: '价格异议化解 & 引导小单试水', simple: 'Price is high because quality is good. Maybe we can give discount if you buy more. Or try small order first.', connectors: ['I completely understand', 'rather than', 'if we meet halfway', 'that way'], text: "I completely understand why keeping upfront costs lean matters right now. Rather than cutting corners on materials—which could hurt your reputation in the long run—we can structure a flexible trial order so you can test market feedback with minimal risk. Once you see steady sell-through, we are happy to unlock tiered volume discounts on future restocks. That way, we protect both your profit margin and the quality your customers expect.", translation: '我完全理解当下控制前期成本的重要性。与其在材料上偷工减料（这长期会损害您的口碑），我们可以安排灵活的试单，让您以最小风险测试市场反馈。一旦看到稳定动销，我们很乐意在后续补货中解锁阶梯批量折扣。这样一来，我们既保住了您的利润空间，也守住了客户期待的品质。' },
+      { id: 'p4', cat: '英语面试', title: '通用高分自我介绍（不含个人信息）', simple: 'I worked in sales before. I like talking to people. I speak English and I want this job.', connectors: ['Over the past few years', 'what drives me', 'at the same time', 'looking ahead'], text: "Over the past few years, I have focused on turning complex customer needs into clear, practical solutions that drive measurable growth. What drives me most is working at the intersection of communication and execution—listening closely to stakeholders, spotting bottlenecks early, and following through until the job is done. At the same time, I thrive in fast-moving international environments. Looking ahead, I’m eager to bring that steady ownership and cross-cultural adaptability to your team.", translation: '过去几年里，我专注于把复杂的客户需求转化为清晰务实的方案，从而推动可衡量的增长。最驱动我的是站在沟通与执行的交汇点上——认真倾听干系人需求、提前发现瓶颈，并跟进到底直到交付。与此同时，我在快节奏的国际化环境中如鱼得水。展望未来，我非常渴望把这份稳健的担当和跨文化适应力带给贵团队。' },
+      { id: 'p5', cat: '英语面试', title: 'STAR 项目复盘：解决危机与推进结果', simple: 'There was a big problem. I talked to everyone. We fixed it fast. The client was happy.', connectors: ['When faced with', 'instead of', 'by coordinating', 'ultimately'], text: "When faced with an unexpected delay right before a key deadline, I resisted the urge to panic and immediately mapped out what was within our control. Instead of waiting for someone else to escalate, I aligned the internal team on a phased delivery plan and communicated transparently with the client upfront. By coordinating daily checkpoints and flagging risks early, we protected core quality and ultimately turned a stressful moment into a stronger long-term partnership.", translation: '在关键截止期前遭遇意外延误时，我没有陷入慌乱，而是立刻梳理出可控的部分。我没有被动等待别人上报，而是迅速与内部团队对齐分阶段交付方案，并第一时间向客户透明沟通。通过每日节点同步和提前预警风险，我们守住了核心质量，最终把一次棘手的危机转化为更稳固的长期合作。' },
+      { id: 'p6', cat: '外企办公', title: '跨部门周会：进度同步与风险预警', simple: 'Project is okay. One part is slow. We need help from legal. Let us talk next week.', connectors: ['To give everyone a quick snapshot', 'while', 'however', 'so that'], text: "To give everyone a quick snapshot of where we stand, most milestones for this sprint are firmly on track to wrap up ahead of schedule. However, I want to flag one potential bottleneck on the contract review side before it slows the broader launch. While the core terms are agreed, we still need legal clearance on two minor clauses. If we can prioritize that sign-off by Wednesday, we will keep the rollout smooth and protect our original launch window.", translation: '先给大家快速同步一下现状：本迭代的大部分里程碑都按计划推进，预计可提前收尾。不过，我想在影响整体上线前预警一个合同审核方面的潜在瓶颈。虽然核心条款已达成一致，但还有两个次要条款需要法务放行。如果我们能在周三前优先完成审批，就能保证上线顺利，守住原定发布窗口。' },
+      { id: 'p7', cat: '下班社交', title: '与外籍同事下班喝咖啡/聊天', simple: 'Work was busy today. I want to rest this weekend. Do you have any plans? Let us eat together.', connectors: ['Honestly', 'even though', 'I’m planning to', 'if you’re free'], text: "Honestly, this week flew by faster than I expected, and even though there were a few hectic afternoons, it feels great to finally wrap things up. This weekend I’m planning to unplug a bit, sleep in, and explore a quiet coffee spot I bookmarked last month. What about you—do you have anything fun lined up? If you’re free next week, I’d love to grab lunch and hear more about your trip.", translation: '说真的，这周过得比我想象中快多了，虽然有几个下午挺忙乱的，但终于收工的感觉真不错。这周末我打算稍微放松断网一下、睡个懒觉，再去探探我上个月收藏的一家安静咖啡馆。你呢——有什么有趣的安排吗？如果你下周有空，我很乐意约顿午饭，听你聊聊那趟旅行。' },
+      { id: 'p8', cat: '国际出差', title: '展会展位接待与高效跟进', simple: 'Welcome to our booth. Look at our products. Give me your card. I will email you.', connectors: ['Thanks for stopping by', 'to save you time', 'depending on', 'once I follow up'], text: "Thanks for stopping by our booth today! To save you time while you’re walking the floor, could I ask whether your focus this season is retail-ready items or custom development? Depending on your volume and target timeline, we can put together two tailored options instead of handing you a generic price sheet. Let’s exchange contacts right here, and once I follow up tomorrow morning, you’ll have everything neatly organized in one email.", translation: '感谢您今天光临我们的展位！为了节省您逛展的时间，方便问一下您本季的重点是现货零售款还是定制开发吗？根据您的采购量和目标交期，我们可以为您准备两套定制方案，而不是塞给您一张千篇一律的报价单。我们就在这儿交换一下联系方式，明早我跟进发信时，所有资料都会整齐汇总在一封邮件里。' },
+      { id: 'p9', cat: '外刊与演讲', title: 'TED 风格：论持续学习与输出', simple: 'Learning English takes time. Do it every day. Speaking is hard but important. Do not give up.', connectors: ['Most people assume', 'in reality', 'the moment you', 'over time'], text: "Most people assume fluency arrives all at once after memorizing enough vocabulary lists. In reality, speaking fluently is much closer to building a muscle than cramming for an exam. The moment you stop worrying about sounding perfect and start practicing connected thoughts out loud—even for ten quiet minutes a day—your brain begins linking phrases automatically. Over time, those small, imperfect repetitions compound into real confidence under pressure.", translation: '大多数人以为流利表达是在背够词汇表后突然降临的。事实上，流利口语更像锻炼肌肉，而非突击应试。当你不再担心自己是否足够完美，并开始大声练习连贯表达——哪怕每天只有安静的十分钟——你的大脑就会开始自动串联词组。久而久之，这些微小而不完美的重复会复利累积成高压下真正的自信。' },
+      { id: 'p10', cat: '外刊与演讲', title: 'NYT 外刊风：人工智能时代的沟通价值', simple: 'AI can write emails now. People still need to talk well. Good communication is very important.', connectors: ['As automated tools', 'yet', 'what remains', 'increasingly'], text: "As automated tools take over routine summaries and first-draft emails, clear thinking and persuasive human speech are becoming unexpectedly scarce. Anyone can generate polished text in seconds; yet guiding a tense negotiation, reading subtle room dynamics, and inspiring trust face to face still demand genuine judgment. Increasingly, the professionals who stand out globally are not simply those who know the most, but those who can articulate ideas clearly in real time.", translation: '随着自动化工具接管日常摘要与初稿邮件，清晰的思维和富有说服力的人类表达正变得出人意料地稀缺。任何人都能在几秒内生成工整的文字；然而，引导一场紧张的谈判、洞察会议室里微妙的气氛、在面对面交流中激发信任，依然需要真实的判断力。在全球舞台上脱颖而出的职场人，越来越不只是“知道最多的人”，而是那些能够实时把想法表达清楚的人。' }
+    ];
+
+    // =========================================================================
+    // INLINE MINI DICTIONARY (Tap-to-define for Shadowing Sentences)
+    // =========================================================================
+    const MINI_DICT = {
+      // Common function & high-freq words
+      "we're": "我们是 / 我们正在", "we": "我们", "i'm": "我是 / 我正在", "i'll": "我将要", "i": "我",
+      "you": "你 / 你们", "you're": "你是 / 你正在", "your": "你的", "they": "他们", "their": "他们的",
+      "let's": "让我们", "it's": "它是", "it": "它", "its": "它的", "that": "那个 / 那",
+      "this": "这个", "these": "这些", "there": "那里 / 存在", "here": "这里", "here's": "这里是",
+      "can't": "不能", "can": "可以 / 能够", "could": "可以（更礼貌）", "would": "会 / 愿意",
+      "should": "应该", "must": "必须", "will": "将要", "won't": "不会", "don't": "不要 / 不",
+      "does": "助动词（三单）", "doesn't": "不（三单）", "did": "做了（过去式）", "have": "有 / 已经",
+      "has": "有（三单）", "had": "有过", "be": "是 / 成为", "is": "是", "are": "是",
+      "was": "是（过去式）", "were": "是（过去式）", "been": "曾经 / 已经", "being": "正在",
+      "to": "到 / 为了", "of": "……的", "in": "在……里", "on": "在……上 / 关于", "at": "在（时间/地点）",
+      "for": "为了 / 对于", "with": "和 / 带有", "from": "来自 / 从", "by": "通过 / 在……之前",
+      "about": "关于 / 大约", "into": "进入", "over": "超过 / 在……期间", "after": "在……之后",
+      "before": "在……之前", "between": "在两者之间", "across": "跨越 / 遍及", "through": "通过 / 完整过一遍",
+      "if": "如果", "so": "所以 / 如此", "but": "但是", "and": "和 / 并且", "or": "或者",
+      "yet": "然而 / 还", "while": "当……时 / 与此同时", "since": "因为 / 自从", "as": "作为 / 当……时",
+      "because": "因为", "though": "虽然 / 不过", "when": "当……时", "whenever": "每当",
+      "where": "在哪里", "what": "什么", "how": "如何", "why": "为什么", "who": "谁",
+      "more": "更多", "most": "最 / 大多数", "less": "更少", "much": "许多（不可数）", "many": "许多（可数）",
+      "some": "一些", "any": "任何 / 一些", "all": "全部 / 所有", "every": "每个", "everyone": "每个人",
+      "both": "两者都", "no": "没有 / 不", "not": "不", "only": "仅仅 / 只有", "just": "只是 / 刚刚",
+      "also": "也", "still": "仍然", "even": "甚至", "really": "真的", "actually": "实际上",
+      "already": "已经", "early": "早 / 提前", "soon": "很快", "now": "现在", "today": "今天",
+      "tomorrow": "明天", "yesterday": "昨天", "next": "下一个", "week": "周 / 星期", "weeks": "周（复数）",
+      "day": "天 / 一天", "days": "天（复数）", "year": "年", "two-year": "两年的", "time": "时间",
+      "minutes": "分钟", "hours": "小时", "morning": "早上", "tonight": "今晚", "saturday": "星期六",
+      "friday": "星期五", "tuesday": "星期二", "quarter": "季度", "quarter's": "季度的",
+      "a": "一个", "an": "一个", "the": "这个（定冠词）", "our": "我们的", "us": "我们（宾格）",
+      "me": "我（宾格）", "my": "我的", "her": "她的", "she": "她", "his": "他的", "he": "他",
+      "them": "他们（宾格）", "own": "自己的 / 拥有", "new": "新的", "good": "好的", "best": "最好的",
+      "better": "更好的", "high": "高的", "higher": "更高的", "big": "大的", "small": "小的",
+      "short": "短的 / 缺乏的", "long": "长的", "hard": "困难的", "harder": "更难的", "easier": "更容易的",
+      "real": "真实的", "true": "真实的", "full": "满的", "clear": "清晰的", "open": "开放的",
+      "strong": "强有力的", "major": "主要的 / 重大的", "key": "关键的 / 核心", "final": "最终的",
+
+      // Business English words
+      "running": "正在运转 / 处于", "budget": "n. 预算", "breakdown": "n. 明细拆分 / 故障",
+      "circle": "v. 绕回 / 圈出", "back": "adv. 回去 / 回到", "kick": "v. 启动（kick off）",
+      "off": "adv. 开始 / 离开", "sprint": "n. 项目迭代冲刺", "take": "v. 花费 / 采取 / 承担",
+      "five": "五", "make": "v. 确保 / 制作", "sure": "adj. 确定的", "same": "adj. 相同的",
+      "page": "n. 页面（同一页=共识）", "ownership": "n. 主人翁意识 / 全权责任",
+      "client": "n. 客户", "onboarding": "n. 新客户/新员工入驻流程", "flow": "n. 流程 / 流动",
+      "share": "v. 分享 / 同步", "updated": "adj. 更新后的", "timeline": "n. 时间表",
+      "please": "请", "keep": "v. 保持", "loop": "n. 圈子（in the loop=知情）",
+      "vendor": "n. 供应商", "flags": "v. 标记 / 提示（风险）", "potential": "adj. 潜在的",
+      "shipping": "n. 发货 / 物流", "delays": "n. 延误", "checking": "v. 跟进 / 查看",
+      "signed": "adj. 已签署的", "contract": "n. 合同", "contract—please": "n. 合同",
+      "let": "v. 让", "know": "v. 知道", "need": "v. 需要", "further": "adj. 进一步的",
+      "edits": "n. 修改 / 编辑", "thank": "v. 感谢", "prompt": "adj. 及时的 / 迅速的",
+      "response": "n. 回复 / 响应", "sharing": "v. 分享", "revised": "adj. 修订后的",
+      "pricing": "n. 定价 / 报价", "sheet": "n. 表格 / 单子", "quickly": "adv. 迅速地",
+      "recap": "v./n. 总结回顾", "call": "n. 电话会议", "action": "n. 行动", "items": "n. 事项 / 条目",
+      "owners": "n. 负责人", "review": "v. 审阅 / 复盘", "attached": "adj. 附上的（附件）",
+      "proposal": "n. 方案 / 建议书", "feedback": "n. 反馈意见", "earliest": "adj. 最早的",
+      "convenience": "n. 方便 / 便利", "drop": "v. 降低 / 下降", "fee": "n. 费用",
+      "happy": "adj. 乐意的 / 开心的", "meet": "v. 满足 / 折中", "halfway": "adv. 在半路 / 各退一步",
+      "term": "n. 合约期 / 学期", "lot": "n. 很多", "plate": "n. 盘子（手头任务）",
+      "push": "v. 推迟 / 推动", "feature": "n. 产品功能", "bottom": "adj. 底部的",
+      "line": "n. 线（bottom line=底线/核心）", "reliable": "adj. 可靠的", "support": "n. 支持",
+      "coverage": "n. 覆盖范围", "apac": "亚太地区（Asia-Pacific）", "zones": "n. 时区 / 区域",
+      "see": "v. 明白 / 看见", "coming": "v. 来（出发点）", "cost": "n. 成本",
+      "control": "n. 控制", "phased": "adj. 分阶段的", "rollout": "n. 上线 / 推广",
+      "lowers": "v. 降低", "upfront": "adj. 前期的 / 预付的", "risk": "n. 风险",
+      "takeaway": "n. 核心结论 / 收获", "data": "n. 数据", "retention": "n. 用户留存率",
+      "improved": "v. 提升 / 改善", "redesign": "n. 重新设计 / 改版", "ten": "十",
+      "walk": "v. 引导 / 讲解", "launch": "n./v. 发布 / 上线", "roadmap": "n. 路线图",
+      "risks": "n. 风险（复数）", "track": "n. 轨道（on track=按计划）", "hit": "v. 达成（目标）",
+      "annual": "adj. 年度的", "revenue": "n. 营收 / 收入", "target": "n. 目标",
+      "ahead": "adv. 提前", "schedule": "n. 日程 / 计划表", "want": "v. 想要",
+      "flag": "v. 提前标记 / 预警", "up": "adv. 起来 / 准备", "backup": "adj. 备用的",
+      "supplier": "n. 供应商", "needed": "v. 需要", "story": "n. 故事", "missed": "v. 错过",
+      "earlier": "adj. 更早的", "flight": "n. 航班", "made": "v. 赶上 / 做到",
+      "dinner": "n. 晚餐 / 晚宴", "touch": "v. 联系（touch base=碰头）", "base": "n. 基地 / 接触",
+      "briefly": "adv. 简短地", "settled": "v. 安顿下来", "trip": "n. 出差 / 旅行",
+      "may": "modal. 可以", "jump": "v. 跳（jump in=插话补充）", "legal": "adj. 法务的 / 法律的",
+      "team": "n. 团队", "cleared": "v. 审批通过 / 清除", "clause": "n. 条款",
+      "instead": "adv. 相反 / 而不是", "tweaking": "v. 微调", "minor": "adj. 次要的 / 小的",
+      "copy": "n. 文案", "focus": "v. 聚焦", "changes": "n. 改动", "truly": "adv. 真正地",
+      "move": "v. 移动 / 推动", "needle": "n. 指针（产生实质影响）", "conversion": "n. 转化率",
+      "significant": "adj. 重大的 / 显著的", "commitment": "n. 承诺 / 投入", "sleep": "v. 睡觉（考虑一晚）",
+      "reconvene": "v. 重新召集开会", "fresh": "adj. 清醒的 / 新鲜的", "eyes": "n. 眼睛 / 视角",
+      "defer": "v. 尊重并采纳", "judgment": "n. 判断力", "visual": "adj. 视觉的",
+      "direction": "n. 方向", "market": "n. 市场", "give": "v. 给予", "credit": "n. 功劳 / 认可",
+      "due": "adj. 应得的", "pulled": "v. 拉 / 完成（pull together=拼合）", "whole": "adj. 整个的",
+      "deck": "n. 演示文稿 PPT", "together": "adv. 一起", "overnight": "adv. 连夜 / 一夜之间",
+      "covered": "v. 涵盖 / 讨论完", "agenda": "n. 议程", "wrap": "v. 收尾（wrap up）",
+
+      // Editorial & TED words
+      "artificial": "adj. 人工的", "intelligence": "n. 智能", "quietly": "adv. 悄然地",
+      "reshaping": "v. 重塑", "white-collar": "adj. 白领的", "work": "n. 工作",
+      "automating": "v. 自动化", "routine": "adj. 日常例行的", "drafts": "n. 草稿 / 初稿",
+      "placing": "v. 放置 / 赋予", "premium": "n. 溢价 / 高度重视", "urban": "adj. 城市的",
+      "professionals": "n. 职场专业人士", "choosing": "v. 选择", "slow": "v. 放慢（slow down）",
+      "down": "adv. 下来 / 愿意", "willing": "adj. 愿意的", "trade": "v. 交换",
+      "bit": "n. 一点点", "quieter": "adj. 更安静的", "neighborhoods": "n. 街区 / 社区",
+      "community": "n. 社区 / 社群", "behind": "prep. 在……背后", "headline": "n. 头条新闻",
+      "numbers": "n. 数字", "lies": "v. 位于 / 存在", "mood": "n. 情绪 / 氛围",
+      "cautious": "adj. 谨慎的", "optimism": "n. 乐观", "households": "n. 家庭（复数）",
+      "spending": "v. 消费 / 花钱", "again": "adv. 再次", "close": "adj. 密切的",
+      "eye": "n. 眼睛（关注）", "savings": "n. 储蓄 / 存款", "remote": "adj. 远程的",
+      "meetings": "n. 会议", "blurred": "v. 模糊了", "boundary": "n. 边界",
+      "home": "n. 家", "office": "n. 办公室", "making": "v. 使得", "intentional": "adj. 有意识的 / 刻意的",
+      "rest": "n. 休息", "protect": "v. 保护", "daily": "adj. 每日的", "habits": "n. 习惯",
+      "rarely": "adv. 很少", "look": "v. 看起来", "dramatic": "adj. 引人注目的 / 惊人的",
+      "moment": "n. 时刻", "compounding": "adj. 复利的 / 叠加的", "effect": "n. 效应 / 影响",
+      "tends": "v. 往往 / 倾向于", "pay": "v. 支付（pay off=有回报）", "cities": "n. 城市（复数）",
+      "trying": "v. 试图", "curb": "v. 抑制 / 控制", "traffic": "n. 交通", "congestion": "n. 拥堵",
+      "strike": "v. 达成（平衡）", "delicate": "adj. 微妙的", "balance": "n. 平衡",
+      "stricter": "adj. 更严格的", "tolls": "n. 通行费", "public": "adj. 公共的",
+      "transit": "n. 公共交通", "conversation": "n. 对话", "feels": "v. 感觉",
+      "stuck": "adj. 卡住 / 陷入僵局", "try": "v. 尝试", "replacing": "v. 替换",
+      "certainty": "n. 笃定 / 确定感", "curiosity": "n. 好奇心", "ask": "v. 问",
+      "one": "一个", "genuine": "adj. 真诚的 / 真实的", "follow-up": "adj. 追问的 / 后续的",
+      "question": "n. 问题", "confidence": "n. 自信", "come": "v. 来", "grows": "v. 生长",
+      "showing": "v. 出现（show up=坚持到场）", "imperfectly": "adv. 不完美地", "habit": "n. 习惯",
+      "stick": "v. 坚持 / 固定下来", "shrink": "v. 缩小", "starting": "adj. 启动的",
+      "step": "n. 步骤", "until": "conj. 直到", "saying": "v. 说", "pause": "v. 停顿",
+      "name": "v. 命名", "feeling": "n. 情绪 / 感受", "anxiety": "n. 焦虑",
+      "loses": "v. 失去", "half": "n. 一半", "power": "n. 力量 / 掌控力",
+      "breakthrough": "n. 突破", "thinking": "n. 思维", "starts": "v. 开始",
+      "scratch": "n. 零（from scratch=从零开始）", "happens": "v. 发生", "borrow": "v. 借用",
+      "ideas": "n. 点子 / 想法", "unrelated": "adj. 不相关的", "worlds": "n. 领域 / 世界",
+      "attention": "n. 注意力", "valuable": "adj. 宝贵的", "currency": "n. 货币",
+      "spend": "v. 花费", "deliberately": "adv. 有意识地 / 审慎地", "matters": "v. 重要",
+
+      // TV Drama / Daily words
+      "guys": "n. 大家 / 伙计们", "grabbing": "v. 顺便吃点/拿点", "thai": "adj. 泰国的",
+      "food": "n. 食物", "totally": "adv. 完全 / 超级", "inviting": "v. 邀请",
+      "exhausted": "adj. 筋疲力尽的", "rain": "n. 雨（rain check=改期）", "check": "n. 票据 / 检查",
+      "spilled": "v. 洒出", "little": "adj. 一点点", "coffee": "n. 咖啡",
+      "seriously": "adv. 说真的", "biggie": "n. 大事（no biggie=没事）", "grab": "v. 拿 / 买",
+      "napkin": "n. 纸巾 / 餐巾", "sounds": "v. 听起来", "familiar": "adj. 熟悉的",
+      "definitely": "adv. 肯定 / 绝对", "rings": "v. 响（ring a bell=有印象）", "bell": "n. 铃",
+      "place": "v. 想起（出处）", "met": "v. 遇见（过去式）", "watched": "v. 观看",
+      "presentation": "n. 演讲 / 展示", "honestly": "adv. 说实话", "nailed": "v. 完美搞定",
+      "start": "n. 开始", "finish": "n. 结束", "strict": "adj. 严格的",
+      "itinerary": "n. 行程表", "play": "v. 玩（play by ear=随机应变）", "ear": "n. 耳朵",
+      "staring": "v. 盯着", "screen": "n. 屏幕", "talked": "v. 谈论", "guilty": "adj. 内疚的",
+      "resting": "v. 休息", "hey": "int. 嘿", "second": "adj. 第二", "cut": "v. 切（cut slack=宽容）",
+      "slack": "n. 松弛 / 宽容", "weekend": "n. 周末", "road": "n. 公路", "coast": "n. 海岸",
+      "count": "v. 算上（count me in=算我一个）", "catch": "v. 叙旧 / 赶上", "completely": "adv. 完全地",
+      "honest": "adj. 诚实的", "expecting": "v. 期待 / 预料", "movie": "n. 电影",
+
+      // IELTS words & example sentence words
+      "mitigate": "v. 减轻、缓和", "exacerbate": "v. 使恶化、加剧", "ubiquitous": "adj. 无处不在的",
+      "pragmatic": "adj. 务实的", "substantiate": "v. 证实", "unprecedented": "adj. 前所未有的",
+      "lucrative": "adj. 利润丰厚的", "incentive": "n. 激励措施", "disparity": "n. 明显差距",
+      "volatile": "adj. 动荡易变的", "allocate": "v. 分配、划拨", "stagnant": "adj. 停滞的",
+      "sustainable": "adj. 可持续的", "deplete": "v. 耗尽、枯竭", "irreversible": "adj. 不可逆转的",
+      "conservation": "n. 保护、节约", "deteriorate": "v. 恶化、退化", "resilient": "adj. 有韧性的",
+      "curriculum": "n. 课程体系", "foster": "v. 培养、促进", "obsolete": "adj. 过时的、被淘汰的",
+      "proficient": "adj. 熟练的、精通的", "indispensable": "adj. 不可或缺的", "prevalent": "adj. 盛行的、普遍的",
+      "demographic": "adj. 人口统计的", "cohesion": "n. 凝聚力", "sedentary": "adj. 久坐不动的",
+      "assimilate": "v. 融入、吸收", "altruistic": "adj. 利他的、无私的",
+      "planting": "v. 种植", "trees": "n. 树木", "significantly": "adv. 显著地",
+      "heat": "n. 热量", "island": "n. 岛", "densely": "adv. 密集地", "populated": "adj. 人口居住的",
+      "short-term": "adj. 短期的", "subsidies": "n. 补贴", "inadvertently": "adv. 无意中",
+      "inflation": "n. 通货膨胀", "supply": "n. 供应", "remains": "v. 保持 / 依然",
+      "constrained": "adj. 受限的", "smartphones": "n. 智能手机", "become": "v. 成为",
+      "modern": "adj. 现代的", "workplaces": "n. 职场", "teams": "n. 团队", "communicate": "v. 沟通",
+      "policymakers": "n. 政策制定者", "approach": "n. 方法 / 途径", "balances": "v. 平衡",
+      "rapid": "adj. 快速的", "economic": "adj. 经济的", "growth": "n. 增长", "well-being": "n. 福祉 / 健康幸福",
+      "researchers": "n. 研究人员", "failed": "v. 未能", "hypothesis": "n. 假设",
+      "due": "由于（due to）", "limited": "adj. 有限的", "sample": "n. 样本", "size": "n. 规模 / 大小",
+      "digital": "adj. 数字的", "automation": "n. 自动化", "transforming": "v. 转变 / 重塑",
+      "labor": "n. 劳动力", "markets": "n. 市场", "pace": "n. 速度 / 节奏",
+      "expanding": "v. 扩张", "renewable": "adj. 可再生的", "storage": "n. 储能 / 存储",
+      "proved": "v. 证明", "engineering": "n. 工程", "firm": "n. 公司 / 企业",
+      "tax": "n. 税收", "breaks": "n. 减免", "provide": "v. 提供", "startups": "n. 初创企业",
+      "invest": "v. 投资", "research": "n. 研究", "development": "n. 发展 / 研发",
+      "stark": "adj. 鲜明的 / 明显的", "funding": "n. 资金", "rural": "adj. 农村的",
+      "schools": "n. 学校", "export-oriented": "adj. 出口导向的", "economies": "n. 经济体",
+      "particularly": "adv. 尤其", "vulnerable": "adj. 脆弱的 / 易受影响的", "commodity": "n. 大宗商品",
+      "prices": "n. 价格", "governments": "n. 政府", "preventive": "adj. 预防性的",
+      "healthcare": "n. 医疗保健", "rather": "adv. 而不是（rather than）", "emergency": "n. 急诊 / 紧急",
+      "care": "n. 护理", "rising": "adj. 上涨的", "living": "adj. 生活的", "costs": "n. 成本",
+      "combined": "v. 结合 / 叠加", "wages": "n. 工资", "eroded": "v. 侵蚀 / 削弱",
+      "household": "n. 家庭", "transitioning": "v. 转型", "essential": "adj. 至关重要的",
+      "lowering": "v. 降低", "metropolitan": "adj. 大都市的", "emissions": "n. 排放量",
+      "overfishing": "n. 过度捕捞", "continues": "v. 持续", "marine": "adj. 海洋的",
+      "biodiversity": "n. 生物多样性", "coastal": "adj. 沿海的", "ecosystems": "n. 生态系统",
+      "scientists": "n. 科学家", "warn": "v. 警告", "unchecked": "adj. 不加控制的",
+      "deforestation": "n. 森林砍伐", "trigger": "v. 引发", "habitat": "n. 栖息地", "loss": "n. 丧失",
+      "water": "n. 水", "policies": "n. 政策", "helped": "v. 帮助", "region": "n. 地区",
+      "endure": "v. 经受 / 忍受", "prolonged": "adj. 漫长的 / 持续的", "drought": "n. 干旱",
+      "without": "prep. 没有", "industrial": "adj. 工业的", "regulations": "n. 监管 / 法规",
+      "air": "n. 空气", "quality": "n. 质量", "investing": "v. 投资", "heavily": "adv. 大力地",
+      "drainage": "n. 排水", "systems": "n. 系统", "cope": "v. 应对（cope with）",
+      "extreme": "adj. 极端的", "storms": "n. 暴风雨", "embed": "v. 嵌入 / 融入",
+      "critical": "adj. 批判性的 / 关键的", "core": "adj. 核心的", "project-based": "adj. 项目式的",
+      "learning": "n. 学习", "helps": "v. 帮助", "collaborative": "adj. 协作的",
+      "problem-solving": "n. 解决问题", "breakthroughs": "n. 突破", "render": "v. 使得",
+      "repetitive": "adj. 重复性的", "clerical": "adj. 文书的", "routines": "n. 常规流程",
+      "within": "prep. 在……之内", "decade": "n. 十年", "graduates": "n. 毕业生",
+      "analysis": "n. 分析", "enjoy": "v. 享有", "edge": "n. 优势", "job": "n. 工作",
+      "battery": "n. 电池", "chemistry": "n. 化学", "doubled": "v. 翻倍", "driving": "adj. 行驶的",
+      "range": "n. 续航里程 / 范围", "compact": "adj. 紧凑型的", "electric": "adj. 电动的",
+      "vehicles": "n. 车辆", "literacy": "n. 素养 / 读写能力", "skill": "n. 技能",
+      "virtually": "adv. 几乎", "profession": "n. 职业 / 行业", "knowledge": "n. 知识",
+      "workers": "n. 工作者", "worldwide": "adv. 全球", "aging": "adj. 老龄化的",
+      "shift": "n. 转变 / 趋势", "prompting": "v. 促使", "nations": "n. 国家",
+      "reform": "v. 改革", "pension": "n. 养老金", "accessible": "adj. 易到达的 / 便利的",
+      "spaces": "n. 空间", "vital": "adj. 至关重要的", "role": "n. 角色 / 作用",
+      "strengthening": "v. 增强", "social": "adj. 社会的", "lifestyle": "n. 生活方式",
+      "raises": "v. 提高 / 增加", "long-term": "adj. 长期的", "cardiovascular": "adj. 心血管的",
+      "disease": "n. 疾病", "language": "n. 语言", "programs": "n. 项目 / 课程",
+      "newcomers": "n. 新来者 / 新移民", "local": "adj. 当地的", "society": "n. 社会",
+      "volunteering": "n. 志愿服务", "often": "adv. 往往 / 经常", "reflects": "v. 反映",
+      "motives": "n. 动机", "desire": "n. 渴望", "personal": "adj. 个人的",
+      "moq": "最小起订量（Minimum Order Quantity）", "fob": "离岸价（船上交货）", "cif": "到岸价（成本+保险+运费）",
+      "ddp": "完税后交货（双清包税到门）", "exw": "工厂交货价", "oem": "贴牌代工生产", "odm": "原始设计制造",
+      "qc": "品控 / 质量检验", "sku": "库存量单位 / 单品", "hs": "海关商品编码", "b/l": "海运提单", "l/c": "信用证",
+      "freight": "n. 货运 / 运费", "ocean": "adj. 海运的 / 海洋", "insurance": "n. 保险",
+      "warehouse": "n. 仓库", "forwarder": "n. 货运代理（货代）", "pickup": "n. 提货",
+      "deposit": "n. 定金", "balance": "n. 尾款 / 余额", "irrevocable": "adj. 不可撤销的",
+      "vessel": "n. 船只", "departs": "v. 出发 / 离港", "invoice": "n. 商业发票",
+      "customs": "n. 海关", "clearance": "n. 清关", "itemized": "adj. 分项列明的",
+      "valid": "adj. 有效的", "tooling": "n. 模具制作", "tiered": "adj. 阶梯式的",
+      "retail": "adj./n. 零售", "margin": "n. 利润率 / 毛利", "sourcing": "n. 采购寻源",
+      "warranty": "n. 质保期", "partnership": "n. 合作关系", "refundable": "adj. 可退还的",
+      "shipment": "n. 发货 / 批次", "shipments": "n. 货物批次", "stream": "n. 直播 / 水流",
+      "apart": "adv. 分开（set apart=脱颖而出）", "clutter": "n. 杂乱 / 冗余", "texture": "n. 质感 / 纹理",
+      "durability": "n. 耐用性", "outperformed": "v. 表现优于", "lightweight": "adj. 轻便的",
+      "durable": "adj. 耐用的", "remarkably": "adv. 显著地 / 非常", "packaging": "n. 包装",
+      "customization": "n. 定制化", "middlemen": "n. 中间商", "catalog": "n. 产品目录",
+      "inquiry": "n. 询盘 / 咨询", "intuitive": "adj. 直观易用的", "withstand": "v. 承受 / 经受",
+      "rigorous": "adj. 严苛的 / 严谨的", "seamlessly": "adv. 无缝地", "specifications": "n. 规格参数",
+      "corners": "n. 角落（cut corners=偷工减料）", "reputation": "n. 口碑 / 声誉",
+      "sell-through": "n. 终端动销率", "restocks": "n. 补货", "minimal": "adj. 最小的",
+      "bridging": "v. 连接 / 架起桥梁", "measurable": "adj. 可衡量的", "outcomes": "n. 结果 / 成果",
+      "stakeholders": "n. 干系人 / 利益相关方", "bottlenecks": "n. 瓶颈", "adaptability": "n. 适应力",
+      "delegate": "v. 授权 / 委派", "clash": "v. 冲突 / 碰撞", "debate": "n. 争论",
+      "spontaneous": "adj. 即兴的 / 自发的", "standardizing": "v. 标准化", "articulates": "v. 清晰表达",
+      "articulate": "v. 清晰流利地表达", "persuasive": "adj. 有说服力的", "scarce": "adj. 稀缺的",
+      "negotiation": "n. 谈判", "dynamics": "n. 动态 / 气氛", "inspiring": "v. 激发",
+      "unplug": "v. 放松断网休息", "bookmarked": "v. 收藏了", "hectic": "adj. 忙乱的",
+      "booth": "n. 展位", "relocated": "v. 搬迁 / 移居", "jet": "n. 喷气机（jet lag=时差）",
+      "lag": "n. 滞后 / 时差", "thriving": "adj. 蓬勃发展的", "checkout": "n. 退房 / 结账",
+      "receipt": "n. 收据 / 报销水单", "cramming": "v. 死记硬背 / 突击", "repetitions": "n. 重复练习",
+      "compound": "v. 复利累积", "automatically": "adv. 自动地", "fluency": "n. 流利度",
+      "fluent": "adj. 流利的", "fluently": "adv. 流利地", "connected": "adj. 连贯的",
+
+    };
+
+    function lookupWord(rawToken) {
+      const clean = rawToken.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/gi, '');
+      const cleanPlain = clean.replace(/[’]/g, "'");
+      if (!cleanPlain) return null;
+
+      // Exact match
+      if (MINI_DICT[cleanPlain]) return { word: cleanPlain, def: MINI_DICT[cleanPlain] };
+      // Check IELTS vocabulary
+      const ieltsMatch = IELTS_DATA.find(w => w.word.toLowerCase() === cleanPlain);
+      if (ieltsMatch) return { word: ieltsMatch.word, def: `${ieltsMatch.pos} ${ieltsMatch.meaning}（雅思${ieltsMatch.band}）`, ipa: ieltsMatch.ipa };
+      // Simple stemmer fallbacks
+      const stems = [];
+      if (cleanPlain.endsWith("'s")) stems.push(cleanPlain.slice(0, -2));
+      if (cleanPlain.endsWith('s') && cleanPlain.length > 3) stems.push(cleanPlain.slice(0, -1));
+      if (cleanPlain.endsWith('es') && cleanPlain.length > 4) stems.push(cleanPlain.slice(0, -2));
+      if (cleanPlain.endsWith('ies') && cleanPlain.length > 4) stems.push(cleanPlain.slice(0, -3) + 'y');
+      if (cleanPlain.endsWith('ed') && cleanPlain.length > 4) {
+        stems.push(cleanPlain.slice(0, -2));
+        stems.push(cleanPlain.slice(0, -1));
+      }
+      if (cleanPlain.endsWith('ing') && cleanPlain.length > 5) {
+        stems.push(cleanPlain.slice(0, -3));
+        stems.push(cleanPlain.slice(0, -3) + 'e');
+      }
+      if (cleanPlain.endsWith('ly') && cleanPlain.length > 4) stems.push(cleanPlain.slice(0, -2));
+
+      for (const s of stems) {
+        if (MINI_DICT[s]) return { word: cleanPlain, def: `${MINI_DICT[s]}（词形源自 ${s}）` };
+        const im = IELTS_DATA.find(w => w.word.toLowerCase() === s);
+        if (im) return { word: cleanPlain, def: `${im.pos} ${im.meaning}（源自 ${im.word}）`, ipa: im.ipa };
+      }
+
+      return { word: cleanPlain, def: '暂无离线简释，点击下方按钮可听发音练习' };
+    }
+
+
+    // =========================================================================
+    // GAMIFICATION: Ranks, Milestone Badges & Daily Positive Quotes
+    // =========================================================================
+    const DAILY_QUOTES = [
+      { en: "Small daily improvements over time lead to stunning results.", zh: "微小的日常进步，终会在时间里汇聚成惊艳的结果。", author: "— 晨间灵感签" },
+      { en: "You don't need to be perfect to start; you just need to start to get better.", zh: "不需要完美才能开始，只要开始就会越来越好。", author: "— 行动哲学" },
+      { en: "Fluency is built in quiet ten-minute pockets, not overnight marathons.", zh: "流利表达诞生于安静的碎片十分钟，而不是一夜的突击。", author: "— 学习札记" },
+      { en: "Every word you speak aloud today makes tomorrow's conversation feel lighter.", zh: "你今天大声说出的每一个词，都会让明天的对话更轻松一点。", author: "— 语脉每日一签" },
+      { en: "Progress is quiet before it becomes obvious. Keep showing up.", zh: "进步在变得耀眼之前总是安静的，继续出现就好。", author: "— 长期主义" },
+      { en: "Courage doesn't always roar; sometimes it's speaking up with a slight accent.", zh: "勇气不总是震耳欲聋，有时它只是带着一点口音依然自信开口。", author: "— 跨国沟通" },
+      { en: "The obstacle is often the exact place where your next level begins.", zh: "感到卡壳的地方，往往正是你下一阶段跃迁的起点。", author: "— 斯多葛随笔" },
+      { en: "Be kind to your pace—consistency beats intensity every single time.", zh: "善待自己的节奏，持续性永远胜过一阵子的拼命。", author: "— 节奏哲学" },
+      { en: "One clear sentence spoken today is worth ten perfect sentences left in your head.", zh: "今天说出口的一句清楚的话，胜过留在脑海里的十句完美句子。", author: "— 输出法则" },
+      { en: "Your future self is already thanking you for the ten minutes you took today.", zh: "未来的你，正在感谢今天认真投入这十分钟的自己。", author: "— 给自己的信" },
+      { en: "Comparison steals joy; noticing how far you've come restores it.", zh: "攀比会偷走快乐，看见自己已经走了多远会找回力量。", author: "— 内心锚点" },
+      { en: "A different language is a different vision of life.", zh: "多掌握一门语言，就多了一种看见生活的方式。", author: "— Federico Fellini" },
+      { en: "Momentum loves action—press play, read one line, and let the rest follow.", zh: "势能偏爱行动，先点播一句、先读出一行，剩下的会自然跟上。", author: "— 微习惯" },
+      { en: "Every fluent speaker once stumbled through sentences just like yours.", zh: "每一位流利的演讲者，都曾像你一样磕磕绊绊地走过起初的句子。", author: "— 温暖提醒" }
+    ];
+
+    const RANKS = [
+      { level: 1, name: '见习读者', icon: '🌱', minXp: 0, perk: '开启你的每日英文简报' },
+      { level: 2, name: '晨间拾光者', icon: '☕', minXp: 100, perk: '稳定建立碎片学习习惯' },
+      { level: 3, name: '连句突破手', icon: '✍️', minXp: 300, perk: '开始从短句迈向连贯表达' },
+      { level: 4, name: '跨国沟通者', icon: '🧭', minXp: 700, perk: '从容应对外贸与职场交流' },
+      { level: 5, name: '双语流利官', icon: '🎙️', minXp: 1500, perk: '日常与商务皆能自信输出' },
+      { level: 6, name: '无障碍领航员', icon: '🌟', minXp: 3000, perk: '具备海外办公级高阶语感' }
+    ];
+
+    const MILESTONE_BADGES = [
+      { days: 1, icon: '📌', label: '首日启程' },
+      { days: 3, icon: '🔥', label: '三天连击' },
+      { days: 7, icon: '🏅', label: '一周坚持' },
+      { days: 14, icon: '🗞️', label: '半月专栏' },
+      { days: 30, icon: '🏆', label: '月度满贯' }
+    ];
+
+    function getRankInfo(xp) {
+      let current = RANKS[0];
+      let next = RANKS[1];
+      for (let i = 0; i < RANKS.length; i++) {
+        if (xp >= RANKS[i].minXp) {
+          current = RANKS[i];
+          next = RANKS[i + 1] || null;
+        }
+      }
+      const pct = next ? Math.min(100, Math.round(((xp - current.minXp) / (next.minXp - current.minXp)) * 100)) : 100;
+      const toNext = next ? Math.max(0, next.minXp - xp) : 0;
+      return { current, next, pct, toNext };
+    }
+
+    let quoteOffset = 0;
+    function getCurrentQuote() {
+      return DAILY_QUOTES[(getDayIndex() + quoteOffset) % DAILY_QUOTES.length];
+    }
+    function nextDailyQuote() {
+      quoteOffset = (quoteOffset + 1) % DAILY_QUOTES.length;
+      render();
+    }
+    function speakCurrentQuote() {
+      const q = getCurrentQuote();
+      if (q) speakText(q.en);
+    }
+
+    function openCheckInCelebration(isNew, streak, xpEarned) {
+      const r = getRankInfo(state.xp);
+      const q = getCurrentQuote();
+      const totalDays = new Set(state.checkedDates).size;
+      const badgeUnlocked = MILESTONE_BADGES.find(b => b.days === streak);
+      showModal(`
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#FDF2F2] border-2 border-[#B42318] text-3xl mb-2 animate-bounce">
+            ${badgeUnlocked ? badgeUnlocked.icon : r.current.icon}
+          </div>
+          <div class="font-hand text-[14px] text-[#B42318] font-bold">${isNew ? '今日印章已落下 · +' + xpEarned + ' XP' : '你今天已经很棒地完成打卡啦'}</div>
+          <h3 class="font-masthead text-xl font-black text-[#1F1B18] mt-1 mb-1">
+            ${badgeUnlocked ? `解锁新勋章：${badgeUnlocked.label}！` : `连续打卡第 ${streak} 天`}
+          </h3>
+          <p class="text-xs text-[#5C5248] mb-3">累计学习 ${totalDays} 天 · 当前段位：<strong>Lv.${r.current.level} ${r.current.name}</strong></p>
+
+          <div class="p-3 rounded-xl bg-[#F5EFE3] border border-[#D5C9B4] text-left mb-3">
+            <div class="flex justify-between text-[11px] font-bold text-[#1F1B18] mb-1">
+              <span>${r.current.icon} ${r.current.name}</span>
+              <span>${r.next ? `距 ${r.next.name} 还差 ${r.toNext} XP` : '已达最高段位！'}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[#E2D6BE] overflow-hidden">
+              <div class="h-full bg-[#B42318] transition-all duration-700" style="width:${r.pct}%"></div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[#EFF7F2] border border-[#1B5E3A]/25 text-left mb-4">
+            <div class="font-editorial text-[13px] text-[#1F1B18] italic leading-relaxed">“${escapeHtml(q.en)}”</div>
+            <div class="font-hand text-[13px] text-[#1B5E3A] mt-1">${escapeHtml(q.zh)}</div>
+          </div>
+
+          <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl btn-ink text-xs font-bold">收下鼓励，继续前进 ✦</button>
+        </div>
+      `);
+    }
+
+    // Export / Import Backup (no login required, zero data loss when switching phones)
+    function exportProgress() {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `daily-pulse-backup-${getTodayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('已导出学习进度备份文件');
+      } catch (e) {
+        showToast('导出失败，请重试');
+      }
+    }
+
+    function openImportModal() {
+      showModal(`
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-masthead text-base font-bold text-[#1F1B18]">恢复学习进度备份</h3>
+          <button type="button" onclick="closeModal()" class="w-7 h-7 rounded-full bg-[#EAE0CC] text-xs">✕</button>
+        </div>
+        <p class="text-xs text-[#5C5248] mb-3 leading-relaxed">选择之前导出的 JSON 备份文件，即可把打卡天数、段位 XP 和收藏夹恢复到这台手机。</p>
+        <input id="importFileInput" type="file" accept=".json,application/json" onchange="handleImportFile(event)"
+          class="w-full text-xs text-[#5C5248] bg-[#F5EFE3] border border-dashed border-[#C6B8A0] rounded-lg p-3 mb-3" />
+        <button type="button" onclick="closeModal()" class="w-full py-2 rounded-lg btn-paper text-xs font-bold">取消</button>
+      `);
+    }
+
+    function handleImportFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (typeof parsed !== 'object' || !parsed) throw new Error('bad');
+          state = { ...defaultState, ...parsed };
+          saveState();
+          updateHeader();
+          closeModal();
+          showToast('进度已成功恢复！');
+          render();
+        } catch (e) {
+          showToast('文件格式不对，请选择有效的备份 JSON');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // STUDY PLANS BY TIME (10 / 20 / 30 Minutes)
+    // =========================================================================
+    const PLAN_CONFIG = {
+      10: {
+        name: '10分钟 · 晨间简报',
+        subtitle: '通勤/咖啡时间，短句 + 长段保持流利语感',
+        words: 3, shadow: 2, quiz: 1,
+        tasks: [
+          { key: 'words', label: '雅思高频词', target: 3, unit: '词', tab: 'ielts', desc: '翻卡过 3 个词并标记掌握度' },
+          { key: 'shadow', label: '长段/外贸跟读', target: 2, unit: '次', tab: 'shadow', desc: '读 1 段连贯长文或 2 句表达，点词查义' },
+          { key: 'daily', label: '美剧/社交浏览', target: 1, unit: '条', tab: 'library', libMode: 'daily', desc: '积累 1 句自然口语' }
+        ]
+      },
+      20: {
+        name: '20分钟 · 午间精读',
+        subtitle: '商务外贸 + 长句训练 + 外刊输入',
+        words: 6, shadow: 4, quiz: 3,
+        tasks: [
+          { key: 'words', label: '雅思高频词', target: 6, unit: '词', tab: 'ielts', desc: '熟记 6 个 Band 7+ 词与同义替换' },
+          { key: 'shadow', label: '跟读输出练习', target: 4, unit: '次', tab: 'shadow', desc: '连贯长段 + 外贸直播 + 面试句混合练习' },
+          { key: 'editorial', label: '外刊 / TED 精读', target: 2, unit: '句', tab: 'library', libMode: 'editorial', desc: '学习高分衔接词与句型' },
+          { key: 'quiz', label: '综合随堂测', target: 1, unit: '轮', tab: 'me', meTab: 'quiz', desc: '完成 1 轮 5 题混合自测' }
+        ]
+      },
+      30: {
+        name: '30分钟 · 晚间沉浸',
+        subtitle: '面向外企办公与海外工作的高强度流利训练',
+        words: 10, shadow: 6, quiz: 5,
+        tasks: [
+          { key: 'words', label: '雅思高频词', target: 10, unit: '词', tab: 'ielts', desc: '攻克 10 个核心词并巩固例句' },
+          { key: 'shadow', label: '长段深度跟读', target: 6, unit: '次', tab: 'shadow', desc: '打开录音回放，攻克长句停顿与连读' },
+          { key: 'biz', label: '商务对话演练', target: 1, unit: '段', tab: 'library', libMode: 'dialogue', desc: '连播并跟读 1 段完整职场对话' },
+          { key: 'quiz', label: '综合随堂测', target: 1, unit: '轮', tab: 'me', meTab: 'quiz', desc: '挑战 5 题外贸+面试+雅思混合测验' }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'linguapulse_dispatch_v2';
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDayIndex() {
+      return Math.floor(Date.now() / 86400000);
+    }
+
+    const defaultState = {
+      checkedDates: [],
+      xp: 0,
+      studyMinutes: 10, // 10 | 20 | 30
+      todayDate: getTodayStr(),
+      todayWordsCount: 0,
+      todayShadowCount: 0,
+      todayDailyCount: 0,
+      todayEditorialCount: 0,
+      todayBizDialogueCount: 0,
+      todayQuizCount: 0,
+      bookmarks: [],
+      wordMastery: {},
+      shadowCounts: {},
+      accent: 'en-US',
+      rate: 1.0,
+      totalSessions: 0,
+      totalShadowReps: 0
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        // Also softly migrate v1 state if user had streaks/bookmarks before
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('linguapulse_state_v1');
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        const merged = { ...defaultState, ...parsed };
+        if (![10, 20, 30].includes(merged.studyMinutes)) {
+          merged.studyMinutes = parsed.dailyGoal === 'intense' ? 30 : parsed.dailyGoal === 'standard' ? 20 : 10;
+        }
+        const today = getTodayStr();
+        if (merged.todayDate !== today) {
+          merged.todayDate = today;
+          merged.todayWordsCount = 0;
+          merged.todayShadowCount = 0;
+          merged.todayDailyCount = 0;
+          merged.todayEditorialCount = 0;
+          merged.todayBizDialogueCount = 0;
+          merged.todayQuizCount = 0;
+        }
+        return merged;
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getStreak() {
+      if (!state.checkedDates.length) return 0;
+      const set = new Set(state.checkedDates);
+      let streak = 0;
+      const d = new Date();
+      if (!set.has(getTodayStr())) d.setDate(d.getDate() - 1);
+      while (true) {
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        if (set.has(key)) { streak++; d.setDate(d.getDate() - 1); } else break;
+      }
+      return streak;
+    }
+
+    function getLongestStreak() {
+      if (!state.checkedDates.length) return 0;
+      const sorted = [...new Set(state.checkedDates)].sort();
+      let max = 1, cur = 1;
+      for (let i = 1; i < sorted.length; i++) {
+        const diff = Math.round((new Date(sorted[i] + 'T00:00:00') - new Date(sorted[i - 1] + 'T00:00:00')) / 86400000);
+        if (diff === 1) { cur++; max = Math.max(max, cur); }
+        else if (diff > 1) cur = 1;
+      }
+      return max;
+    }
+
+    function getTaskProgress(taskKey) {
+      if (taskKey === 'words') return state.todayWordsCount;
+      if (taskKey === 'shadow') return state.todayShadowCount;
+      if (taskKey === 'daily') return state.todayDailyCount;
+      if (taskKey === 'editorial') return state.todayEditorialCount;
+      if (taskKey === 'biz') return state.todayBizDialogueCount;
+      if (taskKey === 'quiz') return state.todayQuizCount;
+      return 0;
+    }
+
+    function checkInToday(showCelebration = true) {
+      const today = getTodayStr();
+      const isNew = !state.checkedDates.includes(today);
+      if (isNew) {
+        state.checkedDates.push(today);
+        state.xp += 50;
+        state.totalSessions += 1;
+        saveState();
+        updateHeader();
+        if (showCelebration && typeof confetti === 'function') {
+          confetti({ particleCount: 95, spread: 75, origin: { y: 0.65 }, colors: ['#B42318', '#1E3A5F', '#1B5E3A', '#D97706', '#FDE68A'] });
+        }
+      }
+      render();
+      if (showCelebration) {
+        openCheckInCelebration(isNew, getStreak(), isNew ? 50 : 0);
+      }
+    }
+
+    // Transient UI State
+    let ui = {
+      tab: 'today',
+      libMode: 'paragraphs',    // 'paragraphs' | 'trade' | 'global' | 'business' | 'editorial' | 'daily' | 'dialogue'
+      bizCat: '全部',
+      tradeFilter: '全部',
+      globalFilter: '全部',
+      bizQuery: '',
+      editFilter: '全部',       // '全部' | 'NYT 外刊风' | 'TED 风格'
+      ieltsMode: 'card',
+      ieltsTopic: '全部',
+      ieltsCardIndex: 0,
+      ieltsFlipped: false,
+      shadowSource: 'paragraphs', // 'paragraphs' | 'trade' | 'global' | 'business' | 'editorial' | 'daily' | 'ielts' | 'bookmarks'
+      shadowIndex: 0,
+      shadowLoop: false,
+      shadowStatus: 'idle',
+      selectedWord: null,       // { word, def, ipa, tokenIndex }
+      recognizedText: '',
+      accuracyScore: null,
+      wordDiff: [],
+      recordedAudioUrl: null,
+      quizActive: false,
+      quizQuestions: [],
+      quizIndex: 0,
+      quizScore: 0,
+      quizSelected: null,
+      meTab: 'calendar'
+    };
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recTimerInterval = null;
+    let recSeconds = 0;
+    let recognition = null;
+    let currentPlaybackAudio = null;
+    let loopTimeout = null;
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden', 'toast-enter');
+      void el.offsetWidth;
+      el.classList.add('toast-enter');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function toggleBookmark(id) {
+      const idx = state.bookmarks.indexOf(id);
+      if (idx >= 0) { state.bookmarks.splice(idx, 1); showToast('已从剪报夹移除'); }
+      else { state.bookmarks.push(id); state.xp += 2; showToast('已贴入剪报收藏夹 ★'); }
+      saveState();
+      render();
+    }
+
+    function setStudyMinutes(mins) {
+      state.studyMinutes = mins;
+      saveState();
+      showToast(`已生成「${PLAN_CONFIG[mins].name}」计划`);
+      render();
+    }
+
+    function updateHeader() {
+      const el = document.getElementById('headerStreakNum');
+      if (el) el.textContent = getStreak();
+      const dateEl = document.getElementById('mastheadDate');
+      if (dateEl) dateEl.textContent = getTodayStr();
+      const issueEl = document.getElementById('mastheadIssue');
+      if (issueEl) issueEl.textContent = `ISSUE ${String((getDayIndex() % 365) + 1).padStart(3, '0')} · ${state.studyMinutes}MIN PLAN`;
+      const subtitleMap = {
+        today: '语脉英文简报 · 日常与商务双流利',
+        library: '136 条词句 · 10 篇连贯长段素材库',
+        ielts: '雅思 Band 7–8+ 词汇索引卡',
+        shadow: '点词查义 · 沉浸式跟读工作室',
+        me: '打卡档案 · 剪报收藏 · 随堂小测'
+      };
+      const sub = document.getElementById('headerSubtitle');
+      if (sub) sub.textContent = subtitleMap[ui.tab] || '语脉英文简报';
+    }
+
+    function setTab(tab) {
+      stopAllAudio();
+      ui.tab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.tab === tab);
+      });
+      updateHeader();
+      render();
+      const main = document.getElementById('mainContent');
+      if (main) main.scrollTop = 0;
+    }
+
+    function jumpToPlanTask(tab, libMode, meTab) {
+      if (libMode) ui.libMode = libMode;
+      if (meTab) ui.meTab = meTab;
+      setTab(tab);
+    }
+
+    // Safe speech helpers (no raw JSON in onclick attributes)
+    function speakTradeItem(id) {
+      const t = TRADE_VOCAB_DATA.find(x => x.id === id);
+      if (t) speakText(t.sentence);
+    }
+    function speakGlobalItem(id) {
+      const g = GLOBAL_OFFICE_DATA.find(x => x.id === id);
+      if (g) speakText(g.sentence);
+    }
+    function speakParagraph(id) {
+      const p = PARAGRAPHS_DATA.find(x => x.id === id);
+      if (p) speakText(p.text);
+    }
+    function speakBizSentence(id) {
+      const b = BUSINESS_DATA.find(x => x.id === id);
+      if (b) speakText(b.sentence);
+    }
+    function speakEditorial(id) {
+      const e = EDITORIAL_DATA.find(x => x.id === id);
+      if (e) { state.todayEditorialCount += 1; saveState(); speakText(e.sentence); }
+    }
+    function speakDailyItem(id) {
+      const d = DAILY_DATA.find(x => x.id === id);
+      if (d) { state.todayDailyCount += 1; saveState(); speakText(d.sentence); }
+    }
+    function speakDialogueAll(id) {
+      const dlg = DIALOGUES_DATA.find(x => x.id === id);
+      if (dlg) { state.todayBizDialogueCount += 1; saveState(); speakText(dlg.lines.map(l => l.en).join(' ')); }
+    }
+    function speakDialogueLine(id, idx) {
+      const dlg = DIALOGUES_DATA.find(x => x.id === id);
+      if (dlg && dlg.lines[idx]) speakText(dlg.lines[idx].en);
+    }
+    function speakIeltsWord(id) {
+      const w = IELTS_DATA.find(x => x.id === id);
+      if (w) speakText(w.word);
+    }
+    function speakIeltsSentence(id) {
+      const w = IELTS_DATA.find(x => x.id === id);
+      if (w) speakText(w.sentence);
+    }
+    function speakSelectedWord() {
+      if (ui.selectedWord && ui.selectedWord.word) speakText(ui.selectedWord.word);
+    }
+    function answerQuizByIndex(idx) {
+      const q = ui.quizQuestions[ui.quizIndex];
+      if (!q || !q.options[idx]) return;
+      answerQuiz(q.options[idx]);
+    }
+
+    // =========================================================================
+    // TTS & RECORDING / RECOGNITION
+    // =========================================================================
+    function stopAllAudio() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      if (loopTimeout) { clearTimeout(loopTimeout); loopTimeout = null; }
+      if (currentPlaybackAudio) { try { currentPlaybackAudio.pause(); } catch (e) {} currentPlaybackAudio = null; }
+      if (recTimerInterval) { clearInterval(recTimerInterval); recTimerInterval = null; }
+      if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; }
+      if (mediaRecorder && mediaRecorder.state === 'recording') { try { mediaRecorder.stop(); } catch (e) {} }
+      ui.shadowStatus = 'idle';
+    }
+
+    function speakText(text, options = {}) {
+      const rate = options.rate || state.rate || 1.0;
+      const lang = options.lang || state.accent || 'en-US';
+      if (!('speechSynthesis' in window)) { showToast('当前浏览器不支持语音朗读'); return; }
+      try {
+        window.speechSynthesis.cancel();
+        if (loopTimeout) { clearTimeout(loopTimeout); loopTimeout = null; }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        utter.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length) {
+          const pref = voices.find(v => v.lang === lang) || voices.find(v => v.lang && v.lang.startsWith(lang.slice(0, 2)));
+          if (pref) utter.voice = pref;
+        }
+        utter.onstart = () => { if (options.onState) options.onState('playing'); };
+        utter.onend = () => {
+          if (options.onState) options.onState('idle');
+          if (options.loop && ui.shadowLoop && ui.tab === 'shadow') {
+            loopTimeout = setTimeout(() => { if (ui.shadowLoop && ui.tab === 'shadow') speakText(text, options); }, 900);
+          }
+        };
+        utter.onerror = () => { if (options.onState) options.onState('idle'); };
+        window.speechSynthesis.speak(utter);
+      } catch (e) { showToast('语音播报暂不可用'); }
+    }
+
+    function getShadowList() {
+      const mapPara = p => ({ id: p.id, type: '连贯长段', tag: p.cat, keyword: p.title, text: p.text, translation: p.translation, meaning: `衔接词：${p.connectors.join(' / ')}`, isParagraph: true, simple: p.simple, connectors: p.connectors });
+      const mapTrade = t => ({ id: t.id, type: '外贸直播', tag: t.cat, keyword: t.phrase, text: t.sentence, translation: t.translation, meaning: t.meaning });
+      const mapGlobal = g => ({ id: g.id, type: g.cat, tag: g.cat, keyword: g.phrase, text: g.sentence, translation: g.translation, meaning: g.meaning });
+      const mapBiz = b => ({ id: b.id, type: '商务英语', tag: b.cat, keyword: b.phrase, text: b.sentence, translation: b.translation, meaning: b.meaning });
+      const mapEdit = e => ({ id: e.id, type: e.source, tag: e.tag, keyword: e.phrase, text: e.sentence, translation: e.translation, meaning: e.note });
+      const mapDaily = d => ({ id: d.id, type: '美剧日常', tag: d.scene, keyword: d.phrase, text: d.sentence, translation: d.translation, meaning: d.tip });
+      const mapIelts = w => ({ id: w.id, type: '雅思词汇', tag: `${w.topic} · ${w.band}`, keyword: `${w.word} (${w.pos})`, text: w.sentence, translation: w.translation, meaning: w.meaning });
+
+      if (ui.shadowSource === 'news') {
+        const all = [...LIVE_NEWS_DATA, ...LIVE_NEWS_ARCHIVE];
+        if (all.length) return all.map(n => ({
+          id: n.id, type: '海外热点', tag: n.category || '新闻',
+          keyword: n.title, text: n.summary,
+          translation: n.translation || '',
+          meaning: (n.highlights && n.highlights.length) ? n.highlights.map(h => `${h.word}: ${h.meaning}`).join(' · ') : (n.source || ''),
+          isParagraph: true
+        }));
+      }
+      if (ui.shadowSource === 'paragraphs') return PARAGRAPHS_DATA.map(mapPara);
+      if (ui.shadowSource === 'trade') return TRADE_VOCAB_DATA.map(mapTrade);
+      if (ui.shadowSource === 'global') return GLOBAL_OFFICE_DATA.map(mapGlobal);
+      if (ui.shadowSource === 'business') return BUSINESS_DATA.map(mapBiz);
+      if (ui.shadowSource === 'editorial') return EDITORIAL_DATA.map(mapEdit);
+      if (ui.shadowSource === 'daily') return DAILY_DATA.map(mapDaily);
+      if (ui.shadowSource === 'ielts') return IELTS_DATA.map(mapIelts);
+
+      const items = [];
+      state.bookmarks.forEach(id => {
+        const p = PARAGRAPHS_DATA.find(x => x.id === id); if (p) items.push(mapPara(p));
+        const t = TRADE_VOCAB_DATA.find(x => x.id === id); if (t) items.push(mapTrade(t));
+        const g = GLOBAL_OFFICE_DATA.find(x => x.id === id); if (g) items.push(mapGlobal(g));
+        const b = BUSINESS_DATA.find(x => x.id === id); if (b) items.push(mapBiz(b));
+        const e = EDITORIAL_DATA.find(x => x.id === id); if (e) items.push(mapEdit(e));
+        const d = DAILY_DATA.find(x => x.id === id); if (d) items.push(mapDaily(d));
+        const w = IELTS_DATA.find(x => x.id === id); if (w) items.push(mapIelts(w));
+      });
+      return items.length ? items : [mapPara(PARAGRAPHS_DATA[0])];
+    }
+
+    function openShadowWithItem(id, sourceHint) {
+      let arr = BUSINESS_DATA;
+      if (sourceHint === 'paragraphs') arr = PARAGRAPHS_DATA;
+      else if (sourceHint === 'trade') arr = TRADE_VOCAB_DATA;
+      else if (sourceHint === 'global') arr = GLOBAL_OFFICE_DATA;
+      else if (sourceHint === 'editorial') arr = EDITORIAL_DATA;
+      else if (sourceHint === 'daily') arr = DAILY_DATA;
+      else if (sourceHint === 'ielts') arr = IELTS_DATA;
+      const idx = arr.findIndex(x => x.id === id);
+      if (idx >= 0) {
+        ui.shadowSource = sourceHint;
+        ui.shadowIndex = idx;
+      }
+      ui.selectedWord = null;
+      ui.recognizedText = '';
+      ui.accuracyScore = null;
+      ui.wordDiff = [];
+      ui.recordedAudioUrl = null;
+      setTab('shadow');
+    }
+
+    function onTapSentenceWord(tokenIndex) {
+      const list = getShadowList();
+      const item = list[ui.shadowIndex % list.length];
+      const tokens = item.text.split(/\s+/).filter(Boolean);
+      const raw = tokens[tokenIndex];
+      if (!raw) return;
+      const info = lookupWord(raw);
+      if (!info) return;
+      if (ui.selectedWord && ui.selectedWord.tokenIndex === tokenIndex) {
+        ui.selectedWord = null;
+      } else {
+        ui.selectedWord = { ...info, tokenIndex };
+        speakText(info.word);
+      }
+      render();
+    }
+
+    function normalizeWord(w) { return w.toLowerCase().replace(/[^a-z0-9']/g, ''); }
+
+    function evaluateShadowText(target, spoken) {
+      const targetWords = target.trim().split(/\s+/).filter(Boolean);
+      const spokenSet = new Set(spoken.trim().split(/\s+/).map(normalizeWord).filter(Boolean));
+      let hit = 0;
+      const diff = targetWords.map(orig => {
+        const norm = normalizeWord(orig);
+        const matched = norm.length > 0 && spokenSet.has(norm);
+        if (matched) hit++;
+        return { word: orig, matched };
+      });
+      return { score: targetWords.length ? Math.round((hit / targetWords.length) * 100) : 0, diff };
+    }
+
+    async function toggleRecordingAndRecognize() {
+      if (ui.shadowStatus === 'recording') { stopAllAudio(); render(); return; }
+      stopAllAudio();
+      const list = getShadowList();
+      const current = list[ui.shadowIndex % list.length];
+      ui.recognizedText = ''; ui.accuracyScore = null; ui.wordDiff = []; recSeconds = 0;
+      let startedAny = false;
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            try {
+              const blob = new Blob(audioChunks, { type: 'audio/webm' });
+              if (ui.recordedAudioUrl) URL.revokeObjectURL(ui.recordedAudioUrl);
+              ui.recordedAudioUrl = URL.createObjectURL(blob);
+            } catch (e) {}
+            stream.getTracks().forEach(t => t.stop());
+            if (ui.tab === 'shadow') render();
+          };
+          mediaRecorder.start();
+          startedAny = true;
+        } catch (err) {
+          showToast('未检测到麦克风权限，可使用示范跟读并手动记录');
+        }
+      }
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
+        try {
+          recognition = new SR();
+          recognition.lang = state.accent || 'en-US';
+          recognition.interimResults = true;
+          recognition.onresult = event => {
+            let t = '';
+            for (let i = 0; i < event.results.length; i++) t += event.results[i][0].transcript + ' ';
+            ui.recognizedText = t.trim();
+            const res = evaluateShadowText(current.text, ui.recognizedText);
+            ui.accuracyScore = res.score; ui.wordDiff = res.diff;
+            const liveEl = document.getElementById('liveTranscript');
+            if (liveEl) liveEl.textContent = ui.recognizedText;
+          };
+          recognition.onerror = () => {};
+          recognition.onend = () => {
+            if (ui.shadowStatus === 'recording') {
+              ui.shadowStatus = 'idle';
+              if (recTimerInterval) { clearInterval(recTimerInterval); recTimerInterval = null; }
+              if (mediaRecorder && mediaRecorder.state === 'recording') try { mediaRecorder.stop(); } catch (e) {}
+              if (ui.accuracyScore !== null && ui.accuracyScore >= 50) logShadowPractice(current.id, true);
+              render();
+            }
+          };
+          recognition.start();
+          startedAny = true;
+        } catch (e) {}
+      }
+
+      if (startedAny) {
+        ui.shadowStatus = 'recording';
+        recTimerInterval = setInterval(() => {
+          recSeconds++;
+          const tEl = document.getElementById('recTimer');
+          if (tEl) tEl.textContent = `${recSeconds}s`;
+          if (recSeconds >= 20) { stopAllAudio(); render(); }
+        }, 1000);
+        render();
+      } else {
+        showToast('当前环境不支持录音，点下方按钮即可记录跟读');
+      }
+    }
+
+    function logShadowPractice(itemId, quiet = false) {
+      state.shadowCounts[itemId] = (state.shadowCounts[itemId] || 0) + 1;
+      state.todayShadowCount += 1;
+      state.totalShadowReps += 1;
+      state.xp += 15;
+      if (itemId.startsWith('e')) state.todayEditorialCount += 1;
+      if (itemId.startsWith('l')) state.todayDailyCount += 1;
+      saveState();
+      updateHeader();
+      if (!quiet) showToast('跟读已盖章记入！+15 XP');
+    }
+
+    // =========================================================================
+    // MODALS
+    // =========================================================================
+    function showModal(html) {
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+    }
+    function openInstallModal() {
+      showModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-masthead text-lg font-bold text-[#1F1B18]">把简报装到手机主屏幕</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-[#EAE0CC] text-[#1F1B18] text-sm">✕</button>
+        </div>
+        <p class="text-xs text-[#5C5248] mb-4 leading-relaxed">添加到主屏幕后可全屏打开，像订阅一份每日报纸 App 一样随时随地学 10/20/30 分钟。</p>
+        <div class="space-y-3 mb-4">
+          <div class="p-3.5 rounded-xl bg-[#F5EFE3] border border-[#D5C9B4]">
+            <div class="text-xs font-bold mb-1">🍎 iPhone / Safari</div>
+            <ol class="text-xs text-[#5C5248] space-y-1 list-decimal list-inside leading-relaxed">
+              <li>在 Safari 中打开本页面</li>
+              <li>点击底部 <strong>「分享」</strong> 图标</li>
+              <li>选择 <strong>「添加到主屏幕」</strong> → 点右上角「添加」</li>
+            </ol>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#EFF7F2] border border-[#1B5E3A]/30">
+            <div class="text-xs font-bold text-[#1B5E3A] mb-1">🤖 Android / Chrome</div>
+            <ol class="text-xs text-[#1B5E3A] space-y-1 list-decimal list-inside leading-relaxed">
+              <li>在 Chrome 中打开本页面</li>
+              <li>点击右上角菜单 <strong>「⋮」</strong></li>
+              <li>选择 <strong>「添加到主屏幕」</strong> 或 <strong>「安装应用」</strong></li>
+            </ol>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl btn-ink text-xs font-bold">收好这份指南</button>
+      `);
+    }
+    function openResetModal() {
+      showModal(`
+        <h3 class="font-masthead text-lg font-bold text-[#1F1B18] mb-1">重置全部学习档案？</h3>
+        <p class="text-xs text-[#5C5248] mb-4 leading-relaxed">这会清空所有打卡印章、XP、收藏夹与掌握进度，且无法恢复。</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeModal()" class="py-2.5 rounded-xl btn-paper text-xs font-bold">取消</button>
+          <button type="button" onclick="confirmReset()" class="py-2.5 rounded-xl btn-crimson text-xs font-bold">确认重置</button>
+        </div>
+      `);
+    }
+    function confirmReset() {
+      state = { ...defaultState, todayDate: getTodayStr() };
+      saveState(); closeModal(); updateHeader(); showToast('学习档案已重置'); render();
+    }
+
+    // =========================================================================
+    // VIEW 1: TODAY (Newspaper Front Page + 10/20/30 Min Study Plan)
+    // =========================================================================
+    // =========================================================================
+    // LIVE DAILY NEWS LOADER (reads ./daily-news.json on GitHub Pages)
+    // =========================================================================
+    let LIVE_NEWS_DATA = [];
+    let LIVE_NEWS_ARCHIVE = [];
+    let LIVE_NEWS_UPDATED = '';
+
+    async function loadLiveNews() {
+      try {
+        const res = await fetch('./daily-news.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.latest) && data.latest.length) {
+          LIVE_NEWS_DATA = data.latest;
+          LIVE_NEWS_ARCHIVE = Array.isArray(data.archive) ? data.archive : [];
+          LIVE_NEWS_UPDATED = data.updatedAt || '';
+          render();
+        }
+      } catch (e) {}
+    }
+    function speakLiveNews(id) {
+      const n = [...LIVE_NEWS_DATA, ...LIVE_NEWS_ARCHIVE].find(x => x.id === id);
+      if (n) speakText(n.summary);
+    }
+    function openLiveNewsShadow(id) {
+      const all = [...LIVE_NEWS_DATA, ...LIVE_NEWS_ARCHIVE];
+      const idx = all.findIndex(x => x.id === id);
+      if (idx >= 0) {
+        ui.shadowSource = 'news'; ui.shadowIndex = idx; ui.selectedWord = null;
+        ui.recognizedText = ''; ui.accuracyScore = null; ui.wordDiff = []; ui.recordedAudioUrl = null;
+        setTab('shadow');
+      }
+    }
+
+    function renderToday() {
+      const plan = PLAN_CONFIG[state.studyMinutes] || PLAN_CONFIG[10];
+      const streak = getStreak();
+      const todayStr = getTodayStr();
+      const isChecked = state.checkedDates.includes(todayStr);
+
+      // Compute task completion
+      const taskRows = plan.tasks.map(t => {
+        const cur = getTaskProgress(t.key);
+        const done = cur >= t.target;
+        return { ...t, cur, done };
+      });
+      const doneTasks = taskRows.filter(t => t.done).length;
+
+      // Daily Picks
+      const dailyQuote = getCurrentQuote();
+      const rankInfo = getRankInfo(state.xp);
+      const dIdx = getDayIndex();
+      const dailyBiz = BUSINESS_DATA[dIdx % BUSINESS_DATA.length];
+      const dailyEdit = EDITORIAL_DATA[dIdx % EDITORIAL_DATA.length];
+      const dailyLife = DAILY_DATA[dIdx % DAILY_DATA.length];
+
+      // 7-day strip
+      const wLabels = ['日', '一', '二', '三', '四', '五', '六'];
+      const now = new Date();
+      const weekDays = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        weekDays.push({ label: wLabels[d.getDay()], dayNum: d.getDate(), done: state.checkedDates.includes(key), isToday: i === 0 });
+      }
+
+      return `
+        <!-- Daily Positive / Philosophy Quote Note -->
+        <section class="paper-card rounded-xl px-3.5 py-2.5 mb-3.5 bg-[#FEF9EC] border-[#D8C7A2]">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-hand text-[12.5px] font-bold text-[#9A3412]">✨ 今日能量签 · ${rankInfo.current.icon} Lv.${rankInfo.current.level} ${rankInfo.current.name}</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="speakCurrentQuote()" class="text-[11px] font-bold text-[#5C5248]">🔊</button>
+              <button type="button" onclick="nextDailyQuote()" class="text-[11px] font-bold text-[#9A3412] underline decoration-dotted">换一句</button>
+            </div>
+          </div>
+          <p class="font-editorial text-[12.5px] italic text-[#1F1B18] leading-snug">“${escapeHtml(dailyQuote.en)}”</p>
+          <p class="font-hand text-[12.5px] text-[#5C5248] mt-0.5">${escapeHtml(dailyQuote.zh)} <span class="opacity-70">${escapeHtml(dailyQuote.author)}</span></p>
+        </section>
+
+        <!-- Time Selector Strip -->
+        <section class="paper-card rounded-xl p-3.5 mb-4">
+          <div class="tape-strip"></div>
+          <div class="flex items-center justify-between mb-2 pt-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#5C5248]">今日学习时长</span>
+            <span class="font-hand text-[14px] text-[#B42318]">点选切换打卡计划 ↓</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            ${[10, 20, 30].map(m => `
+              <button type="button" onclick="setStudyMinutes(${m})"
+                class="py-2 px-1 rounded-lg border text-center transition active:scale-95 ${
+                  state.studyMinutes === m
+                    ? 'bg-[#1F1B18] text-[#FCF9F2] border-[#1F1B18] shadow-[2px_2px_0_rgba(180,35,24,0.45)]'
+                    : 'bg-[#F5EFE3] text-[#1F1B18] border-[#CBBFA9]'
+                }">
+                <div class="font-masthead text-base font-extrabold leading-none">${m} <span class="text-[11px] font-sans font-normal">分钟</span></div>
+                <div class="font-hand text-[12px] opacity-85 mt-0.5">${m === 10 ? '晨间轻享' : m === 20 ? '午间精读' : '晚间沉浸'}</div>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="dashed-rule my-2.5"></div>
+
+          <!-- Generated Daily Check-in Checklist -->
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h2 class="font-masthead text-[15px] font-bold text-[#1F1B18]">${plan.name}</h2>
+              <p class="text-[11px] text-[#5C5248]">${plan.subtitle}</p>
+            </div>
+            <span class="sticker-tag bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30 font-hand text-[13px] font-bold">
+              ${doneTasks}/${taskRows.length} 已完成
+            </span>
+          </div>
+
+          <div class="space-y-2 mb-3">
+            ${taskRows.map(t => `
+              <button type="button" onclick="jumpToPlanTask('${t.tab}', '${t.libMode || ''}', '${t.meTab || ''}')"
+                class="w-full flex items-center justify-between gap-2.5 p-2.5 rounded-lg border text-left transition active:scale-[0.99] ${
+                  t.done ? 'bg-[#EFF7F2] border-[#1B5E3A]/35' : 'bg-[#FCF9F2] border-[#D5C9B4] hover:border-[#1F1B18]/40'
+                }">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-5 h-5 rounded flex items-center justify-center shrink-0 text-[11px] font-bold border ${
+                    t.done ? 'bg-[#1B5E3A] border-[#1B5E3A] text-white' : 'border-[#8C7F70] text-transparent'
+                  }">✓</div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold ${t.done ? 'line-through text-[#1B5E3A]' : 'text-[#1F1B18]'}">${escapeHtml(t.label)} · ${t.target}${t.unit}</div>
+                    <div class="text-[10px] text-[#5C5248] truncate">${escapeHtml(t.desc)}</div>
+                  </div>
+                </div>
+                <span class="shrink-0 text-[11px] font-bold ${t.done ? 'text-[#1B5E3A]' : 'text-[#5C5248]'}">${Math.min(t.cur, t.target)}/${t.target} →</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Stamp Check-in Row -->
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-dashed border-[#CBBFA9]">
+            <div class="flex-1">
+              <div class="grid grid-cols-7 gap-1 mb-1">
+                ${weekDays.map(d => `
+                  <div class="flex flex-col items-center">
+                    <span class="text-[9px] text-[#8C7F70]">${d.label}</span>
+                    <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                      d.done ? 'bg-[#B42318] text-white' : d.isToday ? 'border border-[#B42318] text-[#B42318]' : 'bg-[#EAE0CC] text-[#7A6E61]'
+                    }">${d.done ? '✓' : d.dayNum}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="font-hand text-[12px] text-[#5C5248]">连续打卡 ${streak} 天 · 累计 ${state.xp} XP</div>
+            </div>
+            <button type="button" onclick="checkInToday(true)" class="shrink-0 active:scale-95 transition">
+              ${isChecked ? `
+                <div class="stamp-seal">
+                  <span class="font-hand text-[11px] leading-none">今日已阅</span>
+                  <span class="text-sm leading-tight">★ 打卡</span>
+                  <span class="text-[9px] leading-none opacity-80">${todayStr.slice(5)}</span>
+                </div>
+              ` : `
+                <div class="px-3.5 py-2.5 rounded-xl btn-crimson text-center">
+                  <div class="text-xs font-bold leading-none">盖章打卡</div>
+                  <div class="font-hand text-[11px] opacity-90 mt-0.5">+50 XP</div>
+                </div>
+              `}
+            </button>
+          </div>
+        </section>
+
+        ${LIVE_NEWS_DATA.length ? `
+        <section class="paper-card torn-bottom rounded-t-xl p-4 mb-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="sticker-tag tilt-l bg-[#B42318] text-white border-[#8E1B12] font-hand text-[12.5px] font-bold">🌐 今日海外热点 · ${escapeHtml(LIVE_NEWS_DATA[0].category || '精选')}</span>
+            <button type="button" onclick="speakLiveNews('${LIVE_NEWS_DATA[0].id}')" class="text-xs font-bold text-[#B42318]">🔊 听新闻</button>
+          </div>
+          <h3 class="font-masthead text-[16px] font-extrabold text-[#1F1B18] leading-snug mb-1.5">${escapeHtml(LIVE_NEWS_DATA[0].title)}</h3>
+          <p class="font-editorial text-[13.5px] text-[#1F1B18] leading-[1.68] mb-2">${escapeHtml(LIVE_NEWS_DATA[0].summary)}</p>
+          <p class="text-xs text-[#5C5248] leading-relaxed mb-2">${escapeHtml(LIVE_NEWS_DATA[0].translation || '')}</p>
+          ${(LIVE_NEWS_DATA[0].highlights && LIVE_NEWS_DATA[0].highlights.length) ? `
+            <div class="font-hand text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded border border-[#1B5E3A]/20 mb-2.5">
+              ✎ 重点词：${LIVE_NEWS_DATA[0].highlights.map(h => `<strong>${escapeHtml(h.word)}</strong>(${escapeHtml(h.meaning)})`).join(' · ')}
+            </div>
+          ` : ''}
+          <div class="flex items-center justify-between text-[10px] text-[#8C7F70] mb-2.5">
+            <span>来源：${escapeHtml(LIVE_NEWS_DATA[0].source || '')}</span>
+            <span>更新：${escapeHtml(LIVE_NEWS_UPDATED)} · 含 ${LIVE_NEWS_DATA.length} 条新报</span>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="openLiveNewsShadow('${LIVE_NEWS_DATA[0].id}')" class="flex-1 py-2 rounded-lg btn-crimson text-xs font-bold">🎙️ 跟读这条热点 &amp; 点词查义</button>
+            ${LIVE_NEWS_DATA[0].url ? `<a href="${escapeHtml(LIVE_NEWS_DATA[0].url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg btn-paper text-xs font-bold">原文 ↗</a>` : ''}
+          </div>
+        </section>
+        ` : ''}
+
+        <!-- Headline Feature: Editorial / TED Pick (Torn Paper Card) -->
+        <section class="paper-card torn-bottom rounded-t-xl p-4 mb-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="sticker-tag tilt-l bg-[#EEF4FB] text-[#1E3A5F] border-[#1E3A5F]/30 font-hand text-[13px] font-bold">${escapeHtml(dailyEdit.source)}</span>
+            <button type="button" onclick="speakEditorial('${dailyEdit.id}')" class="text-xs font-bold text-[#1E3A5F]">🔊 听简报</button>
+          </div>
+          <h3 class="font-masthead text-[17px] font-extrabold text-[#1F1B18] mb-1">今日头版 · ${escapeHtml(dailyEdit.phrase)}</h3>
+          <p class="font-editorial text-[14px] text-[#1F1B18] leading-relaxed mb-2">${escapeHtml(dailyEdit.sentence)}</p>
+          <p class="text-xs text-[#5C5248] leading-relaxed mb-2.5">${escapeHtml(dailyEdit.translation)}</p>
+          <p class="font-hand text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-3">✎ ${escapeHtml(dailyEdit.note)}</p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openShadowWithItem('${dailyEdit.id}', 'editorial')" class="flex-1 py-2 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
+            <button type="button" onclick="toggleBookmark('${dailyEdit.id}')" class="px-3 py-2 rounded-lg btn-paper text-xs font-bold">${state.bookmarks.includes(dailyEdit.id) ? '★' : '☆'}</button>
+          </div>
+        </section>
+
+        <!-- Two Column Newspaper Clippings: Business & TV Drama -->
+        <section class="grid grid-cols-1 gap-3 mb-2">
+          <article class="paper-card rounded-xl p-3.5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="sticker-tag bg-[#EAE0CC] text-[#1F1B18] font-bold">商务一角 · ${escapeHtml(dailyBiz.cat)}</span>
+              <button type="button" onclick="speakBizSentence('${dailyBiz.id}')" class="text-xs font-bold text-[#1F1B18]">🔊</button>
+            </div>
+            <div class="font-editorial text-[15px] font-bold text-[#1F1B18]">${escapeHtml(dailyBiz.phrase)}</div>
+            <div class="text-xs text-[#5C5248] mb-2">${escapeHtml(dailyBiz.meaning)}</div>
+            <p class="text-[12px] text-[#2D2620] leading-relaxed mb-2.5 border-l-2 border-[#1E3A5F] pl-2.5">${escapeHtml(dailyBiz.sentence)}</p>
+            <button type="button" onclick="openShadowWithItem('${dailyBiz.id}', 'business')" class="text-xs font-bold text-[#1E3A5F] underline decoration-dotted">去跟读这句 →</button>
+          </article>
+
+          <article class="paper-card rounded-xl p-3.5">
+            <div class="tape-strip tape-left"></div>
+            <div class="flex items-center justify-between mb-1.5 pt-1">
+              <span class="sticker-tag tilt-r bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30 font-hand text-[13px] font-bold">美剧生活句 · ${escapeHtml(dailyLife.scene)}</span>
+              <button type="button" onclick="speakDailyItem('${dailyLife.id}')" class="text-xs font-bold text-[#B42318]">🔊</button>
+            </div>
+            <div class="font-editorial text-[15px] font-bold text-[#1F1B18]">${escapeHtml(dailyLife.phrase)}</div>
+            <p class="text-[12px] text-[#2D2620] leading-relaxed my-1.5">${escapeHtml(dailyLife.sentence)}</p>
+            <p class="text-[11px] text-[#5C5248] mb-2">${escapeHtml(dailyLife.translation)}</p>
+            <button type="button" onclick="openShadowWithItem('${dailyLife.id}', 'daily')" class="text-xs font-bold text-[#B42318] underline decoration-dotted">去跟读练习 →</button>
+          </article>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 2: LIBRARY (Business / NYT+TED Editorial / TV Drama / Dialogues)
+    // =========================================================================
+    function renderLibrary() {
+      const totalItems = BUSINESS_DATA.length + TRADE_VOCAB_DATA.length + GLOBAL_OFFICE_DATA.length + EDITORIAL_DATA.length + DAILY_DATA.length + IELTS_DATA.length;
+      let body = '';
+
+      if (ui.libMode === 'paragraphs') {
+        body = `
+          <div class="text-[11px] text-[#5C5248] bg-[#FCF9F2] border border-dashed border-[#C6B8A0] rounded-lg px-3 py-2 mb-3 leading-relaxed">
+            专治“只能说简单短句”！每段提供<strong>简单版 vs 流利长段升级版</strong>与核心衔接词，支持全段朗读与逐词点查。
+          </div>
+          <div class="space-y-3.5">
+            ${PARAGRAPHS_DATA.map(p => `
+              <article class="paper-card rounded-xl p-4">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="sticker-tag tilt-l bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30 font-hand text-[12px] font-bold">${escapeHtml(p.cat)}</span>
+                  <button type="button" onclick="toggleBookmark('${p.id}')" class="text-base ${state.bookmarks.includes(p.id) ? 'text-[#B42318]' : 'text-[#BDB09A]'}">${state.bookmarks.includes(p.id) ? '★' : '☆'}</button>
+                </div>
+                <h3 class="font-masthead text-[15px] font-bold text-[#1F1B18] mb-2">${escapeHtml(p.title)}</h3>
+                <div class="text-[11px] text-[#8C7F70] bg-[#EAE0CC]/50 px-2.5 py-1.5 rounded mb-2">
+                  <span class="font-bold">简单版：</span><span class="italic">${escapeHtml(p.simple)}</span>
+                </div>
+                <p class="font-editorial text-[13.5px] text-[#1F1B18] leading-[1.68] mb-2">${escapeHtml(p.text)}</p>
+                <p class="text-[11.5px] text-[#5C5248] leading-relaxed mb-2">${escapeHtml(p.translation)}</p>
+                <div class="font-hand text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-3">
+                  ✎ 核心衔接词：${p.connectors.map(c => escapeHtml(c)).join(' · ')}
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="speakParagraph('${p.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 听整段</button>
+                  <button type="button" onclick="openShadowWithItem('${p.id}', 'paragraphs')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读整段 &amp; 点词查义</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else if (ui.libMode === 'trade') {
+        const filters = ['全部', '贸易条款', '生产交付', '结算单证', '销售增长', '直播带货'];
+        const list = TRADE_VOCAB_DATA.filter(t => ui.tradeFilter === '全部' || t.cat === ui.tradeFilter);
+        body = `
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2.5">
+            ${filters.map(f => `
+              <button type="button" onclick="ui.tradeFilter='${f}'; render();"
+                class="shrink-0 px-2.5 py-1 rounded-md text-[11px] font-bold border ${ui.tradeFilter === f ? 'bg-[#B42318] text-white border-[#B42318]' : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'}">${f}</button>
+            `).join('')}
+          </div>
+          <div class="space-y-3">
+            ${list.map(t => `
+              <article class="paper-card rounded-xl p-3.5">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="sticker-tag bg-[#FDF2F2] text-[#B42318] border-[#B42318]/25 font-bold">${escapeHtml(t.cat)}</span>
+                  <button type="button" onclick="toggleBookmark('${t.id}')" class="text-base ${state.bookmarks.includes(t.id) ? 'text-[#B42318]' : 'text-[#BDB09A]'}">${state.bookmarks.includes(t.id) ? '★' : '☆'}</button>
+                </div>
+                <div class="font-editorial text-[15px] font-bold text-[#1F1B18]">${escapeHtml(t.phrase)}</div>
+                <div class="text-xs font-semibold text-[#B42318] mb-2">${escapeHtml(t.meaning)}</div>
+                <div class="p-2.5 rounded-lg bg-[#F5EFE3] border-l-2 border-[#B42318] mb-2">
+                  <div class="font-editorial text-[13px] text-[#1F1B18] leading-relaxed">${escapeHtml(t.sentence)}</div>
+                  <div class="text-[11px] text-[#5C5248] mt-1">${escapeHtml(t.translation)}</div>
+                </div>
+                <div class="font-hand text-[12.5px] text-[#5C5248] mb-2.5">✎ ${escapeHtml(t.tip)}</div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="speakTradeItem('${t.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
+                  <button type="button" onclick="openShadowWithItem('${t.id}', 'trade')" class="flex-1 py-1.5 rounded-lg btn-crimson text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else if (ui.libMode === 'global') {
+        const filters = ['全部', '同事闲聊', '下班社交', '出差展会', '英语面试'];
+        const list = GLOBAL_OFFICE_DATA.filter(g => ui.globalFilter === '全部' || g.cat === ui.globalFilter);
+        body = `
+          <div class="text-[11px] text-[#5C5248] bg-[#FCF9F2] border border-dashed border-[#C6B8A0] rounded-lg px-3 py-2 mb-2.5 leading-relaxed">
+            覆盖外企同事 Small Talk、下班社交、国际出差展会与通用英语面试模板（不含任何个人信息，可直接套用）。
+          </div>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2.5">
+            ${filters.map(f => `
+              <button type="button" onclick="ui.globalFilter='${f}'; render();"
+                class="shrink-0 px-2.5 py-1 rounded-md text-[11px] font-bold border ${ui.globalFilter === f ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'}">${f}</button>
+            `).join('')}
+          </div>
+          <div class="space-y-3">
+            ${list.map(g => `
+              <article class="paper-card rounded-xl p-3.5">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="sticker-tag bg-[#EEF4FB] text-[#1E3A5F] border-[#1E3A5F]/25 font-bold">${escapeHtml(g.cat)}</span>
+                  <button type="button" onclick="toggleBookmark('${g.id}')" class="text-base ${state.bookmarks.includes(g.id) ? 'text-[#B42318]' : 'text-[#BDB09A]'}">${state.bookmarks.includes(g.id) ? '★' : '☆'}</button>
+                </div>
+                <div class="font-editorial text-[15px] font-bold text-[#1F1B18]">${escapeHtml(g.phrase)}</div>
+                <div class="text-xs font-semibold text-[#1E3A5F] mb-2">${escapeHtml(g.meaning)}</div>
+                <div class="p-2.5 rounded-lg bg-[#F5EFE3] border-l-2 border-[#1E3A5F] mb-2">
+                  <div class="font-editorial text-[13px] text-[#1F1B18] leading-relaxed">${escapeHtml(g.sentence)}</div>
+                  <div class="text-[11px] text-[#5C5248] mt-1">${escapeHtml(g.translation)}</div>
+                </div>
+                <div class="font-hand text-[12.5px] text-[#5C5248] mb-2.5">✎ ${escapeHtml(g.tip)}</div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="speakGlobalItem('${g.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
+                  <button type="button" onclick="openShadowWithItem('${g.id}', 'global')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else if (ui.libMode === 'business') {
+        const cats = ['全部', '会议沟通', '邮件写作', '谈判协商', '汇报演讲', '职场闲聊'];
+        const q = ui.bizQuery.trim().toLowerCase();
+        const filtered = BUSINESS_DATA.filter(item =>
+          (ui.bizCat === '全部' || item.cat === ui.bizCat) &&
+          (!q || item.phrase.toLowerCase().includes(q) || item.meaning.includes(q) || item.sentence.toLowerCase().includes(q))
+        );
+        body = `
+          <input id="bizSearchInput" type="search" value="${escapeHtml(ui.bizQuery)}" placeholder="搜索商务表达、中文释义或例句..."
+            class="w-full px-3.5 py-2 mb-2.5 rounded-lg bg-[#FCF9F2] border border-[#C6B8A0] text-xs text-[#1F1B18] focus:outline-none focus:border-[#1F1B18]" />
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2.5">
+            ${cats.map(c => `
+              <button type="button" onclick="ui.bizCat='${c}'; render();"
+                class="shrink-0 px-2.5 py-1 rounded-md text-[11px] font-bold border transition ${ui.bizCat === c ? 'bg-[#1F1B18] text-[#FCF9F2] border-[#1F1B18]' : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'}">${c}</button>
+            `).join('')}
+          </div>
+          <div class="space-y-3">
+            ${filtered.map(item => `
+              <article class="paper-card rounded-xl p-3.5">
+                <div class="flex items-center justify-between mb-1.5">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="sticker-tag bg-[#EEF4FB] text-[#1E3A5F] border-[#1E3A5F]/25 font-bold">${escapeHtml(item.cat)}</span>
+                    <span class="sticker-tag bg-[#F5EFE3] text-[#5C5248]">${escapeHtml(item.tone)}</span>
+                  </div>
+                  <button type="button" onclick="toggleBookmark('${item.id}')" class="text-base ${state.bookmarks.includes(item.id) ? 'text-[#B42318]' : 'text-[#BDB09A]'}">${state.bookmarks.includes(item.id) ? '★' : '☆'}</button>
+                </div>
+                <div class="font-editorial text-[16px] font-bold text-[#1F1B18]">${escapeHtml(item.phrase)}</div>
+                <div class="text-[11px] text-[#8C7F70] mb-1">${escapeHtml(item.ipa)}</div>
+                <div class="text-xs font-semibold text-[#1F1B18] mb-2">${escapeHtml(item.meaning)}</div>
+                <div class="p-2.5 rounded-lg bg-[#F5EFE3] border-l-2 border-[#1E3A5F] mb-2">
+                  <div class="font-editorial text-[13px] text-[#1F1B18] leading-relaxed">${escapeHtml(item.sentence)}</div>
+                  <div class="text-[11px] text-[#5C5248] mt-1">${escapeHtml(item.translation)}</div>
+                </div>
+                <div class="font-hand text-[13px] text-[#5C5248] mb-2.5">✎ 升级：<span class="line-through opacity-70">${escapeHtml(item.basic)}</span> → <span class="text-[#1E3A5F] font-bold">${escapeHtml(item.phrase)}</span> · ${escapeHtml(item.tip)}</div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="speakBizSentence('${item.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
+                  <button type="button" onclick="openShadowWithItem('${item.id}', 'business')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else if (ui.libMode === 'editorial') {
+        const filters = ['全部', 'NYT 外刊风', 'TED 风格'];
+        const list = EDITORIAL_DATA.filter(e => ui.editFilter === '全部' || e.source === ui.editFilter);
+        body = `
+          <div class="text-[11px] text-[#5C5248] bg-[#FCF9F2] border border-dashed border-[#C6B8A0] rounded-lg px-3 py-2 mb-3 leading-relaxed">
+            仿照《纽约时报》评论与 TED 演讲风格编写的原创精读例句，便于拆解高阶句型与日常/商务迁移。
+          </div>
+          <div class="flex gap-1.5 mb-3">
+            ${filters.map(f => `
+              <button type="button" onclick="ui.editFilter='${f}'; render();"
+                class="px-3 py-1 rounded-md text-[11px] font-bold border ${ui.editFilter === f ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'}">${f}</button>
+            `).join('')}
+          </div>
+          <div class="space-y-3">
+            ${list.map(e => `
+              <article class="paper-card rounded-xl p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex gap-1.5">
+                    <span class="sticker-tag ${e.source === 'TED 风格' ? 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30' : 'bg-[#EEF4FB] text-[#1E3A5F] border-[#1E3A5F]/30'} font-hand text-[12px] font-bold">${escapeHtml(e.source)}</span>
+                    <span class="sticker-tag bg-[#F5EFE3] text-[#5C5248]">${escapeHtml(e.tag)}</span>
+                  </div>
+                  <button type="button" onclick="toggleBookmark('${e.id}')" class="text-base ${state.bookmarks.includes(e.id) ? 'text-[#B42318]' : 'text-[#BDB09A]'}">${state.bookmarks.includes(e.id) ? '★' : '☆'}</button>
+                </div>
+                <div class="font-masthead text-[15px] font-bold text-[#1F1B18] mb-1">${escapeHtml(e.phrase)}</div>
+                <p class="font-editorial text-[14px] text-[#1F1B18] leading-relaxed mb-1.5">${escapeHtml(e.sentence)}</p>
+                <p class="text-xs text-[#5C5248] leading-relaxed mb-2">${escapeHtml(e.translation)}</p>
+                <div class="font-hand text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-3">✎ ${escapeHtml(e.note)}</div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="speakEditorial('${e.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
+                  <button type="button" onclick="openShadowWithItem('${e.id}', 'editorial')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else if (ui.libMode === 'daily') {
+        body = `
+          <div class="space-y-3">
+            ${DAILY_DATA.map(d => `
+              <article class="paper-card rounded-xl p-4">
+                <div class="flex items-center justify-between mb-1.5">
+                  <div class="flex gap-1.5">
+                    <span class="sticker-tag bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30 font-hand text-[12px] font-bold">美剧日常</span>
+                    <span class="sticker-tag bg-[#F5EFE3] text-[#5C5248]">${escapeHtml(d.scene)}</span>
+                  </div>
+                  <button type="button" onclick="toggleBookmark('${d.id}')" class="text-base ${state.bookmarks.includes(d.id) ? 'text-[#B42318]' : 'text-[#BDB09A]'}">${state.bookmarks.includes(d.id) ? '★' : '☆'}</button>
+                </div>
+                <div class="font-editorial text-[16px] font-bold text-[#1F1B18] mb-1">${escapeHtml(d.phrase)}</div>
+                <p class="font-editorial text-[13.5px] text-[#1F1B18] leading-relaxed mb-1">${escapeHtml(d.sentence)}</p>
+                <p class="text-xs text-[#5C5248] mb-2">${escapeHtml(d.translation)}</p>
+                <div class="font-hand text-[13px] text-[#5C5248] mb-3">✎ ${escapeHtml(d.tip)}</div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="speakDailyItem('${d.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 听语气</button>
+                  <button type="button" onclick="openShadowWithItem('${d.id}', 'daily')" class="flex-1 py-1.5 rounded-lg btn-crimson text-xs font-bold">🎙️ 跟读模仿</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="space-y-4">
+            ${DIALOGUES_DATA.map(dlg => `
+              <article class="paper-card rounded-xl p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <h3 class="font-masthead text-[15px] font-bold text-[#1F1B18]">${escapeHtml(dlg.title)}</h3>
+                    <p class="text-[11px] text-[#5C5248]">${escapeHtml(dlg.scene)} · ${escapeHtml(dlg.level)}</p>
+                  </div>
+                  <button type="button" onclick="speakDialogueAll('${dlg.id}')" class="px-3 py-1.5 rounded-lg btn-ink text-[11px] font-bold">▶ 连播</button>
+                </div>
+                <div class="space-y-2">
+                  ${dlg.lines.map((line, i) => `
+                    <div class="p-2.5 rounded-lg border ${i % 2 === 0 ? 'bg-[#EEF4FB] border-[#1E3A5F]/20' : 'bg-[#F5EFE3] border-[#D5C9B4]'}">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-bold text-[#1E3A5F]">${escapeHtml(line.speaker)} · ${escapeHtml(line.role)}</span>
+                        <button type="button" onclick="speakDialogueLine('${dlg.id}', ${i})" class="text-xs font-bold text-[#1E3A5F]">🔊</button>
+                      </div>
+                      <div class="font-editorial text-[13px] text-[#1F1B18] leading-relaxed">${escapeHtml(line.en)}</div>
+                      <div class="text-[11px] text-[#5C5248] mt-1">${escapeHtml(line.zh)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="flex items-center justify-between text-[11px] text-[#5C5248] mb-2 px-0.5">
+          <span>当前馆藏：<strong class="text-[#1F1B18]">${totalItems} 条词句</strong> + <strong class="text-[#B42318]">${PARAGRAPHS_DATA.length} 篇长段</strong></span>
+          <span class="font-hand text-[12px]">← 滑动切换 →</span>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar p-1 rounded-xl bg-[#E8DEC8] border border-[#CBBFA9] mb-3">
+          ${[
+            { k: 'paragraphs', l: `长段(${PARAGRAPHS_DATA.length})` },
+            { k: 'trade', l: `外贸直播(${TRADE_VOCAB_DATA.length})` },
+            { k: 'global', l: `外企面试(${GLOBAL_OFFICE_DATA.length})` },
+            { k: 'business', l: `商务(${BUSINESS_DATA.length})` },
+            { k: 'editorial', l: `外刊TED(${EDITORIAL_DATA.length})` },
+            { k: 'daily', l: `美剧(${DAILY_DATA.length})` },
+            { k: 'dialogue', l: `对话(${DIALOGUES_DATA.length})` }
+          ].map(m => `
+            <button type="button" onclick="ui.libMode='${m.k}'; render();"
+              class="shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${ui.libMode === m.k ? 'bg-[#FCF9F2] text-[#1F1B18] shadow-xs border border-[#C6B8A0]' : 'text-[#5C5248]'}">${m.l}</button>
+          `).join('')}
+        </div>
+        ${body}
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 3: IELTS (30 High-Frequency Index Cards)
+    // =========================================================================
+    function getFilteredIelts() {
+      return IELTS_DATA.filter(w => ui.ieltsTopic === '全部' || w.topic === ui.ieltsTopic);
+    }
+
+    function markIeltsWord(id, status) {
+      state.wordMastery[id] = status;
+      state.todayWordsCount += 1;
+      state.xp += status === 'mastered' ? 10 : 5;
+      saveState();
+      updateHeader();
+      showToast(status === 'mastered' ? '已标记掌握 +10 XP' : '已加入重点复习 +5 XP');
+      const filtered = getFilteredIelts();
+      ui.ieltsFlipped = false;
+      if (filtered.length > 0) ui.ieltsCardIndex = (ui.ieltsCardIndex + 1) % filtered.length;
+      render();
+    }
+
+    function renderIelts() {
+      const topics = ['全部', '学术通用', '经济商业', '环境能源', '教育科技', '社会文化'];
+      const filtered = getFilteredIelts();
+      if (ui.ieltsCardIndex >= filtered.length) ui.ieltsCardIndex = 0;
+      const card = filtered[ui.ieltsCardIndex];
+      const mastered = Object.values(state.wordMastery).filter(v => v === 'mastered').length;
+      const hard = Object.values(state.wordMastery).filter(v => v === 'hard').length;
+
+      const cardView = card ? `
+        <div class="flex items-center justify-between text-[11px] text-[#5C5248] mb-2">
+          <span>索引卡 ${ui.ieltsCardIndex + 1} / ${filtered.length}</span>
+          <span class="font-hand text-[13px]">点击卡片翻转查看释义 ↺</span>
+        </div>
+        <div class="flip-perspective mb-4">
+          <div class="flip-inner ${ui.ieltsFlipped ? 'is-flipped' : ''}" onclick="ui.ieltsFlipped=!ui.ieltsFlipped; render();">
+            <div class="flip-face">
+              <div class="flex items-center justify-between">
+                <div class="flex gap-1.5">
+                  <span class="sticker-tag bg-[#EFF7F2] text-[#1B5E3A] border-[#1B5E3A]/30 font-bold">${escapeHtml(card.topic)}</span>
+                  <span class="sticker-tag bg-[#F5EFE3] text-[#5C5248]">${escapeHtml(card.band)}</span>
+                </div>
+                <button type="button" onclick="event.stopPropagation(); toggleBookmark('${card.id}')" class="text-lg ${state.bookmarks.includes(card.id) ? 'text-[#B42318]' : 'text-[#BDB09A]'}">${state.bookmarks.includes(card.id) ? '★' : '☆'}</button>
+              </div>
+              <div class="text-center my-4">
+                <div class="font-masthead text-3xl font-black text-[#1F1B18] mb-1">${escapeHtml(card.word)}</div>
+                <div class="text-xs text-[#8C7F70] mb-3">${escapeHtml(card.pos)} · ${escapeHtml(card.ipa)}</div>
+                <button type="button" onclick="event.stopPropagation(); speakIeltsWord('${card.id}')" class="px-4 py-1.5 rounded-full bg-[#EFF7F2] border border-[#1B5E3A]/30 text-[#1B5E3A] text-xs font-bold">🔊 听单词发音</button>
+              </div>
+              <div class="text-center font-hand text-[13px] text-[#8C7F70]">轻触翻转查看同义替换与例句</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-masthead text-lg font-bold text-[#1F1B18]">${escapeHtml(card.word)}</span>
+                  <button type="button" onclick="event.stopPropagation(); speakIeltsSentence('${card.id}')" class="px-2.5 py-1 rounded-full bg-[#EFF7F2] text-[#1B5E3A] text-[11px] font-bold">🔊 读例句</button>
+                </div>
+                <div class="text-sm font-bold text-[#1B5E3A] mb-2">${escapeHtml(card.meaning)}</div>
+                <div class="text-xs text-[#5C5248] mb-1.5"><strong class="text-[#1F1B18]">同义替换：</strong>${escapeHtml(card.synonyms)}</div>
+                <div class="text-xs text-[#5C5248] mb-2.5"><strong class="text-[#1F1B18]">高频搭配：</strong><span class="italic">${escapeHtml(card.collocation)}</span></div>
+                <div class="p-2.5 rounded-lg bg-[#F5EFE3] border-l-2 border-[#1B5E3A] text-xs leading-relaxed">
+                  <div class="font-editorial text-[#1F1B18]">${escapeHtml(card.sentence)}</div>
+                  <div class="text-[#5C5248] mt-1">${escapeHtml(card.translation)}</div>
+                </div>
+              </div>
+              <div class="mt-2.5 flex justify-end">
+                <button type="button" onclick="event.stopPropagation(); openShadowWithItem('${card.id}', 'ielts')" class="px-3 py-1.5 rounded-lg btn-ink text-[11px] font-bold">🎙️ 跟读 &amp; 查词</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <button type="button" onclick="markIeltsWord('${card.id}', 'hard')" class="py-2.5 rounded-lg bg-[#FDF2F2] text-[#B42318] border border-[#B42318]/35 text-xs font-bold">不认识</button>
+          <button type="button" onclick="markIeltsWord('${card.id}', 'learning')" class="py-2.5 rounded-lg bg-[#FDE68A]/60 text-[#1F1B18] border border-[#C6B8A0] text-xs font-bold">模糊</button>
+          <button type="button" onclick="markIeltsWord('${card.id}', 'mastered')" class="py-2.5 rounded-lg bg-[#1B5E3A] text-white text-xs font-bold">掌握了 ✓</button>
+        </div>
+        <div class="flex justify-between">
+          <button type="button" onclick="ui.ieltsFlipped=false; ui.ieltsCardIndex=(ui.ieltsCardIndex-1+${filtered.length})%${filtered.length}; render();" class="px-3.5 py-1.5 rounded-lg btn-paper text-xs font-bold">← 上一个</button>
+          <button type="button" onclick="ui.ieltsFlipped=false; ui.ieltsCardIndex=(ui.ieltsCardIndex+1)%${filtered.length}; render();" class="px-3.5 py-1.5 rounded-lg btn-paper text-xs font-bold">下一个 →</button>
+        </div>
+      ` : '';
+
+      const listView = `
+        <div class="space-y-2.5">
+          ${filtered.map(w => `
+            <div class="paper-card rounded-xl p-3.5">
+              <div class="flex items-start justify-between mb-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-masthead text-[15px] font-bold text-[#1F1B18]">${escapeHtml(w.word)}</span>
+                  <span class="text-[11px] text-[#8C7F70]">${escapeHtml(w.pos)} ${escapeHtml(w.ipa)}</span>
+                  ${state.wordMastery[w.id] === 'mastered' ? '<span class="sticker-tag bg-[#EFF7F2] text-[#1B5E3A]">已掌握</span>' : ''}
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="speakIeltsWord('${w.id}')" class="text-xs font-bold text-[#1B5E3A]">🔊</button>
+                  <button type="button" onclick="toggleBookmark('${w.id}')" class="text-sm ${state.bookmarks.includes(w.id) ? 'text-[#B42318]' : 'text-[#BDB09A]'}">${state.bookmarks.includes(w.id) ? '★' : '☆'}</button>
+                </div>
+              </div>
+              <div class="text-xs font-medium text-[#1F1B18] mb-1">${escapeHtml(w.meaning)}</div>
+              <div class="text-[11px] text-[#5C5248] mb-2">替换：<span class="text-[#1B5E3A] font-medium">${escapeHtml(w.synonyms)}</span></div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-dashed border-[#D5C9B4]">
+                <span class="text-[11px] text-[#8C7F70] italic truncate pr-2">${escapeHtml(w.collocation)}</span>
+                <button type="button" onclick="openShadowWithItem('${w.id}', 'ielts')" class="shrink-0 text-[11px] font-bold text-[#1B5E3A]">跟读 →</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      return `
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <div class="paper-card rounded-lg p-2 text-center"><div class="font-masthead text-base font-extrabold text-[#1B5E3A]">${mastered}</div><div class="text-[10px] text-[#5C5248]">已掌握</div></div>
+          <div class="paper-card rounded-lg p-2 text-center"><div class="font-masthead text-base font-extrabold text-[#B42318]">${hard}</div><div class="text-[10px] text-[#5C5248]">需复习</div></div>
+          <div class="paper-card rounded-lg p-2 text-center"><div class="font-masthead text-base font-extrabold text-[#1F1B18]">${IELTS_DATA.length}</div><div class="text-[10px] text-[#5C5248]">总词数</div></div>
+        </div>
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-[#E8DEC8] border border-[#CBBFA9] mb-2.5">
+          <button type="button" onclick="ui.ieltsMode='card'; render();" class="py-1.5 rounded-lg text-xs font-bold ${ui.ieltsMode === 'card' ? 'bg-[#FCF9F2] text-[#1F1B18] border border-[#C6B8A0]' : 'text-[#5C5248]'}">闪卡记忆</button>
+          <button type="button" onclick="ui.ieltsMode='list'; render();" class="py-1.5 rounded-lg text-xs font-bold ${ui.ieltsMode === 'list' ? 'bg-[#FCF9F2] text-[#1F1B18] border border-[#C6B8A0]' : 'text-[#5C5248]'}">索引列表</button>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2.5">
+          ${topics.map(t => `
+            <button type="button" onclick="ui.ieltsTopic='${t}'; ui.ieltsCardIndex=0; ui.ieltsFlipped=false; render();"
+              class="shrink-0 px-2.5 py-1 rounded-md text-[11px] font-bold border ${ui.ieltsTopic === t ? 'bg-[#1B5E3A] text-white border-[#1B5E3A]' : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'}">${t}</button>
+          `).join('')}
+        </div>
+        ${ui.ieltsMode === 'card' ? cardView : listView}
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 4: SHADOWING STUDIO (Tap-to-Define Any Word!)
+    // =========================================================================
+    function renderShadow() {
+      const list = getShadowList();
+      if (ui.shadowIndex >= list.length) ui.shadowIndex = 0;
+      const item = list[ui.shadowIndex];
+      const isRecording = ui.shadowStatus === 'recording';
+      const isPlaying = ui.shadowStatus === 'playing';
+      const repCount = state.shadowCounts[item.id] || 0;
+
+      // Tokenize sentence into clickable words
+      const tokens = item.text.split(/\s+/).filter(Boolean);
+      const interactiveSentenceHtml = tokens.map((tok, i) => {
+        const isActive = ui.selectedWord && ui.selectedWord.tokenIndex === i;
+        return `<span role="button" tabindex="0" onclick="onTapSentenceWord(${i})" class="tap-word ${isActive ? 'active-word' : ''}">${escapeHtml(tok)}</span>`;
+      }).join(' ');
+
+      const diffHtml = ui.wordDiff.length ? ui.wordDiff.map(d =>
+        `<span class="inline-block mr-1 mb-1 px-1.5 py-0.5 rounded text-xs ${d.matched ? 'bg-[#EFF7F2] text-[#1B5E3A]' : 'bg-[#FDF2F2] text-[#B42318]'}">${escapeHtml(d.word)}</span>`
+      ).join('') : '';
+
+      return `
+        <!-- Source Pills -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3">
+          ${[
+            { k: 'news', l: '海外热点' },
+            { k: 'paragraphs', l: '长段连读' },
+            { k: 'trade', l: '外贸直播' },
+            { k: 'global', l: '外企面试' },
+            { k: 'business', l: '商务英语' },
+            { k: 'editorial', l: '外刊/TED' },
+            { k: 'daily', l: '美剧日常' },
+            { k: 'ielts', l: '雅思高频' },
+            { k: 'bookmarks', l: `收藏(${state.bookmarks.length})` }
+          ].map(s => `
+            <button type="button" onclick="stopAllAudio(); ui.shadowSource='${s.k}'; ui.shadowIndex=0; ui.selectedWord=null; ui.recognizedText=''; ui.accuracyScore=null; ui.wordDiff=[]; render();"
+              class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold border transition ${ui.shadowSource === s.k ? 'bg-[#1F1B18] text-[#FCF9F2] border-[#1F1B18]' : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'}">${s.l}</button>
+          `).join('')}
+        </div>
+
+        <!-- Newspaper Clipping Sentence Card with Tap-to-Define -->
+        <section class="paper-card torn-bottom rounded-t-xl p-4 mb-5">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-1.5">
+              <span class="sticker-tag bg-[#EAE0CC] text-[#1F1B18] font-bold">${escapeHtml(item.type)}</span>
+              <span class="text-[10px] text-[#8C7F70]">${escapeHtml(item.tag)}</span>
+            </div>
+            <span class="text-[11px] text-[#5C5248]">${ui.shadowIndex + 1}/${list.length} · 已练${repCount}次</span>
+          </div>
+
+          <div class="font-hand text-[13px] text-[#B42318] mb-2">✎ 轻点句子里任意单词，即可查看中文释义并听发音</div>
+
+          ${item.isParagraph ? `<div class="text-[11px] font-bold text-[#1E3A5F] mb-1.5">${escapeHtml(item.keyword)}</div>` : ''}
+          <div class="font-editorial ${item.isParagraph ? 'text-[15.5px] leading-[1.82]' : 'text-[19px] leading-[1.65]'} font-semibold text-[#1F1B18] mb-3">${interactiveSentenceHtml}</div>
+          ${item.isParagraph ? `<div class="font-hand text-[12px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-2.5">✎ ${escapeHtml(item.meaning)}</div>` : ''}
+
+          <!-- Inline Sticky-Note Dictionary Card -->
+          ${ui.selectedWord ? `
+            <div class="p-3 rounded-lg bg-[#FEF3C7] border border-[#D97706]/45 shadow-xs mb-3 relative">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-masthead text-base font-extrabold text-[#1F1B18]">${escapeHtml(ui.selectedWord.word)}</span>
+                    ${ui.selectedWord.ipa ? `<span class="text-[11px] text-[#5C5248]">${escapeHtml(ui.selectedWord.ipa)}</span>` : ''}
+                  </div>
+                  <div class="text-xs font-semibold text-[#1F1B18] mt-0.5">${escapeHtml(ui.selectedWord.def)}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="speakSelectedWord()" class="px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold">🔊 读</button>
+                  <button type="button" onclick="ui.selectedWord=null; render();" class="w-6 h-6 rounded bg-black/10 text-[#1F1B18] text-xs">✕</button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="text-xs text-[#5C5248] leading-relaxed pt-2 border-t border-dashed border-[#CBBFA9]">${escapeHtml(item.translation)}</div>
+
+          <!-- Accent & Speed Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 border-t border-[#EAE0CC]">
+            <div class="flex gap-1 bg-[#EAE0CC] p-0.5 rounded-md">
+              <button type="button" onclick="state.accent='en-US'; saveState(); render();" class="px-2 py-1 rounded text-[10px] font-bold ${state.accent === 'en-US' ? 'bg-[#FCF9F2] text-[#1F1B18]' : 'text-[#5C5248]'}">US 美音</button>
+              <button type="button" onclick="state.accent='en-GB'; saveState(); render();" class="px-2 py-1 rounded text-[10px] font-bold ${state.accent === 'en-GB' ? 'bg-[#FCF9F2] text-[#1F1B18]' : 'text-[#5C5248]'}">UK 英音</button>
+            </div>
+            <div class="flex gap-1 bg-[#EAE0CC] p-0.5 rounded-md">
+              ${[0.75, 1.0, 1.25].map(r => `
+                <button type="button" onclick="state.rate=${r}; saveState(); render();" class="px-2 py-1 rounded text-[10px] font-bold ${state.rate === r ? 'bg-[#FCF9F2] text-[#1F1B18]' : 'text-[#5C5248]'}">${r}x</button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- Controls Deck -->
+        <section class="paper-card rounded-xl p-4 mb-3">
+          <div class="flex items-center justify-around gap-3 mb-4">
+            <button type="button" onclick="playCurrentShadow()" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-full border-2 ${isPlaying ? 'bg-[#1E3A5F] border-[#1E3A5F] text-white' : 'bg-[#EEF4FB] border-[#1E3A5F]/40 text-[#1E3A5F]'} flex items-center justify-center active:scale-95 transition">
+                ${isPlaying ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>` : `<svg width="22" height="22" class="ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`}
+              </div>
+              <span class="text-[11px] font-bold text-[#1E3A5F]">${isPlaying ? '播音中' : '听示范'}</span>
+            </button>
+
+            <button type="button" onclick="toggleRecordingAndRecognize()" class="flex flex-col items-center gap-1.5">
+              <div class="relative w-18 h-18 w-[72px] h-[72px] rounded-full border-2 border-[#8E1B12] ${isRecording ? 'bg-[#B42318] text-white rec-pulse' : 'bg-[#B42318] text-white shadow-[2px_3px_0_rgba(31,27,24,0.2)]'} flex flex-col items-center justify-center active:scale-95 transition">
+                ${isRecording ? `
+                  <div class="flex items-center gap-0.5 h-5">
+                    <span class="wave-bar bg-white"></span><span class="wave-bar bg-white"></span><span class="wave-bar bg-white"></span><span class="wave-bar bg-white"></span><span class="wave-bar bg-white"></span>
+                  </div>
+                  <span id="recTimer" class="text-[10px] font-bold">${recSeconds}s</span>
+                ` : `
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                `}
+              </div>
+              <span class="text-xs font-bold text-[#B42318]">${isRecording ? '点此停止' : '录音跟读'}</span>
+            </button>
+
+            <button type="button" onclick="ui.shadowLoop=!ui.shadowLoop; showToast(ui.shadowLoop ? '已开启循环磨耳朵' : '已关闭循环'); render();" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-full border-2 ${ui.shadowLoop ? 'bg-[#FDE68A] border-[#B45309] text-[#1F1B18]' : 'bg-[#F5EFE3] border-[#C6B8A0] text-[#5C5248]'} flex items-center justify-center active:scale-95 transition">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              </div>
+              <span class="text-[11px] font-bold text-[#5C5248]">${ui.shadowLoop ? '循环中' : '循环听'}</span>
+            </button>
+          </div>
+
+          ${(ui.recordedAudioUrl || ui.recognizedText || ui.shadowStatus === 'recording') ? `
+            <div class="p-3 rounded-lg bg-[#F5EFE3] border border-[#D5C9B4] mb-3">
+              ${ui.accuracyScore !== null ? `
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-bold text-[#1F1B18]">匹配度评估</span>
+                  <span class="font-masthead text-base font-extrabold ${ui.accuracyScore >= 80 ? 'text-[#1B5E3A]' : 'text-[#B42318]'}">${ui.accuracyScore}%</span>
+                </div>
+                <div class="mb-2">${diffHtml}</div>
+              ` : ''}
+              ${ui.shadowStatus === 'recording' ? `<div id="liveTranscript" class="text-xs text-[#5C5248] italic">正在聆听你的跟读...</div>` : ''}
+              ${ui.recordedAudioUrl ? `
+                <div class="flex items-center justify-between pt-2 border-t border-dashed border-[#CBBFA9]">
+                  <span class="text-[11px] text-[#5C5248]">回放对比自己的发音</span>
+                  <button type="button" onclick="playMyRecording()" class="px-3 py-1 rounded-md btn-ink text-[11px] font-bold">▶ 听录音</button>
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-dashed border-[#D5C9B4]">
+            <button type="button" onclick="logShadowPractice('${item.id}'); ui.shadowIndex=(ui.shadowIndex+1)%${list.length}; ui.selectedWord=null; ui.recognizedText=''; ui.accuracyScore=null; ui.wordDiff=[]; ui.recordedAudioUrl=null; render();"
+              class="py-2 rounded-lg bg-[#1B5E3A] text-white text-xs font-bold">✓ 已跟读，下一句</button>
+            <button type="button" onclick="logShadowPractice('${item.id}'); render();"
+              class="py-2 rounded-lg btn-paper text-xs font-bold">再练一遍 (+15 XP)</button>
+          </div>
+        </section>
+
+        <div class="flex justify-between">
+          <button type="button" onclick="stopAllAudio(); ui.shadowIndex=(ui.shadowIndex-1+${list.length})%${list.length}; ui.selectedWord=null; ui.recognizedText=''; ui.accuracyScore=null; ui.wordDiff=[]; ui.recordedAudioUrl=null; render();" class="px-4 py-2 rounded-lg btn-paper text-xs font-bold">← 上一句</button>
+          <button type="button" onclick="stopAllAudio(); ui.shadowIndex=(ui.shadowIndex+1)%${list.length}; ui.selectedWord=null; ui.recognizedText=''; ui.accuracyScore=null; ui.wordDiff=[]; ui.recordedAudioUrl=null; render();" class="px-4 py-2 rounded-lg btn-paper text-xs font-bold">下一句 →</button>
+        </div>
+      `;
+    }
+
+    function playCurrentShadow() {
+      const list = getShadowList();
+      const item = list[ui.shadowIndex % list.length];
+      if (ui.shadowStatus === 'playing') { stopAllAudio(); render(); return; }
+      speakText(item.text, { loop: ui.shadowLoop, onState: st => { ui.shadowStatus = st; render(); } });
+    }
+
+    function playMyRecording() {
+      if (!ui.recordedAudioUrl) return;
+      try {
+        if (currentPlaybackAudio) currentPlaybackAudio.pause();
+        currentPlaybackAudio = new Audio(ui.recordedAudioUrl);
+        currentPlaybackAudio.play();
+      } catch (e) { showToast('回放失败，请重试'); }
+    }
+
+    // =========================================================================
+    // QUIZ (Mixes Business, IELTS, Editorial, Daily)
+    // =========================================================================
+    function startQuiz() {
+      const questions = [];
+      const t = [...TRADE_VOCAB_DATA].sort(() => Math.random() - 0.5)[0];
+      const tDis = TRADE_VOCAB_DATA.filter(x => x.id !== t.id).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.meaning);
+      questions.push({ type: '外贸/直播', prompt: `“${t.phrase}” 在外贸或直播中最准确的含义是？`, options: [t.meaning, ...tDis].sort(() => Math.random() - 0.5), answer: t.meaning, explain: t.tip });
+
+      const g = [...GLOBAL_OFFICE_DATA].sort(() => Math.random() - 0.5)[0];
+      const gDis = GLOBAL_OFFICE_DATA.filter(x => x.id !== g.id).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.meaning);
+      questions.push({ type: g.cat, prompt: `职场表达 “${g.phrase}” 适用于哪种表达意图？`, options: [g.meaning, ...gDis].sort(() => Math.random() - 0.5), answer: g.meaning, explain: g.tip });
+
+      const b = [...BUSINESS_DATA].sort(() => Math.random() - 0.5)[0];
+      const bDis = BUSINESS_DATA.filter(x => x.id !== b.id).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.meaning);
+      questions.push({ type: '商务英语', prompt: `“${b.phrase}” 的核心含义是？`, options: [b.meaning, ...bDis].sort(() => Math.random() - 0.5), answer: b.meaning, explain: b.sentence });
+
+      const ws = [...IELTS_DATA].sort(() => Math.random() - 0.5).slice(0, 2);
+      ws.forEach(w => {
+        const wDis = IELTS_DATA.filter(x => x.id !== w.id).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.meaning);
+        questions.push({ type: `雅思 ${w.band}`, prompt: `单词 “${w.word}” (${w.pos}) 的含义是？`, options: [w.meaning, ...wDis].sort(() => Math.random() - 0.5), answer: w.meaning, explain: `同义替换：${w.synonyms}` });
+      });
+
+      ui.quizActive = true; ui.quizQuestions = questions.sort(() => Math.random() - 0.5);
+      ui.quizIndex = 0; ui.quizScore = 0; ui.quizSelected = null; ui.meTab = 'quiz';
+      render();
+    }
+
+    function answerQuiz(opt) {
+      if (ui.quizSelected !== null) return;
+      ui.quizSelected = opt;
+      if (opt === ui.quizQuestions[ui.quizIndex].answer) { ui.quizScore++; state.xp += 10; saveState(); }
+      render();
+    }
+
+    function nextQuizQuestion() {
+      if (ui.quizIndex + 1 < ui.quizQuestions.length) {
+        ui.quizIndex++; ui.quizSelected = null;
+      } else {
+        ui.quizActive = false;
+        state.todayQuizCount += 1;
+        saveState();
+        showToast(`小测完成！答对 ${ui.quizScore}/${ui.quizQuestions.length} 题`);
+        if (ui.quizScore >= 4 && typeof confetti === 'function') confetti({ particleCount: 55, spread: 50, origin: { y: 0.7 } });
+      }
+      render();
+    }
+
+    // =========================================================================
+    // VIEW 5: ME / ARCHIVE
+    // =========================================================================
+    function renderMe() {
+      const now = new Date();
+      const year = now.getFullYear(), month = now.getMonth();
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const streak = getStreak(), longest = getLongestStreak();
+      const mastered = Object.values(state.wordMastery).filter(v => v === 'mastered').length;
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) cells += '<div></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const done = state.checkedDates.includes(key);
+        const isToday = d === now.getDate();
+        cells += `<div class="h-8 rounded-full flex items-center justify-center text-xs font-bold ${done ? 'bg-[#B42318] text-white' : isToday ? 'border border-[#B42318] text-[#B42318]' : 'text-[#5C5248]'}">${d}</div>`;
+      }
+
+      const bms = [];
+      state.bookmarks.forEach(id => {
+        const p = PARAGRAPHS_DATA.find(x => x.id === id); if (p) bms.push({ id: p.id, src: 'paragraphs', t: p.title, s: p.cat, tag: '长段' });
+        const t = TRADE_VOCAB_DATA.find(x => x.id === id); if (t) bms.push({ id: t.id, src: 'trade', t: t.phrase, s: t.meaning, tag: '外贸直播' });
+        const g = GLOBAL_OFFICE_DATA.find(x => x.id === id); if (g) bms.push({ id: g.id, src: 'global', t: g.phrase, s: g.meaning, tag: g.cat });
+        const b = BUSINESS_DATA.find(x => x.id === id); if (b) bms.push({ id: b.id, src: 'business', t: b.phrase, s: b.meaning, tag: '商务' });
+        const e = EDITORIAL_DATA.find(x => x.id === id); if (e) bms.push({ id: e.id, src: 'editorial', t: e.phrase, s: e.translation, tag: e.source });
+        const d = DAILY_DATA.find(x => x.id === id); if (d) bms.push({ id: d.id, src: 'daily', t: d.phrase, s: d.translation, tag: '美剧' });
+        const w = IELTS_DATA.find(x => x.id === id); if (w) bms.push({ id: w.id, src: 'ielts', t: w.word, s: w.meaning, tag: '雅思' });
+      });
+
+      const rInfo = getRankInfo(state.xp);
+      const rankCard = `
+        <div class="paper-card rounded-xl p-3.5 mb-3 bg-[#FEF9EC]">
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">${rInfo.current.icon}</span>
+              <div>
+                <div class="font-masthead text-sm font-bold text-[#1F1B18]">Lv.${rInfo.current.level} ${rInfo.current.name}</div>
+                <div class="text-[10px] text-[#5C5248]">${rInfo.current.perk}</div>
+              </div>
+            </div>
+            <span class="font-hand text-[13px] font-bold text-[#B42318]">${state.xp} XP</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[#E2D6BE] overflow-hidden mb-1">
+            <div class="h-full bg-[#B42318]" style="width:${rInfo.pct}%"></div>
+          </div>
+          <div class="text-[10px] text-[#8C7F70] text-right mb-2.5">${rInfo.next ? `距离「${rInfo.next.name}」还差 ${rInfo.toNext} XP` : '已达成最高段位'}</div>
+          <div class="grid grid-cols-5 gap-1 pt-2 border-t border-dashed border-[#D5C9B4]">
+            ${MILESTONE_BADGES.map(b => {
+              const unlocked = longest >= b.days || streak >= b.days;
+              return `<div class="text-center p-1 rounded ${unlocked ? 'bg-white border border-[#CBBFA9]' : 'opacity-40 grayscale'}">
+                <div class="text-base leading-none">${b.icon}</div>
+                <div class="text-[9px] font-bold text-[#1F1B18] mt-0.5">${b.label}</div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      const calPanel = `
+        <div class="paper-card rounded-xl p-4 mb-3">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="font-masthead text-sm font-bold text-[#1F1B18]">${year}年 ${month + 1}月 印章日历</h3>
+            <span class="font-hand text-[13px] text-[#B42318]">已盖章 ${state.checkedDates.filter(k => k.startsWith(`${year}-${String(month + 1).padStart(2, '0')}`)).length} 天</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-[#8C7F70] mb-1">
+            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1">${cells}</div>
+        </div>
+        <div class="paper-card rounded-xl p-3.5 mb-3">
+          <div class="text-[11px] font-bold text-[#5C5248] mb-2">每日打卡时长计划</div>
+          <div class="grid grid-cols-3 gap-2">
+            ${[10, 20, 30].map(m => `
+              <button type="button" onclick="setStudyMinutes(${m})" class="py-2 rounded-lg border text-xs font-bold ${state.studyMinutes === m ? 'bg-[#1F1B18] text-[#FCF9F2] border-[#1F1B18]' : 'bg-[#F5EFE3] text-[#1F1B18] border-[#CBBFA9]'}">${m} 分钟</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="space-y-2">
+          <button type="button" onclick="openInstallModal()" class="w-full py-2.5 px-3.5 rounded-xl btn-paper text-xs font-bold flex justify-between"><span>📱 添加到手机主屏幕指南</span><span>→</span></button>
+          <button type="button" onclick="exportProgress()" class="w-full py-2.5 px-3.5 rounded-xl btn-paper text-xs font-bold flex justify-between"><span>💾 备份学习进度（换手机不丢）</span><span>→</span></button>
+          <button type="button" onclick="openImportModal()" class="w-full py-2.5 px-3.5 rounded-xl btn-paper text-xs font-bold flex justify-between"><span>📂 恢复历史进度备份</span><span>→</span></button>
+          <button type="button" onclick="openResetModal()" class="w-full py-2.5 px-3.5 rounded-xl btn-paper text-xs font-bold text-[#B42318] flex justify-between"><span>🗑 重置全部学习档案</span><span>→</span></button>
+        </div>
+      `;
+
+      const bmPanel = bms.length ? `
+        <div class="space-y-2.5">
+          ${bms.map(x => `
+            <div class="paper-card rounded-xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="sticker-tag bg-[#EAE0CC] text-[10px] font-bold">${escapeHtml(x.tag)}</span>
+                  <span class="font-editorial text-sm font-bold text-[#1F1B18] truncate">${escapeHtml(x.t)}</span>
+                </div>
+                <div class="text-[11px] text-[#5C5248] truncate">${escapeHtml(x.s)}</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="openShadowWithItem('${x.id}', '${x.src}')" class="px-2.5 py-1 rounded btn-ink text-[10px] font-bold">跟读</button>
+                <button type="button" onclick="toggleBookmark('${x.id}')" class="px-1.5 text-[#B42318]">★</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : `<div class="paper-card rounded-xl p-8 text-center font-hand text-[15px] text-[#8C7F70]">剪报夹还是空的，看到喜欢的表达点 ☆ 贴进来吧～</div>`;
+
+      const quizPanel = ui.quizActive ? (() => {
+        const q = ui.quizQuestions[ui.quizIndex];
+        return `
+          <div class="paper-card rounded-xl p-4">
+            <div class="flex justify-between mb-2">
+              <span class="sticker-tag bg-[#EEF4FB] text-[#1E3A5F] font-bold">${escapeHtml(q.type)}</span>
+              <span class="text-xs font-bold text-[#8C7F70]">${ui.quizIndex + 1} / ${ui.quizQuestions.length}</span>
+            </div>
+            <h3 class="font-editorial text-[15px] font-bold text-[#1F1B18] mb-3.5 leading-relaxed">${escapeHtml(q.prompt)}</h3>
+            <div class="space-y-2 mb-3">
+              ${q.options.map((opt, optIdx) => {
+                let cls = 'bg-[#F5EFE3] border-[#D5C9B4] text-[#1F1B18]';
+                if (ui.quizSelected !== null) {
+                  if (opt === q.answer) cls = 'bg-[#EFF7F2] border-[#1B5E3A] text-[#1B5E3A] font-bold';
+                  else if (opt === ui.quizSelected) cls = 'bg-[#FDF2F2] border-[#B42318] text-[#B42318]';
+                }
+                return `<button type="button" onclick="answerQuizByIndex(${optIdx})" class="w-full p-2.5 rounded-lg border text-left text-xs ${cls}">${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+            ${ui.quizSelected !== null ? `
+              <div class="font-hand text-[13px] text-[#5C5248] bg-[#F5EFE3] p-2.5 rounded mb-3">✎ ${escapeHtml(q.explain)}</div>
+              <button type="button" onclick="nextQuizQuestion()" class="w-full py-2.5 rounded-lg btn-ink text-xs font-bold">${ui.quizIndex + 1 < ui.quizQuestions.length ? '下一题 →' : '完成小测'}</button>
+            ` : ''}
+          </div>
+        `;
+      })() : `
+        <div class="paper-card rounded-xl p-6 text-center">
+          <div class="font-masthead text-lg font-bold text-[#1F1B18] mb-1">随堂综合小测 (5 题)</div>
+          <p class="text-xs text-[#5C5248] mb-4">随机混合外贸直播、外企面试、商务表达与雅思核心词，答对一题 +10 XP。</p>
+          <button type="button" onclick="startQuiz()" class="px-6 py-2.5 rounded-lg btn-ink text-xs font-bold">开始今日自测</button>
+        </div>
+      `;
+
+      return `
+        ${rankCard}
+        <div class="grid grid-cols-4 gap-1.5 mb-3">
+          <div class="paper-card rounded-lg p-2 text-center"><div class="font-masthead text-base font-extrabold text-[#B42318]">${streak}</div><div class="text-[9px] text-[#5C5248]">连续打卡</div></div>
+          <div class="paper-card rounded-lg p-2 text-center"><div class="font-masthead text-base font-extrabold text-[#1F1B18]">${longest}</div><div class="text-[9px] text-[#5C5248]">最长连续</div></div>
+          <div class="paper-card rounded-lg p-2 text-center"><div class="font-masthead text-base font-extrabold text-[#1B5E3A]">${mastered}</div><div class="text-[9px] text-[#5C5248]">掌握雅思</div></div>
+          <div class="paper-card rounded-lg p-2 text-center"><div class="font-masthead text-base font-extrabold text-[#1E3A5F]">${state.totalShadowReps}</div><div class="text-[9px] text-[#5C5248]">累计跟读</div></div>
+        </div>
+        <div class="grid grid-cols-3 p-1 rounded-xl bg-[#E8DEC8] border border-[#CBBFA9] mb-3">
+          <button type="button" onclick="ui.meTab='calendar'; render();" class="py-1.5 rounded-lg text-[11px] font-bold ${ui.meTab === 'calendar' ? 'bg-[#FCF9F2] text-[#1F1B18] border border-[#C6B8A0]' : 'text-[#5C5248]'}">印章日历</button>
+          <button type="button" onclick="ui.meTab='bookmarks'; render();" class="py-1.5 rounded-lg text-[11px] font-bold ${ui.meTab === 'bookmarks' ? 'bg-[#FCF9F2] text-[#1F1B18] border border-[#C6B8A0]' : 'text-[#5C5248]'}">剪报夹(${bms.length})</button>
+          <button type="button" onclick="ui.meTab='quiz'; render();" class="py-1.5 rounded-lg text-[11px] font-bold ${ui.meTab === 'quiz' ? 'bg-[#FCF9F2] text-[#1F1B18] border border-[#C6B8A0]' : 'text-[#5C5248]'}">随堂测</button>
+        </div>
+        ${ui.meTab === 'calendar' ? calPanel : ui.meTab === 'bookmarks' ? bmPanel : quizPanel}
+      `;
+    }
+
+    // =========================================================================
+    // MAIN RENDER
+    // =========================================================================
+    function render() {
+      const container = document.getElementById('mainContent');
+      if (!container) return;
+      if (ui.tab === 'today') container.innerHTML = renderToday();
+      else if (ui.tab === 'library') container.innerHTML = renderLibrary();
+      else if (ui.tab === 'ielts') container.innerHTML = renderIelts();
+      else if (ui.tab === 'shadow') container.innerHTML = renderShadow();
+      else if (ui.tab === 'me') container.innerHTML = renderMe();
+
+      const searchEl = document.getElementById('bizSearchInput');
+      if (searchEl) {
+        searchEl.addEventListener('input', e => {
+          ui.bizQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const nEl = document.getElementById('bizSearchInput');
+          if (nEl) { nEl.focus(); nEl.setSelectionRange(pos, pos); }
+        });
+      }
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+    document.getElementById('headerStreakBtn').addEventListener('click', () => setTab('me'));
+    document.getElementById('headerInstallBtn').addEventListener('click', openInstallModal);
+    document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
+
+    updateHeader();
+    render();
+    loadLiveNews();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "The Daily Pulse · 语脉英文简报",
+  "short_name": "语脉简报",
+  "description": "报纸风英语学习与跟读打卡：海外热点、外贸直播、外企面试、雅思词汇与连贯长段训练。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5EFE3",
+  "theme_color": "#F5EFE3",
+  "lang": "zh-CN",
+  "icons": []
+}

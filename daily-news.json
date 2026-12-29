@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-12-29",
+  "note": "部署后 GitHub Actions 每天上午 9:00 会自动抓取海外公开 RSS 并更新此文件（最多保留 365 天归档）。",
+  "latest": [
+    {
+      "id": "n-seed-1",
+      "date": "2026-12-29",
+      "category": "科技趋势",
+      "source": "示例简报（部署后自动更新）",
+      "title": "AI Assistants Are Moving From Chat Windows Into Everyday Workflows",
+      "summary": "Across global workplaces, artificial intelligence is quietly shifting from novelty chatbots to practical daily partners. Instead of simply answering isolated questions, newer tools can now organize schedules, draft structured summaries, and connect information across calendars and documents. For professionals working in international teams, the real advantage is no longer just typing faster—it is knowing how to frame clear instructions and judge the output with confidence.",
+      "translation": "示例简报：在全球职场中，人工智能正从新奇的聊天窗口悄然演变为务实的日常搭档。新一代工具不再只是回答孤立的问题，而是能整理日程、撰写结构化摘要，并串联日历与文档中的信息。对于在国际化团队工作的职场人来说，真正的优势不再只是打字更快，而是懂得如何清晰表达指令，并自信地判断输出结果。",
+      "url": "",
+      "highlights": [
+        {
+          "word": "shift from A to B",
+          "meaning": "从 A 转向 B"
+        },
+        {
+          "word": "practical daily partners",
+          "meaning": "务实的日常搭档"
+        },
+        {
+          "word": "frame clear instructions",
+          "meaning": "清晰构建指令"
+        }
+      ]
+    },
+    {
+      "id": "n-seed-2",
+      "date": "2026-12-29",
+      "category": "全球时事",
+      "source": "示例简报（部署后自动更新）",
+      "title": "Younger Travelers Are Favoring Slower, More Local Trips Over Packed Itineraries",
+      "summary": "A growing share of younger travelers abroad are rethinking the classic checklist vacation. Rather than racing through five landmarks in a single afternoon, many now prefer lingering in neighborhood cafes, taking local transit, and discovering smaller cultural spaces. Tourism boards say this shift is creating fresh opportunities for boutique experiences and authentic storytelling over mass-market packages.",
+      "translation": "示例简报：越来越多的海外年轻旅行者正在重新思考传统的打卡式假期。他们不再一个下午赶五个景点，而是更愿意在社区咖啡馆慢下来、搭乘当地公共交通，探索小众文化空间。旅游机构表示，这一转变正在为精品体验和真实故事传播创造新机会，而非大众化跟团产品。",
+      "url": "",
+      "highlights": [
+        {
+          "word": "a growing share of",
+          "meaning": "越来越多比例的……"
+        },
+        {
+          "word": "rethink",
+          "meaning": "重新思考 / 反思"
+        },
+        {
+          "word": "linger in",
+          "meaning": "流连于 / 慢下来待在……"
+        }
+      ]
+    }
+  ],
+  "archive": []
+}
