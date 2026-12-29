@@ -46,19 +46,19 @@
             <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
             <path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>
           </svg>
-          <span class="text-[11px] font-bold">简报</span>
+          <span class="text-[11px] font-bold">刷卡</span>
         </button>
-        <button type="button" data-tab="library" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition text-[#7A6E61]">
+        <button type="button" data-tab="phrases" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition text-[#7A6E61]">
           <svg width="18" height="18" class="mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
           </svg>
-          <span class="text-[11px] font-semibold">素材库</span>
+          <span class="text-[11px] font-semibold">短句</span>
         </button>
-        <button type="button" data-tab="ielts" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition text-[#7A6E61]">
+        <button type="button" data-tab="brief" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition text-[#7A6E61]">
           <svg width="18" height="18" class="mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M4 4h16v16H4z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/>
           </svg>
-          <span class="text-[11px] font-semibold">词汇</span>
+          <span class="text-[11px] font-semibold">简报</span>
         </button>
         <button type="button" data-tab="shadow" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition text-[#7A6E61]">
           <svg width="18" height="18" class="mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -94,6 +94,9 @@
     const DATA_FILES = {
       BUSINESS_DATA: 'data/business.json',
       DIALOGUES_DATA: 'data/dialogues.json',
+      SENTENCES_DATA: 'data/sentences.json',
+      PHRASES_DATA: 'data/phrases.json',
+      KEYWORDS_DATA: 'data/keywords.json',
       EDITORIAL_DATA: 'data/editorial.json',
       DAILY_DATA: 'data/daily.json',
       IELTS_DATA: 'data/ielts.json',
@@ -108,6 +111,9 @@
     const DATA_SETTERS = {
       BUSINESS_DATA: v => { BUSINESS_DATA = v; },
       DIALOGUES_DATA: v => { DIALOGUES_DATA = v; },
+      SENTENCES_DATA: v => { SENTENCES_DATA = v; },
+      PHRASES_DATA: v => { PHRASES_DATA = v; },
+      KEYWORDS_DATA: v => { KEYWORDS_DATA = v; },
       EDITORIAL_DATA: v => { EDITORIAL_DATA = v; },
       DAILY_DATA: v => { DAILY_DATA = v; },
       IELTS_DATA: v => { IELTS_DATA = v; },
@@ -186,6 +192,9 @@
     // DATA 2: Business English Mini Dialogues (3)
     // =========================================================================
     let DIALOGUES_DATA = [];
+    let SENTENCES_DATA = [];
+    let PHRASES_DATA = [];
+    let KEYWORDS_DATA = [];
 
     // =========================================================================
     // DATA 3: Editorial & TED-Style Excerpts (12)
@@ -675,7 +684,7 @@
         subtitle: '通勤/咖啡时间，短句 + 长段保持流利语感',
         words: 3, shadow: 2, quiz: 1,
         tasks: [
-          { key: 'words', label: '实战高频词', target: 3, unit: '词', tab: 'ielts', desc: '翻卡过 3 个词并标记掌握度' },
+          { key: 'words', label: '实战高频词', target: 3, unit: '词', tab: 'library', libMode: 'ielts', desc: '翻卡过 3 个词并标记掌握度' },
           { key: 'shadow', label: '长段/外贸跟读', target: 2, unit: '次', tab: 'shadow', desc: '读 1 段连贯长文或 2 句表达，点词查义' },
           { key: 'daily', label: '美剧/社交浏览', target: 1, unit: '条', tab: 'library', libMode: 'daily', desc: '积累 1 句自然口语' }
         ]
@@ -685,7 +694,7 @@
         subtitle: '商务外贸 + 长句训练 + 外刊输入',
         words: 6, shadow: 4, quiz: 3,
         tasks: [
-          { key: 'words', label: '实战高频词', target: 6, unit: '词', tab: 'ielts', desc: '熟记 6 个商务/外贸/职场高频词' },
+          { key: 'words', label: '实战高频词', target: 6, unit: '词', tab: 'library', libMode: 'ielts', desc: '熟记 6 个商务/外贸/职场高频词' },
           { key: 'shadow', label: '跟读输出练习', target: 4, unit: '次', tab: 'shadow', desc: '连贯长段 + 外贸直播 + 面试句混合练习' },
           { key: 'editorial', label: '外刊 / TED 精读', target: 2, unit: '句', tab: 'library', libMode: 'editorial', desc: '学习高分衔接词与句型' },
           { key: 'quiz', label: '综合随堂测', target: 1, unit: '轮', tab: 'me', meTab: 'quiz', desc: '完成 1 轮 5 题混合自测' }
@@ -696,7 +705,7 @@
         subtitle: '面向外企办公与海外工作的高强度流利训练',
         words: 10, shadow: 6, quiz: 5,
         tasks: [
-          { key: 'words', label: '实战高频词', target: 10, unit: '词', tab: 'ielts', desc: '攻克 10 个核心词并巩固例句' },
+          { key: 'words', label: '实战高频词', target: 10, unit: '词', tab: 'library', libMode: 'ielts', desc: '攻克 10 个核心词并巩固例句' },
           { key: 'shadow', label: '长段深度跟读', target: 6, unit: '次', tab: 'shadow', desc: '打开录音回放，攻克长句停顿与连读' },
           { key: 'biz', label: '商务对话演练', target: 1, unit: '段', tab: 'library', libMode: 'dialogue', desc: '连播并跟读 1 段完整职场对话' },
           { key: 'quiz', label: '综合随堂测', target: 1, unit: '轮', tab: 'me', meTab: 'quiz', desc: '挑战 5 题外贸+面试+高频词混合测验' }
@@ -742,6 +751,7 @@
       totalShadowReps: 0,
       customItems: [],
       seenLog: {},
+      stats: { dictation: { n: 0, sum: 0 }, translation: { n: 0, sum: 0 } },
       srs: {},
       todayDeck: null,
       soundEnabled: true
@@ -872,6 +882,10 @@
       dictationText: '',
       dictationResult: null,
       dictationReveal: false,
+      cardWord: null,
+      phraseWord: null,
+      phraseScene: null,
+      shadowCard: null,
       homeFilter: 'all'
     };
 
@@ -1366,8 +1380,16 @@
       const mapDaily = d => ({ id: d.id, type: '美剧日常', tag: d.scene, keyword: d.phrase, text: d.sentence, translation: d.translation, meaning: d.tip });
       const mapIelts = w => ({ id: w.id, type: `${w.topic}词汇`, tag: `${w.topic} · ${w.band}`, keyword: `${w.word} (${w.pos})`, text: w.sentence, translation: w.translation, meaning: w.meaning });
 
+      const mapExtra = s => ({ id: s.id, type: '实用句库', tag: s.topic || '', keyword: s.topic || '', text: s.en, translation: s.zh, meaning: '' });
       const mapScmp = s => ({ id: s.id, type: 'SCMP 南早', tag: s.cat, keyword: s.phrase, text: s.sentence, translation: s.translation, meaning: s.note, url: s.url, isNews: true });
       const mapCustom = c => ({ id: c.id, type: '我的弹药', tag: c.date || '自建', keyword: c.kind === 'word' ? '自建单词' : '自建句子', text: c.text, translation: c.note || '（未填中文笔记，可轻点上方英文单词查义）', meaning: c.note || '专属弹药库自建素材', isParagraph: c.kind === 'paragraph' });
+      if (ui.shadowSource === 'card') {
+        const c = ui.shadowCard;
+        if (c && c.lines && c.lines.length) {
+          return c.lines.map((l, i) => ({ id: c.id + '-' + i, type: c.badge || '卡片', tag: c.title || '', keyword: c.title || '', text: l.en, translation: l.zh, meaning: '' }));
+        }
+      }
+      if (ui.shadowSource === 'extra') return SENTENCES_DATA.length ? SENTENCES_DATA.map(mapExtra) : [mapScmp(SCMP_DATA[0])];
       if (ui.shadowSource === 'custom') return (state.customItems && state.customItems.length) ? state.customItems.map(mapCustom) : [mapScmp(SCMP_DATA[0])];
       if (ui.shadowSource === 'scmp') return SCMP_DATA.map(mapScmp);
       if (ui.shadowSource === 'paragraphs') return PARAGRAPHS_DATA.map(mapPara);
@@ -1403,6 +1425,7 @@
       else if (sourceHint === 'editorial') arr = EDITORIAL_DATA;
       else if (sourceHint === 'daily') arr = DAILY_DATA;
       else if (sourceHint === 'ielts') arr = IELTS_DATA;
+      else if (sourceHint === 'extra') arr = SENTENCES_DATA;
       const idx = arr.findIndex(x => x.id === id);
       if (idx >= 0) {
         ui.shadowSource = sourceHint;
@@ -1762,50 +1785,32 @@
     }
 
     function buildFullHomePool() {
-      const pool = [];
+      const pool = buildGroupPool();
       (state.customItems || []).forEach(c => pool.push({
         id: c.id, sourceHint: 'custom', badge: '我的弹药', badgeColor: 'bg-[#F3E8FF] text-[#6B21A8] border-[#9333EA]/35',
         kind: c.kind === 'word' ? 'word' : (c.kind === 'paragraph' ? 'paragraph' : 'sentence'),
         title: c.kind === 'word' ? c.text : '自建收藏 · ' + (c.date || '今天'),
         main: c.kind === 'word' ? (c.note || '轻点「听」或「去跟读」点词查义') : c.text,
         sub: c.kind === 'word' ? c.text : (c.note || '（未填中文笔记，可点下方去跟读查单词）'),
-        tip: '',
-        speakText: c.text
+        tip: '', speakText: c.text
       }));
-      SCMP_DATA.forEach(s => pool.push({
-        id: s.id, sourceHint: 'scmp', isFresh: !!s.isLive, badge: s.isLive ? ('今日 · ' + (s.source || s.cat || '外媒')) : (s.source || 'SCMP 南早'), badgeColor: 'bg-[#FEF3C7] text-[#92400E] border-[#D97706]/35',
-        kind: 'news', title: s.phrase, main: s.sentence, sub: s.translation, tip: s.note, speakText: s.sentence, url: s.url
-      }));
-      TRADE_VOCAB_DATA.forEach(t => pool.push({
-        id: t.id, sourceHint: 'trade', badge: '外贸直播', badgeColor: 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30',
-        kind: 'sentence', title: t.phrase, main: t.sentence, sub: t.translation, tip: t.meaning + ' · ' + (t.tip || ''), speakText: t.sentence
-      }));
-      GLOBAL_OFFICE_DATA.forEach(g => pool.push({
-        id: g.id, sourceHint: 'global', badge: g.cat || '外企面试', badgeColor: 'bg-[#EEF4FB] text-[#1E3A5F] border-[#1E3A5F]/30',
-        kind: 'sentence', title: g.phrase, main: g.sentence, sub: g.translation, tip: g.meaning, speakText: g.sentence
-      }));
-      IELTS_DATA.forEach(w => pool.push({
-        id: w.id, sourceHint: 'ielts', isFresh: !!w.isLive, badge: `${w.topic} · ${w.band}`, badgeColor: 'bg-[#EFF7F2] text-[#1B5E3A] border-[#1B5E3A]/30',
-        kind: 'word', title: `${w.word} (${w.pos})`, main: w.meaning, sub: w.sentence, tip: w.translation, speakText: w.word + '. ' + w.sentence
-      }));
-      EDITORIAL_DATA.forEach(e => pool.push({
-        id: e.id, sourceHint: 'editorial', badge: e.source || '外刊/TED', badgeColor: 'bg-[#EEF4FB] text-[#1E3A5F] border-[#1E3A5F]/30',
-        kind: 'sentence', title: e.phrase, main: e.sentence, sub: e.translation, tip: e.note, speakText: e.sentence
-      }));
-      DAILY_DATA.forEach(d => pool.push({
-        id: d.id, sourceHint: 'daily', badge: '美剧日常', badgeColor: 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30',
-        kind: 'sentence', title: d.phrase, main: d.sentence, sub: d.translation, tip: d.tip, speakText: d.sentence
-      }));
-      BUSINESS_DATA.forEach(b => pool.push({
-        id: b.id, sourceHint: 'business', badge: '商务表达', badgeColor: 'bg-[#EAE0CC] text-[#1F1B18] border-[#C6B8A0]',
-        kind: 'sentence', title: b.phrase, main: b.sentence, sub: b.translation, tip: b.meaning, speakText: b.sentence
+      SCMP_DATA.filter(s => s.isLive).forEach(s => pool.push({
+        id: s.id, sourceHint: 'scmp', isFresh: true,
+        badge: '今日 · ' + (s.source || s.cat || '外媒'),
+        badgeColor: 'bg-[#FEF3C7] text-[#92400E] border-[#D97706]/35',
+        kind: 'news', title: s.phrase, main: s.sentence, sub: s.translation, tip: s.note,
+        speakText: s.sentence, url: s.url
       }));
       PARAGRAPHS_DATA.forEach(p => pool.push({
-        id: p.id, sourceHint: 'paragraphs', isFresh: !!p.isLive, badge: p.isLive ? '今日长段' : '连贯长段', badgeColor: 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30',
-        kind: 'paragraph', title: p.title, main: p.text, sub: p.translation, tip: `衔接词：${p.connectors.join(' / ')}`, speakText: p.text
+        id: p.id, sourceHint: 'paragraphs', isFresh: !!p.isLive,
+        badge: p.isLive ? '今日长段' : '连贯长段',
+        badgeColor: 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30',
+        kind: 'paragraph', title: p.title, main: p.text, sub: p.translation,
+        tip: '衔接词：' + (p.connectors || []).join(' / '), speakText: p.text
       }));
       return pool;
     }
+
 
     function setHomeFilter(f) {
       ui.homeFilter = f;
@@ -1816,10 +1821,40 @@
       render();
     }
 
+    // =========================================================================
+    // DECK COMPOSITION (长段 > 商务 > 外刊 > 新闻，其余少量)
+    // =========================================================================
+    const DECK_QUOTA = {
+      10: { paragraphs: 3, biz: 3, editorial: 2, news: 1, other: 1 },
+      15: { paragraphs: 4, biz: 5, editorial: 3, news: 2, other: 1 },
+      22: { paragraphs: 6, biz: 7, editorial: 4, news: 3, other: 2 }
+    };
+
+    function bucketOf(item) {
+      const s = item.sourceHint;
+      if (s === 'paragraphs') return 'paragraphs';
+      if (s === 'phrase' || s === 'business') return 'biz';
+      if (s === 'editorial') return 'editorial';
+      if (s === 'scmp') return 'news';
+      return 'other';
+    }
+
+    function scoreItem(item, today, i) {
+      let s = seededRand(today * 131 + state.studyMinutes * 17 + i * 7) * 100;
+      const m = (state.wordMastery || {})[item.id];
+      if (m === 'mastered') s -= 55; else if (m === 'hard') s += 22; else s += 12;
+      const last = (state.seenLog || {})[item.id];
+      if (typeof last === 'number') s += Math.min(today - last, 21) * 2.5 - 18;
+      const sr = (state.srs || {})[item.id];
+      if (sr) { if (sr.due <= today) s += 60; else s -= Math.min(40, (sr.due - today) * 4); }
+      if (item.isFresh) s += 45;
+      return s;
+    }
+
     function getHomeDeck() {
       const f = ui.homeFilter || 'all';
       const targetLen = state.studyMinutes === 30 ? 22 : state.studyMinutes === 20 ? 15 : 10;
-      const cacheKey = `${getTodayStr()}-${state.studyMinutes}-${f}-${(state.customItems || []).length}`;
+      const cacheKey = [getTodayStr(), state.studyMinutes, f, (state.customItems || []).length, LIVE_NEWS_UPDATED].join('-');
       if (ui.deckSeedKey === cacheKey && Array.isArray(ui.homeDeckCache) && ui.homeDeckCache.length) {
         return ui.homeDeckCache;
       }
@@ -1829,7 +1864,6 @@
       if (f !== 'all') {
         deck = pool.filter(x => x.sourceHint === f);
         if (!deck.length) {
-          // Friendly empty fallback card if user filters to 我的弹药 before adding one
           return [{
             id: 'empty-custom', sourceHint: 'custom', badge: '我的弹药',
             badgeColor: 'bg-[#F3E8FF] text-[#6B21A8] border-[#9333EA]/35',
@@ -1849,41 +1883,45 @@
           if (restored.length >= Math.min(3, targetLen)) deck = restored;
         }
         if (!deck) {
-          const seen = state.seenLog || {};
-          const mastery = state.wordMastery || {};
-          const scored = pool.map((item, i) => {
-            let s = seededRand(today * 131 + state.studyMinutes * 17 + i * 7) * 100;
-            const m = mastery[item.id];
-            if (m === 'mastered') s -= 55; else if (m === 'hard') s += 22; else s += 12;
-            const last = seen[item.id];
-            if (typeof last === 'number') s += Math.min(today - last, 21) * 2.5 - 18;
-            const sr = (state.srs || {})[item.id];
-            if (sr) { if (sr.due <= today) s += 60; else s -= Math.min(40, (sr.due - today) * 4); }
-            if (item.isFresh) s += 45;
-            return { item, s };
-          }).sort((a, b) => b.s - a.s).map(x => x.item);
-
-          const fresh = scored.filter(x => x.isFresh).slice(0, 3);
-          const rest = scored.filter(x => !x.isFresh).slice(0, Math.max(0, targetLen - fresh.length));
-          deck = rest.slice();
-          const slots = [0, Math.floor(targetLen / 3), Math.floor((targetLen * 2) / 3)];
-          fresh.forEach((card, i) => {
-            const at = Math.min(deck.length, slots[i] || 0);
-            deck.splice(at, 0, card);
+          const scored = pool.map((item, i) => ({ item, s: scoreItem(item, today, i), b: bucketOf(item) }))
+            .sort((a, b) => b.s - a.s);
+          const buckets = { paragraphs: [], biz: [], editorial: [], news: [], other: [] };
+          scored.forEach(x => buckets[x.b].push(x.item));
+          const quota = DECK_QUOTA[targetLen] || DECK_QUOTA[10];
+          const order = ['paragraphs', 'biz', 'editorial', 'news', 'other'];
+          const take = { paragraphs: [], biz: [], editorial: [], news: [], other: [] };
+          let remaining = targetLen;
+          order.forEach(k => {
+            const n = Math.min(quota[k], buckets[k].length, remaining);
+            take[k] = buckets[k].slice(0, n);
+            remaining -= n;
           });
-          if (!deck.some(x => x.sourceHint === 'scmp')) {
-            const scmpPick = pool.find(x => x.sourceHint === 'scmp');
-            if (scmpPick && deck.length) deck[deck.length - 1] = scmpPick;
+          if (remaining > 0) {
+            const used = new Set(order.flatMap(k => take[k].map(x => x.id)));
+            const rest = scored.filter(x => !used.has(x.item.id)).map(x => x.item);
+            take.other = take.other.concat(rest.slice(0, remaining));
+          }
+          deck = [];
+          const lists = order.map(k => take[k]);
+          const cursors = lists.map(() => 0);
+          let added = true;
+          while (added) {
+            added = false;
+            for (let k = 0; k < lists.length; k++) {
+              if (cursors[k] < lists[k].length) { deck.push(lists[k][cursors[k]++]); added = true; }
+            }
           }
           state.todayDeck = { key: cacheKey, ids: deck.map(x => x.id) };
           saveState();
         }
       }
+
       ui.deckSeedKey = cacheKey;
       ui.homeDeckCache = deck;
       if (ui.homeCardIdx >= deck.length) ui.homeCardIdx = 0;
       return deck;
     }
+
 
     function speakHomeCard() {
       const deck = getHomeDeck();
@@ -1914,6 +1952,8 @@
       const nextIdx = (ui.homeCardIdx + delta + deck.length) % deck.length;
       if (cardEl) {
         cardEl.classList.add(delta > 0 ? 'fly-left' : 'fly-right');
+        const nextEl = document.getElementById('homeNextCard');
+        if (nextEl) nextEl.classList.add('promote');
         setTimeout(() => {
           ui.homeCardIdx = nextIdx;
           if (delta > 0) {
@@ -2164,6 +2204,7 @@
       if (t.dir === 'zh2en') {
         const res = evaluateShadowText(t.reference || '', val);
         ui.transScores[t.id] = res.score;
+        recordStat('translation', res.score);
         if (res.score >= 60) { state.xp += 10; saveState(); }
       } else {
         ui.transScores[t.id] = null;
@@ -2224,6 +2265,7 @@
       ui.dictationText = typed;
       const res = evaluateShadowText(item.text, typed);
       ui.dictationResult = res;
+      recordStat('dictation', res.score);
       if (res.score >= 60) {
         logShadowPractice(item.id, true);
         state.xp += 10;
@@ -2271,21 +2313,427 @@
           <button type='button' onclick='goShadowCard(1)' class='px-4 py-2 rounded-xl btn-crimson text-xs font-bold'>下一句 →</button>
         </div>`;
     }
-    function ratingRowHtml(id) {
-      const btn = (q, label, cls) => `<button type='button' onclick="rateCard('${id}', ${q})" class='py-1.5 rounded-lg text-[11px] font-bold border ${cls}'>${label}</button>`;
-      return `
-            <div class='grid grid-cols-4 gap-1.5 pt-3'>
-              ${btn(0, '忘了', 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30')}
-              ${btn(1, '有点难', 'bg-[#FEF3C7] text-[#92400E] border-[#D97706]/30')}
-              ${btn(2, '记得', 'bg-[#EFF7F2] text-[#1B5E3A] border-[#1B5E3A]/30')}
-              ${btn(3, '太简单', 'bg-[#EEF4FB] text-[#1E3A5F] border-[#1E3A5F]/30')}
-            </div>`;
-    }
-
     function shadowHintHtml() {
       return `<div class='flex items-center justify-between gap-2 mb-2'>
           <div class='font-hand text-[13px] text-[#B42318]'>✎ 轻点单词查中文 · 听示范会跟着读到哪画到哪</div>
           <button type='button' onclick="toggleShadowMode('dictation')" class='shrink-0 px-2.5 py-1 rounded-lg btn-paper text-[11px] font-bold'>听写模式</button>
+        </div>`;
+    }
+    // =========================================================================
+    // CARD TEXT WITH TAPPABLE KEY WORDS
+    // =========================================================================
+    function isTargetWord(w, keyPhrase) {
+      const n = String(w || '').toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/gi, '').replace(/[\u2019]/g, "'");
+      if (!n || n.length < 3) return false;
+      if (keyPhrase) {
+        const key = String(keyPhrase).toLowerCase();
+        if (key.split(/\s+/).some(part => { const p = part.replace(/[^a-z0-9']/g, ''); return p.length >= 4 && p === n; })) return true;
+      }
+      if (KEYWORDS_DATA.some(x => String(x.w || '').toLowerCase() === n)) return true;
+      return IELTS_DATA.some(x => String(x.word || '').toLowerCase() === n);
+    }
+
+    function renderTapText(text, keyPhrase, ctx) {
+      const parts = String(text || '').split(/(\s+)/);
+      let idx = 0;
+      return parts.map(tok => {
+        if (!tok || /^\s+$/.test(tok)) return tok;
+        const i = idx++;
+        if (!isTargetWord(tok, keyPhrase)) return escapeHtml(tok);
+        return `<button type='button' data-w='${escapeHtml(tok)}' data-src='${ctx}' onclick="onTapWordEl(this)" class='card-word'>${escapeHtml(tok)}</button>`;
+      }).join('');
+    }
+
+    function onTapWordEl(el) {
+      const w = el.getAttribute('data-w') || '';
+      const src = el.getAttribute('data-src') || 'card';
+      const info = lookupWord(w);
+      if (!info) return;
+      if (src === 'phrase') {
+        if (ui.phraseWord && ui.phraseWord.word === info.word) ui.phraseWord = null;
+        else ui.phraseWord = info;
+      } else {
+        if (ui.cardWord && ui.cardWord.word === info.word) ui.cardWord = null;
+        else ui.cardWord = info;
+      }
+      render();
+    }
+
+    function speakSentence(id) {
+      const s = SENTENCES_DATA.find(x => x.id === id);
+      if (s) speakText(s.en);
+    }
+
+    function ratingRowHtml(id) {
+      const btn = (q, label, cls) => `<button type='button' onclick="rateCard('${id}', ${q})" class='py-1.5 rounded-lg text-[12px] font-bold border ${cls}'>${label}</button>`;
+      return `
+            <div class='pt-3'>
+              <div class='text-[10.5px] text-[#8C7F70] mb-1'>按「能不能自己说出来」选，下次出现时间会跟着变</div>
+              <div class='grid grid-cols-4 gap-1.5'>
+                ${btn(0, '没学过', 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30')}
+                ${btn(1, '眼熟', 'bg-[#FEF3C7] text-[#92400E] border-[#D97706]/30')}
+                ${btn(2, '会用', 'bg-[#EFF7F2] text-[#1B5E3A] border-[#1B5E3A]/30')}
+                ${btn(3, '太简单', 'bg-[#EEF4FB] text-[#1E3A5F] border-[#1E3A5F]/30')}
+              </div>
+            </div>`;
+    }
+
+    function recordStat(kind, score) {
+      if (!state.stats) state.stats = { dictation: { n: 0, sum: 0 }, translation: { n: 0, sum: 0 } };
+      const s = state.stats[kind] || { n: 0, sum: 0 };
+      s.n += 1;
+      s.sum += Number(score) || 0;
+      state.stats[kind] = s;
+    }
+
+    function abilityScores() {
+      const words = Object.values(state.wordMastery || {}).filter(v => v === 'mastered').length;
+      const vocab = Math.min(100, Math.round((words / Math.max(40, IELTS_DATA.length)) * 100));
+      const d = (state.stats && state.stats.dictation) || { n: 0, sum: 0 };
+      const t = (state.stats && state.stats.translation) || { n: 0, sum: 0 };
+      const listen = d.n ? Math.round(d.sum / d.n) : 0;
+      const translate = t.n ? Math.round(t.sum / t.n) : 0;
+      const speak = Math.min(100, Math.round(((state.totalShadowReps || 0) / 120) * 100));
+      const habit = Math.min(100, Math.round((getStreak() / 21) * 100));
+      return [
+        { label: '词汇', v: vocab },
+        { label: '听力', v: listen },
+        { label: '口语', v: speak },
+        { label: '翻译', v: translate },
+        { label: '坚持', v: habit }
+      ];
+    }
+
+    function radarSvg() {
+      const data = abilityScores();
+      const cx = 110, cy = 110, R = 74;
+      const n = data.length;
+      const pt = (i, r) => {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      };
+      let grid = '';
+      [0.33, 0.66, 1].forEach(k => {
+        const ring = data.map((_, i) => pt(i, R * k).map(v => v.toFixed(1)).join(',')).join(' ');
+        grid += `<polygon points='${ring}' fill='none' stroke='#D5C9B4' stroke-width='1'/>`;
+      });
+      let axes = '';
+      let labels = '';
+      data.forEach((d, i) => {
+        const [x, y] = pt(i, R);
+        axes += `<line x1='${cx}' y1='${cy}' x2='${x.toFixed(1)}' y2='${y.toFixed(1)}' stroke='#D5C9B4' stroke-width='1'/>`;
+        const [lx, ly] = pt(i, R + 22);
+        labels += `<text x='${lx.toFixed(1)}' y='${ly.toFixed(1)}' text-anchor='middle' dominant-baseline='middle' font-size='11' fill='#5C5248'>${d.label} ${d.v}</text>`;
+      });
+      const shape = data.map((d, i) => pt(i, (R * Math.max(6, d.v)) / 100).map(v => v.toFixed(1)).join(',')).join(' ');
+      return `<svg viewBox='0 0 220 220' class='w-full max-w-[240px] mx-auto'>${grid}${axes}<polygon points='${shape}' fill='rgba(180,35,24,0.18)' stroke='#B42318' stroke-width='2'/>${labels}</svg>`;
+    }
+    // =========================================================================
+    // THE DAILY DISPATCH (newspaper-style briefing page)
+    // =========================================================================
+    function renderBrief() {
+      const news = SCMP_DATA.filter(x => x.isLive);
+      const words = IELTS_DATA.filter(x => x.isLive);
+      const para = PARAGRAPHS_DATA.find(x => x.isLive);
+      const dlg = DIALOGUES_DATA.find(x => x.isLive);
+      const trans = Array.isArray(DAILY_TRANSLATION) ? DAILY_TRANSLATION : [];
+      const stale = newsStaleDays();
+      const lead = news[0];
+      const rest = news.slice(1);
+      const archiveList = (LIVE_NEWS_ARCHIVE || []).slice(0, 8);
+      const issue = String((getDayIndex() % 365) + 1).padStart(3, '0');
+      const dateLabel = LIVE_NEWS_UPDATED || getTodayStr();
+      const now = new Date();
+      const timeLabel = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+      const leadHtml = lead ? `
+        <div class='mb-4'>
+          <div class='np-kicker mb-1'>头条 · ${escapeHtml(lead.source || '')}</div>
+          <h2 class='font-masthead text-[24px] font-black leading-[1.22] mb-2.5 text-[#1F1B18]'>${escapeHtml(lead.title || lead.phrase || '')}</h2>
+          <p class='font-editorial text-[15.5px] leading-[1.8] text-[#1F1B18] mb-2.5 lead lead-drop'>${escapeHtml(lead.sentence || '')}</p>
+          ${lead.translation ? `<p class='text-[14px] text-[#5C5248] leading-relaxed mb-2.5'>${escapeHtml(lead.translation)}</p>` : ''}
+          ${lead.note ? `<div class='text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded border border-[#1B5E3A]/20 mb-2.5'>✎ ${escapeHtml(lead.note)}</div>` : ''}
+          <div class='flex items-center gap-2'>
+            <button type='button' onclick="openShadowWithItem('${lead.id}','scmp')" class='px-3.5 py-2 rounded-xl btn-ink text-xs font-bold'>🎙️ 跟读这条</button>
+            ${lead.url ? `<a href='${escapeHtml(lead.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>原文↗</a>` : ''}
+          </div>
+        </div>` : `<p class='text-[14px] text-[#8C7F70] py-8 text-center'>今天还没有抓到新闻，明天再来。</p>`;
+
+      const restHtml = rest.length ? `
+        <div class='border-t-2 border-[#2D2620] pt-3 mb-4'>
+          <div class='text-[10px] uppercase tracking-[0.18em] text-[#5C5248] mb-1.5'>今日要闻</div>
+          ${rest.map((n, i) => `
+            <button type='button' onclick="openNewsModal('${n.id}')" class='w-full text-left py-2.5 border-b border-dashed border-[#D5C9B4] last:border-none flex gap-2.5'>
+              <span class='np-num shrink-0 w-6 pt-0.5'>${String(i + 2).padStart(2, '0')}</span>
+              <span class='min-w-0'>
+                <span class='block text-[10px] uppercase tracking-wider text-[#8C7F70] mb-0.5'>${escapeHtml(n.source || '')}</span>
+                <span class='block font-editorial text-[15px] leading-snug text-[#1F1B18]'>${escapeHtml(n.title || n.phrase || '')}</span>
+              </span>
+            </button>`).join('')}
+        </div>` : '';
+
+      const wordsHtml = words.length ? `
+        <div class='border-t border-[#2D2620] pt-3 mb-4'>
+          <div class='flex items-center justify-between mb-2'>
+            <span class='text-[10px] uppercase tracking-[0.18em] text-[#5C5248]'>今日热词</span>
+            <span class='text-[10px] text-[#8C7F70]'>${words.length} 个</span>
+          </div>
+          <div class='bg-[#F8F3E8] border border-[#E2D6C0] rounded p-2.5 mb-2'>
+            ${words.map(w => `
+              <div class='np-board-row'>
+                <span class='font-masthead text-[15px] font-bold text-[#1F1B18]'>${escapeHtml(w.word)}</span>
+                <span class='text-[12.5px] text-[#5C5248] text-right'>${escapeHtml(w.meaning || '')}</span>
+              </div>`).join('')}
+          </div>
+          <button type='button' onclick="openShadowWithItem('${words[0].id}','ielts')" class='px-3 py-1.5 rounded-xl btn-paper text-xs font-bold'>去听例句</button>
+        </div>` : '';
+
+      const wire = [];
+      if (para) {
+        wire.push(`
+          <div class='pb-2.5 mb-2.5 border-b border-white/15 last:border-none last:mb-0 last:pb-0'>
+            <div class='text-[10px] uppercase tracking-wider text-[#F5EFE3]/60 mb-0.5'>今日长段</div>
+            <div class='font-editorial text-[14.5px] text-[#F5EFE3] leading-snug mb-1.5'>${escapeHtml(para.title || '')}</div>
+            <button type='button' onclick="openShadowWithItem('${para.id}','paragraphs')" class='px-2.5 py-1 rounded bg-[#F5EFE3] text-[#1F1B18] text-[11px] font-bold'>跟读全文</button>
+          </div>`);
+      }
+      if (dlg) {
+        wire.push(`
+          <div class='pb-2.5 mb-2.5 border-b border-white/15 last:border-none last:mb-0 last:pb-0'>
+            <div class='text-[10px] uppercase tracking-wider text-[#F5EFE3]/60 mb-0.5'>今日商务对话</div>
+            <div class='font-editorial text-[14.5px] text-[#F5EFE3] leading-snug mb-1.5'>${escapeHtml(dlg.title || '')}</div>
+            <button type='button' onclick="ui.libMode='dialogue'; setTab('library');" class='px-2.5 py-1 rounded bg-[#F5EFE3] text-[#1F1B18] text-[11px] font-bold'>打开对话</button>
+          </div>`);
+      }
+      if (trans.length) {
+        wire.push(`
+          <div>
+            <div class='text-[10px] uppercase tracking-wider text-[#F5EFE3]/60 mb-0.5'>今日翻译</div>
+            <div class='font-editorial text-[14.5px] text-[#F5EFE3] leading-snug mb-1.5'>${trans.length} 题 · 中译英 ${trans.filter(t => t.dir === 'zh2en').length} · 英译中 ${trans.filter(t => t.dir === 'en2zh').length}</div>
+            <button type='button' onclick='openTranslateModal(0)' class='px-2.5 py-1 rounded bg-[#F5EFE3] text-[#1F1B18] text-[11px] font-bold'>开始练习</button>
+          </div>`);
+      }
+      const wireHtml = wire.length ? `
+        <div class='np-wire mb-4'>
+          <div class='flex items-center justify-between mb-2'>
+            <span class='text-[10px] uppercase tracking-[0.2em] text-[#F5EFE3]/70'>THE WIRE · 今日加练</span>
+            <span class='w-2 h-2 rounded-full bg-[#B42318]'></span>
+          </div>
+          ${wire.join('')}
+        </div>` : '';
+
+      const archiveHtml = archiveList.length ? `
+        <div class='border-t border-[#2D2620] pt-3'>
+          <div class='text-[10px] uppercase tracking-[0.18em] text-[#5C5248] mb-2'>往期回顾</div>
+          ${archiveList.map(n => `
+            <button type='button' onclick="openNewsModal('${n.id}')" class='w-full text-left py-1.5 flex items-baseline gap-2'>
+              <span class='text-[11px] text-[#8C7F70] shrink-0 w-20'>${escapeHtml(n.date || '')}</span>
+              <span class='text-[13.5px] text-[#1F1B18] leading-snug line-clamp-2'>${escapeHtml(n.title || n.phrase || '')}</span>
+            </button>`).join('')}
+        </div>` : '';
+
+      return `
+        <article class='paper-card rounded-xl px-4 py-4 mb-3'>
+          <div class='np-masthead pb-2 mb-2'>
+            <div class='font-blackletter text-[40px] leading-[1.05] text-[#1F1B18]'>The Open Up Dispatch</div>
+            <div class='text-[10px] uppercase tracking-[0.22em] text-[#5C5248] mt-1'>每日简报 · 英文原文 + 中文对照</div>
+          </div>
+          <div class='np-dateline mb-3.5'>
+            <div><div class='text-[9px] uppercase tracking-wider text-[#8C7F70]'>日期</div><div class='font-masthead text-[13px] font-bold text-[#1F1B18]'>${escapeHtml(dateLabel)}</div></div>
+            <div><div class='text-[9px] uppercase tracking-wider text-[#8C7F70]'>期号</div><div class='font-masthead text-[13px] font-bold text-[#1F1B18]'>No ${issue}</div></div>
+            <div><div class='text-[9px] uppercase tracking-wider text-[#8C7F70]'>更新时间</div><div class='font-masthead text-[13px] font-bold text-[#1F1B18]'>${timeLabel}</div></div>
+          </div>
+          ${stale !== null && stale >= 2 ? `<div class='text-[11px] font-bold text-[#B42318] mb-2'>已 ${stale} 天未更新</div>` : ''}
+          ${leadHtml}
+          ${restHtml}
+          ${wordsHtml}
+          ${wireHtml}
+          ${archiveHtml}
+        </article>`;
+    }
+
+    // =========================================================================
+    // GROUP CARDS (one card = one micro-scenario with several sentences)
+    // =========================================================================
+    function groupCards(items, mapFn, opts) {
+      const size = opts.size || 4;
+      const out = [];
+      for (let i = 0; i < items.length; i += size) {
+        const chunk = items.slice(i, i + size);
+        const lines = chunk.map(mapFn).filter(l => l && l.en);
+        if (!lines.length) continue;
+        out.push({
+          id: opts.prefix + '-' + (out.length + 1),
+          sourceHint: opts.sourceHint,
+          isFresh: false,
+          badge: opts.badge,
+          badgeColor: opts.badgeColor,
+          kind: 'group',
+          title: opts.titleFn ? opts.titleFn(chunk[0]) : '',
+          lines,
+          main: lines.map(l => l.en).join(' '),
+          speakText: lines.map(l => l.en).join(' '),
+          sub: lines.map(l => l.zh).join('　')
+        });
+      }
+      return out;
+    }
+
+    function buildGroupPool() {
+      const pool = [];
+      const push = arr => arr.forEach(x => pool.push(x));
+
+      push(PHRASES_DATA.map(c => ({
+        id: c.id,
+        sourceHint: 'phrase',
+        isFresh: false,
+        badge: '短句 · ' + c.scene,
+        badgeColor: 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30',
+        kind: 'group',
+        title: c.title,
+        lines: c.lines.map(l => ({ en: l.en, zh: l.zh, rw: !!l.rw })),
+        main: c.lines.map(l => l.en).join(' '),
+        speakText: c.lines.map(l => l.en).join(' '),
+        sub: c.lines.map(l => l.zh).join('　')
+      })));
+
+
+      push(groupCards(TRADE_VOCAB_DATA, t => ({ en: t.sentence, zh: t.translation }), {
+        size: 4, prefix: 'tr', sourceHint: 'trade',
+        badge: '外贸直播', badgeColor: 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30',
+        titleFn: t => t.cat || '外贸'
+      }));
+
+      push(groupCards(GLOBAL_OFFICE_DATA, g => ({ en: g.sentence, zh: g.translation }), {
+        size: 4, prefix: 'go', sourceHint: 'global',
+        badge: '外企面试', badgeColor: 'bg-[#EEF4FB] text-[#1E3A5F] border-[#1E3A5F]/30',
+        titleFn: g => g.cat || '外企'
+      }));
+
+      push(groupCards(BUSINESS_DATA, b => ({ en: b.sentence, zh: b.translation }), {
+        size: 4, prefix: 'bz', sourceHint: 'business',
+        badge: '商务表达', badgeColor: 'bg-[#EAE0CC] text-[#1F1B18] border-[#C6B8A0]',
+        titleFn: b => b.cat || '商务'
+      }));
+
+      push(groupCards(EDITORIAL_DATA, e => ({ en: e.sentence, zh: e.translation }), {
+        size: 4, prefix: 'ed', sourceHint: 'editorial',
+        badge: '外刊/TED', badgeColor: 'bg-[#EEF4FB] text-[#1E3A5F] border-[#1E3A5F]/30',
+        titleFn: e => e.source || '外刊'
+      }));
+
+      push(groupCards(DAILY_DATA, d => ({ en: d.sentence, zh: d.translation }), {
+        size: 4, prefix: 'dy', sourceHint: 'daily',
+        badge: '美剧日常', badgeColor: 'bg-[#FDF2F2] text-[#B42318] border-[#B42318]/30',
+        titleFn: d => d.scene || '日常'
+      }));
+
+      push(groupCards(SCMP_DATA.filter(s => !s.isLive), s => ({ en: s.sentence, zh: s.translation }), {
+        size: 3, prefix: 'sc', sourceHint: 'scmp',
+        badge: '外刊精读', badgeColor: 'bg-[#FEF3C7] text-[#92400E] border-[#D97706]/35',
+        titleFn: s => s.cat || '精读'
+      }));
+
+      return pool;
+    }
+
+    function openShadowWithCard(cardId) {
+      const card = buildGroupPool().find(x => x.id === cardId) || (ui.homeDeckCache || []).find(x => x.id === cardId);
+      if (!card || !card.lines) return;
+      ui.shadowSource = 'card';
+      ui.shadowCard = card;
+      ui.shadowIndex = 0;
+      ui.selectedWord = null;
+      ui.recognizedText = '';
+      ui.accuracyScore = null;
+      ui.wordDiff = [];
+      ui.recordedAudioUrl = null;
+      ui.dictationText = '';
+      ui.dictationResult = null;
+      setTab('shadow');
+    }
+    // =========================================================================
+    // PHRASE BOOK (short-sentence page, journal style)
+    // =========================================================================
+    function phraseCardHtml(card) {
+      const anyRw = card.lines.some(l => l.rw);
+      const lines = card.lines.map((l, i) => `
+        <div class='pb-2.5 mb-2.5 border-b border-dashed border-[#D5C9B4] last:border-none last:mb-0 last:pb-0'>
+          <div class='flex items-start justify-between gap-2'>
+            <div class='font-editorial text-[16px] text-[#1F1B18] leading-[1.6]'>${renderTapText(l.en, '', 'phrase')}</div>
+            <button type='button' onclick="speakPhraseLine('${card.id}', ${i})" class='text-xs font-bold text-[#5C5248] shrink-0 mt-1'>🔊</button>
+          </div>
+          <div class='text-[13.5px] text-[#5C5248] mt-1 leading-relaxed'>${escapeHtml(l.zh)}</div>
+          ${ui.phraseWord && ui.phraseWord.word ? `<div class='mt-1.5 p-2 rounded bg-[#FEF3C7] border border-[#D97706]/45 text-[12.5px] text-[#1F1B18]'><span class='font-bold'>${escapeHtml(ui.phraseWord.word)}</span> ${escapeHtml(ui.phraseWord.def || '')}</div>` : ''}
+        </div>`).join('');
+      return `
+        <article class='journal-card p-4 mb-3.5'>
+          <div class='tape-strip'></div>
+          <div class='flex items-center justify-between gap-2 mb-2'>
+            <div>
+              <div class='text-[10px] uppercase tracking-[0.18em] text-[#B42318]'>${escapeHtml(card.scene)}</div>
+              <h3 class='font-masthead text-[17px] font-extrabold text-[#1F1B18] leading-snug'>${escapeHtml(card.title)}</h3>
+            </div>
+            ${anyRw ? `<span class='sticker-tag bg-[#FEF3C7] text-[#92400E] border-[#D97706]/35 text-[10px] font-bold'>已改写</span>` : ''}
+          </div>
+          ${lines}
+          <div class='flex items-center gap-2 pt-2.5 mt-1 border-t border-[#EAE0CC]'>
+            <button type='button' onclick="speakPhraseCard('${card.id}')" class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>🔊 听整组</button>
+            <button type='button' onclick="openShadowWithPhrase('${card.id}')" class='flex-1 py-2 rounded-xl btn-ink text-xs font-bold'>🎙️ 跟读这一组</button>
+          </div>
+        </article>`;
+    }
+
+    function speakPhraseLine(cardId, i) {
+      const card = PHRASES_DATA.find(c => c.id === cardId);
+      if (card && card.lines[i]) speakText(card.lines[i].en);
+    }
+
+    function speakPhraseCard(cardId) {
+      const card = PHRASES_DATA.find(c => c.id === cardId);
+      if (card) speakText(card.lines.map(l => l.en).join(' '));
+    }
+
+    function openShadowWithPhrase(cardId) {
+      const c = PHRASES_DATA.find(x => x.id === cardId);
+      if (!c) return;
+      ui.shadowSource = 'card';
+      ui.shadowCard = {
+        id: c.id,
+        badge: '短句 · ' + c.scene,
+        title: c.title,
+        lines: c.lines.map(l => ({ en: l.en, zh: l.zh }))
+      };
+      ui.shadowIndex = 0;
+      ui.selectedWord = null;
+      ui.recognizedText = '';
+      ui.accuracyScore = null;
+      ui.wordDiff = [];
+      ui.recordedAudioUrl = null;
+      ui.dictationText = '';
+      ui.dictationResult = null;
+      setTab('shadow');
+    }
+
+    function renderPhrases() {
+      const scenes = [...new Set(PHRASES_DATA.map(c => c.scene))];
+      const cur = ui.phraseScene && scenes.includes(ui.phraseScene) ? ui.phraseScene : scenes[0];
+      const cards = PHRASES_DATA.filter(c => c.scene === cur);
+      const totalLines = PHRASES_DATA.reduce((n, c) => n + c.lines.length, 0);
+      return `
+        <div class='flex items-baseline justify-between mb-2'>
+          <div class='font-masthead text-[19px] font-extrabold text-[#1F1B18]'>短句本</div>
+          <div class='text-[11px] text-[#8C7F70]'>${PHRASES_DATA.length} 组 · ${totalLines} 句 · 点粗体词看释义</div>
+        </div>
+        <div class='flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3'>
+          ${scenes.map(s => `
+            <button type='button' onclick="ui.phraseScene='${escapeHtml(s)}'; render();"
+              class='shrink-0 px-3 py-1.5 rounded-full text-[12px] font-bold border transition ${cur === s ? 'bg-[#1F1B18] text-[#FCF9F2] border-[#1F1B18]' : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'}'>${escapeHtml(s)}</button>
+          `).join('')}
+        </div>
+        ${cards.map(phraseCardHtml).join('')}
+        <div class='text-center pt-1 pb-2'>
+          <button type='button' onclick="setTab('library')" class='text-[12px] font-bold text-[#8C7F70] underline decoration-dotted'>查看全部素材（新闻 / 长段 / 句库 / 对话）</button>
         </div>`;
     }
     function renderToday() {
@@ -2298,192 +2746,179 @@
       const card = deck[idx];
       const isBookmarked = state.bookmarks.includes(card.id);
       const pct = Math.round(((idx + 1) / deck.length) * 100);
-      const freshCount = newsFreshCount();
-      const stale = newsStaleDays();
-      markCardSeen(card.id);
-      const briefingHtml = renderBriefing();
       const dueCount = srsDueCount();
-      const archiveList = (LIVE_NEWS_ARCHIVE || []).slice(0, 12);
-      const archiveHtml = archiveList.length ? `
-        <section class='paper-card rounded-xl px-3.5 py-3 mb-3'>
-          <div class='flex items-center justify-between mb-2'>
-            <span class='text-[11px] font-bold uppercase tracking-wider text-[#5C5248]'>往期回顾</span>
-            <span class='text-[10.5px] text-[#8C7F70]'>共 ${LIVE_NEWS_ARCHIVE.length} 条</span>
-          </div>
-          <div class='divide-y divide-dashed divide-[#D5C9B4]'>
-            ${archiveList.map(n => `
-              <button type='button' onclick="openNewsModal('${n.id}')" class='w-full text-left py-2 flex items-baseline gap-2'>
-                <span class='text-[10px] text-[#8C7F70] shrink-0 w-16'>${escapeHtml(n.date || '')}</span>
-                <span class='text-[12.5px] text-[#1F1B18] leading-snug line-clamp-2'>${escapeHtml(n.title || n.phrase || '')}</span>
-              </button>
-            `).join('')}
-          </div>
-        </section>` : '';
-
+      markCardSeen(card.id);
 
       setTimeout(() => bindSwipeCard('homeSwipeCard', () => goHomeCard(1), () => goHomeCard(-1)), 0);
 
+      const wordBox = ui.cardWord ? `
+        <div class='p-2.5 rounded-lg bg-[#FEF3C7] border border-[#D97706]/45 mb-2.5 flex items-start justify-between gap-2'>
+          <div>
+            <span class='font-masthead text-[15px] font-extrabold text-[#1F1B18]'>${escapeHtml(ui.cardWord.word)}</span>
+            ${ui.cardWord.ipa ? `<span class='text-[11px] text-[#5C5248] ml-1'>${escapeHtml(ui.cardWord.ipa)}</span>` : ''}
+            <div class='text-[12.5px] text-[#1F1B18] mt-0.5'>${escapeHtml(ui.cardWord.def)}</div>
+          </div>
+          <button type='button' onclick="speakText('${escapeHtml(ui.cardWord.word)}')" class='px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold shrink-0'>🔊</button>
+        </div>` : '';
+
+      const nextCard = deck.length > 1 ? deck[(idx + 1) % deck.length] : null;
+      const nextPreview = nextCard ? (nextCard.kind === 'group' ? ((nextCard.lines[0] || {}).en || '') : (nextCard.main || '')) : '';
+      const nextCardHtml = nextCard ? `
+        <article id='homeNextCard' class='swipe-card next-card px-5 pt-2 pb-4'>
+          <div class='flex items-center justify-between gap-2'>
+            <span class='text-[10px] uppercase tracking-[0.18em] text-[#8C7F70]'>下一张</span>
+            <span class='text-[10px] font-bold text-[#8C7F70] truncate max-w-[60%]'>${escapeHtml(nextCard.badge)}</span>
+          </div>
+          <div class='font-masthead text-[16px] font-extrabold text-[#1F1B18] mt-1'>${escapeHtml(nextCard.title || '')}</div>
+          <div class='font-editorial text-[14px] text-[#5C5248] leading-relaxed line-clamp-2 mt-1'>${escapeHtml(nextPreview)}</div>
+        </article>` : '';
+
+      const groupHtml = card.kind === 'group' ? `
+        <div class='font-masthead text-[17px] font-extrabold text-[#1F1B18] mb-2.5'>${escapeHtml(card.title)}</div>
+        <div>
+          ${card.lines.map(l => `
+            <div class='pb-2 mb-2 border-b border-dashed border-[#D5C9B4] last:border-none last:mb-0 last:pb-0'>
+              <div class='font-editorial text-[16px] text-[#1F1B18] leading-[1.6]'>${renderTapText(l.en, card.title)}</div>
+              <div class='text-[13px] text-[#5C5248] mt-0.5'>${escapeHtml(l.zh)}</div>
+            </div>`).join('')}
+        </div>` : '';
+
+      const bodyHtml = card.kind === 'group' ? groupHtml
+      : card.kind === 'word' ? `
+        <div class='font-masthead text-[30px] font-extrabold text-[#1F1B18] leading-tight mb-2'>${escapeHtml(card.title)}</div>
+        <div class='text-[19px] font-bold text-[#1B5E3A] mb-3'>${escapeHtml(card.main)}</div>
+        <p class='font-editorial text-[16.5px] text-[#2D2620] leading-[1.65] bg-[#F8F3E8] rounded-xl p-3.5 border border-[#E2D6C0] mb-2'>${renderTapText(card.sub, card.title)}</p>
+        <p class='text-[13.5px] text-[#5C5248] leading-relaxed'>${escapeHtml(card.tip || '')}</p>`
+      : card.kind === 'paragraph' ? `
+        <div class='font-masthead text-[19px] font-extrabold text-[#1F1B18] mb-2.5'>${escapeHtml(card.title)}</div>
+        <p class='font-editorial text-[16.5px] text-[#1F1B18] leading-[1.78] mb-3 lead lead-drop'>${renderTapText(card.main, card.title)}</p>
+        <p class='text-[13.5px] text-[#5C5248] leading-relaxed pt-2 border-t border-dashed border-[#D5C9B4] mb-2'>${escapeHtml(card.sub)}</p>
+        <div class='font-hand text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20'>${escapeHtml(card.tip || '')}</div>`
+      : `
+        <div class='text-[13px] font-bold text-[#B42318] tracking-wide mb-1.5'>${escapeHtml(card.title)}</div>
+        <p class='font-editorial text-[21px] font-semibold text-[#1F1B18] leading-[1.58] mb-3'>${renderTapText(card.main, card.title)}</p>
+        <p class='text-[15px] text-[#5C5248] leading-[1.6] pt-2.5 border-t border-dashed border-[#D5C9B4] mb-2.5'>${escapeHtml(card.sub)}</p>
+        ${card.tip ? `<div class='font-hand text-[13.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20'>✎ ${escapeHtml(card.tip)}</div>` : ''}`;
+
       return `
-        <!-- Time Selector Strip (Kept Unchanged) -->
-        <section class="paper-card rounded-xl p-3.5 mb-3.5">
-          <div class="tape-strip"></div>
-          <div class="flex items-center justify-between mb-2 pt-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#5C5248]">今日学习时长</span>
-            <span class="font-hand text-[13px] text-[#9A3412]">${rankInfo.current.icon} Lv.${rankInfo.current.level} · 连续 ${streak} 天</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
+        <div class='flex items-center justify-between gap-2 mb-2'>
+          <div class='flex items-center gap-1.5 min-w-0'>
             ${[10, 20, 30].map(m => `
-              <button type="button" onclick="setStudyMinutes(${m}); ui.homeCardIdx=0; render();"
-                class="py-2 px-1 rounded-lg border text-center transition active:scale-95 ${
-                  state.studyMinutes === m
-                    ? 'bg-[#1F1B18] text-[#FCF9F2] border-[#1F1B18] shadow-[2px_2px_0_rgba(180,35,24,0.45)]'
-                    : 'bg-[#F5EFE3] text-[#1F1B18] border-[#CBBFA9]'
-                }">
-                <div class="font-masthead text-base font-extrabold leading-none">${m} <span class="text-[11px] font-sans font-normal">分钟</span></div>
-                <div class="font-hand text-[12px] opacity-85 mt-0.5">${m === 10 ? '10 张卡' : m === 20 ? '15 张卡' : '22 张卡'}</div>
-              </button>
+              <button type='button' onclick="setStudyMinutes(${m}); ui.homeCardIdx=0; render();"
+                class='px-2 py-0.5 rounded text-[11px] font-bold border transition ${state.studyMinutes === m ? 'bg-[#1F1B18] text-[#FCF9F2] border-[#1F1B18]' : 'bg-[#F5EFE3] text-[#5C5248] border-[#CBBFA9]'}'>${m}分钟</button>
             `).join('')}
+            <span class='text-[11px] text-[#8C7F70] truncate'>${deck.length} 张${dueCount ? ' · 待复习 ' + dueCount : ''}</span>
           </div>
-        </section>
-
-        <!-- One-tap Scene Filter Pills -->
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-1.5">
-          ${[
-            { k: 'all', l: '全部随机' },
-            { k: 'custom', l: `我的弹药(${(state.customItems || []).length})` },
-            { k: 'scmp', l: 'SCMP' },
-            { k: 'trade', l: '外贸直播' },
-            { k: 'global', l: '外企面试' },
-            { k: 'ielts', l: '词汇' },
-            { k: 'editorial', l: '外刊TED' },
-            { k: 'daily', l: '美剧' },
-            { k: 'business', l: '商务' },
-            { k: 'paragraphs', l: '长段' }
-          ].map(p => `
-            <button type="button" onclick="setHomeFilter('${p.k}')"
-              class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${
-                (ui.homeFilter || 'all') === p.k
-                  ? 'bg-[#B42318] text-white border-[#B42318]'
-                  : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'
-              }">${p.l}</button>
-          `).join('')}
+          <span class='font-hand text-[12px] text-[#9A3412] shrink-0'>${rankInfo.current.icon} Lv.${rankInfo.current.level} · ${streak}天</span>
         </div>
 
-        ${briefingHtml}
+        <div class='deck-stage'>
+          ${nextCardHtml}
 
-        <!-- Dateline: how fresh is today's material -->
-        <div class="flex items-center justify-between gap-2 text-[10.5px] tracking-wider uppercase text-[#8C7F70] mb-2">
-          <span>今日新鲜 ${freshCount} 条${LIVE_NEWS_UPDATED ? ' · 素材更新于 ' + escapeHtml(LIVE_NEWS_UPDATED) : ''} · 待复习 ${dueCount} 张</span>
-          ${stale !== null && stale >= 2 ? `<span class="text-[#B42318] font-bold">已 ${stale} 天未更新</span>` : ''}
-        </div>
-
-        <!-- Tinder-style Floating 3D Swipe Card Deck -->
-
-        <div class="deck-stage">
-          <div class="deck-ghost deck-ghost-2"></div>
-          <div class="deck-ghost deck-ghost-1"></div>
-
-          <article id="homeSwipeCard" class="swipe-card p-5 min-h-[340px] flex flex-col justify-between">
-            <span class="swipe-hint-badge swipe-hint-left">下一张 →</span>
-            <span class="swipe-hint-badge swipe-hint-right">← 上一张</span>
+          <article id='homeSwipeCard' class='swipe-card p-5 min-h-[340px] flex flex-col justify-between'>
+            <span class='swipe-hint-badge swipe-hint-left'>下一张 →</span>
+            <span class='swipe-hint-badge swipe-hint-right'>← 上一张</span>
 
             <div>
-              <!-- Top-left Category Badge + Bookmark -->
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="sticker-tag ${card.badgeColor} text-[12px] font-bold px-2.5 py-1 rounded-lg">${escapeHtml(card.badge)}</span>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="toggleFlipSound()" class="px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#5C5248] bg-[#F5EFE3] border-[#D5C9B4]'}" title="开关翻页声">${state.soundEnabled === false ? '🔇' : '🔈'}</button>
-                  <button type="button" onclick="reshuffleHomeDeck()" class="px-2 py-1 rounded-lg text-[11px] font-bold text-[#5C5248] bg-[#F5EFE3] border border-[#D5C9B4]" title="随机洗牌">🎲</button>
-                  <button type="button" onclick="toggleBookmark('${card.id}')" class="w-8 h-8 rounded-lg flex items-center justify-center text-lg border ${isBookmarked ? 'bg-[#FDF2F2] border-[#B42318]/40 text-[#B42318]' : 'bg-[#F5EFE3] border-[#D5C9B4] text-[#9C8E7A]'}">${isBookmarked ? '★' : '☆'}</button>
+              <div class='flex items-center justify-between gap-2 mb-4'>
+                <span class='sticker-tag ${card.badgeColor} text-[12px] font-bold px-2.5 py-1 rounded-lg'>${escapeHtml(card.badge)}</span>
+                <div class='flex items-center gap-1.5'>
+                  <button type='button' onclick='toggleFlipSound()' class='px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#5C5248] bg-[#F5EFE3] border-[#D5C9B4]'}' title='开关翻页声'>${state.soundEnabled === false ? '🔇' : '🔈'}</button>
+                  <button type='button' onclick='reshuffleHomeDeck()' class='px-2 py-1 rounded-lg text-[11px] font-bold text-[#5C5248] bg-[#F5EFE3] border border-[#D5C9B4]' title='随机洗牌'>🎲</button>
+                  <button type='button' onclick="toggleBookmark('${card.id}')" class='w-8 h-8 rounded-lg flex items-center justify-center text-lg border ${isBookmarked ? 'bg-[#FDF2F2] border-[#B42318]/40 text-[#B42318]' : 'bg-[#F5EFE3] border-[#D5C9B4] text-[#9C8E7A]'}'>${isBookmarked ? '★' : '☆'}</button>
                 </div>
               </div>
-
-              <!-- Main Content (Larger Phone-Friendly Typography) -->
-              ${card.kind === 'word' ? `
-                <div class="font-masthead text-[30px] font-extrabold text-[#1F1B18] leading-tight mb-2">${escapeHtml(card.title)}</div>
-                <div class="text-[19px] font-bold text-[#1B5E3A] mb-3">${escapeHtml(card.main)}</div>
-                <p class="font-editorial text-[16.5px] text-[#2D2620] leading-[1.65] bg-[#F8F3E8] rounded-xl p-3.5 border border-[#E2D6C0] mb-2">${escapeHtml(card.sub)}</p>
-                <p class="text-[13.5px] text-[#5C5248] leading-relaxed">${escapeHtml(card.tip || '')}</p>
-              ` : card.kind === 'paragraph' ? `
-                <div class="font-masthead text-[19px] font-extrabold text-[#1F1B18] mb-2.5">${escapeHtml(card.title)}</div>
-                <p class="font-editorial text-[16.5px] text-[#1F1B18] leading-[1.78] mb-3 lead lead-drop">${escapeHtml(card.main)}</p>
-                <p class="text-[13.5px] text-[#5C5248] leading-relaxed pt-2 border-t border-dashed border-[#D5C9B4] mb-2">${escapeHtml(card.sub)}</p>
-                <div class="font-hand text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20">${escapeHtml(card.tip || '')}</div>
-              ` : `
-                <div class="text-[13px] font-bold text-[#B42318] tracking-wide mb-1.5">${escapeHtml(card.title)}</div>
-                <p class="font-editorial text-[21px] font-semibold text-[#1F1B18] leading-[1.58] mb-3.5">${escapeHtml(card.main)}</p>
-                <p class="text-[15px] text-[#5C5248] leading-[1.6] pt-2.5 border-t border-dashed border-[#D5C9B4] mb-2.5">${escapeHtml(card.sub)}</p>
-                ${card.tip ? `<div class="font-hand text-[13.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20">✎ ${escapeHtml(card.tip)}</div>` : ''}
-              `}
+              ${bodyHtml}
+              ${wordBox}
             </div>
 
-            <!-- Card Action Bar -->
-            <div class="flex items-center gap-2 pt-4 mt-4 border-t border-[#EAE0CC]">
-              <button type="button" onclick="speakHomeCard()" class="px-4 py-2.5 rounded-xl btn-paper text-sm font-bold shrink-0">🔊 听</button>
-              ${card.isEmptyPrompt
-                ? `<button type="button" onclick="ui.libMode='custom'; setTab('library');" class="flex-1 py-2.5 rounded-xl btn-crimson text-sm font-bold">＋ 去添加我的弹药</button>`
-                : `<button type="button" onclick="openShadowWithItem('${card.id}', '${card.sourceHint}')" class="flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold">🎙️ 去跟读</button>`
-              }
-              ${card.url ? `<a href="${escapeHtml(card.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl btn-paper text-xs font-bold shrink-0">原文↗</a>` : ''}
+            <div>
+              <div class='flex items-center gap-2 pt-4 mt-4 border-t border-[#EAE0CC]'>
+                <button type='button' onclick='speakHomeCard()' class='px-4 py-2.5 rounded-xl btn-paper text-sm font-bold shrink-0'>🔊 听</button>
+                ${card.isEmptyPrompt
+                  ? `<button type='button' onclick="ui.libMode='custom'; setTab('library');" class='flex-1 py-2.5 rounded-xl btn-crimson text-sm font-bold'>＋ 去添加我的弹药</button>`
+                  : card.kind === 'group'
+                    ? `<button type='button' onclick="openShadowWithCard('${card.id}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>🎙️ 跟读这一组</button>`
+                    : `<button type='button' onclick="openShadowWithItem('${card.id}', '${card.sourceHint}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>🎙️ 去跟读</button>`}
+                ${card.url ? `<a href='${escapeHtml(card.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2.5 rounded-xl btn-paper text-xs font-bold shrink-0'>原文↗</a>` : ''}
+              </div>
+              ${card.isEmptyPrompt ? '' : ratingRowHtml(card.id)}
             </div>
-            ${ratingRowHtml(card.id)}
           </article>
         </div>
 
-        <!-- Progress Indicator (1 / 15) + Swipe Controls -->
-        <div class="flex flex-col items-center gap-2.5 mt-1 mb-4">
-          <div class="w-full h-1.5 rounded-full bg-[#E5D9C3] overflow-hidden">
-            <div class="h-full bg-[#B42318] rounded-full transition-all duration-300" style="width:${pct}%"></div>
+        <div class='flex flex-col items-center gap-2.5 mt-1 mb-4'>
+          <div class='w-full h-1.5 rounded-full bg-[#E5D9C3] overflow-hidden'>
+            <div class='h-full bg-[#B42318] rounded-full transition-all duration-300' style='width:${pct}%'></div>
           </div>
-          <div class="w-full flex items-center justify-between gap-2">
-            <button type="button" onclick="goHomeCard(-1)" class="px-4 py-2 rounded-xl btn-paper text-xs font-bold active:scale-95">← 上一张</button>
-            <div class="text-center">
-              <div class="font-masthead text-[20px] font-extrabold text-[#1F1B18] leading-none">${idx + 1} <span class="text-[#8C7F70] font-normal text-base">/ ${deck.length}</span></div>
-              <div class="text-[10.5px] text-[#8C7F70] mt-0.5">左滑下一张 · 右滑上一张</div>
+          <div class='w-full flex items-center justify-between gap-2'>
+            <button type='button' onclick='goHomeCard(-1)' class='px-4 py-2 rounded-xl btn-paper text-xs font-bold active:scale-95'>← 上一张</button>
+            <div class='text-center'>
+              <div class='font-masthead text-[20px] font-extrabold text-[#1F1B18] leading-none'>${idx + 1} <span class='text-[#8C7F70] font-normal text-base'>/ ${deck.length}</span></div>
+              <div class='text-[10.5px] text-[#8C7F70] mt-0.5'>左滑下一张 · 右滑上一张</div>
             </div>
-            <button type="button" onclick="goHomeCard(1)" class="px-4 py-2 rounded-xl btn-crimson text-xs font-bold active:scale-95">下一张 →</button>
+            <button type='button' onclick='goHomeCard(1)' class='px-4 py-2 rounded-xl btn-crimson text-xs font-bold active:scale-95'>下一张 →</button>
           </div>
         </div>
 
-        <!-- Compact Daily Stamp Check-in Strip + Share Poster -->
-        <section class="paper-card rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 mb-3">
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-[#1F1B18]">完成今日卡片后盖章打卡</div>
-            <div class="font-hand text-[12px] text-[#5C5248] truncate">已连续 ${streak} 天 · 累计 ${state.xp} XP</div>
+        <div class='flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3'>
+          ${[
+            { k: 'all', l: '全部随机' },
+            { k: 'phrase', l: '短句' },
+            { k: 'extra', l: '实用句库' },
+            { k: 'scmp', l: '新闻' },
+            { k: 'paragraphs', l: '长段' },
+            { k: 'trade', l: '外贸' },
+            { k: 'global', l: '外企' },
+            { k: 'business', l: '商务' },
+            { k: 'editorial', l: '外刊' },
+            { k: 'daily', l: '美剧' },
+            { k: 'custom', l: `我的弹药(${(state.customItems || []).length})` }
+          ].map(p => `
+            <button type='button' onclick="setHomeFilter('${p.k}')"
+              class='shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${
+                (ui.homeFilter || 'all') === p.k
+                  ? 'bg-[#B42318] text-white border-[#B42318]'
+                  : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'
+              }'>${p.l}</button>
+          `).join('')}
+        </div>
+
+        <section class='paper-card rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 mb-3'>
+          <div class='min-w-0'>
+            <div class='text-xs font-bold text-[#1F1B18]'>完成今日卡片后盖章打卡</div>
+            <div class='font-hand text-[12px] text-[#5C5248] truncate'>已连续 ${streak} 天 · 累计 ${state.xp} XP</div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="openSharePosterModal()" class="px-2.5 py-1.5 rounded-lg btn-paper text-xs font-bold active:scale-95" title="生成打卡海报分享朋友圈">📸 海报</button>
-            <button type="button" onclick="checkInToday(true)" class="active:scale-95 transition">
-              ${isChecked ? `<span class="px-3 py-1.5 rounded-lg bg-[#EFF7F2] border border-[#1B5E3A]/40 text-[#1B5E3A] text-xs font-bold inline-block">✓ 已盖章</span>` : `<span class="px-3 py-1.5 rounded-lg btn-crimson text-xs font-bold inline-block">盖章 +50</span>`}
+          <div class='flex items-center gap-1.5 shrink-0'>
+            <button type='button' onclick='openSharePosterModal()' class='px-2.5 py-1.5 rounded-lg btn-paper text-xs font-bold active:scale-95' title='生成打卡海报'>📸 海报</button>
+            <button type='button' onclick='checkInToday(true)' class='active:scale-95 transition'>
+              ${isChecked ? `<span class='px-3 py-1.5 rounded-lg bg-[#EFF7F2] border border-[#1B5E3A]/40 text-[#1B5E3A] text-xs font-bold inline-block'>✓ 已盖章</span>` : `<span class='px-3 py-1.5 rounded-lg btn-crimson text-xs font-bold inline-block'>盖章 +50</span>`}
             </button>
           </div>
         </section>
 
-        <!-- Past issues -->
-        ${archiveHtml}
-
-        <!-- Humanistic & Philosophical Daily Energy Quote (Non-repeating) -->
-
-        <section class="paper-card rounded-xl px-3.5 py-3 bg-[#FEF9EC] border-[#D8C7A2]">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="font-hand text-[13px] font-bold text-[#9A3412]">✦ 今日能量签</span>
-            <div class="flex items-center gap-2.5">
-              <button type="button" onclick="speakCurrentQuote()" class="text-xs font-bold text-[#5C5248]">🔊</button>
-              <button type="button" onclick="nextDailyQuote()" class="text-[11px] font-bold text-[#9A3412] underline decoration-dotted">换一句</button>
+        <section class='paper-card rounded-xl px-3.5 py-3 bg-[#FEF9EC] border-[#D8C7A2]'>
+          <div class='flex items-center justify-between gap-2 mb-1'>
+            <span class='font-hand text-[13px] font-bold text-[#9A3412]'>✦ 今日能量签</span>
+            <div class='flex items-center gap-2.5'>
+              <button type='button' onclick='speakCurrentQuote()' class='text-xs font-bold text-[#5C5248]'>🔊</button>
+              <button type='button' onclick='nextDailyQuote()' class='text-[11px] font-bold text-[#9A3412] underline decoration-dotted'>换一句</button>
             </div>
           </div>
-          <p class="font-editorial text-[14.5px] italic text-[#1F1B18] leading-snug">“${escapeHtml(getCurrentQuote().en)}”</p>
-          <p class="text-[12.5px] text-[#4A4036] mt-1 leading-relaxed">${escapeHtml(getCurrentQuote().zh)}</p>
-          <p class="text-[11px] text-[#8C7F70] text-right mt-0.5">${escapeHtml(getCurrentQuote().author)}</p>
+          <p class='font-editorial text-[14.5px] italic text-[#1F1B18] leading-snug'>“${escapeHtml(getCurrentQuote().en)}”</p>
+          <p class='text-[12.5px] text-[#4A4036] mt-1 leading-relaxed'>${escapeHtml(getCurrentQuote().zh)}</p>
+          <p class='text-[11px] text-[#8C7F70] text-right mt-0.5'>${escapeHtml(getCurrentQuote().author)}</p>
         </section>
       `;
     }
+
+
 
     // =========================================================================
     // VIEW 2: LIBRARY (Business / NYT+TED Editorial / TV Drama / Dialogues)
     // =========================================================================
     function renderLibrary() {
-      const totalItems = (state.customItems || []).length + SCMP_DATA.length + BUSINESS_DATA.length + TRADE_VOCAB_DATA.length + GLOBAL_OFFICE_DATA.length + EDITORIAL_DATA.length + DAILY_DATA.length + IELTS_DATA.length;
+      const totalItems = (state.customItems || []).length + SCMP_DATA.length + BUSINESS_DATA.length + TRADE_VOCAB_DATA.length + GLOBAL_OFFICE_DATA.length + EDITORIAL_DATA.length + DAILY_DATA.length + IELTS_DATA.length + SENTENCES_DATA.length;
       let body = '';
 
       if (ui.libMode === 'custom') {
@@ -2749,6 +3184,37 @@
             `).join('')}
           </div>
         `;
+      } else if (ui.libMode === 'ielts') {
+        body = `
+          <div class='space-y-2'>
+            ${IELTS_DATA.map(w => `
+              <article class='paper-card rounded-xl p-3.5'>
+                <div class='flex items-baseline justify-between gap-2 mb-1'>
+                  <div class='font-masthead text-[18px] font-extrabold text-[#1F1B18]'>${escapeHtml(w.word)} <span class='text-[12.5px] font-normal text-[#8C7F70]'>${escapeHtml(w.pos || '')} ${escapeHtml(w.ipa || '')}</span></div>
+                  <button type='button' onclick="speakIeltsWord('${w.id}')" class='text-xs font-bold text-[#5C5248]'>🔊</button>
+                </div>
+                <div class='text-[15px] font-bold text-[#1B5E3A] mb-1'>${escapeHtml(w.meaning || '')}</div>
+                <div class='font-editorial text-[15px] text-[#1F1B18] leading-relaxed'>${escapeHtml(w.sentence || '')}</div>
+                <div class='text-[13.5px] text-[#5C5248] mt-1'>${escapeHtml(w.translation || '')}</div>
+              </article>
+            `).join('')}
+          </div>`;
+      } else if (ui.libMode === 'extra') {
+        body = `
+          <div class='space-y-2'>
+            ${SENTENCES_DATA.slice(0, 120).map(s => `
+              <article class='paper-card rounded-xl p-3.5'>
+                <div class='flex items-start justify-between gap-2'>
+                  <div class='min-w-0'>
+                    <div class='font-editorial text-[16px] text-[#1F1B18] leading-relaxed'>${escapeHtml(s.en)}</div>
+                    <div class='text-[14px] text-[#5C5248] mt-1'>${escapeHtml(s.zh)}</div>
+                  </div>
+                  <button type='button' onclick="speakSentence('${s.id}')" class='text-xs font-bold text-[#5C5248] shrink-0'>🔊</button>
+                </div>
+              </article>
+            `).join('')}
+            ${SENTENCES_DATA.length > 120 ? `<div class='text-center text-[12.5px] text-[#8C7F70] py-2'>仅显示前 120 句，共 ${SENTENCES_DATA.length} 句</div>` : ''}
+          </div>`;
       } else {
         body = `
           <div class="space-y-4">
@@ -2787,7 +3253,9 @@
         <div class="flex gap-1.5 overflow-x-auto no-scrollbar p-1 rounded-xl bg-[#E8DEC8] border border-[#CBBFA9] mb-3">
           ${[
             { k: 'custom', l: `我的弹药(${(state.customItems || []).length})` },
-            { k: 'scmp', l: `SCMP(${SCMP_DATA.length})` },
+            { k: 'scmp', l: `新闻(${SCMP_DATA.length})` },
+            { k: 'ielts', l: `词汇(${IELTS_DATA.length})` },
+            { k: 'extra', l: `句库(${SENTENCES_DATA.length})` },
             { k: 'paragraphs', l: `长段(${PARAGRAPHS_DATA.length})` },
             { k: 'trade', l: `外贸直播(${TRADE_VOCAB_DATA.length})` },
             { k: 'global', l: `外企面试(${GLOBAL_OFFICE_DATA.length})` },
@@ -3350,6 +3818,14 @@
           <div class="paper-card rounded-lg p-2 text-center"><div class="font-masthead text-base font-extrabold text-[#1B5E3A]">${mastered}</div><div class="text-[9px] text-[#5C5248]">掌握词汇</div></div>
           <div class="paper-card rounded-lg p-2 text-center"><div class="font-masthead text-base font-extrabold text-[#1E3A5F]">${state.totalShadowReps}</div><div class="text-[9px] text-[#5C5248]">累计跟读</div></div>
         </div>
+        <section class='paper-card rounded-xl p-4 mb-3'>
+          <div class='flex items-center justify-between mb-1'>
+            <span class='text-[11px] font-bold uppercase tracking-wider text-[#5C5248]'>能力雷达</span>
+            <span class='text-[10.5px] text-[#8C7F70]'>由最近的练习自动计算</span>
+          </div>
+          ${radarSvg()}
+          <div class='text-[11.5px] text-[#5C5248] text-center mt-1'>听写 ${(state.stats && state.stats.dictation.n) || 0} 次 · 翻译 ${(state.stats && state.stats.translation.n) || 0} 题 · 跟读 ${state.totalShadowReps || 0} 次</div>
+        </section>
         <div class="grid grid-cols-3 p-1 rounded-xl bg-[#E8DEC8] border border-[#CBBFA9] mb-3">
           <button type="button" onclick="ui.meTab='calendar'; render();" class="py-1.5 rounded-lg text-[11px] font-bold ${ui.meTab === 'calendar' ? 'bg-[#FCF9F2] text-[#1F1B18] border border-[#C6B8A0]' : 'text-[#5C5248]'}">印章日历</button>
           <button type="button" onclick="ui.meTab='bookmarks'; render();" class="py-1.5 rounded-lg text-[11px] font-bold ${ui.meTab === 'bookmarks' ? 'bg-[#FCF9F2] text-[#1F1B18] border border-[#C6B8A0]' : 'text-[#5C5248]'}">剪报夹(${bms.length})</button>
@@ -3365,7 +3841,11 @@
     function render() {
       const container = document.getElementById('mainContent');
       if (!container) return;
+      container.classList.toggle('lib-boost', ui.tab === 'library');
+      container.classList.toggle('dotted-paper', ui.tab === 'phrases');
       if (ui.tab === 'today') container.innerHTML = renderToday();
+      else if (ui.tab === 'brief') container.innerHTML = renderBrief();
+      else if (ui.tab === 'phrases') container.innerHTML = renderPhrases();
       else if (ui.tab === 'library') container.innerHTML = renderLibrary();
       else if (ui.tab === 'ielts') container.innerHTML = renderIelts();
       else if (ui.tab === 'shadow') container.innerHTML = renderShadow();

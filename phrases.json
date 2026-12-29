@@ -1,0 +1,2178 @@
+[
+ {
+  "id": "ph-01",
+  "scene": "开场破冰",
+  "title": "开场与寒暄",
+  "lines": [
+   {
+    "en": "Thanks for making time for this — I know your schedule is packed.",
+    "zh": "感谢你抽时间，我知道你日程很满。",
+    "rw": true
+   },
+   {
+    "en": "Before we dive in, let me quickly set the context.",
+    "zh": "开始之前，我先把背景交代一下。",
+    "rw": false
+   },
+   {
+    "en": "I'll keep this short and practical.",
+    "zh": "我会讲得简短务实。",
+    "rw": true
+   },
+   {
+    "en": "Please jump in whenever something is unclear.",
+    "zh": "有不清楚的地方随时打断我。",
+    "rw": true
+   },
+   {
+    "en": "Let me start with what we're trying to achieve today.",
+    "zh": "我先说今天想达成什么。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-02",
+  "scene": "开场破冰",
+  "title": "设定议程",
+  "lines": [
+   {
+    "en": "We have three things to cover, and I'd like to leave ten minutes for questions.",
+    "zh": "我们要过三件事，最后留十分钟提问。",
+    "rw": true
+   },
+   {
+    "en": "Let me start with the main objective.",
+    "zh": "先从主要目标说起。",
+    "rw": false
+   },
+   {
+    "en": "I'll walk you through the key points, then we can discuss.",
+    "zh": "我先过一遍要点，然后我们讨论。",
+    "rw": true
+   },
+   {
+    "en": "If we run short on time, I'll park the last item.",
+    "zh": "如果时间不够，最后一项我先搁置。",
+    "rw": true
+   },
+   {
+    "en": "Does that agenda work for everyone?",
+    "zh": "这个议程大家可以吗？",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-03",
+  "scene": "对齐目标",
+  "title": "对齐目标",
+  "lines": [
+   {
+    "en": "The main goal here is to get everyone aligned before we go into the details.",
+    "zh": "主要目标是让大家在进入细节前先对齐。",
+    "rw": true
+   },
+   {
+    "en": "What does success look like for this project?",
+    "zh": "这个项目怎样才算成功？",
+    "rw": true
+   },
+   {
+    "en": "Let's define the success criteria upfront.",
+    "zh": "我们先把成功标准定下来。",
+    "rw": false
+   },
+   {
+    "en": "The key deliverable is a decision, not a document.",
+    "zh": "关键产出是一个决定，而不是一份文档。",
+    "rw": true
+   },
+   {
+    "en": "Once the goal is clear, the plan becomes much easier.",
+    "zh": "目标清楚了，计划就好做了。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-04",
+  "scene": "对齐目标",
+  "title": "划定范围",
+  "lines": [
+   {
+    "en": "This is in scope for this phase; everything else can wait.",
+    "zh": "这一期只做这些，其他的先放一放。",
+    "rw": true
+   },
+   {
+    "en": "We should separate must-haves from nice-to-haves.",
+    "zh": "我们把「必须做」和「最好有」分开。",
+    "rw": false
+   },
+   {
+    "en": "Let's not expand the scope this early.",
+    "zh": "别这么早就扩大范围。",
+    "rw": true
+   },
+   {
+    "en": "That would be a separate project in itself.",
+    "zh": "那本身就是一个独立的项目了。",
+    "rw": true
+   },
+   {
+    "en": "I'll note it down and come back to it later.",
+    "zh": "我先记下来，回头再说。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-05",
+  "scene": "提出请求",
+  "title": "礼貌请求",
+  "lines": [
+   {
+    "en": "Could you take a look at this when you have a moment?",
+    "zh": "你有空的时候能帮我看一下这个吗？",
+    "rw": true
+   },
+   {
+    "en": "Would you mind reviewing the latest version?",
+    "zh": "麻烦你看一下最新版好吗？",
+    "rw": false
+   },
+   {
+    "en": "Could you loop in whoever owns this?",
+    "zh": "你能把负责人拉进来吗？",
+    "rw": true
+   },
+   {
+    "en": "Please add your comments directly in the doc.",
+    "zh": "请直接在文档里批注。",
+    "rw": false
+   },
+   {
+    "en": "Let me know if you need anything from me.",
+    "zh": "需要我配合什么尽管说。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-06",
+  "scene": "提出请求",
+  "title": "请求加急",
+  "lines": [
+   {
+    "en": "Could you help unblock this? It's holding up the next step.",
+    "zh": "你能帮忙推进一下吗？它卡住下一步了。",
+    "rw": true
+   },
+   {
+    "en": "Is there any way to get this by end of day?",
+    "zh": "有没有办法今天下班前拿到？",
+    "rw": true
+   },
+   {
+    "en": "Could we prioritise this one over the others?",
+    "zh": "这一件能不能优先？",
+    "rw": true
+   },
+   {
+    "en": "I know it's a big ask, but it would really help.",
+    "zh": "我知道这要求有点高，但真的帮大忙。",
+    "rw": true
+   },
+   {
+    "en": "If it doesn't work, just tell me and I'll find another way.",
+    "zh": "如果不行，直说，我再想别的办法。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-07",
+  "scene": "确认理解",
+  "title": "复述确认",
+  "lines": [
+   {
+    "en": "Just to confirm, we're aligned on the scope.",
+    "zh": "确认一下，我们对范围的理解是一致的。",
+    "rw": true
+   },
+   {
+    "en": "My understanding is that you'll own the first draft.",
+    "zh": "我的理解是初稿由你来写。",
+    "rw": true
+   },
+   {
+    "en": "Let me repeat this back to make sure I got it right.",
+    "zh": "我复述一遍，确认没理解错。",
+    "rw": true
+   },
+   {
+    "en": "Please correct me if I've got anything wrong.",
+    "zh": "如果我有理解错的地方请指正。",
+    "rw": true
+   },
+   {
+    "en": "So the key point is that we ship before the 15th.",
+    "zh": "所以关键是 15 号之前上线。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-08",
+  "scene": "确认理解",
+  "title": "追问细节",
+  "lines": [
+   {
+    "en": "What would make this a success in your eyes?",
+    "zh": "在你看来怎样才算成功？",
+    "rw": true
+   },
+   {
+    "en": "Who is the final decision maker here?",
+    "zh": "这件事最终谁拍板？",
+    "rw": false
+   },
+   {
+    "en": "Is there a constraint I'm not seeing?",
+    "zh": "有没有什么我没注意到的限制？",
+    "rw": true
+   },
+   {
+    "en": "What's the latest timeline everyone has agreed on?",
+    "zh": "大家最新确认的时间线是什么？",
+    "rw": true
+   },
+   {
+    "en": "Can we define what done means here?",
+    "zh": "我们能不能定义一下什么叫「完成」？",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-09",
+  "scene": "同步进展",
+  "title": "进度汇报",
+  "lines": [
+   {
+    "en": "Here's a quick status update.",
+    "zh": "简单同步一下进展。",
+    "rw": true
+   },
+   {
+    "en": "We're on track for Friday.",
+    "zh": "周五之前没问题。",
+    "rw": true
+   },
+   {
+    "en": "Most of the core work is done; we're now in review.",
+    "zh": "核心部分基本做完，现在在评审。",
+    "rw": true
+   },
+   {
+    "en": "We're slightly behind, but the timeline still holds.",
+    "zh": "稍微落后一点，但整体时间线还稳。",
+    "rw": true
+   },
+   {
+    "en": "I'll share another update tomorrow.",
+    "zh": "明天我再同步一次。",
+    "rw": false
+   }
+  ]
+ },
+ {
+  "id": "ph-10",
+  "scene": "同步进展",
+  "title": "风险与阻塞",
+  "lines": [
+   {
+    "en": "The main blocker is the data from finance.",
+    "zh": "主要卡点是财务那边的数据。",
+    "rw": true
+   },
+   {
+    "en": "There's a dependency risk we should flag early.",
+    "zh": "有个依赖风险，我们该早点提出来。",
+    "rw": true
+   },
+   {
+    "en": "We may need one extra day.",
+    "zh": "我们可能需要多一天。",
+    "rw": false
+   },
+   {
+    "en": "If this slips, it affects the launch date.",
+    "zh": "如果这里拖了，会影响上线日期。",
+    "rw": true
+   },
+   {
+    "en": "I'll keep everyone posted.",
+    "zh": "我会随时同步。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-11",
+  "scene": "会议发言",
+  "title": "插话与补充",
+  "lines": [
+   {
+    "en": "Can I jump in for a second?",
+    "zh": "我能插一句吗？",
+    "rw": false
+   },
+   {
+    "en": "Let me build on that point.",
+    "zh": "我顺着这个点补充一下。",
+    "rw": true
+   },
+   {
+    "en": "I'd like to add one thing here.",
+    "zh": "这里我想再补一点。",
+    "rw": true
+   },
+   {
+    "en": "That connects to what we discussed earlier.",
+    "zh": "这跟之前讨论的点是连着的。",
+    "rw": true
+   },
+   {
+    "en": "Thanks, that answers my question.",
+    "zh": "谢谢，这回答了我的问题。",
+    "rw": false
+   }
+  ]
+ },
+ {
+  "id": "ph-12",
+  "scene": "会议发言",
+  "title": "拉回主题",
+  "lines": [
+   {
+    "en": "Can we take a step back?",
+    "zh": "我们退一步看？",
+    "rw": false
+   },
+   {
+    "en": "Let's park this and come back to it.",
+    "zh": "这个先搁置，稍后再议。",
+    "rw": true
+   },
+   {
+    "en": "I don't want us to lose the main thread.",
+    "zh": "别把主线丢了。",
+    "rw": true
+   },
+   {
+    "en": "Can we focus on the decision first?",
+    "zh": "我们先聚焦在决定上好吗？",
+    "rw": false
+   },
+   {
+    "en": "Let me capture that in the notes and move on.",
+    "zh": "我记一下，我们继续往下。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-13",
+  "scene": "异步沟通",
+  "title": "异步协作",
+  "lines": [
+   {
+    "en": "We can keep this async — no need for a meeting.",
+    "zh": "这事异步就行，不用开会。",
+    "rw": true
+   },
+   {
+    "en": "Please reply in the thread so everyone has visibility.",
+    "zh": "请在群里回复，方便大家看到。",
+    "rw": true
+   },
+   {
+    "en": "A quick written update should be enough.",
+    "zh": "写个简短更新就够了。",
+    "rw": true
+   },
+   {
+    "en": "I'll consolidate the comments and send a recap.",
+    "zh": "我把意见汇总后发个纪要。",
+    "rw": true
+   },
+   {
+    "en": "Let me know when you've reviewed it.",
+    "zh": "你看完告诉我一声。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-14",
+  "scene": "异步沟通",
+  "title": "书面留痕",
+  "lines": [
+   {
+    "en": "Let me put that in writing so we're all on the same page.",
+    "zh": "我写下来，免得大家理解不一致。",
+    "rw": true
+   },
+   {
+    "en": "I'll document the decision and share it.",
+    "zh": "我把决定记下来发给大家。",
+    "rw": true
+   },
+   {
+    "en": "Please tag the owner so it doesn't fall through the cracks.",
+    "zh": "麻烦 @ 一下负责人，别漏了。",
+    "rw": true
+   },
+   {
+    "en": "I'll pin the latest version in the channel.",
+    "zh": "我把最新版置顶在群里。",
+    "rw": true
+   },
+   {
+    "en": "Let's avoid side conversations where we can.",
+    "zh": "尽量别开小窗私聊。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-15",
+  "scene": "解释问题",
+  "title": "说明问题",
+  "lines": [
+   {
+    "en": "We ran into an issue with the payment gateway this morning.",
+    "zh": "今天上午我们遇到了支付网关的问题。",
+    "rw": true
+   },
+   {
+    "en": "The root cause is still unclear, but we're investigating.",
+    "zh": "根因还不清楚，但我们正在排查。",
+    "rw": true
+   },
+   {
+    "en": "This may impact the timeline if it drags on.",
+    "zh": "如果拖下去会影响进度。",
+    "rw": true
+   },
+   {
+    "en": "We need a workaround for now.",
+    "zh": "我们先需要一个临时方案。",
+    "rw": true
+   },
+   {
+    "en": "I'll share more as soon as we know the cause.",
+    "zh": "一有结论我就同步。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-16",
+  "scene": "解释问题",
+  "title": "影响评估",
+  "lines": [
+   {
+    "en": "This creates a downstream impact on the reporting team.",
+    "zh": "这会连带影响报表团队。",
+    "rw": true
+   },
+   {
+    "en": "The dependency is outside our control.",
+    "zh": "这个依赖不在我们掌控范围内。",
+    "rw": true
+   },
+   {
+    "en": "We're still validating, so treat the numbers as preliminary.",
+    "zh": "还在验证中，这些数字先当初步结果看。",
+    "rw": true
+   },
+   {
+    "en": "The requirement is still ambiguous, which is why we're stuck.",
+    "zh": "需求本身还不明确，所以我们卡住了。",
+    "rw": true
+   },
+   {
+    "en": "We should escalate if it stays blocked past tomorrow.",
+    "zh": "如果明天之后还卡着，就该升级了。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-17",
+  "scene": "催促推进",
+  "title": "温和催办",
+  "lines": [
+   {
+    "en": "Just following up on this — any updates from your side?",
+    "zh": "跟进一下，你这边有进展吗？",
+    "rw": true
+   },
+   {
+    "en": "I don't want to rush you, but this is holding up the next step.",
+    "zh": "不想催你，但这个卡着下一步。",
+    "rw": true
+   },
+   {
+    "en": "Could you give me a rough timeline, even a ballpark?",
+    "zh": "能给我个大概时间吗？粗略的也行。",
+    "rw": true
+   },
+   {
+    "en": "No rush, but I'd like to keep this moving.",
+    "zh": "不急，但我想让事情继续往前走。",
+    "rw": true
+   },
+   {
+    "en": "If priorities have changed, just let me know.",
+    "zh": "如果优先级变了，跟我说一声就行。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-18",
+  "scene": "催促推进",
+  "title": "升级催办",
+  "lines": [
+   {
+    "en": "This is blocking the launch, so I need to bump it up.",
+    "zh": "这个卡着上线，我得往上提一下。",
+    "rw": true
+   },
+   {
+    "en": "We need this input to finalise the plan.",
+    "zh": "我们需要这个输入才能定方案。",
+    "rw": true
+   },
+   {
+    "en": "Could someone else on your team take this forward?",
+    "zh": "你们团队其他人能接手吗？",
+    "rw": true
+   },
+   {
+    "en": "Can we agree on a firm deadline today?",
+    "zh": "今天能定个死线吗？",
+    "rw": true
+   },
+   {
+    "en": "I'd rather flag it now than surprise you later.",
+    "zh": "我宁愿现在提出来，也不想后面让你意外。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-19",
+  "scene": "表达不同意见",
+  "title": "提出异议",
+  "lines": [
+   {
+    "en": "I see it a bit differently.",
+    "zh": "我的看法有点不一样。",
+    "rw": false
+   },
+   {
+    "en": "I have some concerns about this direction.",
+    "zh": "我对这个方向有些顾虑。",
+    "rw": false
+   },
+   {
+    "en": "This may introduce risk we haven't priced in.",
+    "zh": "这可能会带来我们没算进去的风险。",
+    "rw": true
+   },
+   {
+    "en": "I'd push back on that assumption.",
+    "zh": "我对这个假设有保留。",
+    "rw": true
+   },
+   {
+    "en": "I'm not fully convinced yet.",
+    "zh": "我还没完全被说服。",
+    "rw": false
+   }
+  ]
+ },
+ {
+  "id": "ph-20",
+  "scene": "表达不同意见",
+  "title": "建议替代方案",
+  "lines": [
+   {
+    "en": "Could we explore another option before we commit?",
+    "zh": "定之前能不能再看看别的方案？",
+    "rw": true
+   },
+   {
+    "en": "I'd rather start smaller and see how it goes.",
+    "zh": "我更想先小范围试一下。",
+    "rw": true
+   },
+   {
+    "en": "Can we pressure-test this with real data first?",
+    "zh": "能不能先用真实数据验证一下？",
+    "rw": true
+   },
+   {
+    "en": "Let's separate the quick fix from the long-term solution.",
+    "zh": "把短期修复和长期方案分开看。",
+    "rw": true
+   },
+   {
+    "en": "What would it take to change your mind?",
+    "zh": "要什么条件你才会改变想法？",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-21",
+  "scene": "反馈与建议",
+  "title": "给反馈",
+  "lines": [
+   {
+    "en": "This is a strong start — the structure is clear.",
+    "zh": "开头不错，结构很清晰。",
+    "rw": true
+   },
+   {
+    "en": "The main message could be sharper.",
+    "zh": "主要信息可以更锋利一点。",
+    "rw": false
+   },
+   {
+    "en": "This would be stronger with data behind it.",
+    "zh": "有数据支撑会更有说服力。",
+    "rw": true
+   },
+   {
+    "en": "The conclusion should come earlier.",
+    "zh": "结论应该往前提。",
+    "rw": false
+   },
+   {
+    "en": "Can we make the ask more specific?",
+    "zh": "能不能把诉求写得更具体？",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-22",
+  "scene": "反馈与建议",
+  "title": "改稿建议",
+  "lines": [
+   {
+    "en": "This may be too detailed for leadership.",
+    "zh": "对管理层来说这可能太细了。",
+    "rw": false
+   },
+   {
+    "en": "Can we tighten the scope a little?",
+    "zh": "能不能把范围收紧一点？",
+    "rw": true
+   },
+   {
+    "en": "The audience needs more context here.",
+    "zh": "读者在这里需要更多背景。",
+    "rw": true
+   },
+   {
+    "en": "Can you make the risk more visible?",
+    "zh": "能把风险写得更醒目吗？",
+    "rw": true
+   },
+   {
+    "en": "Happy to review another version.",
+    "zh": "很乐意再看一版。",
+    "rw": false
+   }
+  ]
+ },
+ {
+  "id": "ph-23",
+  "scene": "接受反馈",
+  "title": "接受批评",
+  "lines": [
+   {
+    "en": "That's helpful feedback — thanks for pushing back.",
+    "zh": "这个反馈很有用，谢谢你直言。",
+    "rw": true
+   },
+   {
+    "en": "Good catch, I missed that detail.",
+    "zh": "好眼力，这个细节我漏了。",
+    "rw": true
+   },
+   {
+    "en": "You're right, we should clarify that.",
+    "zh": "你说得对，这里该说清楚。",
+    "rw": true
+   },
+   {
+    "en": "I'll incorporate your comments and share a new version.",
+    "zh": "我会吸收你的意见，再发一版。",
+    "rw": true
+   },
+   {
+    "en": "Let me take another pass at it.",
+    "zh": "我再改一遍。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-24",
+  "scene": "接受反馈",
+  "title": "承诺修改",
+  "lines": [
+   {
+    "en": "I'll make that more explicit in the next draft.",
+    "zh": "下一版我会写得更明确。",
+    "rw": true
+   },
+   {
+    "en": "I'll add the data point you asked for.",
+    "zh": "我把你提的数据补上。",
+    "rw": true
+   },
+   {
+    "en": "Let me know if the revision addresses your concern.",
+    "zh": "看看修改后能不能解决你的顾虑。",
+    "rw": true
+   },
+   {
+    "en": "I'll mark the comments as resolved once I've updated it.",
+    "zh": "改完我会把批注标为已解决。",
+    "rw": true
+   },
+   {
+    "en": "Thanks for the detailed review — it genuinely helps.",
+    "zh": "谢谢这么细致的审阅，真的很有帮助。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-25",
+  "scene": "跨部门协作",
+  "title": "拉人协作",
+  "lines": [
+   {
+    "en": "We need input from the product team before we can move.",
+    "zh": "要推进的话需要产品团队的意见。",
+    "rw": true
+   },
+   {
+    "en": "Could you help coordinate with finance?",
+    "zh": "你能帮忙和财务对接吗？",
+    "rw": true
+   },
+   {
+    "en": "Who should be the single point of contact?",
+    "zh": "谁做唯一对接人？",
+    "rw": false
+   },
+   {
+    "en": "We should align with legal before proceeding.",
+    "zh": "继续之前要先和法务对齐。",
+    "rw": true
+   },
+   {
+    "en": "Let me share one consolidated update instead of five threads.",
+    "zh": "我发一份汇总更新，而不是开五个群。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-26",
+  "scene": "跨部门协作",
+  "title": "交接与依赖",
+  "lines": [
+   {
+    "en": "We need a clear handoff, otherwise things fall apart.",
+    "zh": "交接要清楚，否则容易乱。",
+    "rw": true
+   },
+   {
+    "en": "This depends on engineering bandwidth next sprint.",
+    "zh": "这取决于下个迭代工程的人力。",
+    "rw": true
+   },
+   {
+    "en": "Let's define the handoff criteria upfront.",
+    "zh": "我们先把交接标准定好。",
+    "rw": true
+   },
+   {
+    "en": "Please flag any team-level constraints early.",
+    "zh": "有团队层面的限制请早点提。",
+    "rw": true
+   },
+   {
+    "en": "Thanks for partnering on this — it's a big lift.",
+    "zh": "谢谢一起扛这事，工作量不小。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-27",
+  "scene": "向上汇报",
+  "title": "汇报结论",
+  "lines": [
+   {
+    "en": "Here's the executive summary: we're on track, with one risk.",
+    "zh": "概要：整体按计划推进，有一个风险点。",
+    "rw": true
+   },
+   {
+    "en": "The key takeaway is that we need a decision this week.",
+    "zh": "核心结论是：本周需要拍板。",
+    "rw": true
+   },
+   {
+    "en": "There are two viable options, and I'd recommend the slower one.",
+    "zh": "有两个可行方案，我建议选慢的那个。",
+    "rw": true
+   },
+   {
+    "en": "The biggest risk is timing, not scope.",
+    "zh": "最大风险是时间，不是范围。",
+    "rw": true
+   },
+   {
+    "en": "We'd appreciate your guidance on which way to go.",
+    "zh": "希望您给个方向。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-28",
+  "scene": "向上汇报",
+  "title": "请求决策",
+  "lines": [
+   {
+    "en": "We need a decision by Friday to stay on schedule.",
+    "zh": "要在周五前定下来才能赶上进度。",
+    "rw": true
+   },
+   {
+    "en": "The ask from leadership is approval for one extra headcount.",
+    "zh": "想请您批一个额外的人头。",
+    "rw": true
+   },
+   {
+    "en": "No immediate action is required from your side.",
+    "zh": "您这边暂时不用做什么。",
+    "rw": true
+   },
+   {
+    "en": "We can absorb this within the current plan.",
+    "zh": "这个我们可以在现有计划内消化。",
+    "rw": true
+   },
+   {
+    "en": "Happy to discuss live if that's easier.",
+    "zh": "如果方便的话我们可以当面聊。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-29",
+  "scene": "数据与结论",
+  "title": "解读数据",
+  "lines": [
+   {
+    "en": "The data suggests the drop is seasonal, not structural.",
+    "zh": "数据显示下滑是季节性的，不是结构性的。",
+    "rw": true
+   },
+   {
+    "en": "The sample size is still small, so let's not overread it.",
+    "zh": "样本还小，别过度解读。",
+    "rw": false
+   },
+   {
+    "en": "The comparison isn't apples to apples.",
+    "zh": "这个对比口径不一致。",
+    "rw": true
+   },
+   {
+    "en": "The main driver appears to be the new pricing.",
+    "zh": "主要驱动因素看起来是新定价。",
+    "rw": true
+   },
+   {
+    "en": "This is directionally correct, but not conclusive yet.",
+    "zh": "方向是对的，但还不构成结论。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-30",
+  "scene": "数据与结论",
+  "title": "数据谨慎",
+  "lines": [
+   {
+    "en": "We need to control for seasonality before we conclude.",
+    "zh": "下结论前要先排除季节性因素。",
+    "rw": true
+   },
+   {
+    "en": "The result is promising, but I'd want more data before scaling.",
+    "zh": "结果不错，但放量前我还想看更多数据。",
+    "rw": true
+   },
+   {
+    "en": "There may be some noise in the data.",
+    "zh": "数据里可能有些噪音。",
+    "rw": false
+   },
+   {
+    "en": "The baseline was lower than we expected.",
+    "zh": "基线比我们预期的低。",
+    "rw": false
+   },
+   {
+    "en": "I'll share the detailed analysis once it's validated.",
+    "zh": "验证完我把详细分析发出来。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-31",
+  "scene": "决策推进",
+  "title": "推动决策",
+  "lines": [
+   {
+    "en": "We need to make a decision on this today.",
+    "zh": "今天必须把这件事定了。",
+    "rw": true
+   },
+   {
+    "en": "What information is still missing to decide?",
+    "zh": "还缺什么信息才能决定？",
+    "rw": true
+   },
+   {
+    "en": "Who needs to sign off before we can move?",
+    "zh": "继续之前需要谁签字？",
+    "rw": false
+   },
+   {
+    "en": "We can decide now and refine later.",
+    "zh": "我们可以先定，后面再优化。",
+    "rw": false
+   },
+   {
+    "en": "Let's time-box this discussion to ten minutes.",
+    "zh": "这个讨论限时十分钟。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-32",
+  "scene": "决策推进",
+  "title": "决策标准",
+  "lines": [
+   {
+    "en": "Can we agree on the criteria before we compare options?",
+    "zh": "比较方案前，能先统一标准吗？",
+    "rw": true
+   },
+   {
+    "en": "The trade-off is speed versus quality.",
+    "zh": "取舍在于速度和质量。",
+    "rw": false
+   },
+   {
+    "en": "This feels like a one-way door decision.",
+    "zh": "这看起来是个不可逆的决定。",
+    "rw": true
+   },
+   {
+    "en": "If there are no objections, we'll proceed.",
+    "zh": "如果没人反对，我们就继续。",
+    "rw": true
+   },
+   {
+    "en": "We need alignment, not consensus on every detail.",
+    "zh": "我们要的是大方向一致，不是每个细节都同意。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-33",
+  "scene": "冲突降温",
+  "title": "降温",
+  "lines": [
+   {
+    "en": "I think we may be talking past each other.",
+    "zh": "我觉得我们没说到一个点上。",
+    "rw": false
+   },
+   {
+    "en": "Let me rephrase that — I didn't mean it that way.",
+    "zh": "我换个说法，我不是那个意思。",
+    "rw": true
+   },
+   {
+    "en": "I hear your concern, and it's a fair one.",
+    "zh": "我理解你的顾虑，而且确实有道理。",
+    "rw": true
+   },
+   {
+    "en": "Let's separate the problem from the person.",
+    "zh": "把问题和人对分开。",
+    "rw": true
+   },
+   {
+    "en": "That wasn't my intention, and I apologise if it came across that way.",
+    "zh": "那不是我的本意，如果让你有这种感觉我道歉。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-34",
+  "scene": "冲突降温",
+  "title": "找共同点",
+  "lines": [
+   {
+    "en": "I don't think we're disagreeing on the goal.",
+    "zh": "我不认为我们在目标上有分歧。",
+    "rw": true
+   },
+   {
+    "en": "The disagreement seems to be about the approach.",
+    "zh": "分歧好像在方法上。",
+    "rw": false
+   },
+   {
+    "en": "What would help resolve this for you?",
+    "zh": "怎样才能解决你的顾虑？",
+    "rw": true
+   },
+   {
+    "en": "Let's focus on facts and constraints.",
+    "zh": "我们回到事实和约束条件上。",
+    "rw": true
+   },
+   {
+    "en": "I think we have a path forward now.",
+    "zh": "现在我觉得有路了。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-35",
+  "scene": "边界与拒绝",
+  "title": "拒绝请求",
+  "lines": [
+   {
+    "en": "I don't think we can commit to that timeline.",
+    "zh": "这个时间线我们承诺不了。",
+    "rw": false
+   },
+   {
+    "en": "That's not feasible with the resources we have.",
+    "zh": "以现有资源做不了。",
+    "rw": true
+   },
+   {
+    "en": "I can help with the analysis, but I can't own the delivery.",
+    "zh": "分析我可以帮忙，但交付我接不了。",
+    "rw": true
+   },
+   {
+    "en": "We're at capacity this week, but next week works.",
+    "zh": "这周排满了，下周可以。",
+    "rw": true
+   },
+   {
+    "en": "I'd rather underpromise and overdeliver.",
+    "zh": "我宁愿少承诺、多交付。",
+    "rw": false
+   }
+  ]
+ },
+ {
+  "id": "ph-36",
+  "scene": "边界与拒绝",
+  "title": "承诺边界",
+  "lines": [
+   {
+    "en": "We can support a lighter version if that helps.",
+    "zh": "如果有用，我们可以支持一个轻量版。",
+    "rw": true
+   },
+   {
+    "en": "This would need to go through the standard process.",
+    "zh": "这个得走标准流程。",
+    "rw": true
+   },
+   {
+    "en": "I'm not the right owner for this — let me point you to the right team.",
+    "zh": "这块不归我管，我给你指个对口的团队。",
+    "rw": true
+   },
+   {
+    "en": "Let me be transparent about the constraint.",
+    "zh": "我把这个限制说清楚。",
+    "rw": true
+   },
+   {
+    "en": "Thanks for understanding the constraint.",
+    "zh": "谢谢理解这个限制。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-37",
+  "scene": "结尾收束",
+  "title": "总结与下一步",
+  "lines": [
+   {
+    "en": "To summarise: we agreed on the scope, and the draft is due Friday.",
+    "zh": "总结一下：范围定了，周五交初稿。",
+    "rw": true
+   },
+   {
+    "en": "The owner is Sarah, and the deadline is Friday.",
+    "zh": "负责人是 Sarah，截止周五。",
+    "rw": true
+   },
+   {
+    "en": "The open question is whether we have budget.",
+    "zh": "剩下的一个问题是预算够不够。",
+    "rw": true
+   },
+   {
+    "en": "I'll send a written recap right after this.",
+    "zh": "结束后我马上发一份书面纪要。",
+    "rw": true
+   },
+   {
+    "en": "Please let me know if I've missed anything.",
+    "zh": "如果我漏了什么请告诉我。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-38",
+  "scene": "结尾收束",
+  "title": "收尾寒暄",
+  "lines": [
+   {
+    "en": "Thanks everyone — this was a productive discussion.",
+    "zh": "谢谢大家，这次讨论很有成效。",
+    "rw": true
+   },
+   {
+    "en": "No further action is needed from your side.",
+    "zh": "你这边不用再做什么了。",
+    "rw": true
+   },
+   {
+    "en": "I'll reach out if anything changes.",
+    "zh": "有变化我联系你。",
+    "rw": false
+   },
+   {
+    "en": "Let's keep the momentum going.",
+    "zh": "我们保持这个势头。",
+    "rw": true
+   },
+   {
+    "en": "Talk soon — have a great rest of your day.",
+    "zh": "回头聊，祝你今天顺利。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-39",
+  "scene": "职场高频短句",
+  "title": "状态与承诺",
+  "lines": [
+   {
+    "en": "I'm on it.",
+    "zh": "我来做。",
+    "rw": false
+   },
+   {
+    "en": "I'll take a first pass and share it with you.",
+    "zh": "我先做个初版给你看。",
+    "rw": true
+   },
+   {
+    "en": "I'll sync with the team and get back to you.",
+    "zh": "我和团队对一下再回复你。",
+    "rw": true
+   },
+   {
+    "en": "Please keep me in the loop.",
+    "zh": "有进展请同步我。",
+    "rw": true
+   },
+   {
+    "en": "Please flag risks early rather than late.",
+    "zh": "风险请早点提，别等到最后。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-40",
+  "scene": "职场高频短句",
+  "title": "判断与取舍",
+  "lines": [
+   {
+    "en": "This is a quick win — let's just do it.",
+    "zh": "这个见效快，直接做。",
+    "rw": true
+   },
+   {
+    "en": "This is not a blocker; we can ship without it.",
+    "zh": "这个不算卡点，不做也能上线。",
+    "rw": true
+   },
+   {
+    "en": "This needs more thought before we commit.",
+    "zh": "定之前还需要再想想。",
+    "rw": true
+   },
+   {
+    "en": "Let's not boil the ocean.",
+    "zh": "别把事情搞太大。",
+    "rw": false
+   },
+   {
+    "en": "Good enough for now — we can refine later.",
+    "zh": "现在够用了，后面再优化。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-41",
+  "scene": "会议发言",
+  "title": "推进讨论",
+  "lines": [
+   {
+    "en": "What would be the practical implication of that?",
+    "zh": "这在实操上意味着什么？",
+    "rw": true
+   },
+   {
+    "en": "Do we have data to support this?",
+    "zh": "有数据支撑吗？",
+    "rw": true
+   },
+   {
+    "en": "Who should own this action item?",
+    "zh": "这个行动项谁来负责？",
+    "rw": false
+   },
+   {
+    "en": "I can take that as an action item.",
+    "zh": "这个我来跟。",
+    "rw": true
+   },
+   {
+    "en": "Let's capture this in the notes.",
+    "zh": "记到会议纪要里。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-42",
+  "scene": "会议发言",
+  "title": "时间管理",
+  "lines": [
+   {
+    "en": "We're running over — can we wrap this section up?",
+    "zh": "超时间了，这部分能收一下吗？",
+    "rw": true
+   },
+   {
+    "en": "Let's move to the next topic.",
+    "zh": "我们进入下一个议题。",
+    "rw": false
+   },
+   {
+    "en": "I'd rather take this offline and keep the meeting moving.",
+    "zh": "这个我们线下聊，别耽误会议。",
+    "rw": true
+   },
+   {
+    "en": "We only have five minutes left.",
+    "zh": "只剩五分钟了。",
+    "rw": true
+   },
+   {
+    "en": "Let me park that and come back to it at the end.",
+    "zh": "我先记下，最后再回来说。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-43",
+  "scene": "异步沟通",
+  "title": "邮件写法",
+  "lines": [
+   {
+    "en": "Following up on my previous email — could you confirm by Thursday?",
+    "zh": "跟进一下上封邮件，周四前能确认吗？",
+    "rw": true
+   },
+   {
+    "en": "Please find attached the updated quotation.",
+    "zh": "附件是更新后的报价单。",
+    "rw": true
+   },
+   {
+    "en": "Apologies for the delay in getting back to you.",
+    "zh": "抱歉回复晚了。",
+    "rw": true
+   },
+   {
+    "en": "Copying Sarah for visibility.",
+    "zh": "抄送 Sarah 供知悉。",
+    "rw": true
+   },
+   {
+    "en": "Let me know if you need anything else.",
+    "zh": "还需要什么请告诉我。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-44",
+  "scene": "向上汇报",
+  "title": "坏消息",
+  "lines": [
+   {
+    "en": "I want to flag a risk before it becomes a problem.",
+    "zh": "我想在它变成问题之前先提个风险。",
+    "rw": true
+   },
+   {
+    "en": "We're behind, and here's what we're doing about it.",
+    "zh": "我们落后了，这是我们的应对。",
+    "rw": true
+   },
+   {
+    "en": "The scope changed mid-project, which is why we're late.",
+    "zh": "中途改了范围，所以延期了。",
+    "rw": true
+   },
+   {
+    "en": "Here's the revised timeline and the impact.",
+    "zh": "这是调整后的时间线和影响。",
+    "rw": true
+   },
+   {
+    "en": "I'd rather give you the bad news early.",
+    "zh": "坏消息我宁愿早说。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-45",
+  "scene": "跨部门协作",
+  "title": "争取资源",
+  "lines": [
+   {
+    "en": "Could we get two engineers for one sprint?",
+    "zh": "能不能借两个工程师一个迭代？",
+    "rw": true
+   },
+   {
+    "en": "What's the cost of not doing this?",
+    "zh": "不做这件事的代价是什么？",
+    "rw": true
+   },
+   {
+    "en": "If we can't get support, we'll have to cut scope.",
+    "zh": "如果拿不到支持，就只能砍范围。",
+    "rw": true
+   },
+   {
+    "en": "Who else needs to be convinced?",
+    "zh": "还需要说服谁？",
+    "rw": true
+   },
+   {
+    "en": "Let's make the trade-off explicit for leadership.",
+    "zh": "我们把这个取舍跟管理层讲清楚。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-46",
+  "scene": "初次联系",
+  "title": "自我介绍",
+  "lines": [
+   {
+    "en": "Nice to meet you — I'm the account manager for your region.",
+    "zh": "很高兴认识你，我负责你们这个区域的客户。",
+    "rw": true
+   },
+   {
+    "en": "We specialise in home appliances, and we've been exporting for 15 years.",
+    "zh": "我们专注家电，出口做了 15 年。",
+    "rw": true
+   },
+   {
+    "en": "Our products sell well in Europe and North America.",
+    "zh": "我们的产品在欧美卖得不错。",
+    "rw": false
+   },
+   {
+    "en": "Here's our latest catalogue — page 12 might be relevant to you.",
+    "zh": "这是最新版目录，第 12 页可能和你们相关。",
+    "rw": true
+   },
+   {
+    "en": "We're looking for long-term partners rather than one-off orders.",
+    "zh": "我们想找长期伙伴，而不是一锤子买卖。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-47",
+  "scene": "初次联系",
+  "title": "公司介绍",
+  "lines": [
+   {
+    "en": "Our company was founded in 2005, and we're headquartered in Shenzhen.",
+    "zh": "我们公司 2005 年成立，总部在深圳。",
+    "rw": true
+   },
+   {
+    "en": "We have 23 branches worldwide and a turnover of around 12 million US dollars.",
+    "zh": "全球 23 个分支机构，营业额约 1200 万美元。",
+    "rw": true
+   },
+   {
+    "en": "We focus on both quality and service, which is why clients stay with us.",
+    "zh": "我们质量和售后都重视，所以客户留存率高。",
+    "rw": true
+   },
+   {
+    "en": "Would you mind telling me a bit about your main market?",
+    "zh": "能介绍一下你们的主要市场吗？",
+    "rw": true
+   },
+   {
+    "en": "Do you attend trade fairs regularly?",
+    "zh": "你们经常参加展会吗？",
+    "rw": false
+   }
+  ]
+ },
+ {
+  "id": "ph-48",
+  "scene": "询盘报价",
+  "title": "询盘",
+  "lines": [
+   {
+    "en": "Could you send me a quotation for these three models?",
+    "zh": "这三个型号能给我一份报价吗？",
+    "rw": true
+   },
+   {
+    "en": "What's your target price? That helps me propose the right spec.",
+    "zh": "你们的目标价是多少？我好推荐合适的规格。",
+    "rw": true
+   },
+   {
+    "en": "What's your minimum order quantity?",
+    "zh": "最小起订量是多少？",
+    "rw": false
+   },
+   {
+    "en": "Could you quote CIF New York as well as FOB?",
+    "zh": "除了 FOB，能再报个 CIF 纽约吗？",
+    "rw": true
+   },
+   {
+    "en": "Do you offer samples? We'd pay for the freight.",
+    "zh": "有样品吗？运费我们出。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-49",
+  "scene": "询盘报价",
+  "title": "报价与议价",
+  "lines": [
+   {
+    "en": "Our quotation is valid for 30 days.",
+    "zh": "我们的报价 30 天内有效。",
+    "rw": false
+   },
+   {
+    "en": "The price depends on quantity — the more you order, the better the price.",
+    "zh": "价格看量，订得越多越优惠。",
+    "rw": true
+   },
+   {
+    "en": "Raw material costs have gone up, so we've had to adjust.",
+    "zh": "原材料涨了，我们不得不调价。",
+    "rw": true
+   },
+   {
+    "en": "That's already close to our bottom price.",
+    "zh": "这已经接近我们的底价了。",
+    "rw": true
+   },
+   {
+    "en": "We can offer 5% off for orders above 2,000 units.",
+    "zh": "2000 件以上可以给 5% 折扣。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-50",
+  "scene": "下单合同",
+  "title": "下单",
+  "lines": [
+   {
+    "en": "We'd like to place an order — here is the purchase order.",
+    "zh": "我们想下单，这是采购订单。",
+    "rw": false
+   },
+   {
+    "en": "Could you confirm the order details before we proceed?",
+    "zh": "继续之前能确认一下订单细节吗？",
+    "rw": true
+   },
+   {
+    "en": "Could you shorten the lead time? The delivery date matters to us.",
+    "zh": "交期能缩短吗？到货时间对我们很关键。",
+    "rw": true
+   },
+   {
+    "en": "Please sign and return the contract.",
+    "zh": "请签字并回传合同。",
+    "rw": false
+   },
+   {
+    "en": "We require a 30% deposit, with the balance before shipment.",
+    "zh": "我们要求 30% 定金，余款发货前付清。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-51",
+  "scene": "下单合同",
+  "title": "合同条款",
+  "lines": [
+   {
+    "en": "All the terms are clearly stated in the contract.",
+    "zh": "所有条款在合同里都写清楚了。",
+    "rw": true
+   },
+   {
+    "en": "Could you provide a certificate of origin?",
+    "zh": "能提供原产地证吗？",
+    "rw": false
+   },
+   {
+    "en": "We'll provide all the shipping documents you need.",
+    "zh": "需要的单证我们都会提供。",
+    "rw": true
+   },
+   {
+    "en": "Let's keep everything in writing to avoid confusion later.",
+    "zh": "我们一切以书面为准，免得后面有歧义。",
+    "rw": true
+   },
+   {
+    "en": "Please check the proforma invoice and confirm.",
+    "zh": "请核对形式发票并确认。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-52",
+  "scene": "付款结算",
+  "title": "付款方式",
+  "lines": [
+   {
+    "en": "We usually work with T/T or L/C.",
+    "zh": "我们通常做 T/T 或 L/C。",
+    "rw": true
+   },
+   {
+    "en": "Could you confirm the payment date?",
+    "zh": "能确认一下付款日期吗？",
+    "rw": false
+   },
+   {
+    "en": "Please transfer the deposit to this account.",
+    "zh": "请把定金打到这个账户。",
+    "rw": true
+   },
+   {
+    "en": "The balance must be settled before we release the goods.",
+    "zh": "余款结清后我们才放货。",
+    "rw": true
+   },
+   {
+    "en": "Could you send us the bank slip once it's done?",
+    "zh": "付完能把水单发我们吗？",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-53",
+  "scene": "付款结算",
+  "title": "催款",
+  "lines": [
+   {
+    "en": "We haven't received the payment yet — could you check on your side?",
+    "zh": "我们还没收到款，能帮我们查一下吗？",
+    "rw": true
+   },
+   {
+    "en": "The payment is delayed, and it's holding up production.",
+    "zh": "款还没到，生产被卡住了。",
+    "rw": true
+   },
+   {
+    "en": "Could you split the payment into two parts?",
+    "zh": "能分两笔付吗？",
+    "rw": true
+   },
+   {
+    "en": "The L/C terms need amending before we can accept them.",
+    "zh": "信用证条款要改一下我们才能接受。",
+    "rw": true
+   },
+   {
+    "en": "Thanks for your prompt payment.",
+    "zh": "感谢及时付款。",
+    "rw": false
+   }
+  ]
+ },
+ {
+  "id": "ph-54",
+  "scene": "出货物流",
+  "title": "安排出货",
+  "lines": [
+   {
+    "en": "The shipment is scheduled for next week.",
+    "zh": "船期定在下周。",
+    "rw": true
+   },
+   {
+    "en": "Would you like us to arrange the freight?",
+    "zh": "运费需要我们安排吗？",
+    "rw": true
+   },
+   {
+    "en": "The container will be loaded tomorrow morning.",
+    "zh": "集装箱明早装柜。",
+    "rw": true
+   },
+   {
+    "en": "Could you confirm the consignee information?",
+    "zh": "能确认一下收货人信息吗？",
+    "rw": true
+   },
+   {
+    "en": "Please arrange insurance for the goods.",
+    "zh": "请给货物投保。",
+    "rw": false
+   }
+  ]
+ },
+ {
+  "id": "ph-55",
+  "scene": "出货物流",
+  "title": "物流跟踪",
+  "lines": [
+   {
+    "en": "The goods have been dispatched — here's the tracking number.",
+    "zh": "货已发出，这是运单号。",
+    "rw": true
+   },
+   {
+    "en": "The cargo is in transit and should arrive next Monday.",
+    "zh": "货物在途，预计下周一到港。",
+    "rw": true
+   },
+   {
+    "en": "The shipment has been delayed by about a week.",
+    "zh": "船期延误了一周左右。",
+    "rw": true
+   },
+   {
+    "en": "We'll let you know as soon as it clears customs.",
+    "zh": "清关后我们马上通知你。",
+    "rw": true
+   },
+   {
+    "en": "Please sign the delivery receipt on arrival.",
+    "zh": "到货请签收。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-56",
+  "scene": "出货物流",
+  "title": "清关异常",
+  "lines": [
+   {
+    "en": "The goods are stuck at customs — we're working on it.",
+    "zh": "货卡在海关了，我们在处理。",
+    "rw": true
+   },
+   {
+    "en": "Could you help with the customs documents?",
+    "zh": "清关单证能帮忙处理一下吗？",
+    "rw": true
+   },
+   {
+    "en": "Some items were damaged in transit — we'll claim insurance.",
+    "zh": "运输中有破损，我们会走保险。",
+    "rw": true
+   },
+   {
+    "en": "Sorry for the delay — it's out of our control.",
+    "zh": "抱歉耽误了，这不在我们控制范围内。",
+    "rw": true
+   },
+   {
+    "en": "We'll send replacement goods right away.",
+    "zh": "我们马上补发。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-57",
+  "scene": "售后维护",
+  "title": "处理投诉",
+  "lines": [
+   {
+    "en": "Thanks for flagging this — could you send photos of the problem?",
+    "zh": "谢谢你提出来，能发几张问题的照片吗？",
+    "rw": true
+   },
+   {
+    "en": "Sorry for the inconvenience; we'll sort it out as soon as possible.",
+    "zh": "带来不便很抱歉，我们会尽快处理。",
+    "rw": true
+   },
+   {
+    "en": "The warranty covers it for one year.",
+    "zh": "保修一年。",
+    "rw": true
+   },
+   {
+    "en": "We'll send a replacement rather than repair it.",
+    "zh": "我们直接换新，不修了。",
+    "rw": true
+   },
+   {
+    "en": "Please give us a couple of days to check with the factory.",
+    "zh": "给我们两天时间和工厂核实一下。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-58",
+  "scene": "售后维护",
+  "title": "关系维护",
+  "lines": [
+   {
+    "en": "How are the products selling so far?",
+    "zh": "产品卖得怎么样？",
+    "rw": true
+   },
+   {
+    "en": "We'd love your feedback — it helps us improve.",
+    "zh": "很希望听到你的反馈，这帮我们改进。",
+    "rw": true
+   },
+   {
+    "en": "We'll offer better terms for your next order.",
+    "zh": "下一单我们给更好的条件。",
+    "rw": true
+   },
+   {
+    "en": "Could you recommend us to your partners?",
+    "zh": "能把我们推荐给你的合作伙伴吗？",
+    "rw": true
+   },
+   {
+    "en": "Let's set up a video call to review the numbers.",
+    "zh": "我们约个视频会过一下数据。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-59",
+  "scene": "职场俚语",
+  "title": "职场俚语",
+  "lines": [
+   {
+    "en": "Let's touch base next week.",
+    "zh": "我们下周碰一下。",
+    "rw": false
+   },
+   {
+    "en": "Let's cut to the chase.",
+    "zh": "我们开门见山。",
+    "rw": false
+   },
+   {
+    "en": "We're on the same page.",
+    "zh": "我们理解一致。",
+    "rw": false
+   },
+   {
+    "en": "Let me run this by you before I send it.",
+    "zh": "发出去之前我先给你过目。",
+    "rw": true
+   },
+   {
+    "en": "It's in the pipeline.",
+    "zh": "已经在推进了。",
+    "rw": false
+   }
+  ]
+ },
+ {
+  "id": "ph-60",
+  "scene": "职场俚语",
+  "title": "社交口语",
+  "lines": [
+   {
+    "en": "Let's play it by ear.",
+    "zh": "我们到时候看情况。",
+    "rw": false
+   },
+   {
+    "en": "Take a rain check — I'll owe you one.",
+    "zh": "这次先欠着，下次我请。",
+    "rw": true
+   },
+   {
+    "en": "I'm swamped this week.",
+    "zh": "这周我忙翻了。",
+    "rw": true
+   },
+   {
+    "en": "Long story short, it didn't work out.",
+    "zh": "长话短说，没成。",
+    "rw": true
+   },
+   {
+    "en": "Fingers crossed.",
+    "zh": "希望顺利。",
+    "rw": false
+   }
+  ]
+ },
+ {
+  "id": "ph-61",
+  "scene": "电话会议",
+  "title": "电话与线上会议",
+  "lines": [
+   {
+    "en": "You're breaking up a bit — could you repeat that last part?",
+    "zh": "你声音有点断，最后那句能再说一遍吗？",
+    "rw": true
+   },
+   {
+    "en": "I didn't quite catch that, could you say it again?",
+    "zh": "我没太听清，能再说一遍吗？",
+    "rw": true
+   },
+   {
+    "en": "Let me share my screen so we're looking at the same thing.",
+    "zh": "我共享一下屏幕，我们看同一个东西。",
+    "rw": true
+   },
+   {
+    "en": "Can everyone hear me clearly?",
+    "zh": "大家能听清我说话吗？",
+    "rw": true
+   },
+   {
+    "en": "I'm going to drop off now, but I'll send a recap.",
+    "zh": "我先退了，纪要我稍后发。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-62",
+  "scene": "邮件沟通",
+  "title": "邮件常用语",
+  "lines": [
+   {
+    "en": "Following up on the below — could you confirm by Thursday?",
+    "zh": "跟进一下下面的事，周四前能确认吗？",
+    "rw": true
+   },
+   {
+    "en": "Please find attached the updated quotation for your review.",
+    "zh": "附件是更新后的报价单，请查收。",
+    "rw": true
+   },
+   {
+    "en": "Sorry for the slow reply — it was a hectic week.",
+    "zh": "抱歉回晚了，这周实在太忙。",
+    "rw": true
+   },
+   {
+    "en": "I'm copying Sarah for visibility.",
+    "zh": "抄送 Sarah 供知悉。",
+    "rw": true
+   },
+   {
+    "en": "Could you let me know by EOD Beijing time?",
+    "zh": "北京时间今天下班前能告诉我吗？",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-63",
+  "scene": "面试",
+  "title": "面试自我推介",
+  "lines": [
+   {
+    "en": "I've spent the last five years in cross-border sales.",
+    "zh": "过去五年我一直在做跨境销售。",
+    "rw": true
+   },
+   {
+    "en": "What drew me to this role is the regional scope.",
+    "zh": "吸引我的是这个岗位的区域范围。",
+    "rw": true
+   },
+   {
+    "en": "In my last role, I grew the account base by 40%.",
+    "zh": "上一份工作我把客户数提升了 40%。",
+    "rw": true
+   },
+   {
+    "en": "I'm comfortable working across time zones and cultures.",
+    "zh": "跨时区、跨文化协作我比较适应。",
+    "rw": true
+   },
+   {
+    "en": "Could you tell me what success looks like in the first six months?",
+    "zh": "能说说前六个月怎样算做出成绩吗？",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-64",
+  "scene": "演讲展示",
+  "title": "做展示",
+  "lines": [
+   {
+    "en": "Let me walk you through the three things that matter here.",
+    "zh": "我带大家看三个关键点。",
+    "rw": true
+   },
+   {
+    "en": "The headline is that we're ahead of plan.",
+    "zh": "核心结论是我们比计划超前。",
+    "rw": true
+   },
+   {
+    "en": "If you take one thing away from today, it's this.",
+    "zh": "今天如果只记一件事，就是这个。",
+    "rw": true
+   },
+   {
+    "en": "Happy to go into the detail if that's useful.",
+    "zh": "如果有用，细节我可以展开。",
+    "rw": true
+   },
+   {
+    "en": "Let me pause here and take questions.",
+    "zh": "我先停一下，回答问题。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-65",
+  "scene": "谈判",
+  "title": "谈判让步",
+  "lines": [
+   {
+    "en": "We can move on price if you can move on volume.",
+    "zh": "你们量上来，价格我们可以谈。",
+    "rw": true
+   },
+   {
+    "en": "Let's meet in the middle.",
+    "zh": "我们各退一步。",
+    "rw": false
+   },
+   {
+    "en": "That's a fair point, but it changes the scope.",
+    "zh": "说得有道理，但这会改变范围。",
+    "rw": true
+   },
+   {
+    "en": "I can do that if we can close this week.",
+    "zh": "这周能定的话，我可以答应。",
+    "rw": true
+   },
+   {
+    "en": "Let me take it back to my team and come back to you.",
+    "zh": "我带回去和团队商量再回复。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-66",
+  "scene": "数字与时间",
+  "title": "数字与时间表达",
+  "lines": [
+   {
+    "en": "We're talking about a 15% increase year on year.",
+    "zh": "同比涨了 15%。",
+    "rw": true
+   },
+   {
+    "en": "That works out to roughly 30 days of production.",
+    "zh": "算下来大约 30 天生产期。",
+    "rw": true
+   },
+   {
+    "en": "Can we push it from Friday to Monday?",
+    "zh": "能从周五挪到周一吗？",
+    "rw": true
+   },
+   {
+    "en": "We're looking at the second half of next year.",
+    "zh": "我们说的是明年下半年。",
+    "rw": true
+   },
+   {
+    "en": "The order is worth about 200,000 US dollars.",
+    "zh": "这单大概 20 万美元。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-67",
+  "scene": "商务社交",
+  "title": "展会与社交",
+  "lines": [
+   {
+    "en": "What brings you to the fair this year?",
+    "zh": "今年什么风把你吹到展会来了？",
+    "rw": true
+   },
+   {
+    "en": "How's business been for you this year?",
+    "zh": "今年生意怎么样？",
+    "rw": true
+   },
+   {
+    "en": "Let me give you my card — reach out anytime.",
+    "zh": "这是我的名片，随时联系。",
+    "rw": true
+   },
+   {
+    "en": "Are you free for dinner tonight? I'd love to catch up.",
+    "zh": "今晚有空吃饭吗？正好叙叙旧。",
+    "rw": true
+   },
+   {
+    "en": "Let's stay in touch on LinkedIn.",
+    "zh": "我们在 LinkedIn 上保持联系。",
+    "rw": true
+   }
+  ]
+ },
+ {
+  "id": "ph-68",
+  "scene": "远程协作",
+  "title": "跨时区与远程",
+  "lines": [
+   {
+    "en": "I'm in Shenzhen, so I'm eight hours ahead.",
+    "zh": "我在深圳，比你们早八小时。",
+    "rw": true
+   },
+   {
+    "en": "Could we find a slot that works for both time zones?",
+    "zh": "能找个两边都合适的时间吗？",
+    "rw": true
+   },
+   {
+    "en": "I'll send it over now so you have it when you wake up.",
+    "zh": "我现在发过去，你醒来就能看到。",
+    "rw": true
+   },
+   {
+    "en": "Sorry for the late reply — I was in back-to-back meetings.",
+    "zh": "抱歉回晚了，一直在连轴开会。",
+    "rw": true
+   },
+   {
+    "en": "Let's keep the doc as the single source of truth.",
+    "zh": "我们以文档为唯一依据。",
+    "rw": true
+   }
+  ]
+ }
+]
