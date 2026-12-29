@@ -15,6 +15,12 @@
   <script src="js/confetti.browser.min.js" defer></script>
 </head>
 <body>
+  <svg width='0' height='0' style='position:absolute' aria-hidden='true'>
+    <filter id='tornEdge' x='-4%' y='-4%' width='108%' height='108%'>
+      <feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='4' seed='7' result='n'/>
+      <feDisplacementMap in='SourceGraphic' in2='n' scale='7' xChannelSelector='R' yChannelSelector='G'/>
+    </filter>
+  </svg>
   <div class="app-shell" id="appShell">
     <!-- Newspaper Masthead Header -->
     <header class="sticky top-0 z-20 px-4 pt-2.5 pb-2" style="background: rgba(245, 239, 227, 0.96); backdrop-filter: blur(10px);">
@@ -751,6 +757,7 @@
       totalShadowReps: 0,
       customItems: [],
       seenLog: {},
+      startDate: null,
       stats: { dictation: { n: 0, sum: 0 }, translation: { n: 0, sum: 0 } },
       srs: {},
       todayDeck: null,
@@ -936,12 +943,18 @@
       const dateEl = document.getElementById('mastheadDate');
       if (dateEl) dateEl.textContent = getTodayStr();
       const issueEl = document.getElementById('mastheadIssue');
-      if (issueEl) issueEl.textContent = `ISSUE ${String((getDayIndex() % 365) + 1).padStart(3, '0')} · ${state.studyMinutes}MIN PLAN`;
+      if (issueEl) {
+        if (!state.startDate) { state.startDate = getTodayStr(); saveState(); }
+        const days = Math.max(1, Math.round((new Date(getTodayStr() + 'T00:00:00') - new Date(state.startDate + 'T00:00:00')) / 86400000) + 1);
+        issueEl.textContent = '第 ' + days + ' 天';
+      }
       const subtitleMap = {
         today: '开口 · 日常与商务双流利',
-        library: '136 条词句 · 10 篇连贯长段素材库',
+        phrases: '短句本 · 外企与外贸高频表达',
+        brief: 'The Open Up Dispatch · 每日简报',
+        library: '全部素材 · 新闻 / 长段 / 句库 / 对话',
         ielts: '商务外贸 · 职场生活实用高频词',
-        shadow: '点词查义 · 沉浸式跟读工作室',
+        shadow: '点词查义 · 跟读与听写',
         me: '打卡档案 · 剪报收藏 · 随堂小测'
       };
       const sub = document.getElementById('headerSubtitle');
@@ -2596,7 +2609,7 @@
         </div>` : '';
 
       return `
-        <article class='paper-card rounded-xl px-4 py-4 mb-3'>
+        <article class='paper-card np-paper rounded-xl px-4 py-4 mb-3'>
           <div class='np-masthead pb-2 mb-2'>
             <div class='font-blackletter text-[40px] leading-[1.05] text-[#1F1B18]'>The Open Up Dispatch</div>
             <div class='text-[10px] uppercase tracking-[0.22em] text-[#5C5248] mt-1'>每日简报 · 英文原文 + 中文对照</div>
@@ -2733,7 +2746,7 @@
               <div class='text-[10px] uppercase tracking-[0.18em] text-[#B42318]'>${escapeHtml(card.scene)}</div>
               <h3 class='font-masthead text-[17px] font-extrabold text-[#1F1B18] leading-snug'>${escapeHtml(card.title)}</h3>
             </div>
-            ${anyRw ? `<span class='sticker-tag bg-[#FEF3C7] text-[#92400E] border-[#D97706]/35 text-[10px] font-bold'>已改写</span>` : ''}
+
           </div>
           ${lines}
           <div class='flex items-center gap-2 pt-2.5 mt-1 border-t border-[#EAE0CC]'>
