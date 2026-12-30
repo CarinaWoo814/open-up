@@ -1,8 +1,274 @@
 {
   "updatedAt": "2026-12-30",
-  "generatedAt": "2026-12-30T09:15:44+08:00",
+  "generatedAt": "2026-12-30T09:29:44+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "Google says hacker stole code from 2 Gemini AI models in data breach",
+      "summary": "Google recently confirmed that a hacker successfully stole software code from two of its advanced artificial intelligence models, Gemini Four Hydrogen and Gemini Four Carbon. Cybersecurity experts note this incident is the first publicly disclosed theft of proprietary AI technology from a major Silicon Valley corporation. In an official blog post, Google explained that the unauthorized individual exploited a specific security vulnerability involving compromised employee credentials to gain access to a cloud-based testing environment. This breach highlights the escalating security challenges tech giants face as they race to develop and deploy cutting-edge AI systems globally.",
+      "url": "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-1",
+      "translation": "谷歌最近证实，一名黑客成功从其两款先进的人工智能模型“双子座四代氢”和“双子座四代碳”中窃取了软件代码。网络安全专家指出，这一事件是硅谷主要科技公司首次公开披露的人工智能专有技术被盗事件。谷歌在官方博客文章中解释称，这名未授权人员利用了一个涉及员工凭证泄露的具体安全漏洞，从而侵入了托管测试环境的云端。此次泄密事件凸显了科技巨头在竞相开发和部署全球领先的人工智能系统时所面临不断升级的安全挑战。",
+      "highlights": [
+        {
+          "word": "proprietory AI technology",
+          "meaning": "专有人工智能技术（指公司独有的、受知识产权保护的技术）"
+        },
+        {
+          "word": "exploit a vulnerability",
+          "meaning": "利用漏洞（指黑客利用系统或安全上的缺陷进行攻击）"
+        },
+        {
+          "word": "cutting-edge AI systems",
+          "meaning": "尖端人工智能系统（形容技术非常先进、处于最前沿）"
+        }
+      ]
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "summary": "Recent cybersecurity reports reveal that cutting-edge artificial intelligence source code was compromised during a sophisticated Christmas cyber-attack at Google. Industry experts note that this significant breach is part of an escalating wave of digital intrusions closely linked to the rapid advancement and deployment of powerful new AI technologies. As organizations increasingly adopt these complex systems, securing sensitive proprietary data against sophisticated global threats has become an unprecedented challenge for technology leaders worldwide, demanding more robust defense mechanisms and continuous vigilance.",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-2",
+      "translation": "最新的网络安全报告显示，在圣诞节期间针对谷歌的一次复杂的网络攻击中，最先进的人工智能源代码遭到窃取。行业专家指出，这起重大泄密事件是一波日益加剧的数字入侵浪潮的一部分，该浪潮与强大的人工智能新技术的快速发展和部署密切相关。随着各组织越来越多地采用这些复杂的系统，保护敏感的专有数据免受复杂的全球威胁，已成为全球技术领导者面临的前所未有的挑战，这需要更强大的防御机制和持续的警惕。",
+      "highlights": [
+        {
+          "word": "cutting-edge",
+          "meaning": "尖端的、最先进的"
+        },
+        {
+          "word": "compromised",
+          "meaning": "遭到破坏的、泄露的"
+        },
+        {
+          "word": "proprietary data",
+          "meaning": "专有数据、产权数据"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+      "summary": "XPeng founder and CEO He Xiaopeng recently shared a bold vision for the future during an interview with TechCrunch. He predicted that within just three to four years, the company's emerging humanoid robotics division could actually generate more profit than its core automotive business. This fascinating statement highlights a major strategic shift in the tech and manufacturing sectors. As artificial intelligence and automation advance rapidly, traditional automakers are increasingly looking beyond standard vehicles to explore cutting edge robotics, signaling a massive transformation in how global companies might create and maximize future revenue streams.",
+      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-3",
+      "translation": "小鹏汽车创始人兼首席执行官何小鹏在接受TechCrunch采访时分享了对未来的宏伟愿景。他预测，仅在三到四年内，该公司新兴的人形机器人业务产生的利润实际上可能会超过其核心汽车业务。这一精彩的言论突显了科技和制造领域的重大战略转变。随着人工智能和自动化的飞速发展，传统汽车制造商正越来越多地将目光投向标准车辆之外，探索尖端机器人技术，这标志着全球企业创造和最大化未来收入来源的方式将发生巨大变革。",
+      "highlights": [
+        {
+          "word": "emerging",
+          "meaning": "新兴的、正在发展的"
+        },
+        {
+          "word": "strategic shift",
+          "meaning": "战略转变"
+        },
+        {
+          "word": "revenue streams",
+          "meaning": "收入来源"
+        }
+      ]
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "Texas Landowners push back against the Trump administration's border wall plans",
+      "summary": "Property owners in south Texas are strongly resisting the Trump administration's plans to construct a border wall across their private land. This controversial infrastructure project has sparked fierce legal battles and deep concerns among local residents regarding property rights, environmental impact, and government overreach. For professionals discussing current events or American politics, phrases like push back and private property rights are essential vocabulary. Understanding these conflicts provides valuable insight into the complex intersection of national security, federal authority, and individual freedoms in the United States today.",
+      "url": "https://www.npr.org/2026/12/29/nx-s1-6073039/border-wall-rio-grande-texas-trump",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-4",
+      "translation": "德克萨斯州南部的土地所有者正在强烈反对特朗普政府在其私人土地上修建边境墙的计划。这个备受争议的基础设施项目在当地居民中引发了激烈的法律斗争以及对财产权、环境影响和政府权力过大的深切担忧。对于讨论时事或美国政治的职场人士来说，“push back”（回击、抵制）和“private property rights”（私有财产权）是必不可少的词汇。理解这些冲突有助于深入了解美国国家安全、联邦权威与个人自由之间复杂的交织关系。",
+      "highlights": [
+        {
+          "word": "push back",
+          "meaning": "强烈反对、回击、抵制"
+        },
+        {
+          "word": "infrastructure project",
+          "meaning": "基础设施项目"
+        },
+        {
+          "word": "government overreach",
+          "meaning": "政府权力过大、越权行为"
+        }
+      ]
+    },
+    {
+      "category": "商业洞察",
+      "source": "Quartz",
+      "title": "7 steps to protect yourself after Fidelity's U.K. data breach of customer details",
+      "summary": "Following Fidelity's recent data breach in the United Kingdom, cybersecurity experts warn that fraudsters can exploit stolen personal information for years. To safeguard your financial future and personal reputation, it is crucial to stay vigilant. Affected customers must adopt proactive habits, such as learning to identify phishing emails, independently verifying unexpected contacts, regularly monitoring their credit reports, and strengthening account security with multi-factor authentication. Taking these consistent precautions significantly reduces your vulnerability to identity theft and ensures better peace of mind in a digital-first economy.",
+      "url": "https://qz.com/steps-to-protect-yourself-after-fidelitys-uk-data-breach-of-customer",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-5",
+      "translation": "继富达在英国发生客户信息数据泄露事件后，网络安全专家警告称，不法分子可能会利用被盗的个人信息多年。为了保护您的财务未来和个人声誉，保持警惕至关重要。受影响的客户必须养成积极防范的习惯，例如学会识别网络钓鱼邮件、独立核实意外的联系人、定期监督信用报告以及通过多因素认证加强账户安全。在数字化经济中，采取这些持续的预防措施可以显著降低您遭受身份盗窃的风险，并带来更多的心灵平静。",
+      "highlights": [
+        {
+          "word": "data breach",
+          "meaning": "数据泄露事件（指未经授权访问或泄露敏感信息的事件）"
+        },
+        {
+          "word": "stay vigilant",
+          "meaning": "保持警惕（在商业和日常生活中注意潜在风险的常用表达）"
+        },
+        {
+          "word": "identity theft",
+          "meaning": "身份盗窃（盗用他人身份进行诈骗等犯罪行为）"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2026-12-30-1",
+      "word": "data breach",
+      "pos": "noun phrase",
+      "ipa": "/ˈdeɪ.tə briːtʃ/",
+      "meaning": "An incident where unauthorized parties access confidential or sensitive data.",
+      "sentence": "Our compliance team implemented strict security protocols to prevent any potential data breach.",
+      "translation": "我们的合规团队实施了严格的安全协议，以防止任何潜在的数据泄露。",
+      "topic": "网络安全",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-2",
+      "word": "cyber-attack",
+      "pos": "noun",
+      "ipa": "/ˈsaɪ.bər.əˌtæk/",
+      "meaning": "A malicious attempt to damage, disrupt, or gain unauthorized access to computer systems.",
+      "sentence": "The IT department successfully defended our corporate network against a sophisticated cyber-attack.",
+      "translation": "IT部门成功抵御了一次针对我们公司网络的复杂网络攻击。",
+      "topic": "网络安全",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-3",
+      "word": "profitable",
+      "pos": "adjective",
+      "ipa": "/ˈprɒf.ɪ.tə.bəl/",
+      "meaning": "Yielding profit or financial gain; lucrative.",
+      "sentence": "Expanding into international markets will make our business model much more profitable over time.",
+      "translation": "随着时间的推移，向国际市场扩张将使我们的商业模式更加盈利。",
+      "topic": "商业战略",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-4",
+      "word": "push back",
+      "pos": "phrasal verb",
+      "ipa": "/pʊʃ bæk/",
+      "meaning": "To offer resistance or opposition to a plan, policy, or idea.",
+      "sentence": "Key stakeholders began to push back when the management announced the budget cuts.",
+      "translation": "当管理层宣布削减预算时，主要利益相关者开始进行抵制。",
+      "topic": "商务沟通",
+      "band": "News",
+      "date": "2026-12-30"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2026-12-30",
+    "date": "2026-12-30",
+    "cat": "今日长段",
+    "title": "Google AI Code Breach",
+    "text": "Google recently confirmed that a hacker successfully stole proprietary software code from two of its advanced artificial intelligence models, marking the first publicly disclosed theft of such technology from a major tech giant. In an official blog post, the company explained that the unauthorized individual exploited a specific security vulnerability involving compromised employee credentials to gain access to a cloud-based testing environment. Furthermore, this incident highlights the escalating security challenges organizations face as they race to develop and deploy cutting-edge AI systems globally. Experts suggest that companies must urgently strengthen their internal defenses to protect valuable intellectual property.",
+    "translation": "Google confirmó recientemente que un pirata informático logró robar código de software propietario de dos de sus modelos avanzados de inteligencia artificial, lo que marca el primer robo público de este tipo de tecnología en una gran empresa tecnológica. En una publicación oficial en su blog, la empresa explicó que el individuo no autorizado explotó una vulnerabilidad de seguridad específica relacionada con credenciales de empleados comprometidas para obtener acceso a un entorno de pruebas en la nube. Además, este incidente pone de relieve los crecientes desafíos de seguridad que enfrentan las organizaciones mientras compiten para desarrollar y desplegar sistemas de inteligencia artificial de vanguardia a nivel mundial. Los expertos sugieren que las empresas deben fortalecer urgentemente sus defensas internas para proteger la valiosa propiedad intelectual.",
+    "connectors": [
+      "furthermore",
+      "as"
+    ],
+    "source": "SCMP Tech",
+    "url": "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach"
+  },
+  "dialogue": {
+    "id": "dlg-2026-12-30",
+    "date": "2026-12-30",
+    "title": "Addressing AI Source Code Security",
+    "scene": "Two colleagues discussing a recent data ",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Have you seen the recent news about hackers stealing source code from two Gemini AI models?",
+        "zh": "你看到最近关于黑客窃取两个Gemini人工智能模型源代码的新闻了吗？"
+      },
+      {
+        "speaker": "B",
+        "role": "Tech Lead",
+        "en": "Yes, I read the report this morning. It really highlights the critical importance of strengthening our cybersecurity measures.",
+        "zh": "是的，我今天早上读了那篇报道。这确实凸显了加强我们网络安全措施的至关重要性。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "We definitely need to review our repository access controls before rolling out our next update.",
+        "zh": "在推出我们的下一个更新之前，我们绝对需要审查我们的代码库访问控制。"
+      },
+      {
+        "speaker": "B",
+        "role": "Tech Lead",
+        "en": "I completely agree. I will schedule an urgent security audit with the engineering team this afternoon.",
+        "zh": "我完全同意。我今天下午将与工程团队安排一次紧急安全审计。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Great. Please keep me updated so I can report any potential risks to our stakeholders.",
+        "zh": "很好。请随时向我汇报进展，以便我可以向利益相关者报告任何潜在风险。"
+      },
+      {
+        "speaker": "B",
+        "role": "Tech Lead",
+        "en": "Will do. I will share the initial findings with you by the end of the day.",
+        "zh": "没问题。我会在今天结束前与您分享初步调查结果。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2026-12-30-1",
+      "dir": "zh2en",
+      "source": "谷歌表示，尖端人工智能代码在圣诞节黑客攻击中被盗。",
+      "reference": "Google says cutting-edge AI code stolen in Christmas hack.",
+      "keywords": [
+        "尖端人工智能",
+        "黑客攻击",
+        "被盗"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-2",
+      "dir": "zh2en",
+      "source": "小鹏汽车CEO表示，人形机器人未来可能会比汽车更赚钱。",
+      "reference": "XPeng CEO says humanoid robots could become more profitable than its cars.",
+      "keywords": [
+        "人形机器人",
+        "更赚钱",
+        "CEO表示"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-3",
+      "dir": "en2zh",
+      "source": "Texas landowners are pushing back against the administration's controversial border wall plans.",
+      "reference": "德克萨斯州土地所有者正在坚决反对该政府有争议的边境墙计划。",
+      "keywords": [
+        "landowners",
+        "push back against",
+        "border wall plans"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "港媒科技",
       "source": "SCMP Tech",
@@ -194,154 +460,7 @@
           "meaning": "国家主权"
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2026-12-30-1",
-      "word": "dilemma",
-      "pos": "noun",
-      "ipa": "/dɪˈlɛmə/",
-      "meaning": "a situation in which a difficult choice has to be made between two or more alternatives",
-      "sentence": "The executive team faced a major dilemma regarding their expansion strategy in Asia.",
-      "translation": "管理层在亚洲扩张战略上面临着一个重大进退两难的困境。",
-      "topic": "商务决策",
-      "band": "News",
-      "date": "2026-12-30"
     },
-    {
-      "id": "v-2026-12-30-2",
-      "word": "strategic caution",
-      "pos": "noun phrase",
-      "ipa": "/strəˈtiːdʒɪk ˈkɔːʃən/",
-      "meaning": "careful planning and circumspection in strategy implementation",
-      "sentence": "Our company approaches new market entries with strategic caution to minimize potential risks.",
-      "translation": "我们公司以战略谨慎的态度对待新市场进入，以尽量减少潜在风险。",
-      "topic": "风险管理",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-3",
-      "word": "global expansion",
-      "pos": "noun phrase",
-      "ipa": "/ˈɡloʊbəl ɪkˈspænʃən/",
-      "meaning": "the expansion of a company's business activities to a global scale",
-      "sentence": "Successful global expansion requires a deep understanding of local consumer preferences and regulations.",
-      "translation": "成功的全球扩张需要深入了解当地消费者的偏好和法规。",
-      "topic": "企业出海",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-4",
-      "word": "investigative reporting",
-      "pos": "noun phrase",
-      "ipa": "/ɪnˈvɛstɪɡətɪv rɪˈpɔːrtɪŋ/",
-      "meaning": "deep journalism that uncovers facts and exposes wrongdoing or critical issues",
-      "sentence": "Thorough investigative reporting can sometimes uncover hidden supply chain vulnerabilities.",
-      "translation": "深入的深度调查报道有时能够揭示隐藏的供应链脆弱性。",
-      "topic": "行业调研",
-      "band": "News",
-      "date": "2026-12-30"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2026-12-30",
-    "date": "2026-12-30",
-    "cat": "今日长段",
-    "title": "The US AI Chip Dilemma",
-    "text": "The ongoing debate surrounding American artificial intelligence chip exports to China highlights a deeply complex dilemma for policymakers. During a recent high-level summit, leaders oscillated between public warmth and strict strategic caution. On one hand, maintaining commercial ties and selling advanced technology to the Chinese market generates substantial revenue for major corporations. Meanwhile, national security concerns and the desire to curb technological advancement push authorities toward tighter export controls. Ultimately, navigating this muddled middle requires a delicate balance between fostering robust economic growth and protecting long-term geopolitical interests within the rapidly evolving global semiconductor industry.",
-    "translation": "围绕美国对华人工智能芯片出口的持续辩论，给决策者带来了一个极其复杂的困境。在最近的一次高级别峰会上，领导人在公开的热情与严格的战略谨慎之间摇摆不定。一方面，维持商业联系并向中国市场销售先进技术，能为各大企业带来可观的收入。与此同时，国家安全担忧以及遏制技术进步的愿望，促使当局采取更严格的出口管制。归根结底，在这片混乱的中间地带摸索，需要在促进强劲的经济增长与维护全球半导体行业长期的地缘政治利益之间取得微妙的平衡。",
-    "connectors": [
-      "On one hand",
-      "Meanwhile",
-      "Ultimately"
-    ],
-    "source": "SCMP Tech",
-    "url": "https://www.scmp.com/tech/tech-war/article/3379638/muddled-middle-us-ai-chip-dilemma-restrict-chinas-rise-or-keep-selling-it"
-  },
-  "dialogue": {
-    "id": "dlg-2026-12-30",
-    "date": "2026-12-30",
-    "title": "Navigating Export Restrictions",
-    "scene": "Two colleagues discussing the business i",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "David",
-        "role": "Sales Director",
-        "en": "Have you had a chance to review the updated compliance guidelines regarding our semiconductor shipments?",
-        "zh": "你有机会查看关于我们半导体出货量的最新合规指南了吗？"
-      },
-      {
-        "speaker": "Lisa",
-        "role": "Account Manager",
-        "en": "Yes, it is quite restrictive. Balancing national security concerns with our sales targets is becoming increasingly difficult.",
-        "zh": "是的，限制相当严格。在国家安全顾虑和我们的销售目标之间寻找平衡变得越来越难。"
-      },
-      {
-        "speaker": "David",
-        "role": "Sales Director",
-        "en": "We are definitely caught in the middle. If we pull back too quickly, we risk losing our market share permanently.",
-        "zh": "我们确实陷入了两难境地。如果我们撤退得太快，就会面临永远失去市场份额的风险。"
-      },
-      {
-        "speaker": "Lisa",
-        "role": "Account Manager",
-        "en": "Exactly. Our clients in the region are already looking for alternative suppliers to ensure supply chain stability.",
-        "zh": "正是如此。该地区的客户已经在寻找替代供应商，以确保供应链的稳定性。"
-      },
-      {
-        "speaker": "David",
-        "role": "Sales Director",
-        "en": "We should schedule a meeting with the legal team tomorrow to clarify what we can still legally export.",
-        "zh": "我们明天应该和法务团队安排一次会议，明确我们目前合法出口的范围。"
-      },
-      {
-        "speaker": "Lisa",
-        "role": "Account Manager",
-        "en": "Good idea. I will prepare a summary of our top clients who might be affected by these new rules.",
-        "zh": "好主意。我将整理一份可能受这些新规影响的顶级客户总结。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2026-12-30-1",
-      "dir": "zh2en",
-      "source": "美国在限制中国人工智能发展和继续向其出售芯片之间陷入两难。",
-      "reference": "The US is caught in a dilemma between restricting China's AI development and continuing to sell chips to it.",
-      "keywords": [
-        "陷入两难",
-        "人工智能发展",
-        "出售芯片"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-2",
-      "dir": "zh2en",
-      "source": "这家中式麻辣烫品牌在韩国市场迎来了关键考验。",
-      "reference": "This Chinese malatang brand is facing a crucial test in the South Korean market.",
-      "keywords": [
-        "麻辣烫",
-        "关键考验",
-        "韩国市场"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-3",
-      "dir": "en2zh",
-      "source": "Meta's artificial intelligence chief predicted a future society where humans no longer need to work.",
-      "reference": "Meta的人工智能负责人预测了一个人类不再需要工作的未来社会。",
-      "keywords": [
-        "artificial intelligence chief",
-        "future society",
-        "no longer need to work"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
