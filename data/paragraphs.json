@@ -5,13 +5,12 @@
   "title": "直播间开场 & 万能产品亮点连贯推介",
   "simple": "Hello. This product is good. It is light and strong. You can use it every day. Buy it now.",
   "connectors": [
-   "Whether you are",
-   "what really sets it apart",
-   "not only… but also",
-   "on top of that"
+   "Here's what",
+   "but",
+   "And"
   ],
-  "text": "Welcome in, everyone! Whether you are watching from Europe, the Americas, or right here in Asia, I’m excited to walk you through our latest upgrade. What really sets this product apart is that it is not only remarkably lightweight in daily use, but also durable enough to withstand rigorous testing. On top of that, we kept the operation intuitive so your customers can start enjoying it straight out of the box—no complicated setup required.",
-  "translation": "欢迎大家！无论您是在欧洲、美洲还是亚洲观看，我都很高兴带大家了解我们的最新升级款。这款产品真正脱颖而出的地方在于：它不仅在日常使用中极其轻便，而且足够耐用，经得起严苛测试。除此之外，我们保持了直观的操作体验，让您的客户开箱即用——无需任何复杂安装。"
+  "text": "Welcome in, everyone! Whether you're watching from Europe, the Americas, or right here in Asia, I'm excited to show you our latest upgrade. Here's what makes it different. It's really light in daily use, but it's also tough enough to pass our stress tests. And we kept it simple. Your customers can start using it right out of the box — no complicated setup.",
+  "translation": "欢迎大家来到直播间！不管你是在欧洲、美洲，还是就在亚洲，我都很兴奋地带大家看我们最新的升级。区别在哪呢？日常用起来非常轻便，同时又足够结实，能通过我们的压力测试。而且我们把它做得很简单——你的客户拿到手就能直接用，不需要复杂安装。"
  },
  {
   "id": "p2",
@@ -19,124 +18,427 @@
   "title": "公司实力、品控与定制合作推介",
   "simple": "We have a factory. Quality is good. We can make your logo. Please contact us.",
   "connectors": [
-   "Behind every product",
-   "which means",
-   "as a result",
-   "when it comes to"
+   "That means",
+   "that's why",
+   "And"
   ],
-  "text": "Behind every product you see on screen is our own manufacturing team, which means you benefit from factory-direct pricing without sacrificing reliability. Before any shipment leaves the floor, it goes through three rounds of quality inspection, and as a result our repeat-order rate remains consistently strong. When it comes to customization, we flexibly support logo printing, retail packaging, and tailored specifications so the line fits seamlessly into your brand.",
-  "translation": "你在屏幕上看到的每一款产品背后，都是我们自有的制造团队，这意味着你能享受工厂直供价而无需妥协品质。每批货出厂前都要经过三轮质检，因此我们的复购率始终保持稳健。在定制方面，我们灵活支持印标、零售包装以及定制规格，让产品线无缝融入您的品牌。"
+  "text": "Every product you see on screen comes from our own factory. That means you get factory-direct prices without giving up on quality. Before anything ships, it goes through three rounds of inspection — that's why our repeat-order rate stays so high. And if you need customization, we've got you covered. Logo printing, retail packaging, custom specs — we'll make it fit your brand.",
+  "translation": "屏幕上每一件产品都出自我们自己的工厂。这意味着你能拿到出厂价，同时不牺牲质量。发货之前，每件货都要过三道检验——这也是我们复购率一直很高的原因。如果你需要定制，我们也能搞定：logo 印刷、零售包装、定制规格，我们会让它贴合你的品牌。"
  },
  {
   "id": "p3",
-  "cat": "外贸合作",
+  "cat": "谈判报价",
   "title": "价格异议化解 & 引导小单试水",
   "simple": "Price is high because quality is good. Maybe we can give discount if you buy more. Or try small order first.",
   "connectors": [
-   "I completely understand",
-   "rather than",
-   "if we meet halfway",
-   "that way"
+   "But",
+   "So",
+   "Once"
   ],
-  "text": "I completely understand why keeping upfront costs lean matters right now. Rather than cutting corners on materials—which could hurt your reputation in the long run—we can structure a flexible trial order so you can test market feedback with minimal risk. Once you see steady sell-through, we are happy to unlock tiered volume discounts on future restocks. That way, we protect both your profit margin and the quality your customers expect.",
-  "translation": "我完全理解当下控制前期成本的重要性。与其在材料上偷工减料（这长期会损害您的口碑），我们可以安排灵活的试单，让您以最小风险测试市场反馈。一旦看到稳定动销，我们很乐意在后续补货中解锁阶梯批量折扣。这样一来，我们既保住了您的利润空间，也守住了客户期待的品质。"
+  "text": "I totally get it — keeping upfront costs low matters right now. But cutting corners on materials could hurt your reputation later. So here's another option. We can start with a small trial order, so you can test the market with very little risk. Once you see steady sell-through, we'll unlock volume discounts on your next restocks. That way you protect both your margin and your quality.",
+  "translation": "我完全理解——现在控制前期成本很重要。但如果在材料上偷工减料，以后可能会砸了你的招牌。所以我给你另一个方案：我们可以先做一个小批量试单，让你用很小的风险测试市场。等你看到稳定的动销，我们会在你下次补货时放开阶梯折扣。这样你既保住了利润，也保住了品质。"
  },
  {
   "id": "p4",
-  "cat": "英语面试",
+  "cat": "面试",
   "title": "通用高分自我介绍（不含个人信息）",
   "simple": "I worked in sales before. I like talking to people. I speak English and I want this job.",
   "connectors": [
-   "Over the past few years",
-   "what drives me",
-   "at the same time",
-   "looking ahead"
+   "What I enjoy",
+   "I also",
+   "Going forward"
   ],
-  "text": "Over the past few years, I have focused on turning complex customer needs into clear, practical solutions that drive measurable growth. What drives me most is working at the intersection of communication and execution—listening closely to stakeholders, spotting bottlenecks early, and following through until the job is done. At the same time, I thrive in fast-moving international environments. Looking ahead, I’m eager to bring that steady ownership and cross-cultural adaptability to your team.",
-  "translation": "过去几年里，我专注于把复杂的客户需求转化为清晰务实的方案，从而推动可衡量的增长。最驱动我的是站在沟通与执行的交汇点上——认真倾听干系人需求、提前发现瓶颈，并跟进到底直到交付。与此同时，我在快节奏的国际化环境中如鱼得水。展望未来，我非常渴望把这份稳健的担当和跨文化适应力带给贵团队。"
+  "text": "Over the last few years, I've focused on turning messy customer needs into clear, practical solutions. What I enjoy most is the mix of communication and execution. I listen carefully, I spot problems early, and I keep going until the job is done. I also do well in fast-moving international teams. Going forward, I'd love to bring that same ownership and cross-cultural ease to your team.",
+  "translation": "过去几年，我一直专注于把客户复杂的需求变成清晰、可执行的方案。我最享受的是沟通和执行结合的工作：我认真倾听，提前发现问题，然后一直做到交付。我在节奏很快的国际化团队里也做得不错。接下来，我很希望把这份主人翁意识和跨文化协作的从容带到你们的团队。"
  },
  {
   "id": "p5",
-  "cat": "英语面试",
+  "cat": "面试",
   "title": "STAR 项目复盘：解决危机与推进结果",
   "simple": "There was a big problem. I talked to everyone. We fixed it fast. The client was happy.",
   "connectors": [
-   "When faced with",
-   "instead of",
-   "by coordinating",
-   "ultimately"
+   "Instead of",
+   "In the end",
+   "and"
   ],
-  "text": "When faced with an unexpected delay right before a key deadline, I resisted the urge to panic and immediately mapped out what was within our control. Instead of waiting for someone else to escalate, I aligned the internal team on a phased delivery plan and communicated transparently with the client upfront. By coordinating daily checkpoints and flagging risks early, we protected core quality and ultimately turned a stressful moment into a stronger long-term partnership.",
-  "translation": "在关键截止期前遭遇意外延误时，我没有陷入慌乱，而是立刻梳理出可控的部分。我没有被动等待别人上报，而是迅速与内部团队对齐分阶段交付方案，并第一时间向客户透明沟通。通过每日节点同步和提前预警风险，我们守住了核心质量，最终把一次棘手的危机转化为更稳固的长期合作。"
+  "text": "Right before a big deadline, we hit an unexpected delay. Instead of panicking, I quickly worked out what was actually in our control. I didn't wait for someone else to escalate it. I got the team aligned on a phased delivery plan and told the client straight up what was happening. We checked in daily and flagged risks early. In the end, we protected quality — and turned a stressful moment into a stronger relationship.",
+  "translation": "在一个重要截止日前，我们遇到了突发延期。我没有慌，而是先快速理清哪些事是我们真正能控制的。我没有等着别人去升级这个问题，而是让团队对分阶段交付方案达成一致，并第一时间坦诚告诉了客户。我们每天对齐进度、提前预警风险。最后我们保住了质量——也把一次危机变成了更牢固的合作关系。"
  },
  {
   "id": "p6",
-  "cat": "外企办公",
+  "cat": "会议汇报",
   "title": "跨部门周会：进度同步与风险预警",
   "simple": "Project is okay. One part is slow. We need help from legal. Let us talk next week.",
   "connectors": [
-   "To give everyone a quick snapshot",
-   "while",
-   "however",
-   "so that"
+   "That said",
+   "but",
+   "If"
   ],
-  "text": "To give everyone a quick snapshot of where we stand, most milestones for this sprint are firmly on track to wrap up ahead of schedule. However, I want to flag one potential bottleneck on the contract review side before it slows the broader launch. While the core terms are agreed, we still need legal clearance on two minor clauses. If we can prioritize that sign-off by Wednesday, we will keep the rollout smooth and protect our original launch window.",
-  "translation": "先给大家快速同步一下现状：本迭代的大部分里程碑都按计划推进，预计可提前收尾。不过，我想在影响整体上线前预警一个合同审核方面的潜在瓶颈。虽然核心条款已达成一致，但还有两个次要条款需要法务放行。如果我们能在周三前优先完成审批，就能保证上线顺利，守住原定发布窗口。"
+  "text": "Quick update on where we stand. Most of this sprint's milestones are on track, and a few will land ahead of schedule. That said, I want to flag one risk early. The contract review is becoming a bottleneck, and it could slow the whole launch. The main terms are agreed, but legal still needs to clear two small clauses. If we can get that sign-off by Wednesday, we'll keep the rollout on schedule.",
+  "translation": "快速同步一下进展。这个迭代的大部分里程碑都按计划推进，有几个还会提前完成。不过我想提前提示一个风险：合同审核正在变成瓶颈，可能会拖慢整个上线。主要条款已经谈定，但法务还要确认两个小条款。如果我们能在周三前拿到签字，就能保住上线节奏。"
  },
  {
   "id": "p7",
-  "cat": "下班社交",
+  "cat": "社交闲聊",
   "title": "与外籍同事下班喝咖啡/聊天",
   "simple": "Work was busy today. I want to rest this weekend. Do you have any plans? Let us eat together.",
   "connectors": [
-   "Honestly",
-   "even though",
-   "I’m planning to",
-   "if you’re free"
+   "but",
+   "What about you",
+   "If"
   ],
-  "text": "Honestly, this week flew by faster than I expected, and even though there were a few hectic afternoons, it feels great to finally wrap things up. This weekend I’m planning to unplug a bit, sleep in, and explore a quiet coffee spot I bookmarked last month. What about you—do you have anything fun lined up? If you’re free next week, I’d love to grab lunch and hear more about your trip.",
-  "translation": "说真的，这周过得比我想象中快多了，虽然有几个下午挺忙乱的，但终于收工的感觉真不错。这周末我打算稍微放松断网一下、睡个懒觉，再去探探我上个月收藏的一家安静咖啡馆。你呢——有什么有趣的安排吗？如果你下周有空，我很乐意约顿午饭，听你聊聊那趟旅行。"
+  "text": "Honestly, this week went by faster than I expected. A few afternoons got hectic, but it feels good to finally wrap things up. This weekend I'm planning to unplug a bit, sleep in, and try out a quiet coffee spot I bookmarked last month. What about you — anything fun lined up? If you're free next week, I'd love to grab lunch and hear about your trip.",
+  "translation": "说实话，这周过得比我想象的快。有几个下午确实忙得焦头烂额，但终于收尾了，感觉不错。这个周末我打算好好断网、睡个懒觉，再去试试上个月收藏的一家安静咖啡馆。你呢——周末有什么安排吗？下周你有空的话，我很想一起吃个午饭，听你讲讲那趟旅行。"
  },
  {
   "id": "p8",
-  "cat": "国际出差",
+  "cat": "出差接待",
   "title": "展会展位接待与高效跟进",
   "simple": "Welcome to our booth. Look at our products. Give me your card. I will email you.",
   "connectors": [
-   "Thanks for stopping by",
-   "to save you time",
-   "depending on",
-   "once I follow up"
+   "so",
+   "or",
+   "Depending on"
   ],
-  "text": "Thanks for stopping by our booth today! To save you time while you’re walking the floor, could I ask whether your focus this season is retail-ready items or custom development? Depending on your volume and target timeline, we can put together two tailored options instead of handing you a generic price sheet. Let’s exchange contacts right here, and once I follow up tomorrow morning, you’ll have everything neatly organized in one email.",
-  "translation": "感谢您今天光临我们的展位！为了节省您逛展的时间，方便问一下您本季的重点是现货零售款还是定制开发吗？根据您的采购量和目标交期，我们可以为您准备两套定制方案，而不是塞给您一张千篇一律的报价单。我们就在这儿交换一下联系方式，明早我跟进发信时，所有资料都会整齐汇总在一封邮件里。"
+  "text": "Thanks for stopping by our booth! I know you're short on time, so let me ask one quick question. This season, are you mainly looking for retail-ready items, or are you exploring custom development? Depending on your volume and timeline, we can put together two tailored options instead of handing you a generic price sheet. Let's swap contacts now, and I'll follow up tomorrow morning with everything in one email.",
+  "translation": "谢谢你来到我们的展位！我知道你时间紧，就问一个简单问题：这一季你主要是找现成的零售款，还是在看定制开发？根据你的量和时间要求，我们可以给你两个针对性方案，而不是塞给你一张通用报价单。我们现在先交换联系方式，我明早会跟进，把所有资料整理在一封邮件里发你。"
  },
  {
   "id": "p9",
-  "cat": "外刊与演讲",
+  "cat": "演讲展示",
   "title": "TED 风格：论持续学习与输出",
   "simple": "Learning English takes time. Do it every day. Speaking is hard but important. Do not give up.",
   "connectors": [
-   "Most people assume",
-   "in reality",
-   "the moment you",
-   "over time"
+   "It doesn't",
+   "The moment",
+   "even"
   ],
-  "text": "Most people assume fluency arrives all at once after memorizing enough vocabulary lists. In reality, speaking fluently is much closer to building a muscle than cramming for an exam. The moment you stop worrying about sounding perfect and start practicing connected thoughts out loud—even for ten quiet minutes a day—your brain begins linking phrases automatically. Over time, those small, imperfect repetitions compound into real confidence under pressure.",
-  "translation": "大多数人以为流利表达是在背够词汇表后突然降临的。事实上，流利口语更像锻炼肌肉，而非突击应试。当你不再担心自己是否足够完美，并开始大声练习连贯表达——哪怕每天只有安静的十分钟——你的大脑就会开始自动串联词组。久而久之，这些微小而不完美的重复会复利累积成高压下真正的自信。"
+  "text": "Most people think fluency shows up all at once, once you've memorised enough word lists. It doesn't work like that. Speaking fluently is much more like building a muscle than cramming for an exam. The moment you stop worrying about sounding perfect and start saying your thoughts out loud — even ten quiet minutes a day — your brain starts linking phrases on its own. Those small, imperfect repetitions add up to real confidence.",
+  "translation": "大多数人以为，只要背够单词表，流利度就会一下子出现。事情不是这样的。口语流利更像是练肌肉，而不是考前突击。当你不再纠结说得完美，开始把想法大声说出来——哪怕每天只是安静地练十分钟——大脑就会自己把表达串起来。那些微小而不完美的重复，最终会累积成真正的自信。"
  },
  {
   "id": "p10",
-  "cat": "外刊与演讲",
+  "cat": "外刊精读",
   "title": "NYT 外刊风：人工智能时代的沟通价值",
   "simple": "AI can write emails now. People still need to talk well. Good communication is very important.",
   "connectors": [
-   "As automated tools",
-   "yet",
-   "what remains",
-   "increasingly"
+   "That means",
+   "But",
+   "And"
   ],
-  "text": "As automated tools take over routine summaries and first-draft emails, clear thinking and persuasive human speech are becoming unexpectedly scarce. Anyone can generate polished text in seconds; yet guiding a tense negotiation, reading subtle room dynamics, and inspiring trust face to face still demand genuine judgment. Increasingly, the professionals who stand out globally are not simply those who know the most, but those who can articulate ideas clearly in real time.",
-  "translation": "随着自动化工具接管日常摘要与初稿邮件，清晰的思维和富有说服力的人类表达正变得出人意料地稀缺。任何人都能在几秒内生成工整的文字；然而，引导一场紧张的谈判、洞察会议室里微妙的气氛、在面对面交流中激发信任，依然需要真实的判断力。在全球舞台上脱颖而出的职场人，越来越不只是“知道最多的人”，而是那些能够实时把想法表达清楚的人。"
+  "text": "Automated tools are now writing our summaries and first-draft emails. That means clear thinking and persuasive speaking are becoming surprisingly rare. Anyone can generate polished text in seconds. But guiding a tense negotiation, reading the room, and building trust face to face still take real judgment. And increasingly, the people who stand out aren't the ones who know the most — they're the ones who can say their ideas clearly, in the moment.",
+  "translation": "现在自动工具已经在帮我们写摘要和邮件初稿了。这意味着清晰的思考和有说服力的表达，反而变得出奇稀缺。谁都能在几秒内生成一段漂亮的文字。但引导一场紧张的谈判、读懂现场气氛、面对面建立信任，依然需要真正的判断力。而且越来越明显的是，脱颖而出的人不是知道最多的那个——而是能在当下把想法说清楚的那个。"
+ },
+ {
+  "id": "p11",
+  "cat": "会议汇报",
+  "title": "周会开场与议程",
+  "simple": "Good morning. This meeting is short. I will talk about the launch. Sarah will talk about hiring. Then we have ten minutes for questions.",
+  "connectors": [
+   "First",
+   "Then",
+   "After that"
+  ],
+  "text": "Morning, everyone. Thanks for making it. Let's keep this to twenty minutes. First, I'll share where we are on the launch. Then Sarah will walk us through the hiring plan. After that, we'll leave ten minutes for questions and anything that's blocking you. If anything needs a longer discussion, I'll park it and we'll take it offline.",
+  "translation": "早上好各位，感谢大家抽时间过来。我们控制在二十分钟以内。先由我同步一下上线的进展，然后 Sarah 讲招聘计划，之后留十分钟给大家提问、说说你手上卡住的事。如果有需要更长讨论的，我先记下，会后单独聊。"
+ },
+ {
+  "id": "p12",
+  "cat": "会议汇报",
+  "title": "汇报数据结论",
+  "simple": "Sign-ups went up twenty percent. Most growth came from referrals. I think we should spend more on referrals.",
+  "connectors": [
+   "Let me start",
+   "The interesting part",
+   "So"
+  ],
+  "text": "Let me start with the headline. Sign-ups are up twenty percent compared with last month, and that's the best month we've had this year. The interesting part is where it came from. Almost all of the growth came from the referral campaign, not from paid ads. So my recommendation is simple. Let's put more budget into referrals and hold paid spend flat for now.",
+  "translation": "先说结论。注册量比上个月涨了百分之二十，是今年最好的一个月。有意思的是增长从哪来：几乎全部来自推荐活动，而不是付费广告。所以我的建议很简单——把更多预算投到推荐上，付费投放先维持现状。"
+ },
+ {
+  "id": "p13",
+  "cat": "会议汇报",
+  "title": "回答尖锐提问",
+  "simple": "No, we will miss the target. We lost an engineer. Now we have help. We will catch up next month.",
+  "connectors": [
+   "Here's why",
+   "Since then",
+   "and"
+  ],
+  "text": "That's a fair question, and I want to be straight with you. The short answer is no, we're not on track to hit the quarterly target. Here's why. Two weeks ago we lost a key engineer, and that slowed the payment work. Since then we've brought in outside help, and I expect us to recover most of the gap by the end of next month. I'll send you the revised numbers today.",
+  "translation": "这个问题问得对，我跟你说实话：按现在的进度，季度目标是达不到了。原因是这样——两周前我们走了一位核心工程师，支付那块就慢了下来。这之后我们引入了外部支援，预计下个月底能追回大部分差距。我今天会把修订后的数字发给你。"
+ },
+ {
+  "id": "p14",
+  "cat": "客户沟通",
+  "title": "催进度但不伤关系",
+  "simple": "Hi Tom. Please send the contract by Thursday. Legal needs three days. If it is too hard, tell me.",
+  "connectors": [
+   "That said",
+   "If you can",
+   "If that's"
+  ],
+  "text": "Hi Tom, just checking in on the vendor contract. I know you've been buried with the quarter-end work, so there's no rush on my side. That said, legal needs three days to review it, and our launch date is the twenty-fifth. If you can get it over by Thursday, we'd still be fine. If that's too tight, tell me and I'll move the launch by a week.",
+  "translation": "嗨 Tom，跟进一下供应商合同的事。我知道你最近在忙季末的活，我这边不急。不过法务需要三天审阅，而我们的上线日是 25 号。如果周四前能发过来，就还来得及；如果太赶，你告诉我，我把上线推后一周。"
+ },
+ {
+  "id": "p15",
+  "cat": "跨部门协作",
+  "title": "拒绝不合理要求",
+  "simple": "I want to help, but the time is a problem. We can ship a small version first. Then we decide.",
+  "connectors": [
+   "The problem is",
+   "Here's what",
+   "and then"
+  ],
+  "text": "I see why you'd want that, and I'd love to help. The problem is the timeline. Adding this feature means reworking the whole checkout flow, and that would push the release into next quarter. Here's what I can do instead. We can ship a lighter version in two weeks, see how customers respond, and then decide whether the full version is worth the delay.",
+  "translation": "我理解你为什么想要这个，我也很愿意帮。问题在时间：加这个功能意味着整个结账流程要重做，上线会被推到下个季度。我能给的是另一个方案：两周内先上一个轻量版，看客户反应，再决定完整版值不值得为此延期。"
+ },
+ {
+  "id": "p16",
+  "cat": "跨部门协作",
+  "title": "争取资源",
+  "simple": "My team has three projects. We need one more engineer. If money is tight, we can use a contractor.",
+  "connectors": [
+   "Right now",
+   "I'm not asking",
+   "If"
+  ],
+  "text": "I'd like to talk about headcount for next quarter. Right now my team is carrying three projects at once, and the quality is starting to show it. I'm not asking for a full team. One senior engineer would let us finish the payment work on time and take some pressure off the others. If the budget is tight, we could start with a contractor for six months.",
+  "translation": "我想聊一下下个季度的人力。现在我的团队同时扛三个项目，质量已经开始出问题了。我不是要一整支团队——再加一位资深工程师，就能让支付那块按时交付，也能给其他人减减压。如果预算紧张，我们可以先用一个半年的外包。"
+ },
+ {
+  "id": "p17",
+  "cat": "客户沟通",
+  "title": "客户投诉处理",
+  "simple": "I am sorry. Some batteries are bad. We will replace all of them. I will send the label today.",
+  "connectors": [
+   "Let me make sure",
+   "That shouldn't",
+   "Here's what"
+  ],
+  "text": "Thank you for telling me, and I'm sorry this happened. Let me make sure I understand the problem. The units you received last week have a faulty battery, and about one in ten won't hold a charge. That shouldn't have shipped, and I'll take it up with the factory today. Here's what we'll do. We'll replace the whole batch at our cost, and I'll send you the return label this afternoon.",
+  "translation": "谢谢你告诉我，也很抱歉出了这个问题。我先确认一下我理解的对不对：上周那批货的电池有缺陷，大约十分之一充不住电。这种货本不该发出去，我今天就会找工厂追究。我们这样处理：整批由我们出费换货，今天下午我就把退货标签发给你。"
+ },
+ {
+  "id": "p18",
+  "cat": "谈判报价",
+  "title": "报价谈判",
+  "simple": "Thank you for the order. The price is too low. Use standard boxes and order more. Then I can give four percent off.",
+  "connectors": [
+   "On price",
+   "But here's",
+   "If"
+  ],
+  "text": "I appreciate the order, and I want to make this work for both of us. On price, I can't go to the number you mentioned — that's below our cost on the current spec. But here's a way we can get closer. If you move to the standard packaging and commit to a full container, I can come down about four percent. Would that work on your side?",
+  "translation": "感谢你的订单，我也希望两边都能接受。价格上，你提的那个数我做不到——按现在的规格，那已经低于我们的成本了。但有个办法能更接近：如果你改用标准包装并订满一整柜，我可以再降大约百分之四。你这边能接受吗？"
+ },
+ {
+  "id": "p19",
+  "cat": "谈判报价",
+  "title": "合同条款拉锯",
+  "simple": "The payment plan is a problem. Pay thirty percent first. Pay the rest after the goods ship.",
+  "connectors": [
+   "What we'd suggest",
+   "That protects you",
+   "And it"
+  ],
+  "text": "The payment terms are the last open point for us. Thirty percent deposit is fine, but the balance before shipment doesn't work for our cash flow. What we'd suggest is thirty percent on signing, seventy percent against the bill of lading. That protects you, because the goods are already on the water. And it lets us keep production moving.",
+  "translation": "付款条款是我们最后没谈拢的点。百分之三十定金没问题，但“发货前付清余款”对我们的现金流来说不行。我们的建议是：签约付百分之三十，拿到提单后付百分之七十。这对你是保障，因为货已经在海上了；对我们也能让生产继续。"
+ },
+ {
+  "id": "p20",
+  "cat": "会议汇报",
+  "title": "项目启动会",
+  "simple": "Welcome. Our goal is to open before summer. We need photos, prices, and a test order.",
+  "connectors": [
+   "Our goal",
+   "To make that",
+   "and"
+  ],
+  "text": "Welcome to the kickoff. I'll keep this short so we can get to work. Our goal for this project is simple: get the new store live before the summer season, with no surprises in the last week. To make that happen, we need three things from you. Final product photos by the tenth, pricing sign-off by the fifteenth, and a test order by the twentieth.",
+  "translation": "欢迎参加启动会。我讲短一点，好让大家尽快开工。这个项目的目标很简单：在夏季旺季前把新店上线，而且最后一周不能出意外。要做到这点，需要你们配合三件事：10 号前给最终产品图，15 号前确认价格，20 号前下测试单。"
+ },
+ {
+  "id": "p21",
+  "cat": "跨部门协作",
+  "title": "交接给同事",
+  "simple": "Thank you. The client waits for two things: a spec sheet and a call. Call them early.",
+  "connectors": [
+   "Here's where",
+   "First",
+   "Second"
+  ],
+  "text": "Thanks for taking this over, it's a big help. Here's where things stand. The client is happy, but they're waiting on two things. First, the updated spec sheet, which I promised for tomorrow. Second, a call to explain the new lead time. Everything else is documented in the shared folder. My advice: call them early, because they don't like surprises.",
+  "translation": "谢谢你接手这个，帮了大忙。现状是这样：客户目前满意，但在等两件事——一是更新后的规格书，我答应明天给；二是要开个电话会解释新的交期。其他所有资料都在共享文件夹里。我的建议是尽早打给他们，因为这家人不喜欢意外。"
+ },
+ {
+  "id": "p22",
+  "cat": "面试",
+  "title": "面试自我介绍",
+  "simple": "I am a sales manager. I have six years of experience. I grew sales by forty percent. I want a bigger market.",
+  "connectors": [
+   "In my last role",
+   "What I enjoy",
+   "I'm now"
+  ],
+  "text": "Thanks for having me. I'm a sales manager with six years in cross-border B2B, mostly selling home appliances to buyers in Europe and North America. In my last role I grew the account base by about forty percent in two years. What I enjoy most is the mix of relationship building and numbers. I'm now looking for a bigger market to work in.",
+  "translation": "感谢给我这个机会。我做销售管理六年，主要做跨境 B2B，把家电卖给欧美买家。上一份工作里，我两年把客户数做到增长约百分之四十。我最享受的是关系维护和数字结合的部分。现在我想找一个更大的市场来做。"
+ },
+ {
+  "id": "p23",
+  "cat": "面试",
+  "title": "面试讲项目",
+  "simple": "A client wanted to leave. We found the delay was at customs. We built a local warehouse. Delivery became six days.",
+  "connectors": [
+   "We found that",
+   "So",
+   "Within"
+  ],
+  "text": "Sure, let me tell you about one. Two years ago, a key client threatened to leave because our delivery kept slipping. I sat down with their operations team and mapped every delay in the process. We found that most of the delay happened at customs, not in production. So we moved to a local warehouse in their country. Within three months, delivery time dropped from three weeks to six days, and they're still with us.",
+  "translation": "当然，我讲一个。两年前，一个大客户因为我们交付老是延误，威胁要解约。我和他们运营团队坐下来，把流程里每一处延误都梳理了一遍，发现大部分延误出在清关，而不是生产。于是我们在他们国家设了本地仓。三个月内，交期从三周降到六天，这家客户至今还在。"
+ },
+ {
+  "id": "p24",
+  "cat": "面试",
+  "title": "面试反问",
+  "simple": "What does success look like? How do you work across time zones? What is the biggest challenge?",
+  "connectors": [
+   "First",
+   "Second",
+   "And one more"
+  ],
+  "text": "I do have a few questions. First, what does success look like for this role in the first six months? Second, how does the team work across time zones day to day? And one more thing I'd love to know — what's the biggest challenge the person in this role will face in the first quarter? That helps me understand what I should prepare for.",
+  "translation": "我确实有几个问题。第一，这个岗位前六个月怎样算做出成绩？第二，团队日常怎么跨时区协作？还有一个我很想知道的——这个岗位的人第一季度最大的挑战是什么？这能帮我了解该提前准备什么。"
+ },
+ {
+  "id": "p25",
+  "cat": "演讲展示",
+  "title": "演讲开场",
+  "simple": "Good morning. Imagine your biggest customer wants to leave. Today I will talk about what to do next.",
+  "connectors": [
+   "Before I start",
+   "Most of us",
+   "Today"
+  ],
+  "text": "Good morning. Before I start, I'd like you to picture something. It's Monday, nine a.m., and your biggest customer has just emailed to say they're thinking of leaving. Most of us have had that morning. Today I want to talk about what happens next — and why the first ten minutes matter more than the next ten weeks.",
+  "translation": "早上好。开始之前，我想请大家想象一个场景：周一早上九点，你最大的客户刚发邮件说他们在考虑解约。我们大多数人都经历过这样的早晨。今天我想讲的是接下来会发生什么——以及为什么头十分钟比后面十周更重要。"
+ },
+ {
+  "id": "p26",
+  "cat": "演讲展示",
+  "title": "演讲收尾",
+  "simple": "We talked about three things. Ask one more question first. Thank you. Any questions?",
+  "connectors": [
+   "So to wrap up",
+   "If you take",
+   "Thank you"
+  ],
+  "text": "So to wrap up. We talked about three things: why the first call matters, how to listen before you pitch, and how to turn a complaint into a conversation. If you take one thing away today, make it this. Don't rush to explain. Ask one more question first. Thank you — and I'm happy to take questions.",
+  "translation": "最后收个尾。我们讲了三点：为什么第一通电话重要、怎么先倾听再推销、怎么把抱怨变成对话。如果今天只带走一件事，就带走这个：别急着解释，先多问一个问题。谢谢大家——我很乐意回答提问。"
+ },
+ {
+  "id": "p27",
+  "cat": "会议汇报",
+  "title": "线上会议出状况",
+  "simple": "Sorry, I cannot hear you. Please repeat. My screen is stuck. I will email the file.",
+  "connectors": [
+   "Also",
+   "If that",
+   "and"
+  ],
+  "text": "Sorry, you're breaking up a little. Could you repeat that last part? I think I caught the delivery date, but I missed the part about the payment. Also, my screen share seems to be stuck. Let me try sending the link again. If that doesn't work, I'll email the file right after this, and we can look at it together.",
+  "translation": "抱歉，你的声音有点断。最后那段能再说一遍吗？交期我好像听到了，但付款那部分没听清。另外我的屏幕共享好像卡住了，我再发一次链接试试。如果还不行，会后我马上把文件发你，我们一起看。"
+ },
+ {
+  "id": "p28",
+  "cat": "会议汇报",
+  "title": "会议总结与下一步",
+  "simple": "We chose option B. Anna writes the spec by Friday. I call the client on Monday. We meet again on the tenth.",
+  "connectors": [
+   "Let me sum up",
+   "And",
+   "Does anyone"
+  ],
+  "text": "Let me sum up what we agreed. We're going with option B, the slower but safer one. Anna owns the spec, and she'll have a first draft by Friday. I'll handle the client call on Monday. And we'll meet again on the tenth to check progress. Does anyone disagree with that? Good — I'll send the notes out this afternoon.",
+  "translation": "我总结一下我们达成的共识：选方案 B，慢一点但更稳。Anna 负责规格书，周五前出初稿；我周一负责给客户打电话；10 号我们再开一次会检查进度。有人不同意吗？好——我今天下午把纪要发出来。"
+ },
+ {
+  "id": "p29",
+  "cat": "社交闲聊",
+  "title": "小聊：周末",
+  "simple": "My weekend was quiet. I finished a book. I walked by the river. I checked my phone once.",
+  "connectors": [
+   "Mine was",
+   "I tried to",
+   "but"
+  ],
+  "text": "How was your weekend? Mine was quiet, which was exactly what I needed. I finally finished that book I've been carrying around for months, and on Sunday I went for a long walk by the river. The weather was perfect. I tried to keep my phone off, but I did check work messages once — old habits die hard.",
+  "translation": "周末过得怎么样？我这边很安静，正是我需要的。那本带在身边好几个月的书我终于读完了，周日还去河边走了很久，天气特别好。我尽量没看手机，但工作消息还是查了一次——老习惯改不了。"
+ },
+ {
+  "id": "p30",
+  "cat": "社交闲聊",
+  "title": "小聊：出差",
+  "simple": "I went to Shenzhen for a week. I visited two factories. The travel was tiring.",
+  "connectors": [
+   "It was my first",
+   "The only downside",
+   "and"
+  ],
+  "text": "I just got back from a week in Shenzhen. It was my first time there, and the trip was more useful than I expected. I visited two factories, and seeing the production line in person explained a lot of the questions I had. The only downside was the travel. Three flights in six days, and my back is still recovering.",
+  "translation": "刚从深圳出差一周回来。这是我第一次去，这趟比我预想的有用。我参观了两家工厂，亲眼看到产线之后，很多之前的疑问都解开了。唯一的缺点是路上太折腾——六天三趟飞机，我的腰到现在还没缓过来。"
+ },
+ {
+  "id": "p31",
+  "cat": "出差接待",
+  "title": "接待客户参观工厂",
+  "simple": "Welcome. Raw materials are tested first. Products pass six stations. We check them before packing.",
+  "connectors": [
+   "From there",
+   "At the end",
+   "Feel free"
+  ],
+  "text": "Welcome to our factory. Let me walk you through how we work. We start with raw materials coming in, and every batch gets tested before it goes to the line. From there, each product passes through six stations, and we pull a sample every hour. At the end, nothing gets packed until it's passed the final check. Feel free to ask anything as we go.",
+  "translation": "欢迎来到我们的工厂。我带你看一下我们的流程：先是原料进厂，每一批在上线前都要检测。之后每件产品要过六个工位，我们每小时抽一次样。最后，不通过终检的产品一律不包装。路上有什么问题随时问。"
+ },
+ {
+  "id": "p32",
+  "cat": "出差接待",
+  "title": "商务晚宴",
+  "simple": "Thanks for coming. Let us not talk about work. Try the fish. How long have you been at your company?",
+  "connectors": [
+   "so let's",
+   "By the way",
+   "I noticed"
+  ],
+  "text": "Thanks for coming out tonight. I know it's been a long day, so let's not talk about the contract until after dinner. Try the fish — it's a local speciality, and I think you'll like it. By the way, how long have you been with your company? I noticed on LinkedIn that you moved to the Shanghai office last year.",
+  "translation": "感谢你今晚过来。我知道今天你累了一整天，所以晚饭前我们先不谈合同。尝尝这道鱼——是当地特色，我觉得你会喜欢。顺便问一下，你在现在这家公司多久了？我在 LinkedIn 上看到你去年调到了上海办公室。"
+ },
+ {
+  "id": "p33",
+  "cat": "客户沟通",
+  "title": "争取延期",
+  "simple": "The design changed. We need one more week. We can finish on the eighteenth. Is that okay?",
+  "connectors": [
+   "I need to",
+   "Realistically",
+   "I'd rather"
+  ],
+  "text": "I need to ask for something, and I want to be honest about why. The design changed halfway through, and that added about a week of work we didn't plan for. Realistically, we can deliver on the eighteenth instead of the tenth. I'd rather tell you now than hand you something half-finished. Would that still work for your launch?",
+  "translation": "我想跟你商量一件事，也想坦白说明原因：设计中途改过一次，多出大约一周我们没预料到的工作量。现实地讲，我们能在 18 号交付，而不是 10 号。我宁愿现在告诉你，也不想交给你一个半成品。这个时间对你的上线还来得及吗？"
+ },
+ {
+  "id": "p34",
+  "cat": "客户沟通",
+  "title": "道歉与补救",
+  "simple": "I am sorry. I did not send the numbers on time. The report is ready now. I will update you weekly.",
+  "connectors": [
+   "I owe you",
+   "That's on me",
+   "and"
+  ],
+  "text": "I owe you an apology. I promised you the numbers by Tuesday, and I didn't deliver. I got pulled into a client emergency, and I should have told you rather than going quiet. That's on me. The report is ready now, and I've also set up a weekly update so this doesn't happen again.",
+  "translation": "我得跟你道个歉。我答应周二给你数据，但没做到。我被一个客户的紧急情况拖住了，本该告诉你，而不是直接消失。这是我的问题。报告现在已经好了，我还设了一个每周同步机制，避免再发生。"
  }
 ]

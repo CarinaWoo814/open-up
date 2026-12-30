@@ -268,5 +268,221 @@
   "sentence": "If you’d like our full catalog or a sample quote, just send us a quick inquiry and my team will reply within two hours.",
   "translation": "如果您想要完整产品目录或样品报价，发一条简短询盘即可，我们团队会在两小时内回复。",
   "tip": "直播间结尾清晰的行动号召（Call to Action）。"
+ },
+ {
+  "id": "t31",
+  "cat": "询盘回复",
+  "phrase": "get back to you with a quote",
+  "meaning": "给你回复报价",
+  "sentence": "Thanks for your inquiry — let me check the current material cost and get back to you with a quote by tomorrow.",
+  "translation": "感谢询盘——我先核一下当前材料成本，明天之前给你报价。",
+  "tip": "get back to you with... 是外贸回复里最高频的说法"
+ },
+ {
+  "id": "t32",
+  "cat": "报价",
+  "phrase": "subject to confirmation",
+  "meaning": "需要再确认",
+  "sentence": "This price is subject to confirmation, since the exchange rate has been moving a lot this month.",
+  "translation": "这个价格需要再确认，因为这个月汇率波动很大。",
+  "tip": "报价单里常见的免责说法"
+ },
+ {
+  "id": "t33",
+  "cat": "样品",
+  "phrase": "cover the freight",
+  "meaning": "承担运费",
+  "sentence": "We can send you two free samples, but could you cover the freight on your side?",
+  "translation": "我们可以免费寄两件样品，运费你们这边承担可以吗？",
+  "tip": "cover 在商务里就是“承担费用”"
+ },
+ {
+  "id": "t34",
+  "cat": "定制",
+  "phrase": "tooling cost",
+  "meaning": "开模费",
+  "sentence": "For a custom mould, there's a one-time tooling cost, which we refund after your first three orders.",
+  "translation": "定制模具需要一次性开模费，你前三次订单之后我们会退还。",
+  "tip": "tooling 指模具/工装"
+ },
+ {
+  "id": "t35",
+  "cat": "包装",
+  "phrase": "ready for shelf",
+  "meaning": "拿到就能上架",
+  "sentence": "We can do the retail box with your barcode and logo, so it arrives ready for shelf.",
+  "translation": "我们可以按你的条码和 logo 做零售盒，到货就能直接上架。",
+  "tip": "零售渠道常用说法"
+ },
+ {
+  "id": "t36",
+  "cat": "验货",
+  "phrase": "third-party inspection",
+  "meaning": "第三方验货",
+  "sentence": "You're welcome to book a third-party inspection before shipment — we work with SGS all the time.",
+  "translation": "发货前欢迎你安排第三方验货，我们一直和 SGS 合作。",
+  "tip": "验货常用 SGS、TÜV 等机构"
+ },
+ {
+  "id": "t37",
+  "cat": "装柜",
+  "phrase": "load the container",
+  "meaning": "装柜",
+  "sentence": "We're loading the container on Thursday, so any last changes need to be in by Wednesday noon.",
+  "translation": "我们周四装柜，所以最后的修改需要在周三中午前确认。",
+  "tip": "装柜是出货前最后一道"
+ },
+ {
+  "id": "t38",
+  "cat": "清关",
+  "phrase": "held up at customs",
+  "meaning": "在海关被卡住",
+  "sentence": "The certificate of origin was missing, and that's what held the shipment up at customs.",
+  "translation": "缺了原产地证，所以这批货在海关被扣了。",
+  "tip": "hold up 表示“耽搁、卡住”"
+ },
+ {
+  "id": "t39",
+  "cat": "单证",
+  "phrase": "as per the contract",
+  "meaning": "按合同",
+  "sentence": "We'll prepare all the documents as per the contract, including the packing list and the certificate of origin.",
+  "translation": "我们会按合同准备所有单证，包括装箱单和原产地证。",
+  "tip": "as per 是商务书面高频"
+ },
+ {
+  "id": "t40",
+  "cat": "交期",
+  "phrase": "push it back",
+  "meaning": "往后推",
+  "sentence": "I'm sorry to say we need to push the delivery back by a week — the factory is running at full capacity.",
+  "translation": "很抱歉，交期要往后推一周——工厂现在满负荷运转。",
+  "tip": "延期时最自然的说法"
+ },
+ {
+  "id": "t41",
+  "cat": "涨价",
+  "phrase": "absorb the cost",
+  "meaning": "自己承担成本",
+  "sentence": "We absorbed the last price increase, but this one is too big for us to pass on to you.",
+  "translation": "上次涨价我们自己扛了，但这次幅度太大，没法再替你承担。",
+  "tip": "absorb the cost 表示“消化成本”"
+ },
+ {
+  "id": "t42",
+  "cat": "账期",
+  "phrase": "open account",
+  "meaning": "赊销账期",
+  "sentence": "For long-term partners we can talk about open account terms after the first few orders.",
+  "translation": "对于长期合作的客户，前几单之后我们可以谈赊销账期。",
+  "tip": "O/A 是常见付款方式之一"
+ },
+ {
+  "id": "t43",
+  "cat": "返单",
+  "phrase": "repeat order",
+  "meaning": "返单",
+  "sentence": "Thanks for the repeat order — we'll keep the same spec and reserve the material for you.",
+  "translation": "感谢返单，我们会保持同样的规格，并为你预留材料。",
+  "tip": "外贸里“返单”就是 repeat order"
+ },
+ {
+  "id": "t44",
+  "cat": "库存",
+  "phrase": "in stock",
+  "meaning": "有现货",
+  "sentence": "Good news: this model is in stock, so we can ship within three days.",
+  "translation": "好消息：这个型号有现货，三天内就能发。",
+  "tip": "in stock / out of stock"
+ },
+ {
+  "id": "t45",
+  "cat": "旺季",
+  "phrase": "peak season",
+  "meaning": "旺季",
+  "sentence": "If you want delivery before Christmas, we need to start production now — it's peak season.",
+  "translation": "如果你想在圣诞前到货，我们现在就得排产——旺季到了。",
+  "tip": "旺季排产要提前"
+ },
+ {
+  "id": "t46",
+  "cat": "认证",
+  "phrase": "comply with",
+  "meaning": "符合（标准）",
+  "sentence": "All our products comply with CE and RoHS, and we can send you the test reports.",
+  "translation": "我们所有产品都符合 CE 和 RoHS，检测报告可以发给你。",
+  "tip": "comply with 后接标准/法规"
+ },
+ {
+  "id": "t47",
+  "cat": "验厂",
+  "phrase": "factory audit",
+  "meaning": "验厂",
+  "sentence": "We're happy to host a factory audit — just let us know the date and the checklist.",
+  "translation": "我们很欢迎验厂，你把日期和清单告诉我就行。",
+  "tip": "大客户常要求验厂"
+ },
+ {
+  "id": "t48",
+  "cat": "物流",
+  "phrase": "split the shipment",
+  "meaning": "分批发货",
+  "sentence": "To get you started sooner, we could split the shipment: half by sea, half by air.",
+  "translation": "为了让你早点拿到货，我们可以分批：一半海运，一半空运。",
+  "tip": "急单常用策略"
+ },
+ {
+  "id": "t49",
+  "cat": "索赔",
+  "phrase": "file a claim",
+  "meaning": "提出索赔",
+  "sentence": "Please send photos of the damage, and we'll file a claim for you with the insurance company.",
+  "translation": "请把破损照片发我，我们会替你向保险公司索赔。",
+  "tip": "file a claim 是固定搭配"
+ },
+ {
+  "id": "t50",
+  "cat": "售后",
+  "phrase": "spare parts",
+  "meaning": "备件",
+  "sentence": "We keep spare parts for two years, so any repair is usually just a quick swap.",
+  "translation": "我们备件保留两年，所以维修通常换个件就行。",
+  "tip": "swap 表示“更换”"
+ },
+ {
+  "id": "t51",
+  "cat": "展会",
+  "phrase": "book a meeting",
+  "meaning": "约个时间",
+  "sentence": "Are you going to the Canton Fair? Let's book a meeting at our booth instead of just emailing.",
+  "translation": "你会去广交会吗？我们约在展位见一面吧，别光靠邮件。",
+  "tip": "展会约见比邮件高效"
+ },
+ {
+  "id": "t52",
+  "cat": "谈判",
+  "phrase": "meet you halfway",
+  "meaning": "各让一步",
+  "sentence": "On the payment terms, we could meet you halfway: 30% deposit and the rest against the B/L copy.",
+  "translation": "付款条款上我们可以各让一步：30% 定金，余款见提单副本支付。",
+  "tip": "meet someone halfway 是谈判常用语"
+ },
+ {
+  "id": "t53",
+  "cat": "沟通",
+  "phrase": "keep you posted",
+  "meaning": "随时同步",
+  "sentence": "I'll keep you posted on the production status — no need to chase me.",
+  "translation": "生产进度我会随时同步，你不用催我。",
+  "tip": "chase 表示“催”"
+ },
+ {
+  "id": "t54",
+  "cat": "合作",
+  "phrase": "grow the business together",
+  "meaning": "一起把生意做大",
+  "sentence": "We're not looking for a one-off order. We'd like to grow the business together over the next few years.",
+  "translation": "我们不是只想做一锤子买卖，希望未来几年一起把生意做大。",
+  "tip": "谈长期合作时的自然表达"
  }
 ]

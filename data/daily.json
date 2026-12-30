@@ -142,5 +142,185 @@
   "sentence": "That live demo? Girl, you seriously ate that up.",
   "translation": "刚才那场直播演示？天哪，你发挥得太绝了！",
   "tip": "当代 Z 世代/年轻职场人超级爱用的高能夸人表达，意思是“完全驾驭、炸裂完成”。"
+ },
+ {
+  "id": "l17",
+  "scene": "下班社交 · 婉拒",
+  "tone": "当代口语",
+  "phrase": "take a rain check",
+  "sentence": "Thanks for inviting me, but I already have plans tonight. Can I take a rain check?",
+  "translation": "谢谢邀请，不过我今晚有安排了。下次可以吗？",
+  "tip": "rain check 源自球赛因雨改期发的补票"
+ },
+ {
+  "id": "l18",
+  "scene": "餐厅 · 请客",
+  "tone": "当代口语",
+  "phrase": "it's on me",
+  "sentence": "Put your wallet away — this one's on me.",
+  "translation": "把钱包收起来，这顿我请。",
+  "tip": "on me 表示“我请客”"
+ },
+ {
+  "id": "l19",
+  "scene": "办公室 · 宽慰",
+  "tone": "当代口语",
+  "phrase": "not a big deal",
+  "sentence": "You forgot to attach the file? It's not a big deal, just send it again.",
+  "translation": "你忘了附文件？没事，再发一次就行。",
+  "tip": "也可以说 no biggie"
+ },
+ {
+  "id": "l20",
+  "scene": "生活 · 疲惫",
+  "tone": "当代口语",
+  "phrase": "I'm beat",
+  "sentence": "I just moved apartments this weekend. I'm completely beat.",
+  "translation": "我这周末刚搬家，累瘫了。",
+  "tip": "比 tired 更口语"
+ },
+ {
+  "id": "l21",
+  "scene": "办公室 · 收工",
+  "tone": "当代口语",
+  "phrase": "call it a day",
+  "sentence": "We've been at this for three hours. Let's call it a day and pick it up tomorrow.",
+  "translation": "我们已经弄了三小时了，今天先到这儿，明天接着来。",
+  "tip": "收工时的标准说法"
+ },
+ {
+  "id": "l22",
+  "scene": "团队活动 · 参加",
+  "tone": "当代口语",
+  "phrase": "I'm in",
+  "sentence": "You're going to the team dinner on Friday? Great, I'm in.",
+  "translation": "周五的团队聚餐你去？太好了，算我一个。",
+  "tip": "简短有力的同意"
+ },
+ {
+  "id": "l23",
+  "scene": "办公室 · 惊讶",
+  "tone": "当代口语",
+  "phrase": "no way",
+  "sentence": "He quit to start his own company? No way.",
+  "translation": "他辞职去创业了？不会吧。",
+  "tip": "表示难以置信"
+ },
+ {
+  "id": "l24",
+  "scene": "同事 · 称赞",
+  "tone": "当代口语",
+  "phrase": "nail it",
+  "sentence": "That presentation was clean and clear. You really nailed it.",
+  "translation": "那个演示干净利落，你真的做得很好。",
+  "tip": "nail it 表示“做得漂亮”"
+ },
+ {
+  "id": "l25",
+  "scene": "会议 · 没听懂",
+  "tone": "当代口语",
+  "phrase": "I'm not sure I follow",
+  "sentence": "Sorry, I'm not sure I follow — do you mean the second quarter or the third?",
+  "translation": "抱歉，我没太跟上——你指的是第二季度还是第三季度？",
+  "tip": "比直接说不懂更礼貌"
+ },
+ {
+  "id": "l26",
+  "scene": "决策 · 考虑",
+  "tone": "当代口语",
+  "phrase": "sleep on it",
+  "sentence": "The offer sounds good, but let me sleep on it and get back to you tomorrow.",
+  "translation": "这个提议听起来不错，但我再想一晚，明天回复你。",
+  "tip": "需要考虑一晚时的说法"
+ },
+ {
+  "id": "l27",
+  "scene": "项目 · 未定",
+  "tone": "当代口语",
+  "phrase": "up in the air",
+  "sentence": "The launch date is still up in the air until the vendor confirms.",
+  "translation": "在供应商确认之前，上线日期还没定。",
+  "tip": "表示“悬而未决”"
+ },
+ {
+  "id": "l28",
+  "scene": "朋友 · 祝福",
+  "tone": "当代口语",
+  "phrase": "keep my fingers crossed",
+  "sentence": "You have the interview tomorrow? I'll keep my fingers crossed for you.",
+  "translation": "你明天面试？我替你加油。",
+  "tip": "祝好运的口语说法"
+ },
+ {
+  "id": "l29",
+  "scene": "讨论 · 质疑",
+  "tone": "当代口语",
+  "phrase": "that's a stretch",
+  "sentence": "Saying we'll double sales in a month is a stretch.",
+  "translation": "说我们一个月销量翻倍，这有点牵强。",
+  "tip": "表示“说得太满”"
+ },
+ {
+  "id": "l30",
+  "scene": "同事 · 安慰",
+  "tone": "当代口语",
+  "phrase": "take it personally",
+  "sentence": "He was just stressed. Don't take it personally.",
+  "translation": "他只是压力太大，别往心里去。",
+  "tip": "劝人别往心里去"
+ },
+ {
+  "id": "l31",
+  "scene": "同事 · 感谢",
+  "tone": "当代口语",
+  "phrase": "owe you one",
+  "sentence": "Thanks for covering my shift. I owe you one.",
+  "translation": "谢谢你替我值班，我欠你个人情。",
+  "tip": "欠人情的说法"
+ },
+ {
+  "id": "l32",
+  "scene": "通勤 · 迟到",
+  "tone": "当代口语",
+  "phrase": "running late",
+  "sentence": "I'm running late — traffic is terrible. Start without me.",
+  "translation": "我要迟到了，路况太糟。你们先开始。",
+  "tip": "迟到时的自然说法"
+ },
+ {
+  "id": "l33",
+  "scene": "餐厅 · 打包",
+  "tone": "当代口语",
+  "phrase": "to go",
+  "sentence": "Could I get this to go, please? I'm heading back to the office.",
+  "translation": "能帮我打包吗？我要回办公室。",
+  "tip": "美式说 to go，英式说 takeaway"
+ },
+ {
+  "id": "l34",
+  "scene": "闲聊 · 讲故事",
+  "tone": "当代口语",
+  "phrase": "it's a long story",
+  "sentence": "How did the trip go? — It's a long story. I'll tell you over coffee.",
+  "translation": "出差怎么样？——说来话长，喝咖啡时跟你说。",
+  "tip": "不想细说时的过渡"
+ },
+ {
+  "id": "l35",
+  "scene": "会议 · 汇报",
+  "tone": "当代口语",
+  "phrase": "long story short",
+  "sentence": "Long story short, we got the contract.",
+  "translation": "长话短说，我们拿下合同了。",
+  "tip": "快速给出结论"
+ },
+ {
+  "id": "l36",
+  "scene": "同事 · 请教",
+  "tone": "当代口语",
+  "phrase": "pick your brain",
+  "sentence": "Can I pick your brain for five minutes about the pricing model?",
+  "translation": "能占用你五分钟请教一下定价模型吗？",
+  "tip": "请教的自然说法"
  }
 ]

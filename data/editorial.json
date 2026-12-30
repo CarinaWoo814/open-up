@@ -3,108 +3,270 @@
   "id": "e1",
   "source": "NYT 外刊风",
   "tag": "科技商业",
-  "phrase": "quietly reshaping",
-  "sentence": "Artificial intelligence is quietly reshaping white-collar work, automating routine drafts while placing a higher premium on clear judgment.",
-  "translation": "人工智能正在悄然重塑白领工作：它自动化了日常初稿，却让清晰的判断力变得更加稀缺珍贵。",
-  "note": "句型亮点：place a higher premium on（更加看重/赋予更高溢价）。"
+  "phrase": "more valuable than ever",
+  "sentence": "AI is quietly changing white-collar work. It now handles routine drafts, which makes clear judgment more valuable than ever.",
+  "translation": "人工智能正在悄悄改变白领工作。它现在能处理日常初稿，这让清晰的判断力比以往更值钱。",
+  "note": "句型亮点：which makes ... more valuable than ever（这让……比以往更值钱）"
  },
  {
   "id": "e2",
   "source": "NYT 外刊风",
   "tag": "城市生活",
-  "phrase": "trade convenience for",
-  "sentence": "More urban professionals are choosing to slow down, willing to trade a bit of convenience for quieter neighborhoods and real community.",
-  "translation": "越来越多的城市职场人选择慢下来，愿意用一点便利换取更安静的社区和真实的邻里联结。",
-  "note": "句型亮点：trade A for B（用 A 交换 B），写作与口语都极具画面感。"
+  "phrase": "give up a little convenience",
+  "sentence": "More and more city professionals are choosing to slow down. They're happy to give up a little convenience for quieter streets and a real community.",
+  "translation": "越来越多的城市职场人选择慢下来。他们愿意放弃一点便利，换来更安静的街道和真实的邻里。",
+  "note": "表达：give up A for B（放弃 A 换取 B），口语里比 trade A for B 更自然"
  },
  {
   "id": "e3",
   "source": "NYT 外刊风",
   "tag": "经济观察",
-  "phrase": "cautious optimism",
-  "sentence": "Behind the headline numbers lies a mood of cautious optimism: households are spending again, yet still keeping a close eye on savings.",
-  "translation": "亮眼的数据背后是一种谨慎乐观的情绪：家庭恢复了消费，但仍密切关注着储蓄。",
-  "note": "句型亮点：倒装结构 Behind X lies Y，经典外刊评论开篇。"
+  "phrase": "cautiously optimistic",
+  "sentence": "The headline numbers look good, but the mood behind them is only cautiously optimistic. People are spending again, yet they're still watching their savings.",
+  "translation": "亮眼的数据背后，情绪只是谨慎乐观。人们又开始消费了，但仍然盯着自己的储蓄。",
+  "note": "表达：cautiously optimistic（谨慎乐观），外刊高频搭配"
  },
  {
   "id": "e4",
   "source": "NYT 外刊风",
   "tag": "职场文化",
-  "phrase": "blur the boundary",
-  "sentence": "Remote meetings have blurred the boundary between home and office, making intentional rest harder to protect.",
-  "translation": "远程会议模糊了家庭与办公室的边界，让刻意的休息变得更难守住。",
-  "note": "句型亮点：blur the boundary between A and B（模糊 A 与 B 的界限）。"
+  "phrase": "blurred the line",
+  "sentence": "Remote meetings have blurred the line between home and office. And that makes it much harder to protect your rest.",
+  "translation": "远程会议模糊了家和办公室的界限，这也让休息变得更难保住。",
+  "note": "表达：blur the line between A and B（模糊 A 和 B 的界限）"
  },
  {
   "id": "e5",
   "source": "NYT 外刊风",
   "tag": "消费心理",
-  "phrase": "pay off in the long run",
-  "sentence": "Small daily habits rarely look dramatic in the moment, yet their compounding effect tends to pay off in the long run.",
-  "translation": "微小的日常习惯在当下很少显得惊人，但它们的复利效应往往会在长期带来回报。",
-  "note": "句型亮点：compounding effect（复利效应）+ pay off（获得回报）。"
+  "phrase": "add up and really pay off",
+  "sentence": "Small daily habits rarely look dramatic in the moment. But over time, they add up and really pay off.",
+  "translation": "微小的日常习惯在当下很少显得惊人。但时间长了，它们会累积起来，真的带来回报。",
+  "note": "表达：add up（累积）+ pay off（得到回报），口语常用"
  },
  {
   "id": "e6",
   "source": "NYT 外刊风",
   "tag": "公共议题",
-  "phrase": "strike a balance",
-  "sentence": "Cities trying to curb traffic congestion must strike a delicate balance between stricter tolls and reliable public transit.",
-  "translation": "试图缓解交通拥堵的城市，必须在更严格的收费与可靠的公共交通之间取得微妙平衡。",
-  "note": "句型亮点：strike a delicate balance between（在……间取得微妙平衡）。"
+  "phrase": "Get either one wrong",
+  "sentence": "Cities trying to cut traffic have to balance two things: higher tolls and better public transport. Get either one wrong, and the whole plan fails.",
+  "translation": "想缓解拥堵的城市必须平衡两件事：更高的过路费和更好的公共交通。任何一边搞砸，整个方案就废了。",
+  "note": "句型：Get either one wrong, and ...（任何一边搞砸，就……）"
  },
  {
   "id": "e7",
   "source": "TED 风格",
   "tag": "沟通演讲",
-  "phrase": "start with curiosity",
-  "sentence": "Whenever a conversation feels stuck, try replacing certainty with curiosity and ask one genuine follow-up question.",
-  "translation": "每当对话陷入僵局，试着用好奇心取代笃定，真诚地追问一个问题。",
-  "note": "演讲技巧：contrast 对仗（certainty vs. curiosity）让观点立刻记住。"
+  "phrase": "swapping certainty for curiosity",
+  "sentence": "When a conversation gets stuck, try swapping certainty for curiosity. Ask one real follow-up question.",
+  "translation": "当对话卡住时，试着把笃定换成好奇。真诚地追问一个问题。",
+  "note": "表达：swap A for B（用 A 换 B），比 replace 更口语"
  },
  {
   "id": "e8",
   "source": "TED 风格",
   "tag": "个人成长",
-  "phrase": "progress over perfection",
-  "sentence": "Confidence does not come before action; it grows quietly from showing up imperfectly day after day.",
-  "translation": "自信并不会出现在行动之前；它是在日复一日并不完美的坚持中悄悄生长出来的。",
-  "note": "演讲技巧：短句否定 + 分号转折，节奏感非常适合跟读练习。"
+  "phrase": "showing up imperfectly",
+  "sentence": "Confidence doesn't come before action. It grows quietly, from showing up imperfectly, day after day.",
+  "translation": "自信不会出现在行动之前。它是在日复一日并不完美的坚持中悄悄长出来的。",
+  "note": "表达：show up imperfectly（不完美地坚持出现），口语常用"
  },
  {
   "id": "e9",
   "source": "TED 风格",
   "tag": "习惯养成",
-  "phrase": "make it effortless",
-  "sentence": "If you want a new habit to stick, shrink the starting step until saying no feels harder than saying yes.",
-  "translation": "如果你想让一个新习惯坚持下去，就把第一步缩小到“拒绝”比“开始”更难。",
-  "note": "演讲亮点：shrink the starting step（缩小启动门槛），非常契合每日打卡！"
+  "phrase": "shrink the first step",
+  "sentence": "If you want a new habit to stick, shrink the first step. Make it so small that saying no feels harder than saying yes.",
+  "translation": "想让新习惯坚持下来，就把第一步缩小。缩到“拒绝”比“开始”更难。",
+  "note": "表达：shrink the first step（把第一步缩小）+ make it so small that..."
  },
  {
   "id": "e10",
   "source": "TED 风格",
   "tag": "情绪韧性",
-  "phrase": "name the feeling",
-  "sentence": "When you pause to name what you are actually feeling, the anxiety loses half of its power over you.",
-  "translation": "当你停下来给自己的真实情绪命名时，焦虑就失去了一半控制你的力量。",
-  "note": "核心词：lose half of its power over you（失去对你的掌控力）。"
+  "phrase": "loses half its power",
+  "sentence": "When you pause and name what you're actually feeling, the anxiety loses half its power.",
+  "translation": "当你停下来，说出自己真正的感受时，焦虑就失去了一半的力量。",
+  "note": "表达：lose half its power（失去一半的力量），拟人化说法"
  },
  {
   "id": "e11",
   "source": "TED 风格",
   "tag": "创造力",
-  "phrase": "borrow ideas from",
-  "sentence": "Breakthrough thinking rarely starts from scratch; it happens when you borrow ideas from two unrelated worlds.",
-  "translation": "突破性思维很少从零开始；它往往发生在你把两个毫无关联领域的点子借用融合时。",
-  "note": "核心词组：start from scratch（从零开始）。"
+  "phrase": "start from scratch",
+  "sentence": "Breakthrough ideas rarely start from scratch. They happen when you borrow from two unrelated worlds.",
+  "translation": "突破性的想法很少从零开始。它们往往出现在你把两个不相关的领域借过来的时候。",
+  "note": "表达：start from scratch（从零开始），高频口语搭配"
  },
  {
   "id": "e12",
   "source": "TED 风格",
   "tag": "专注力",
-  "phrase": "protect your attention",
-  "sentence": "Your attention is the most valuable currency you own, so spend it deliberately on what actually matters to you.",
-  "translation": "你的注意力是你拥有最宝贵的货币，所以请有意识地把它花在真正重要的事情上。",
-  "note": "演讲技巧：把 attention 比作 currency，生动的隐喻让人印象深刻。"
+  "phrase": "spend it deliberately",
+  "sentence": "Your attention is the most valuable thing you own. So spend it deliberately, on what actually matters to you.",
+  "translation": "注意力是你拥有的最宝贵的东西。所以要有意识地把它花在真正重要的事上。",
+  "note": "表达：spend it deliberately（有意识地花掉它），把注意力比作钱"
+ },
+ {
+  "id": "e13",
+  "source": "NYT 外刊风",
+  "tag": "团队管理",
+  "phrase": "disagree well",
+  "sentence": "The best teams aren't the ones with the most talent. They're the ones that disagree well.",
+  "translation": "最好的团队不是人才最多的那个，而是最会处理分歧的那个。",
+  "note": "表达：disagree well（把分歧处理得好）"
+ },
+ {
+  "id": "e14",
+  "source": "NYT 外刊风",
+  "tag": "远程办公",
+  "phrase": "never worth the commute",
+  "sentence": "Remote work didn't kill the office. It just exposed which offices were never worth the commute.",
+  "translation": "远程办公没有杀死办公室，它只是暴露了哪些办公室本来就不值得通勤。",
+  "note": "表达：be worth the commute（值得跑一趟）"
+ },
+ {
+  "id": "e15",
+  "source": "NYT 外刊风",
+  "tag": "数据",
+  "phrase": "tells you why",
+  "sentence": "Data can tell you what happened. It rarely tells you why.",
+  "translation": "数据能告诉你发生了什么，却很少告诉你为什么。",
+  "note": "对比结构，适合朗读"
+ },
+ {
+  "id": "e16",
+  "source": "TED 风格",
+  "tag": "管理",
+  "phrase": "never had to ask",
+  "sentence": "A good manager removes obstacles. A great one makes sure you never had to ask.",
+  "translation": "好经理帮你扫清障碍，伟大的经理让你根本不用开口。",
+  "note": "递进句式，节奏感强"
+ },
+ {
+  "id": "e17",
+  "source": "TED 风格",
+  "tag": "效率",
+  "phrase": "could be a decision",
+  "sentence": "Most meetings could be an email. Most emails could be a decision.",
+  "translation": "大多数会可以改成邮件，大多数邮件可以变成一个决定。",
+  "note": "排比句，适合演讲"
+ },
+ {
+  "id": "e18",
+  "source": "NYT 外刊风",
+  "tag": "增长",
+  "phrase": "keep the customers you already have",
+  "sentence": "The cheapest way to grow a business is to keep the customers you already have.",
+  "translation": "增长最便宜的方式，是留住你现有的客户。",
+  "note": "口语化建议"
+ },
+ {
+  "id": "e19",
+  "source": "TED 风格",
+  "tag": "产品",
+  "phrase": "solving the right problem",
+  "sentence": "Speed matters, but only after you know you're solving the right problem.",
+  "translation": "速度很重要，但前提是你在解决对的问题。",
+  "note": "only after 强调先后顺序"
+ },
+ {
+  "id": "e20",
+  "source": "NYT 外刊风",
+  "tag": "科技",
+  "phrase": "someone who uses it well",
+  "sentence": "AI won't replace you. Someone who uses it well might.",
+  "translation": "AI 不会取代你，但用得好的人可能会。",
+  "note": "短句转折，适合开场"
+ },
+ {
+  "id": "e21",
+  "source": "NYT 外刊风",
+  "tag": "招聘",
+  "phrase": "the year the team loses",
+  "sentence": "The real cost of a bad hire isn't the salary. It's the year the team loses.",
+  "translation": "招错一个人的真正代价不是薪水，而是团队失去的那一年。",
+  "note": "对比强调"
+ },
+ {
+  "id": "e22",
+  "source": "TED 风格",
+  "tag": "商业",
+  "phrase": "is the product",
+  "sentence": "Customer service is the product. Everything else is just packaging.",
+  "translation": "客服就是产品本身，其他都只是包装。",
+  "note": "观点鲜明"
+ },
+ {
+  "id": "e23",
+  "source": "NYT 外刊风",
+  "tag": "职场",
+  "phrase": "on the wrong things",
+  "sentence": "Burnout rarely comes from working hard. It comes from working hard on the wrong things.",
+  "translation": "倦怠很少来自努力工作，而是来自在错误的事上努力。",
+  "note": "重复结构"
+ },
+ {
+  "id": "e24",
+  "source": "TED 风格",
+  "tag": "沟通",
+  "phrase": "clear writing is clear thinking",
+  "sentence": "Clear writing is clear thinking, and most people can tell the difference.",
+  "translation": "写不清楚就是没想清楚，大多数人都分得出来。",
+  "note": "格言式表达"
+ },
+ {
+  "id": "e25",
+  "source": "NYT 外刊风",
+  "tag": "决策",
+  "phrase": "revisit this next quarter",
+  "sentence": "The most expensive sentence in business is 'let's revisit this next quarter.'",
+  "translation": "商业里最贵的一句话是“我们下个季度再看”。",
+  "note": "幽默批评拖延"
+ },
+ {
+  "id": "e26",
+  "source": "TED 风格",
+  "tag": "谈判",
+  "phrase": "both sides say yes",
+  "sentence": "Negotiation isn't about winning. It's about finding the version where both sides say yes.",
+  "translation": "谈判不是赢，而是找到双方都能点头的那个版本。",
+  "note": "重新定义谈判"
+ },
+ {
+  "id": "e27",
+  "source": "TED 风格",
+  "tag": "文化",
+  "phrase": "what you tolerate",
+  "sentence": "Culture isn't what you write on the wall. It's what you tolerate.",
+  "translation": "文化不是你写在墙上的东西，而是你容忍什么。",
+  "note": "金句，适合引用"
+ },
+ {
+  "id": "e28",
+  "source": "NYT 外刊风",
+  "tag": "创业",
+  "phrase": "fewer reasons to say no",
+  "sentence": "Small companies move fast because they have fewer reasons to say no.",
+  "translation": "小公司快，是因为它们说“不”的理由更少。",
+  "note": "反直觉观点"
+ },
+ {
+  "id": "e29",
+  "source": "NYT 外刊风",
+  "tag": "流程",
+  "phrase": "before it breaks",
+  "sentence": "The best time to fix a process is before it breaks.",
+  "translation": "修流程最好的时机，是它还没坏的时候。",
+  "note": "简单但常被忽略"
+ },
+ {
+  "id": "e30",
+  "source": "TED 风格",
+  "tag": "习惯",
+  "phrase": "fall back on your habits",
+  "sentence": "You don't rise to the occasion. You fall back on your habits.",
+  "translation": "你不会在关键时刻超常发挥，你只会退回自己的习惯。",
+  "note": "对仗金句"
  }
 ]
