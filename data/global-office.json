@@ -250,5 +250,149 @@
   "sentence": "Thank you for the thoughtful conversation today—I’m genuinely excited about the team’s direction and look forward to next steps.",
   "translation": "感谢今天很有深度的交流——我对团队的方向非常期待，也盼望后续进展。",
   "tip": "留下温暖、自信且职业化的最后印象。"
+ },
+ {
+  "id": "g29",
+  "cat": "引荐",
+  "phrase": "introduce me to",
+  "meaning": "帮我引荐",
+  "sentence": "Could you introduce me to whoever runs the logistics team?",
+  "translation": "能帮我引荐一下物流团队的负责人吗？",
+  "tip": "跨部门认识人的自然说法"
+ },
+ {
+  "id": "g30",
+  "cat": "背景",
+  "phrase": "get a bit of context",
+  "meaning": "先了解点背景",
+  "sentence": "I need a bit of context before I jump in.",
+  "translation": "我想先了解点背景再加入。",
+  "tip": "开会前先补背景"
+ },
+ {
+  "id": "g31",
+  "cat": "线上会议",
+  "phrase": "I was on mute",
+  "meaning": "我刚才是静音",
+  "sentence": "Sorry, I was on mute — did you ask me something?",
+  "translation": "抱歉，我刚才是静音——你问我什么了吗？",
+  "tip": "线上会议最常见的糗事"
+ },
+ {
+  "id": "g32",
+  "cat": "插话",
+  "phrase": "add something quickly",
+  "meaning": "快速补一句",
+  "sentence": "Can I add something quickly before we move on?",
+  "translation": "在我们往下之前，我能快速补一句吗？",
+  "tip": "礼貌插话"
+ },
+ {
+  "id": "g33",
+  "cat": "日程",
+  "phrase": "calendar invite",
+  "meaning": "日历邀请",
+  "sentence": "Let me send you a calendar invite so it's on both our calendars.",
+  "translation": "我给你发个日历邀请，这样两边日程上都有。",
+  "tip": "约会议标准动作"
+ },
+ {
+  "id": "g34",
+  "cat": "休假",
+  "phrase": "out of office",
+  "meaning": "不在办公室",
+  "sentence": "I'll be out of office from the 12th to the 16th, with limited access to email.",
+  "translation": "我 12 到 16 号不在办公室，邮件可能回得慢。",
+  "tip": "自动回复常用"
+ },
+ {
+  "id": "g35",
+  "cat": "抄送",
+  "phrase": "keep me copied",
+  "meaning": "抄送我",
+  "sentence": "Could you keep me copied on that thread?",
+  "translation": "那条邮件链能抄送我吗？",
+  "tip": "比 CC me 更自然"
+ },
+ {
+  "id": "g36",
+  "cat": "澄清",
+  "phrase": "a misunderstanding",
+  "meaning": "有点误会",
+  "sentence": "I think there might be a misunderstanding here — let me explain what I meant.",
+  "translation": "我觉得这里可能有点误会，我解释一下我的意思。",
+  "tip": "软化冲突的说法"
+ },
+ {
+  "id": "g37",
+  "cat": "确认",
+  "phrase": "check with my team and revert",
+  "meaning": "和团队确认后回复",
+  "sentence": "Let me check with my team and revert to you by end of day.",
+  "translation": "我和团队确认一下，今天下班前回复你。",
+  "tip": "revert 是外企邮件高频词"
+ },
+ {
+  "id": "g38",
+  "cat": "同步",
+  "phrase": "quick sync",
+  "meaning": "快速对一下",
+  "sentence": "Do you have five minutes for a quick sync?",
+  "translation": "你有五分钟快速对一下吗？",
+  "tip": "短会说法"
+ },
+ {
+  "id": "g39",
+  "cat": "等待",
+  "phrase": "still waiting on",
+  "meaning": "还在等",
+  "sentence": "I'm still waiting on legal, so I can't confirm yet.",
+  "translation": "我还在等法务回复，暂时没法确认。",
+  "tip": "wait on 表示等某人/某事"
+ },
+ {
+  "id": "g40",
+  "cat": "感谢",
+  "phrase": "thanks for the heads-up",
+  "meaning": "谢谢提醒",
+  "sentence": "Thanks for the heads-up — that helps a lot.",
+  "translation": "谢谢提醒，帮了大忙。",
+  "tip": "提前告知后的感谢"
+ },
+ {
+  "id": "g41",
+  "cat": "讲解",
+  "phrase": "walk you through",
+  "meaning": "带你看一遍",
+  "sentence": "Let me walk you through the numbers.",
+  "translation": "我带你看一下这些数字。",
+  "tip": "讲解流程时最常用"
+ },
+ {
+  "id": "g42",
+  "cat": "承诺",
+  "phrase": "underpromise and overdeliver",
+  "meaning": "少承诺多交付",
+  "sentence": "I'd rather underpromise and overdeliver.",
+  "translation": "我宁愿少承诺、多交付。",
+  "tip": "职场成熟做法"
+ },
+ {
+  "id": "g43",
+  "cat": "沟通方式",
+  "phrase": "over a call",
+  "meaning": "打电话说",
+  "sentence": "Could we do this over a call instead? It's easier to explain.",
+  "translation": "我们能打电话说吗？这样更好解释。",
+  "tip": "复杂问题别打字"
+ },
+ {
+  "id": "g44",
+  "cat": "收尾",
+  "phrase": "it's been a pleasure",
+  "meaning": "合作愉快",
+  "sentence": "It's been a pleasure working with you on this.",
+  "translation": "这次合作很愉快。",
+  "tip": "项目结束时的得体收尾"
  }
 ]
