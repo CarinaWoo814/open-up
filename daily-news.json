@@ -1,8 +1,203 @@
 {
   "updatedAt": "2026-12-30",
-  "generatedAt": "2026-12-30T09:29:44+08:00",
+  "generatedAt": "2026-12-30T09:49:35+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "America weaponised interdependence. China may return the favour",
+      "summary": "The Export Controls Modernisation Act of 2026 has officially cleared Congress, passing through both the Senate by unanimous consent and the House with an overwhelming vote of 331 to zero. Although President Donald Trump chose not to sign the bill, labeling the legislation as misguided, bad, and dangerous, it will still become law without his signature. This development highlights ongoing legislative efforts in Washington to tighten economic restrictions and control sensitive technologies, signaling a continuing strategy of using global economic integration as a geopolitical tool.",
+      "url": "https://www.scmp.com/opinion/china-opinion/article/3379449/america-weaponised-interdependence-china-may-return-favour",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-1",
+      "translation": "2026年《出口管制现代化法案》已正式通过国会，在参议院获得一致同意，并在众议院以331票对0票的压倒性优势通过。尽管美国总统唐纳德·特朗普选择不签署该法案，并将其贴上“被误导的”、“糟糕且危险的”标签，但该法案仍将在没有他签名的情况下自动生效。这一进展凸显了华盛顿为收紧经济限制和控制敏感技术而持续进行的立法努力，标志着其将全球经济一体化作为地缘政治工具的战略仍在继续。",
+      "highlights": [
+        {
+          "word": "unanimous consent",
+          "meaning": "一致同意"
+        },
+        {
+          "word": "misguided legislation",
+          "meaning": "被误导的立法"
+        },
+        {
+          "word": "geopolitical tool",
+          "meaning": "地缘政治工具"
+        }
+      ]
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "Cuba backlash puts distance between US and European allies",
+      "summary": "Recent diplomatic tensions surrounding Cuba have created a noticeable wedge between the United States and its traditional European allies. Following an emergency United Nations meeting, reports highlight how differing policy approaches and strategic priorities can strain international partnerships. For business professionals, this situation illustrates how geopolitical events create ripple effects across global relations. Understanding these diplomatic nuances is essential for navigating complex international environments, especially when communication strategies must account for varying perspectives among key stakeholders, partners, and global markets during high-stakes negotiations and cross-cultural exchanges.",
+      "url": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-2",
+      "translation": "围绕古巴的最新外交紧张局势，在美国与其传统欧洲盟友之间造成了明显的隔阂。在一次联合国紧急会议之后，相关报道突显出不同的政策方针和战略优先事项是如何给国际伙伴关系带来压力的。对商务专业人士而言，这种情况生动地说明了地缘政治事件如何在更广泛的全球关系中产生连锁反应。理解这些外交细微差别，对于驾驭复杂的国际环境至关重要，特别是在高风险谈判和跨文化交流中，沟通策略必须顾及关键利益相关者、合作伙伴以及全球市场之间的不同视角。",
+      "highlights": [
+        {
+          "word": "diplomatic tensions",
+          "meaning": "外交紧张局势"
+        },
+        {
+          "word": "strategic priorities",
+          "meaning": "战略优先事项"
+        },
+        {
+          "word": "high-stakes",
+          "meaning": "高风险的，关键的"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2026-12-30-1",
+      "word": "weaponised interdependence",
+      "pos": "noun phrase",
+      "ipa": "/ˈwɛpənaɪzd ˌɪntəˈdɛpənsəns/",
+      "meaning": "Using network centrality in global systems as a tool for political leverage or coercion.",
+      "sentence": "Modern global superpowers frequently use weaponised interdependence to achieve their strategic economic goals.",
+      "translation": "现代全球超级大国经常利用武器化相互依赖来实现其战略经济目标。",
+      "topic": "国际经贸",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-2",
+      "word": "return the favour",
+      "pos": "verb phrase",
+      "ipa": "/rɪˈtɜːn ðə ˈfeɪvə/",
+      "meaning": "To do something for someone because they have done something similar for you, often in retaliation.",
+      "sentence": "After facing strict trade tariffs, Beijing might soon return the favour with export controls.",
+      "translation": "在面对严格的贸易关税后，北京可能会很快以出口管制实施回敬。",
+      "topic": "商务谈判",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-3",
+      "word": "diplomatic tensions",
+      "pos": "noun phrase",
+      "ipa": "/ˌdɪpləˈmætɪk ˈtɛnʃənz/",
+      "meaning": "A state of strained relations between countries or governments.",
+      "sentence": "Rising diplomatic tensions between the two nations could severely disrupt global supply chains.",
+      "translation": "两国之间不断升级的外交紧张局势可能会严重破坏全球供应链。",
+      "topic": "政经关系",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-4",
+      "word": "unanimous consent",
+      "pos": "noun phrase",
+      "ipa": "/juːˈnænɪməs kənˈsɛnt/",
+      "meaning": "An agreement by all members present in a legislative body to approve a measure without objection.",
+      "sentence": "The historic trade bill passed through the Senate by unanimous consent late last night.",
+      "translation": "这项历史性的贸易法案昨晚晚些时候在参议院获得一致同意通过。",
+      "topic": "政策法规",
+      "band": "News",
+      "date": "2026-12-30"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2026-12-30",
+    "date": "2026-12-30",
+    "cat": "今日长段",
+    "title": "America weaponised interdependence",
+    "text": "The Export Controls Modernisation Act of 2026 recently cleared Congress, passing through the Senate by unanimous consent and the House with an overwhelming vote of 331 to zero. Although President Donald Trump chose not to sign the bill, labeling the legislation as misguided and dangerous, it will still become law without his signature. This development highlights ongoing legislative efforts in Washington to tighten economic restrictions and control sensitive technologies. Furthermore, it signals a continuing strategy of using global economic integration as a powerful geopolitical tool, which may prompt China to eventually return the favour.",
+    "translation": "2026年出口管制现代化法案最近获得国会通过，在参议院获得一致同意，在众议院以331票对0票的压倒性多数通过。尽管唐纳德·特朗普总统选择不签署该法案，并将其标记为错误和危险的立法，但它仍将在没有他签名的情况下成为法律。这一进展突显了华盛顿为收紧经济限制和控制敏感技术而正在进行的立法努力。此外，它标志着继续利用全球经济一体化作为强有力的地缘政治工具的战略，这可能促使中国最终以牙还牙。",
+    "connectors": [
+      "although",
+      "furthermore",
+      "which"
+    ],
+    "source": "SCMP Tech",
+    "url": "https://www.scmp.com/opinion/china-opinion/article/3379449/america-weaponised-interdependence-china-may-return-favour"
+  },
+  "dialogue": {
+    "id": "dlg-2026-12-30",
+    "date": "2026-12-30",
+    "title": "Assessing Supply Chain Retaliation Risks",
+    "scene": "Two supply chain managers at a multinati",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Global Procurement Direc",
+        "en": "Lin, have you seen the recent reports on potential new export restrictions from Beijing on critical raw materials?",
+        "zh": "琳，你看到关于北京可能对关键原材料实施新出口限制的最新报道了吗？"
+      },
+      {
+        "speaker": "B",
+        "role": "APAC Supply Chain Manage",
+        "en": "Yes, David. It seems both sides are now weaponizing their market power, which directly impacts our component sourcing.",
+        "zh": "看到了，戴维。双方似乎都在将各自的市场影响力武器化，这直接影响到我们的零部件采购。"
+      },
+      {
+        "speaker": "A",
+        "role": "Global Procurement Direc",
+        "en": "If these retaliatory measures go through, our third-quarter production timeline could face serious delays across several key product lines.",
+        "zh": "如果这些反制措施落实，我们几个核心产品线的第三季度生产计划可能会面临严重延误。"
+      },
+      {
+        "speaker": "B",
+        "role": "APAC Supply Chain Manage",
+        "en": "I agree. We should urgently review our tier-two suppliers and identify alternative vendors outside the affected regions.",
+        "zh": "我同意。我们应该紧急排查二级供应商，并在受影响地区之外寻找替代供货商。"
+      },
+      {
+        "speaker": "A",
+        "role": "Global Procurement Direc",
+        "en": "Good idea. Could you prepare a risk assessment report before our executive committee meeting on Thursday afternoon?",
+        "zh": "好主意。你能在周四下午的执行委员会会议之前准备一份风险评估报告吗？"
+      },
+      {
+        "speaker": "B",
+        "role": "APAC Supply Chain Manage",
+        "en": "Absolutely, I will map out the critical dependencies and propose actionable backup strategies by tomorrow evening.",
+        "zh": "没问题，我会在明晚之前梳理出关键的依赖关系，并提出切实可行的备选方案。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2026-12-30-1",
+      "dir": "zh2en",
+      "source": "美国将相互依存关系武器化，中国可能会以其人之道还治其人之身。",
+      "reference": "America weaponised interdependence, and China may return the favour.",
+      "keywords": [
+        "相互依存",
+        "武器化",
+        "以其人之道还治其人之身"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-2",
+      "dir": "zh2en",
+      "source": "古巴引发的强烈反弹拉大了美国与欧洲盟友之间的距离。",
+      "reference": "The backlash over Cuba puts distance between the US and European allies.",
+      "keywords": [
+        "强烈反弹",
+        "拉大距离",
+        "欧洲盟友"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-3",
+      "dir": "en2zh",
+      "source": "Fears of economic retaliation have forced several regional powers to reconsider their strategic alignment.",
+      "reference": "对经济报复的担忧迫使几个地区大国重新考虑其战略结盟。",
+      "keywords": [
+        "经济报复",
+        "地区大国",
+        "战略结盟"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "港媒科技",
       "source": "SCMP Tech",
@@ -122,153 +317,7 @@
           "meaning": "身份盗窃（盗用他人身份进行诈骗等犯罪行为）"
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2026-12-30-1",
-      "word": "data breach",
-      "pos": "noun phrase",
-      "ipa": "/ˈdeɪ.tə briːtʃ/",
-      "meaning": "An incident where unauthorized parties access confidential or sensitive data.",
-      "sentence": "Our compliance team implemented strict security protocols to prevent any potential data breach.",
-      "translation": "我们的合规团队实施了严格的安全协议，以防止任何潜在的数据泄露。",
-      "topic": "网络安全",
-      "band": "News",
-      "date": "2026-12-30"
     },
-    {
-      "id": "v-2026-12-30-2",
-      "word": "cyber-attack",
-      "pos": "noun",
-      "ipa": "/ˈsaɪ.bər.əˌtæk/",
-      "meaning": "A malicious attempt to damage, disrupt, or gain unauthorized access to computer systems.",
-      "sentence": "The IT department successfully defended our corporate network against a sophisticated cyber-attack.",
-      "translation": "IT部门成功抵御了一次针对我们公司网络的复杂网络攻击。",
-      "topic": "网络安全",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-3",
-      "word": "profitable",
-      "pos": "adjective",
-      "ipa": "/ˈprɒf.ɪ.tə.bəl/",
-      "meaning": "Yielding profit or financial gain; lucrative.",
-      "sentence": "Expanding into international markets will make our business model much more profitable over time.",
-      "translation": "随着时间的推移，向国际市场扩张将使我们的商业模式更加盈利。",
-      "topic": "商业战略",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-4",
-      "word": "push back",
-      "pos": "phrasal verb",
-      "ipa": "/pʊʃ bæk/",
-      "meaning": "To offer resistance or opposition to a plan, policy, or idea.",
-      "sentence": "Key stakeholders began to push back when the management announced the budget cuts.",
-      "translation": "当管理层宣布削减预算时，主要利益相关者开始进行抵制。",
-      "topic": "商务沟通",
-      "band": "News",
-      "date": "2026-12-30"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2026-12-30",
-    "date": "2026-12-30",
-    "cat": "今日长段",
-    "title": "Google AI Code Breach",
-    "text": "Google recently confirmed that a hacker successfully stole proprietary software code from two of its advanced artificial intelligence models, marking the first publicly disclosed theft of such technology from a major tech giant. In an official blog post, the company explained that the unauthorized individual exploited a specific security vulnerability involving compromised employee credentials to gain access to a cloud-based testing environment. Furthermore, this incident highlights the escalating security challenges organizations face as they race to develop and deploy cutting-edge AI systems globally. Experts suggest that companies must urgently strengthen their internal defenses to protect valuable intellectual property.",
-    "translation": "Google confirmó recientemente que un pirata informático logró robar código de software propietario de dos de sus modelos avanzados de inteligencia artificial, lo que marca el primer robo público de este tipo de tecnología en una gran empresa tecnológica. En una publicación oficial en su blog, la empresa explicó que el individuo no autorizado explotó una vulnerabilidad de seguridad específica relacionada con credenciales de empleados comprometidas para obtener acceso a un entorno de pruebas en la nube. Además, este incidente pone de relieve los crecientes desafíos de seguridad que enfrentan las organizaciones mientras compiten para desarrollar y desplegar sistemas de inteligencia artificial de vanguardia a nivel mundial. Los expertos sugieren que las empresas deben fortalecer urgentemente sus defensas internas para proteger la valiosa propiedad intelectual.",
-    "connectors": [
-      "furthermore",
-      "as"
-    ],
-    "source": "SCMP Tech",
-    "url": "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach"
-  },
-  "dialogue": {
-    "id": "dlg-2026-12-30",
-    "date": "2026-12-30",
-    "title": "Addressing AI Source Code Security",
-    "scene": "Two colleagues discussing a recent data ",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Have you seen the recent news about hackers stealing source code from two Gemini AI models?",
-        "zh": "你看到最近关于黑客窃取两个Gemini人工智能模型源代码的新闻了吗？"
-      },
-      {
-        "speaker": "B",
-        "role": "Tech Lead",
-        "en": "Yes, I read the report this morning. It really highlights the critical importance of strengthening our cybersecurity measures.",
-        "zh": "是的，我今天早上读了那篇报道。这确实凸显了加强我们网络安全措施的至关重要性。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "We definitely need to review our repository access controls before rolling out our next update.",
-        "zh": "在推出我们的下一个更新之前，我们绝对需要审查我们的代码库访问控制。"
-      },
-      {
-        "speaker": "B",
-        "role": "Tech Lead",
-        "en": "I completely agree. I will schedule an urgent security audit with the engineering team this afternoon.",
-        "zh": "我完全同意。我今天下午将与工程团队安排一次紧急安全审计。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Great. Please keep me updated so I can report any potential risks to our stakeholders.",
-        "zh": "很好。请随时向我汇报进展，以便我可以向利益相关者报告任何潜在风险。"
-      },
-      {
-        "speaker": "B",
-        "role": "Tech Lead",
-        "en": "Will do. I will share the initial findings with you by the end of the day.",
-        "zh": "没问题。我会在今天结束前与您分享初步调查结果。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2026-12-30-1",
-      "dir": "zh2en",
-      "source": "谷歌表示，尖端人工智能代码在圣诞节黑客攻击中被盗。",
-      "reference": "Google says cutting-edge AI code stolen in Christmas hack.",
-      "keywords": [
-        "尖端人工智能",
-        "黑客攻击",
-        "被盗"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-2",
-      "dir": "zh2en",
-      "source": "小鹏汽车CEO表示，人形机器人未来可能会比汽车更赚钱。",
-      "reference": "XPeng CEO says humanoid robots could become more profitable than its cars.",
-      "keywords": [
-        "人形机器人",
-        "更赚钱",
-        "CEO表示"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-3",
-      "dir": "en2zh",
-      "source": "Texas landowners are pushing back against the administration's controversial border wall plans.",
-      "reference": "德克萨斯州土地所有者正在坚决反对该政府有争议的边境墙计划。",
-      "keywords": [
-        "landowners",
-        "push back against",
-        "border wall plans"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "港媒科技",
       "source": "SCMP Tech",
