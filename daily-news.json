@@ -1,8 +1,347 @@
 {
   "updatedAt": "2026-12-30",
-  "generatedAt": "2026-12-30T09:06:08+08:00",
+  "generatedAt": "2026-12-30T09:15:44+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "‘Muddled middle’: the US AI chip dilemma – restrict China’s rise or keep selling to it?",
+      "summary": "The ongoing debate surrounding US AI chip exports to China highlights a complex dilemma for policymakers. During a recent high-level summit, political leaders oscillated between public warmth and strategic caution. On one hand, maintaining commercial ties and selling advanced technology to the Chinese market generates substantial revenue for American corporations. On the other hand, national security concerns and the desire to curb China's technological rise push authorities toward stricter export controls. Navigating this muddled middle requires a delicate balance between fostering economic growth and protecting long-term geopolitical interests in the global semiconductor industry.",
+      "url": "https://www.scmp.com/tech/tech-war/article/3379638/muddled-middle-us-ai-chip-dilemma-restrict-chinas-rise-or-keep-selling-it",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-1",
+      "translation": "围绕美国对华人工智能芯片出口的持续争论，凸显了政策制定者面临的复杂困境。在最近的一次高级别峰会上，政治领导人在公开的热情与战略谨慎之间摇摆不定。一方面，维持商业联系并向中国市场出售先进技术为美国企业带来了可观的收入；另一方面，国家安全顾虑以及遏制中国技术崛起的愿望，促使当局采取更严格的出口管制。要在这种混乱的中间状态中找到出路，就必须在促进经济增长与保护全球半导体产业的长远地缘政治利益之间实现微妙的平衡。",
+      "highlights": [
+        {
+          "word": "oscillate",
+          "meaning": "在不同观点、立场或情况之间摇摆、游移"
+        },
+        {
+          "word": "curb",
+          "meaning": "抑制、控制、限制（某事的发展）"
+        },
+        {
+          "word": "geopolitical",
+          "meaning": "地缘政治的"
+        }
+      ]
+    },
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "From local comfort food to global franchise: Chinese ‘malatang’ king’s South Korea test",
+      "summary": "This article explores the remarkable global expansion of Chinese malatang, focusing on how a leading brand is testing the competitive South Korean market. Set in a bustling Seoul business district, the narrative highlights the growing popularity of customizable hotpot dining among local office workers. Despite operating with a lean staff handling multiple tasks simultaneously, the restaurant demonstrates the strong appeal and operational viability of this vibrant casual dining concept abroad, marking a significant milestone in the internationalization of traditional Chinese flavors.",
+      "url": "https://www.scmp.com/business/china-business/article/3379534/local-comfort-food-global-franchise-chinese-malatang-kings-south-korea-test",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-2",
+      "translation": "本文探讨了中国麻辣烫显著的全球扩张，重点关注领先品牌如何测试竞争激烈的韩国市场。故事背景设定在首尔繁华的商业区，展现了这种可自由搭配的热食餐饮在当地上班族中日益增长的受欢迎程度。尽管只有精简的员工同时处理多项任务，该餐厅仍展示了这种充满活力的休闲餐饮概念在海外的强大吸引力和运营可行性，标志着传统中国风味国际化进程中的一个重要里程碑。",
+      "highlights": [
+        {
+          "word": "global expansion",
+          "meaning": "全球扩张"
+        },
+        {
+          "word": "customizable",
+          "meaning": "可定制的，可自由选择的"
+        },
+        {
+          "word": "operational viability",
+          "meaning": "运营可行性"
+        }
+      ]
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+      "summary": "The recent United States military strike on a shipyard in Havana has sent shockwaves through the local population, leaving many residents grappling with deep uncertainty and anxiety about the future. For ordinary Cubans already facing severe economic hardships, this unexpected escalation brings profound fears regarding what might happen next and how it will impact their daily lives. People are closely monitoring the situation, wondering if further military actions are imminent and how their government will respond to this escalating geopolitical tension.",
+      "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-3",
+      "translation": "美国最近对哈瓦那一家造船厂的军事打击在当地居民中引起了震动，使许多居民对未来感到深深的不确定和焦虑。对于已经面临严重经济困难的普通古巴人来说，这种意想不到的升级带来了对接下来可能发生的事情及其将如何影响他们日常生活の深切恐惧。人们正在密切关注局势，想知道是否会发生进一步的军事行动，以及他们的政府将如何应对这种不断升级的地缘政治紧张局势。",
+      "highlights": [
+        {
+          "word": "send shockwaves through",
+          "meaning": "引起震动，产生巨大冲击"
+        },
+        {
+          "word": "grapple with",
+          "meaning": "努力应对，竭力解决"
+        },
+        {
+          "word": "imminent",
+          "meaning": "即将来临的，迫在眉睫的"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "The Verge",
+      "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+      "summary": "At a private gathering for startup founders, Meta's twenty-nine-year-old artificial intelligence chief made bold and controversial predictions about the future of human labor and capability. According to a leaked recording obtained by journalists, he asserted that advanced artificial intelligence systems will inevitably surpass human intelligence. He further envisioned a radical post-AI society where traditional human work becomes completely obsolete. While these remarks highlight the breathtaking speed of technological advancement, they also spark intense debate regarding humanity's ultimate role, value, and survival in a world dominated by ultra-intelligent machines.",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-4",
+      "translation": "在一次面向初创公司创始人的私人聚会上，Meta公司29岁的人工智能负责人对人类劳动和能力的未来做出了大胆且具争议的预测。根据记者获得的一段泄露录音，他断言先进的人工智能系统将不可避免地超越人类智慧。他进一步设想了一个激进的后AI社会，在这个社会中，传统的人类工作将彻底过时。虽然这些言论突显了技术进步的惊人速度，但也引发了关于人类在由超级智能机器主导的世界中的最终角色、价值和生存的激烈辩论。",
+      "highlights": [
+        {
+          "word": "inevitably",
+          "meaning": "不可避免地，必然地"
+        },
+        {
+          "word": "obsolete",
+          "meaning": "过时的，废弃的"
+        },
+        {
+          "word": "spark intense debate",
+          "meaning": "引发激烈的辩论"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+      "summary": "As journalism continues to evolve, investigative reporting remains at the heart of uncovering the most critical industry secrets. Looking back at our top stories, our team relentlessly dug into complex topics, pestered reluctant sources, and ultimately published groundbreaking scoops. This curated collection highlights our finest work across cybersecurity, defense, artificial intelligence, electric vehicles, venture capital, and climate tech. Each piece reflects our deep commitment to thorough research and fearless storytelling, offering professionals unique insights into the rapidly changing global market and technological landscape.",
+      "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-5",
+      "translation": "随着新闻业不断发展，深度调查报道依然是揭露最关键行业秘密的核心。回顾我们的头条报道，我们的团队坚持不懈地挖掘复杂议题，百折不挠地追访不愿开口的消息源，并最终发布了具有突破性的独家新闻。这份精选合集突显了我们在网络安全、国防、人工智能、电动汽车、风险投资和气候科技领域的最佳作品。每一篇报道都体现了我们对严谨研究和无畏讲故事的坚定承诺，为专业人士提供了关于瞬息万变的全球市场和技术格局的独特见解。",
+      "highlights": [
+        {
+          "word": "investigative reporting",
+          "meaning": "深度调查报道，指记者通过长时间、深入的独立调查来揭露真相的报道形式。"
+        },
+        {
+          "word": "groundbreaking scoops",
+          "meaning": "突破性的独家新闻，指首次被报道且极具行业震动或价值的独家消息。"
+        },
+        {
+          "word": "curated collection",
+          "meaning": "精心策划的合集，指经过专业筛选和整理的一组内容或产品。"
+        }
+      ]
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "Report says New Jersey organ transplant organization's practices put patients at risk",
+      "summary": "A recent congressional report has revealed deeply troubling practices by an organ procurement organization in New Jersey and a major hospital in New York. According to the investigation, these institutions engaged in unethical actions that severely compromised patient safety and put vulnerable individuals at unnecessary risk. Such allegations highlight critical flaws in the oversight of organ donation networks, sparking widespread concern among medical professionals and lawmakers alike. Experts emphasize that urgent reforms and stricter accountability measures are essential to restore public trust and ensure the integrity of the entire transplant system moving forward.",
+      "url": "https://www.npr.org/2026/12/29/nx-s1-6095295/report-says-new-jersey-organ-transplant-organizations-practices-put-patients-at-risk",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-6",
+      "translation": "一份最新的国会报告揭示了新泽西州一个器官获取组织与纽约一家主要医院令人深感不安的做法。调查显示，这些机构采取了不道德的行为，严重损害了患者安全，将弱势群体置于不必要的风险之中。这些指控凸显了器官捐献网络监管中的严重漏洞，引发了医学界和立法者广泛的担忧。专家强调，当务之急是进行紧急改革并采取更严格的问责措施，以恢复公众信任并确保整个移植体系的廉洁性。",
+      "highlights": [
+        {
+          "word": "organ procurement organization",
+          "meaning": "器官获取组织"
+        },
+        {
+          "word": "compromised patient safety",
+          "meaning": "危及患者安全"
+        },
+        {
+          "word": "accountability measures",
+          "meaning": "问责措施"
+        }
+      ]
+    },
+    {
+      "category": "商业洞察",
+      "source": "Quartz",
+      "title": "Comfrt offered a $40 credit with refunds; UniUni shoppers have other options too",
+      "summary": "When delivery carrier UniUni entered receivership, many online shoppers found their packages stranded without clear tracking updates. Fortunately, consumers have several effective options to recover their money. Merchants have attempted various solutions, such as offering store credits or alternative shipping methods. Additionally, buyers can rely on official consumer protections like the FTC's late-shipping rule to demand refunds. If sellers fail to respond, initiating a chargeback through your credit card company is a reliable final safety net. Understanding these procedures ensures you can shop online with confidence and protect your hard-earned money.",
+      "url": "https://qz.com/ways-shoppers-can-get-their-money-back-for-packages-stuck-with-uniuni",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-7",
+      "translation": "当配送公司UniUni进入接管程序时，许多网购消费者发现他们的包裹滞留且没有清晰的物流更新。幸运的是，消费者有几种有效的途径来追回资金。商家尝试了各种解决方案，例如提供商店积分或替代配送方式。此外，买家可以依靠官方的消费者保护政策，如联邦贸易委员会（FTC）的延迟发货规定来要求退款。如果卖家没有回应，通过信用卡公司发起拒付是一个可靠的最后安全网。了解这些程序能确保你放心地进行网上购物，并保护你辛苦赚来的钱。",
+      "highlights": [
+        {
+          "word": "entered receivership",
+          "meaning": "进入破产接管程序"
+        },
+        {
+          "word": "consumer protections",
+          "meaning": "消费者权益保护"
+        },
+        {
+          "word": "initiating a chargeback",
+          "meaning": "发起信用卡拒付/追回款项"
+        }
+      ]
+    },
+    {
+      "category": "全球视野",
+      "source": "Monocle",
+      "title": "Washington’s Cuba strikes are a test of the UN’s ability to maintain international peace",
+      "summary": "Recent military strikes by Washington against targets in Cuba have sparked significant international debate, serving as a critical test for the United Nations and its Security Council. During an emergency meeting convened on Tuesday, various member states openly questioned the legal and strategic justifications provided by the United States for the attack. This diplomatic friction highlights ongoing tensions regarding national sovereignty and the mechanisms available to maintain global peace and security. As international scrutiny intensifies, diplomats and political analysts are closely monitoring how the UN navigates this complex geopolitical challenge.",
+      "url": "https://monocle.com/affairs/us-strikes-on-cuba-test-united-nations-ability-to-keep-peace/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-8",
+      "translation": "华盛顿对古巴目标近期发动的军事打击引发了广泛的国际争端，这成为对联合国及其安理会维护国际和平能力的一次严峻考验。在周二召集的一次紧急会议上，各成员国对美国发动袭击的法律和战略依据提出了公开质疑。这种外交摩擦突显了国际社会围绕国家主权以及维护全球和平与安全可用机制的持续紧张关系。随着国际社会的审视不断加深，外交官和政治分析人士正密切关注联合国将如何应对这一复杂的政治地缘挑战。",
+      "highlights": [
+        {
+          "word": "convened an emergency meeting",
+          "meaning": "召开紧急会议"
+        },
+        {
+          "word": "geopolitical challenge",
+          "meaning": "地缘政治挑战"
+        },
+        {
+          "word": "national sovereignty",
+          "meaning": "国家主权"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2026-12-30-1",
+      "word": "dilemma",
+      "pos": "noun",
+      "ipa": "/dɪˈlɛmə/",
+      "meaning": "a situation in which a difficult choice has to be made between two or more alternatives",
+      "sentence": "The executive team faced a major dilemma regarding their expansion strategy in Asia.",
+      "translation": "管理层在亚洲扩张战略上面临着一个重大进退两难的困境。",
+      "topic": "商务决策",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-2",
+      "word": "strategic caution",
+      "pos": "noun phrase",
+      "ipa": "/strəˈtiːdʒɪk ˈkɔːʃən/",
+      "meaning": "careful planning and circumspection in strategy implementation",
+      "sentence": "Our company approaches new market entries with strategic caution to minimize potential risks.",
+      "translation": "我们公司以战略谨慎的态度对待新市场进入，以尽量减少潜在风险。",
+      "topic": "风险管理",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-3",
+      "word": "global expansion",
+      "pos": "noun phrase",
+      "ipa": "/ˈɡloʊbəl ɪkˈspænʃən/",
+      "meaning": "the expansion of a company's business activities to a global scale",
+      "sentence": "Successful global expansion requires a deep understanding of local consumer preferences and regulations.",
+      "translation": "成功的全球扩张需要深入了解当地消费者的偏好和法规。",
+      "topic": "企业出海",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-4",
+      "word": "investigative reporting",
+      "pos": "noun phrase",
+      "ipa": "/ɪnˈvɛstɪɡətɪv rɪˈpɔːrtɪŋ/",
+      "meaning": "deep journalism that uncovers facts and exposes wrongdoing or critical issues",
+      "sentence": "Thorough investigative reporting can sometimes uncover hidden supply chain vulnerabilities.",
+      "translation": "深入的深度调查报道有时能够揭示隐藏的供应链脆弱性。",
+      "topic": "行业调研",
+      "band": "News",
+      "date": "2026-12-30"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2026-12-30",
+    "date": "2026-12-30",
+    "cat": "今日长段",
+    "title": "The US AI Chip Dilemma",
+    "text": "The ongoing debate surrounding American artificial intelligence chip exports to China highlights a deeply complex dilemma for policymakers. During a recent high-level summit, leaders oscillated between public warmth and strict strategic caution. On one hand, maintaining commercial ties and selling advanced technology to the Chinese market generates substantial revenue for major corporations. Meanwhile, national security concerns and the desire to curb technological advancement push authorities toward tighter export controls. Ultimately, navigating this muddled middle requires a delicate balance between fostering robust economic growth and protecting long-term geopolitical interests within the rapidly evolving global semiconductor industry.",
+    "translation": "围绕美国对华人工智能芯片出口的持续辩论，给决策者带来了一个极其复杂的困境。在最近的一次高级别峰会上，领导人在公开的热情与严格的战略谨慎之间摇摆不定。一方面，维持商业联系并向中国市场销售先进技术，能为各大企业带来可观的收入。与此同时，国家安全担忧以及遏制技术进步的愿望，促使当局采取更严格的出口管制。归根结底，在这片混乱的中间地带摸索，需要在促进强劲的经济增长与维护全球半导体行业长期的地缘政治利益之间取得微妙的平衡。",
+    "connectors": [
+      "On one hand",
+      "Meanwhile",
+      "Ultimately"
+    ],
+    "source": "SCMP Tech",
+    "url": "https://www.scmp.com/tech/tech-war/article/3379638/muddled-middle-us-ai-chip-dilemma-restrict-chinas-rise-or-keep-selling-it"
+  },
+  "dialogue": {
+    "id": "dlg-2026-12-30",
+    "date": "2026-12-30",
+    "title": "Navigating Export Restrictions",
+    "scene": "Two colleagues discussing the business i",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "David",
+        "role": "Sales Director",
+        "en": "Have you had a chance to review the updated compliance guidelines regarding our semiconductor shipments?",
+        "zh": "你有机会查看关于我们半导体出货量的最新合规指南了吗？"
+      },
+      {
+        "speaker": "Lisa",
+        "role": "Account Manager",
+        "en": "Yes, it is quite restrictive. Balancing national security concerns with our sales targets is becoming increasingly difficult.",
+        "zh": "是的，限制相当严格。在国家安全顾虑和我们的销售目标之间寻找平衡变得越来越难。"
+      },
+      {
+        "speaker": "David",
+        "role": "Sales Director",
+        "en": "We are definitely caught in the middle. If we pull back too quickly, we risk losing our market share permanently.",
+        "zh": "我们确实陷入了两难境地。如果我们撤退得太快，就会面临永远失去市场份额的风险。"
+      },
+      {
+        "speaker": "Lisa",
+        "role": "Account Manager",
+        "en": "Exactly. Our clients in the region are already looking for alternative suppliers to ensure supply chain stability.",
+        "zh": "正是如此。该地区的客户已经在寻找替代供应商，以确保供应链的稳定性。"
+      },
+      {
+        "speaker": "David",
+        "role": "Sales Director",
+        "en": "We should schedule a meeting with the legal team tomorrow to clarify what we can still legally export.",
+        "zh": "我们明天应该和法务团队安排一次会议，明确我们目前合法出口的范围。"
+      },
+      {
+        "speaker": "Lisa",
+        "role": "Account Manager",
+        "en": "Good idea. I will prepare a summary of our top clients who might be affected by these new rules.",
+        "zh": "好主意。我将整理一份可能受这些新规影响的顶级客户总结。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2026-12-30-1",
+      "dir": "zh2en",
+      "source": "美国在限制中国人工智能发展和继续向其出售芯片之间陷入两难。",
+      "reference": "The US is caught in a dilemma between restricting China's AI development and continuing to sell chips to it.",
+      "keywords": [
+        "陷入两难",
+        "人工智能发展",
+        "出售芯片"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-2",
+      "dir": "zh2en",
+      "source": "这家中式麻辣烫品牌在韩国市场迎来了关键考验。",
+      "reference": "This Chinese malatang brand is facing a crucial test in the South Korean market.",
+      "keywords": [
+        "麻辣烫",
+        "关键考验",
+        "韩国市场"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-3",
+      "dir": "en2zh",
+      "source": "Meta's artificial intelligence chief predicted a future society where humans no longer need to work.",
+      "reference": "Meta的人工智能负责人预测了一个人类不再需要工作的未来社会。",
+      "keywords": [
+        "artificial intelligence chief",
+        "future society",
+        "no longer need to work"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
@@ -218,153 +557,7 @@
           "meaning": "用策略取胜，智胜"
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2026-12-30-1",
-      "word": "discrepancy",
-      "pos": "n.",
-      "ipa": "/dɪˈskrepənsi/",
-      "meaning": "a lack of compatibility or similarity between two or more facts or figures",
-      "sentence": "Our audit team found a significant discrepancy between the physical inventory and the customs declaration records.",
-      "translation": "我们的审计团队发现实物库存与报关记录之间存在显著差异。",
-      "topic": "财务审计",
-      "band": "News",
-      "date": "2026-12-30"
     },
-    {
-      "id": "v-2026-12-30-2",
-      "word": "momentum",
-      "pos": "n.",
-      "ipa": "/moʊˈmentəm/",
-      "meaning": "the strength or force gained through development or the progression of an event",
-      "sentence": "The cross-border e-commerce sector is gaining strong momentum thanks to favorable regional trade policies.",
-      "translation": "得益于有利的区域贸易政策，跨境电商行业正呈现强劲的发展势头。",
-      "topic": "商业动态",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-3",
-      "word": "turbulent",
-      "pos": "adj.",
-      "ipa": "/ˈtɜːrbjələnt/",
-      "meaning": "characterized by conflict, disorder, or confusion; not stable or calm",
-      "sentence": "Navigating a turbulent market requires flexible pricing strategies and diversified supply chain partners.",
-      "translation": "在动荡的市场中前行需要灵活的定价策略和多元化的供应链合作伙伴。",
-      "topic": "市场战略",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-4",
-      "word": "paint a different picture",
-      "pos": "phrase",
-      "ipa": "/peɪnt ə ˈdɪfrənt ˈpɪktʃər/",
-      "meaning": "to describe or present a situation in a contrasting, often less favorable way",
-      "sentence": "The management projected record profits, but internal operational reports painted a very different picture.",
-      "translation": "管理层预测了创纪录的利润，但内部运营报告展现出的情况却大相径庭。",
-      "topic": "职场沟通",
-      "band": "News",
-      "date": "2026-12-30"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2026-12-30",
-    "date": "2026-12-30",
-    "cat": "今日长段",
-    "title": "Rare Earth Trade Discrepancy",
-    "text": "A fascinating statistical mystery has emerged in international trade regarding rare earth elements between China and Japan. According to official Chinese customs figures, Beijing exported a mere twenty-six tonnes of yttrium oxide to Japan over eleven months, representing a massive drop due to strict export controls. However, Japanese import data paints a completely different picture, recording over two hundred sixty-one tonnes originating from China. This startling tenfold gap raises critical questions about supply chain transparency and regulatory enforcement, while also highlighting how difficult it is to accurately track essential manufacturing materials globally.",
-    "translation": "中日两国在稀土元素国际贸易数据上出现了巨大的统计差异。根据中国官方海关数据，由于严格的出口管制，北京在前十一个月内仅向日本出口了26吨氧化钇，同比大幅下降。然而，日本的进口数据显示的情况截然不同，记录来自中国的进口量超过261吨。这一令人震惊的近十倍差距引发了人们对供应链透明度与监管执行力度的关键质疑，同时也凸显出在全球范围内准确追踪核心制造材料是多么困难。",
-    "connectors": [
-      "however",
-      "while also"
-    ],
-    "source": "SCMP Economy",
-    "url": "https://www.scmp.com/economy/global-economy/article/3379683/how-japan-got-10-times-more-key-rare-earth-beijing-says-it-exported"
-  },
-  "dialogue": {
-    "id": "dlg-2026-12-30",
-    "date": "2026-12-30",
-    "title": "Supply Chain Discrepancy",
-    "scene": "Two colleagues discussing unexpected imp",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "David",
-        "role": "Supply Chain Manager",
-        "en": "Have you seen the latest trade report concerning our rare earth imports from Asia?",
-        "zh": "你看到关于我们从亚洲进口稀土的最新贸易报告了吗？"
-      },
-      {
-        "speaker": "Li Wei",
-        "role": "Procurement Specialist",
-        "en": "Yes, the numbers show Japan received significantly more material than the official export data indicates.",
-        "zh": "看到了，数据显示日本实际接收的材料远多于官方出口数据所显示的。"
-      },
-      {
-        "speaker": "David",
-        "role": "Supply Chain Manager",
-        "en": "This discrepancy could lead to unexpected bottlenecks for our upcoming manufacturing schedule.",
-        "zh": "这种数据差异可能会给我们即将到来的生产计划带来意想不到的瓶颈。"
-      },
-      {
-        "speaker": "Li Wei",
-        "role": "Procurement Specialist",
-        "en": "I will contact our regional suppliers immediately to verify these shipment volumes and clarify the situation.",
-        "zh": "我将立即联系我们的区域供应商，以核实这些出货量并澄清情况。"
-      },
-      {
-        "speaker": "David",
-        "role": "Supply Chain Manager",
-        "en": "Please keep me updated so we can adjust our inventory forecast before the quarterly review.",
-        "zh": "请随时向我汇报进展，以便我们在季度审查前调整库存预测。"
-      },
-      {
-        "speaker": "Li Wei",
-        "role": "Procurement Specialist",
-        "en": "Will do. I should have a detailed breakdown ready for our team meeting tomorrow morning.",
-        "zh": "好的。我明天早上开会前会准备好详细的分析报告。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2026-12-30-1",
-      "dir": "zh2en",
-      "source": "监管层敦促大型国企发挥更大作用，以稳定近期波动的股票市场。",
-      "reference": "Regulators are urging major state-owned enterprises to play a bigger role in stabilizing the recently volatile stock market.",
-      "keywords": [
-        "state-owned enterprises (国企)",
-        "play a bigger role (发挥更大作用)",
-        "stabilize the stock market (稳定股票市场)"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-2",
-      "dir": "zh2en",
-      "source": "关键稀土资源的实际进口量与官方出口数据之间存在巨大差距。",
-      "reference": "There is a substantial discrepancy between the actual imports of key rare earths and the official export data.",
-      "keywords": [
-        "key rare earths (关键稀土)",
-        "substantial discrepancy (巨大差距)",
-        "official export data (官方出口数据)"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-3",
-      "dir": "en2zh",
-      "source": "Military strikes in the region have put vital energy shipping routes at risk, threatening global maritime trade and fuel supplies.",
-      "reference": "该地区的军事打击使关键的能源运输航线面临风险，威胁到全球海上贸易和燃料供应。",
-      "keywords": [
-        "vital energy shipping routes (关键能源运输航线)",
-        "put ... at risk (使……面临风险)",
-        "maritime trade (海上贸易)"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "商业洞察",
       "source": "Quartz",
