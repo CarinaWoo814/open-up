@@ -1,8 +1,370 @@
 {
   "updatedAt": "2026-12-30",
-  "generatedAt": "2026-12-30T01:58:16+08:00",
+  "generatedAt": "2026-12-30T09:06:08+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒经济",
+      "source": "SCMP Economy",
+      "title": "How Japan got 10 times more of a key rare earth than Beijing says it exported",
+      "summary": "This business news excerpt highlights a massive statistical discrepancy in international trade data regarding rare earth elements between China and Japan. According to Chinese customs figures, Beijing exported a mere twenty-six point two tonnes of yttrium oxide to Japan during the first eleven months of twenty twenty-six, representing a staggering ninety-eight percent drop year-on-year due to strict export controls. However, Japanese import data tells a completely different story, recording over two hundred sixty-one tonnes originating from China. This nearly tenfold gap raises critical questions about supply chain transparency, regulatory enforcement, and how critical materials are tracked globally.",
+      "url": "https://www.scmp.com/economy/global-economy/article/3379683/how-japan-got-10-times-more-key-rare-earth-beijing-says-it-exported",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-1",
+      "translation": "这段商业新闻节选突显了中日之间关于稀土元素的国际贸易数据中巨大的统计差异。根据中国海关的数据，在2026年的前11个月里，北京向日本出口的氧化yttrium（氧化钇）仅为26.2吨，由于严格的出口管制，同比大幅下降了98%。然而，日本的进口数据却显示出完全不同的情况，记录的原产于中国的进口量超过了261吨。这种近十倍的差距引发了关于供应链透明度、监管执行以及全球如何追踪关键材料的重大疑问。",
+      "highlights": [
+        {
+          "word": "statistical discrepancy",
+          "meaning": "统计差异 / 数据不符"
+        },
+        {
+          "word": "year-on-year",
+          "meaning": "与去年同期相比 / 同比"
+        },
+        {
+          "word": "supply chain transparency",
+          "meaning": "供应链透明度"
+        }
+      ]
+    },
+    {
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "How hedge funds and quant firms may fuel Hong Kong’s two-speed office recovery in 2027",
+      "summary": "Hong Kong’s commercial real estate market is heading into 2027 with notable momentum, driven by rapid financial-sector expansion. Backed by competitive tax incentives, hedge funds and quantitative trading firms are aggressively snapping up space, pushing citywide new office lettings to 4.8 million square feet in the first eleven months of 2026—the highest volume recorded since 2019. However, industry observers highlight an uneven rebound, describing it as a two-speed recovery. Demand remains heavily concentrated in premier towers across Central, leaving secondary districts struggling to keep pace as market polarization widens.",
+      "url": "https://www.scmp.com/business/banking-finance/article/3379684/how-hedge-funds-and-quant-firms-may-fuel-hong-kongs-two-speed-office-recovery-2027",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-2",
+      "translation": "受金融行业快速扩张的推动，香港商业地产市场正带着强劲势头迈入2027年。在具有竞争力的税收优惠政策支持下，对冲基金和量化交易机构正积极抢购优质空间，推动2026年前11个月的全市新增写字楼租赁面积达到480万平方英尺，创下2019年以来的新高。然而，业内人士指出这一复苏呈现出不均衡的“双轨”特征：市场需求高度集中在中环的顶级写字楼，而次核心区域则难以跟上节奏，两极分化进一步加剧。",
+      "highlights": [
+        {
+          "word": "snap up",
+          "meaning": "抢购、争相抢夺（迅速购买或争取到抢手资源）"
+        },
+        {
+          "word": "two-speed recovery",
+          "meaning": "双轨复苏、分化式复苏（不同板块或区域增速差距显著的恢复格局）"
+        },
+        {
+          "word": "keep pace",
+          "meaning": "跟上步伐、并驾齐驱（与……保持同步发展）"
+        }
+      ]
+    },
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "China pushes powerful SOEs to take greater role in stabilising stock market",
+      "summary": "China's state asset regulator is calling on central state-owned enterprises to play a more active role in stabilizing the country's turbulent stock market. To achieve this, the commission plans to encourage listed SOEs to ramp up share buybacks and increase their equity holdings. In addition, the watchdog will refine its key performance assessment criteria, awarding bonus points to corporate leaders who take decisive action to support market confidence. By directly aligning executive incentives with market performance, authorities hope to restore broader investor optimism and ensure long-term financial stability.",
+      "url": "https://www.scmp.com/business/banking-finance/article/3379740/china-pushes-powerful-soes-take-greater-role-stabilising-stock-market",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-3",
+      "translation": "中国国资监管机构正在敦促中央企业在稳定国内股市方面发挥更积极的作用。为此，国资委计划鼓励上市央企加大股票回购力度并增持股份。此外，监管部门将优化考核评估标准，对采取果断行动提振市场信心的企业领导层给予考核加分。通过将高管激励与市场表现直接挂钩，官方希望借此重塑广大投资者的信心，确保金融市场的长期稳定。",
+      "highlights": [
+        {
+          "word": "ramp up",
+          "meaning": "加大、加快（生产、投资或行动力度）"
+        },
+        {
+          "word": "play an active role in",
+          "meaning": "在……中发挥积极作用"
+        },
+        {
+          "word": "align ... with ...",
+          "meaning": "使……与……保持一致 / 使……与……相挂钩"
+        }
+      ]
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+      "summary": "During an emergency United Nations meeting, fierce diplomatic tensions erupted following a United States military attack on Cuba. UN Secretary-General António Guterres strongly condemned the strike, formally accusing Washington of violating international law and escalating regional instability. This action drew sharp criticism and condemnation from both China and Russia, who labeled the intervention an unacceptable breach of national sovereignty. In its defense, the United States maintained that the operation was entirely justified for national security reasons. This high-stakes diplomatic confrontation highlights deep global divisions and raises serious concerns about international law enforcement.",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-4",
+      "translation": "在一次紧急联合国会议上，针对美国对古巴的军事打击，各方爆发了激烈的外交紧张局势。联合国秘书长安东尼奥·古特雷斯强烈谴责了这次袭击，正式指责华盛顿违反国际法并加剧了地区不稳定。这一行动招到了中国和俄罗斯的尖锐批评和谴责，两国将该干预定性为对国家主权的不可接受的侵犯。美国则为其辩护称，该行动出于国家安全原因完全正当。这场高风险的外交对抗凸显了全球的分歧，并引发了对国际法执行情况的严重关切。",
+      "highlights": [
+        {
+          "word": "breaching international law",
+          "meaning": "违反国际法"
+        },
+        {
+          "word": "escalating regional instability",
+          "meaning": "加剧地区不稳定"
+        },
+        {
+          "word": "high-stakes diplomatic confrontation",
+          "meaning": "高风险的外交对抗"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "The Verge",
+      "title": "Trump’s strikes on Cuba put key energy shipping routes at risk",
+      "summary": "Recent military strikes by the Trump administration against facilities in Cuba have unexpectedly threatened the security of vital oil and gas shipping lanes. As the world's leading exporter of liquefied natural gas, the United States relies heavily on export routes from the Gulf Coast. Because nearly all of these energy shipments pass close to Cuba, the sudden escalation raises serious concerns for international energy supply chains. Policymakers and industry leaders are closely monitoring these developments to assess potential risks to global shipping and energy markets.",
+      "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-5",
+      "translation": "特朗普政府最近对古巴军事设施的打击，出人意料地威胁到了重要石油和天然气航运路线的安全。作为全球最大的液化天然气出口国，美国高度依赖墨西哥湾的出口航线。由于几乎所有这些能源运输都从古巴附近经过，这种突然的升级引发了国际能源供应链的严重担忧。政策制定者和行业领袖正在密切关注这些事态发展，以评估对全球航运和能源市场的潜在风险。",
+      "highlights": [
+        {
+          "word": "thrust ... into question",
+          "meaning": "使……产生疑问；使处于不确定状态"
+        },
+        {
+          "word": "liquefied natural gas",
+          "meaning": "液化天然气 (LNG)"
+        },
+        {
+          "word": "supply chain",
+          "meaning": "供应链"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+      "summary": "Meta publicly promotes an optimistic and sunny vision of artificial intelligence, promising incredible advancements and boundless potential. However, internal realities often reveal a much more cautious and complex picture. Behind closed doors, top executives like the chief AI officer have expressed significant concerns and painted a different, more sobering perspective regarding the challenges, costs, and risks associated with rapid AI deployment. This stark contrast between public marketing and private apprehension highlights the immense pressure tech companies face as they race to dominate the artificial intelligence landscape while managing unpredictable internal developments.",
+      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-6",
+      "translation": "Meta 公开宣传对人工智能的乐观愿景，承诺会有不可思议的进步和无限的潜力。然而，内部现实往往呈现出一幅更为谨慎和复杂的图景。在闭门会议中，诸如首席人工智能官等高级高管表达了重大担忧，并对快速部署人工智能所带来的挑战、成本和风险描绘了另一种更清醒的看法。这种公开营销与私下担忧之间的鲜明对比，凸显了科技公司在竞相主导人工智能领域同时管理不可预测的内部发展时所面临的巨大压力。",
+      "highlights": [
+        {
+          "word": "sunny story",
+          "meaning": "过于乐观的说法或美好的愿景"
+        },
+        {
+          "word": "behind closed doors",
+          "meaning": "私下里，在内部，不公开地"
+        },
+        {
+          "word": "stark contrast",
+          "meaning": "鲜明的对比"
+        }
+      ]
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "UN Condemns U.S. Strikes while Miami cheers",
+      "summary": "International scrutiny is mounting following recent U.S. military strikes on Cuba, drawing widespread condemnation from the United Nations and global leaders. However, public sentiment remains deeply polarized depending on where you look. While officials in Havana strongly denounce the offensive as a violation of sovereignty, celebrations erupted across Cuban exile communities in Miami, who view the intervention as a long-awaited blow against the regime. This stark contrast highlights how foreign policy decisions rarely produce uniform reactions, serving as a critical reminder to analyze global events from multiple perspectives.",
+      "url": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-7",
+      "translation": "随着联合国和国际领导人提出严厉批评，国际社会对美国近期针对古巴的军事打击的审视日益加剧，引发了广泛谴责。然而，各方的舆论态度却因立场不同而严重分化。哈瓦那官方强烈谴责此次军事行动侵犯了其主权，而迈阿密的古巴流亡社群却爆发了庆祝活动，将这次干预视作对古巴政权期待已久的一记重击。这种鲜明的对比表明，外交政策决策极少能引发完全一致的反应，也提醒我们要从多元视角来审视全球事件。",
+      "highlights": [
+        {
+          "word": "draw widespread condemnation",
+          "meaning": "引发广泛谴责（常用于公关、危机管理或新闻中，描述某项决策或行为招致外界一致反对）"
+        },
+        {
+          "word": "deeply polarized",
+          "meaning": "严重两极分化（用于描述观点、舆论、团队意见或市场反馈截然对立、互不相让的状态）"
+        },
+        {
+          "word": "stark contrast",
+          "meaning": "鲜明对比 / 强烈反差（在商业分析和汇报中极为高频，用于突出两组数据、观点或结果之间的显著差异）"
+        }
+      ]
+    },
+    {
+      "category": "商业洞察",
+      "source": "Quartz",
+      "title": "Consumers Energy expects to seek $303 million for Trump's Michigan coal plant orders",
+      "summary": "Consumers Energy plans to seek approximately $303 million in connection with federal orders regarding Michigan coal plants. This financial request highlights the significant economic impact that regulatory mandates and energy policy shifts can impose on utility companies and their customers. As energy markets continue to evolve alongside technological demands, utility providers are frequently forced to navigate complex financial adjustments to comply with governmental directives while maintaining reliable service standards for regional consumers and businesses alike.",
+      "url": "https://qz.com/ways-the-trump-administration-is-reshaping-the-us-power-grid",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-8",
+      "translation": "Consumers Energy 计划就有关密歇根州燃煤电厂的联邦指令寻求约 3.03 亿美元的赔偿。这一财务诉求突显了监管要求和能源政策转变可能对公用事业公司及其客户产生的重大经济影响。随着能源市场伴随技术需求不断发展，公用事业供应商经常被迫应对复杂的财务调整，以在遵守政府指示的同时，为区域消费者和企业维持可靠的服务标准。",
+      "highlights": [
+        {
+          "word": "in connection with",
+          "meaning": "与……有关，涉及"
+        },
+        {
+          "word": "regulatory mandates",
+          "meaning": "监管要求，法规命令"
+        },
+        {
+          "word": "navigate complex financial adjustments",
+          "meaning": "处理复杂的财务调整"
+        }
+      ]
+    },
+    {
+      "category": "全球视野",
+      "source": "Monocle",
+      "title": "Democrats’ top challenge in Congress? Outmanoeuvring the ‘Vetoer in Chief’",
+      "summary": "American politics is facing deep polarization as lawmakers struggle to build stable coalitions, even within their own parties. Ideological divides appear increasingly irreconcilable, leaving many to wonder whether a rigid two-party system can effectively reflect the true will of the American public. In Congress, Democrats face a monumental hurdle: finding a way to outmanoeuvre a powerful president who holds immense blocking power. Navigating these legislative stalemates requires extraordinary political strategy, patience, and negotiation skills to achieve meaningful policy outcomes in an intensely gridlocked environment.",
+      "url": "https://monocle.com/affairs/politics/democrats-top-challenge-in-congress-outmanoeuvring-the-vetoer-in-chief/",
+      "date": "2026-12-30",
+      "id": "n-2026-12-30-9",
+      "translation": "美国政治正面临深度的极化，立法者在构建稳定的政治联盟时举步维艰，甚至在各自党内部也是如此。意识形态的分歧显得越来越难以调和，这让许多人不禁怀疑僵化的两党制是否能真正反映美国公众的意愿。在国会中，民主党人面临着一个巨大的难题：如何智胜一位拥有巨大阻挠权力的强大总统。在这个高度陷入僵局的环境中，要突破这些立法僵局，实现有意义的政策成果，需要非凡的政治策略、耐心和谈判技巧。",
+      "highlights": [
+        {
+          "word": "polarization",
+          "meaning": "极化，两极分化"
+        },
+        {
+          "word": "irreconcilable",
+          "meaning": "不可调和的，矛盾的"
+        },
+        {
+          "word": "outmanoeuvre",
+          "meaning": "用策略取胜，智胜"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2026-12-30-1",
+      "word": "discrepancy",
+      "pos": "n.",
+      "ipa": "/dɪˈskrepənsi/",
+      "meaning": "a lack of compatibility or similarity between two or more facts or figures",
+      "sentence": "Our audit team found a significant discrepancy between the physical inventory and the customs declaration records.",
+      "translation": "我们的审计团队发现实物库存与报关记录之间存在显著差异。",
+      "topic": "财务审计",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-2",
+      "word": "momentum",
+      "pos": "n.",
+      "ipa": "/moʊˈmentəm/",
+      "meaning": "the strength or force gained through development or the progression of an event",
+      "sentence": "The cross-border e-commerce sector is gaining strong momentum thanks to favorable regional trade policies.",
+      "translation": "得益于有利的区域贸易政策，跨境电商行业正呈现强劲的发展势头。",
+      "topic": "商业动态",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-3",
+      "word": "turbulent",
+      "pos": "adj.",
+      "ipa": "/ˈtɜːrbjələnt/",
+      "meaning": "characterized by conflict, disorder, or confusion; not stable or calm",
+      "sentence": "Navigating a turbulent market requires flexible pricing strategies and diversified supply chain partners.",
+      "translation": "在动荡的市场中前行需要灵活的定价策略和多元化的供应链合作伙伴。",
+      "topic": "市场战略",
+      "band": "News",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "v-2026-12-30-4",
+      "word": "paint a different picture",
+      "pos": "phrase",
+      "ipa": "/peɪnt ə ˈdɪfrənt ˈpɪktʃər/",
+      "meaning": "to describe or present a situation in a contrasting, often less favorable way",
+      "sentence": "The management projected record profits, but internal operational reports painted a very different picture.",
+      "translation": "管理层预测了创纪录的利润，但内部运营报告展现出的情况却大相径庭。",
+      "topic": "职场沟通",
+      "band": "News",
+      "date": "2026-12-30"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2026-12-30",
+    "date": "2026-12-30",
+    "cat": "今日长段",
+    "title": "Rare Earth Trade Discrepancy",
+    "text": "A fascinating statistical mystery has emerged in international trade regarding rare earth elements between China and Japan. According to official Chinese customs figures, Beijing exported a mere twenty-six tonnes of yttrium oxide to Japan over eleven months, representing a massive drop due to strict export controls. However, Japanese import data paints a completely different picture, recording over two hundred sixty-one tonnes originating from China. This startling tenfold gap raises critical questions about supply chain transparency and regulatory enforcement, while also highlighting how difficult it is to accurately track essential manufacturing materials globally.",
+    "translation": "中日两国在稀土元素国际贸易数据上出现了巨大的统计差异。根据中国官方海关数据，由于严格的出口管制，北京在前十一个月内仅向日本出口了26吨氧化钇，同比大幅下降。然而，日本的进口数据显示的情况截然不同，记录来自中国的进口量超过261吨。这一令人震惊的近十倍差距引发了人们对供应链透明度与监管执行力度的关键质疑，同时也凸显出在全球范围内准确追踪核心制造材料是多么困难。",
+    "connectors": [
+      "however",
+      "while also"
+    ],
+    "source": "SCMP Economy",
+    "url": "https://www.scmp.com/economy/global-economy/article/3379683/how-japan-got-10-times-more-key-rare-earth-beijing-says-it-exported"
+  },
+  "dialogue": {
+    "id": "dlg-2026-12-30",
+    "date": "2026-12-30",
+    "title": "Supply Chain Discrepancy",
+    "scene": "Two colleagues discussing unexpected imp",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "David",
+        "role": "Supply Chain Manager",
+        "en": "Have you seen the latest trade report concerning our rare earth imports from Asia?",
+        "zh": "你看到关于我们从亚洲进口稀土的最新贸易报告了吗？"
+      },
+      {
+        "speaker": "Li Wei",
+        "role": "Procurement Specialist",
+        "en": "Yes, the numbers show Japan received significantly more material than the official export data indicates.",
+        "zh": "看到了，数据显示日本实际接收的材料远多于官方出口数据所显示的。"
+      },
+      {
+        "speaker": "David",
+        "role": "Supply Chain Manager",
+        "en": "This discrepancy could lead to unexpected bottlenecks for our upcoming manufacturing schedule.",
+        "zh": "这种数据差异可能会给我们即将到来的生产计划带来意想不到的瓶颈。"
+      },
+      {
+        "speaker": "Li Wei",
+        "role": "Procurement Specialist",
+        "en": "I will contact our regional suppliers immediately to verify these shipment volumes and clarify the situation.",
+        "zh": "我将立即联系我们的区域供应商，以核实这些出货量并澄清情况。"
+      },
+      {
+        "speaker": "David",
+        "role": "Supply Chain Manager",
+        "en": "Please keep me updated so we can adjust our inventory forecast before the quarterly review.",
+        "zh": "请随时向我汇报进展，以便我们在季度审查前调整库存预测。"
+      },
+      {
+        "speaker": "Li Wei",
+        "role": "Procurement Specialist",
+        "en": "Will do. I should have a detailed breakdown ready for our team meeting tomorrow morning.",
+        "zh": "好的。我明天早上开会前会准备好详细的分析报告。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2026-12-30-1",
+      "dir": "zh2en",
+      "source": "监管层敦促大型国企发挥更大作用，以稳定近期波动的股票市场。",
+      "reference": "Regulators are urging major state-owned enterprises to play a bigger role in stabilizing the recently volatile stock market.",
+      "keywords": [
+        "state-owned enterprises (国企)",
+        "play a bigger role (发挥更大作用)",
+        "stabilize the stock market (稳定股票市场)"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-2",
+      "dir": "zh2en",
+      "source": "关键稀土资源的实际进口量与官方出口数据之间存在巨大差距。",
+      "reference": "There is a substantial discrepancy between the actual imports of key rare earths and the official export data.",
+      "keywords": [
+        "key rare earths (关键稀土)",
+        "substantial discrepancy (巨大差距)",
+        "official export data (官方出口数据)"
+      ]
+    },
+    {
+      "id": "tr-2026-12-30-3",
+      "dir": "en2zh",
+      "source": "Military strikes in the region have put vital energy shipping routes at risk, threatening global maritime trade and fuel supplies.",
+      "reference": "该地区的军事打击使关键的能源运输航线面临风险，威胁到全球海上贸易和燃料供应。",
+      "keywords": [
+        "vital energy shipping routes (关键能源运输航线)",
+        "put ... at risk (使……面临风险)",
+        "maritime trade (海上贸易)"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "商业洞察",
       "source": "Quartz",
@@ -26,154 +388,7 @@
           "meaning": "留意，密切关注；常用于商务或日常生活中提醒某人注意特定的信息或机会。"
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2026-12-30-1",
-      "word": "cost-of-living adjustment",
-      "pos": "noun phrase",
-      "ipa": "/ˌkɒst əv ˈlɪvɪŋ ˈædʒəstmənt/",
-      "meaning": "An increase in income made to counteract the effects of inflation.",
-      "sentence": "Our company calculates the annual cost-of-living adjustment based on the latest consumer price index data.",
-      "translation": "我们公司根据最新的消费者价格指数数据来计算年度生活成本调整。",
-      "topic": "薪酬福利",
-      "band": "News",
-      "date": "2026-12-30"
     },
-    {
-      "id": "v-2026-12-30-2",
-      "word": "recipients",
-      "pos": "noun",
-      "ipa": "/rɪˈsɪpiənts/",
-      "meaning": "People who receive something.",
-      "sentence": "All eligible grant recipients must submit their financial reports before the end of this month.",
-      "translation": "所有符合条件的拨款接受者必须在本月底前提交财务报告。",
-      "topic": "行政管理",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-3",
-      "word": "keep up with",
-      "pos": "phrasal verb",
-      "ipa": "/kiːp ʌp wɪð/",
-      "meaning": "To move or progress at the same rate as someone or something.",
-      "sentence": "We need to upgrade our software infrastructure to keep up with rapidly changing market demands.",
-      "translation": "我们需要升级软件基础设施，以跟上迅速变化的市场需求。",
-      "topic": "业务发展",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-4",
-      "word": "rising expenses",
-      "pos": "noun phrase",
-      "ipa": "/ˈraɪzɪŋ ɪkˈspɛnsɪz/",
-      "meaning": "Costs that are increasing over time.",
-      "sentence": "The finance team is implementing strict cost-control measures to offset rising operational expenses this quarter.",
-      "translation": "财务团队正在实施严格的成本控制措施，以抵消本季度不断上升的运营开支。",
-      "topic": "财务管理",
-      "band": "News",
-      "date": "2026-12-30"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2026-12-30",
-    "date": "2026-12-30",
-    "cat": "今日长段",
-    "title": "2027 Social Security COLA Update",
-    "text": "Social Security and Supplemental Security Income recipients can look forward to a 3.6 percent cost-of-living adjustment starting in 2027. This significant increase aims to help beneficiaries manage rising inflation and everyday expenses more effectively. However, the exact timing of these payments varies based on the specific program, the year benefits first began, and the individual's date of birth. Consequently, it is essential for recipients to monitor official notices from the Social Security Administration for their precise monthly amounts. By staying informed through these updates, everyone can better organize their personal finances for the upcoming year. Ultimately, this adjustment provides a crucial financial cushion for millions of people across the nation.",
-    "translation": "社会保障および生活補助金（SSI）の受給者は、2027年から3.6％の生計費調整を受ける予定です。この大幅な増額は、受給者が上昇するインフレや日常の支出により効果的に対処できるよう支援することを目的としています。しかしながら、これらの支払いの正確な時期は、特定のプログラムや受給開始年、個人の生年月日によって異なります。その結果、受給者は正確な月額を確認するために、社会保障局からの公式通知を注意深くチェックすることが不可欠です。これらの更新情報を通じて常に最新の情報を把握することで、誰もが来年に向けて個人の財務計画をより適切に立てることができます。最終的に、この調整は全国の何百万人もの人々にとって重要な経済的支えとなるでしょう。",
-    "connectors": [
-      "However",
-      "Consequently",
-      "Ultimately"
-    ],
-    "source": "Quartz",
-    "url": "https://qz.com/things-to-know-about-when-the-3-6-social-security-and-ssi-raise"
-  },
-  "dialogue": {
-    "id": "dlg-2026-12-30",
-    "date": "2026-12-30",
-    "title": "Discussing Upcoming Salary Adjustments",
-    "scene": "Two colleagues in a multinational financ",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Have you heard the latest news about the upcoming three point six percent cost of living adjustment?",
-        "zh": "你听说过关于即将到来的百分之三点六的生活成本调整的最新消息吗？"
-      },
-      {
-        "speaker": "B",
-        "role": "HR Specialist",
-        "en": "Yes, I did. Our compensation team is already reviewing how this will affect our annual payroll budget.",
-        "zh": "是的，我听说了。我们的薪酬团队已经在评估这将会如何影响我们的年度薪资预算。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "That is good to know, because many team members are eager to check their updated benefit statements.",
-        "zh": "很高兴听到这个消息，因为许多团队成员都急于查看他们更新后的福利报表。"
-      },
-      {
-        "speaker": "B",
-        "role": "HR Specialist",
-        "en": "We are planning to send out an official email with instructions on how to verify the changes online.",
-        "zh": "我们正计划发出一封官方邮件，其中包含如何在网上核对这些变更的操作说明。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "That will definitely help clear up any confusion before the new payment schedule officially takes effect.",
-        "zh": "这绝对有助于在新的支付时间表正式生效前消除任何困惑。"
-      },
-      {
-        "speaker": "B",
-        "role": "HR Specialist",
-        "en": "Exactly, transparency is key when it comes to communicating any financial updates to international employees.",
-        "zh": "确实如此，在向国际员工传达任何财务更新时，透明度是关键。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2026-12-30-1",
-      "dir": "zh2en",
-      "source": "社会保障受益人将获得百分之三点六的加薪。",
-      "reference": "Social Security beneficiaries will receive a 3.6% raise.",
-      "keywords": [
-        "社会保障",
-        "受益人",
-        "加薪"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-2",
-      "dir": "en2zh",
-      "source": "Learn how to check your upcoming benefit increase and when the payment will arrive in your account.",
-      "reference": "了解如何查询您即将到来的福利增长以及款项何时会到账。",
-      "keywords": [
-        "benefit increase",
-        "payment",
-        "account"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-3",
-      "dir": "zh2en",
-      "source": "请查看您的账户以确认最新的福利金额。",
-      "reference": "Please check your account to confirm the latest benefit amount.",
-      "keywords": [
-        "查看",
-        "账户",
-        "福利金额"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "科学文化",
       "source": "NPR News",
