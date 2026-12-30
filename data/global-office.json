@@ -91,7 +91,7 @@
  },
  {
   "id": "g11",
-  "cat": "出差展会",
+  "cat": "商务差旅",
   "phrase": "I’m here for a trade show",
   "meaning": "海关/酒店常用说明来意",
   "sentence": "I’m here on a five-day business trip to attend the trade show and meet a few prospective partners.",
@@ -100,7 +100,7 @@
  },
  {
   "id": "g12",
-  "cat": "出差展会",
+  "cat": "商务差旅",
   "phrase": "welcome to our booth",
   "meaning": "展会展位热情破冰",
   "sentence": "Welcome to our booth! Are you currently sourcing for retail, e-commerce, or a specific custom project?",
@@ -109,7 +109,7 @@
  },
  {
   "id": "g13",
-  "cat": "出差展会",
+  "cat": "商务差旅",
   "phrase": "let’s exchange contacts",
   "meaning": "展会交换名片/联系方式",
   "sentence": "Let’s exchange contacts so I can send over the digital catalog and follow up cleanly after the show.",
@@ -118,7 +118,7 @@
  },
  {
   "id": "g14",
-  "cat": "出差展会",
+  "cat": "商务差旅",
   "phrase": "jet lag is catching up",
   "meaning": "倒时差小自嘲破冰",
   "sentence": "Excuse the extra coffee—jet lag is finally catching up with me after the overnight flight.",
@@ -127,7 +127,7 @@
  },
  {
   "id": "g15",
-  "cat": "出差展会",
+  "cat": "商务差旅",
   "phrase": "here’s to a great partnership",
   "meaning": "客户晚宴祝酒词",
   "sentence": "Thank you for hosting us tonight—here’s to a great year ahead and a thriving partnership!",
@@ -136,7 +136,7 @@
  },
  {
   "id": "g16",
-  "cat": "出差展会",
+  "cat": "商务差旅",
   "phrase": "could I confirm my checkout",
   "meaning": "酒店退房/发票沟通",
   "sentence": "Could I check out a bit late around 2 p.m. and have the receipt emailed under our company name?",
@@ -145,7 +145,7 @@
  },
  {
   "id": "g17",
-  "cat": "出差展会",
+  "cat": "商务差旅",
   "phrase": "follow up after the trip",
   "meaning": "出差返程后跟进承诺",
   "sentence": "Once I’m back in the office on Monday, I’ll compile all specs we discussed and send a tailored proposal.",
@@ -154,7 +154,7 @@
  },
  {
   "id": "g18",
-  "cat": "出差展会",
+  "cat": "商务差旅",
   "phrase": "navigate the time zone difference",
   "meaning": "协调跨国时差会议",
   "sentence": "To navigate the time zone difference smoothly, I’m happy to take an early morning slot twice a week.",
@@ -253,7 +253,7 @@
  },
  {
   "id": "g29",
-  "cat": "引荐",
+  "cat": "办公室协作",
   "phrase": "introduce me to",
   "meaning": "帮我引荐",
   "sentence": "Could you introduce me to whoever runs the logistics team?",
@@ -262,7 +262,7 @@
  },
  {
   "id": "g30",
-  "cat": "背景",
+  "cat": "办公室协作",
   "phrase": "get a bit of context",
   "meaning": "先了解点背景",
   "sentence": "I need a bit of context before I jump in.",
@@ -271,7 +271,7 @@
  },
  {
   "id": "g31",
-  "cat": "线上会议",
+  "cat": "会议沟通",
   "phrase": "I was on mute",
   "meaning": "我刚才是静音",
   "sentence": "Sorry, I was on mute — did you ask me something?",
@@ -280,7 +280,7 @@
  },
  {
   "id": "g32",
-  "cat": "插话",
+  "cat": "会议沟通",
   "phrase": "add something quickly",
   "meaning": "快速补一句",
   "sentence": "Can I add something quickly before we move on?",
@@ -289,7 +289,7 @@
  },
  {
   "id": "g33",
-  "cat": "日程",
+  "cat": "办公室协作",
   "phrase": "calendar invite",
   "meaning": "日历邀请",
   "sentence": "Let me send you a calendar invite so it's on both our calendars.",
@@ -298,7 +298,7 @@
  },
  {
   "id": "g34",
-  "cat": "休假",
+  "cat": "办公室协作",
   "phrase": "out of office",
   "meaning": "不在办公室",
   "sentence": "I'll be out of office from the 12th to the 16th, with limited access to email.",
@@ -307,7 +307,7 @@
  },
  {
   "id": "g35",
-  "cat": "抄送",
+  "cat": "办公室协作",
   "phrase": "keep me copied",
   "meaning": "抄送我",
   "sentence": "Could you keep me copied on that thread?",
@@ -316,7 +316,7 @@
  },
  {
   "id": "g36",
-  "cat": "澄清",
+  "cat": "办公室协作",
   "phrase": "a misunderstanding",
   "meaning": "有点误会",
   "sentence": "I think there might be a misunderstanding here — let me explain what I meant.",
@@ -325,7 +325,7 @@
  },
  {
   "id": "g37",
-  "cat": "确认",
+  "cat": "会议沟通",
   "phrase": "check with my team and revert",
   "meaning": "和团队确认后回复",
   "sentence": "Let me check with my team and revert to you by end of day.",
@@ -334,7 +334,7 @@
  },
  {
   "id": "g38",
-  "cat": "同步",
+  "cat": "会议沟通",
   "phrase": "quick sync",
   "meaning": "快速对一下",
   "sentence": "Do you have five minutes for a quick sync?",
@@ -343,7 +343,7 @@
  },
  {
   "id": "g39",
-  "cat": "等待",
+  "cat": "办公室协作",
   "phrase": "still waiting on",
   "meaning": "还在等",
   "sentence": "I'm still waiting on legal, so I can't confirm yet.",
@@ -352,7 +352,7 @@
  },
  {
   "id": "g40",
-  "cat": "感谢",
+  "cat": "办公室协作",
   "phrase": "thanks for the heads-up",
   "meaning": "谢谢提醒",
   "sentence": "Thanks for the heads-up — that helps a lot.",
@@ -361,7 +361,7 @@
  },
  {
   "id": "g41",
-  "cat": "讲解",
+  "cat": "会议沟通",
   "phrase": "walk you through",
   "meaning": "带你看一遍",
   "sentence": "Let me walk you through the numbers.",
@@ -370,7 +370,7 @@
  },
  {
   "id": "g42",
-  "cat": "承诺",
+  "cat": "办公室协作",
   "phrase": "underpromise and overdeliver",
   "meaning": "少承诺多交付",
   "sentence": "I'd rather underpromise and overdeliver.",
@@ -379,7 +379,7 @@
  },
  {
   "id": "g43",
-  "cat": "沟通方式",
+  "cat": "办公室协作",
   "phrase": "over a call",
   "meaning": "打电话说",
   "sentence": "Could we do this over a call instead? It's easier to explain.",
@@ -388,11 +388,371 @@
  },
  {
   "id": "g44",
-  "cat": "收尾",
+  "cat": "办公室协作",
   "phrase": "it's been a pleasure",
   "meaning": "合作愉快",
   "sentence": "It's been a pleasure working with you on this.",
   "translation": "这次合作很愉快。",
   "tip": "项目结束时的得体收尾"
+ },
+ {
+  "id": "g45",
+  "cat": "电话沟通",
+  "phrase": "calling about",
+  "meaning": "打电话是关于……",
+  "sentence": "I'm calling about the order we placed last week.",
+  "translation": "我打电话是想问上周下的订单。",
+  "tip": "电话开场最直接的说法"
+ },
+ {
+  "id": "g46",
+  "cat": "电话沟通",
+  "phrase": "hold for a second",
+  "meaning": "稍等一下",
+  "sentence": "Could you hold for a second? Let me pull up your account.",
+  "translation": "能稍等一下吗？我调一下你的账户。",
+  "tip": "pull up 表示“调出、打开”"
+ },
+ {
+  "id": "g47",
+  "cat": "电话沟通",
+  "phrase": "transfer you",
+  "meaning": "帮你转接",
+  "sentence": "Let me transfer you to the right person.",
+  "translation": "我帮你转给对的人。",
+  "tip": "转接电话的标准说法"
+ },
+ {
+  "id": "g48",
+  "cat": "电话沟通",
+  "phrase": "breaking up",
+  "meaning": "声音断断续续",
+  "sentence": "Sorry, you're breaking up. Can I call you back?",
+  "translation": "抱歉，你的声音断断续续，我给你回过去好吗？",
+  "tip": "信号不好时的说法"
+ },
+ {
+  "id": "g49",
+  "cat": "电话沟通",
+  "phrase": "following up on my email",
+  "meaning": "跟进我的邮件",
+  "sentence": "I'm just following up on my email from Tuesday.",
+  "translation": "我是跟进一下周二那封邮件。",
+  "tip": "电话里说明来意"
+ },
+ {
+  "id": "g50",
+  "cat": "电话沟通",
+  "phrase": "take a message",
+  "meaning": "留个言",
+  "sentence": "Can I take a message?",
+  "translation": "需要我帮你留个言吗？",
+  "tip": "同事不在时的标准问法"
+ },
+ {
+  "id": "g51",
+  "cat": "电话沟通",
+  "phrase": "call you back",
+  "meaning": "回你电话",
+  "sentence": "He's in a meeting right now. Can I ask him to call you back?",
+  "translation": "他现在在开会，要我让他回你电话吗？",
+  "tip": "礼貌地挡一下"
+ },
+ {
+  "id": "g52",
+  "cat": "电话沟通",
+  "phrase": "put you on speaker",
+  "meaning": "开免提",
+  "sentence": "Let me put you on speaker so my colleague can hear.",
+  "translation": "我开个免提，让我同事也听一下。",
+  "tip": "多人通话常用"
+ },
+ {
+  "id": "g53",
+  "cat": "电话沟通",
+  "phrase": "bad connection",
+  "meaning": "信号不好",
+  "sentence": "I think we've got a bad connection. Let me call you from my mobile.",
+  "translation": "信号不太好，我用手机给你打过去。",
+  "tip": "connection 指通话连接"
+ },
+ {
+  "id": "g54",
+  "cat": "电话沟通",
+  "phrase": "thanks for waiting",
+  "meaning": "久等了",
+  "sentence": "Thanks for waiting. I've got the information you need.",
+  "translation": "久等了，你要的信息我查到了。",
+  "tip": "让对方等之后必说"
+ },
+ {
+  "id": "g55",
+  "cat": "商务差旅",
+  "phrase": "book a flight",
+  "meaning": "订机票",
+  "sentence": "I'd like to book a flight to Singapore on the 12th, returning on the 16th.",
+  "translation": "我想订 12 号去新加坡、16 号回的机票。",
+  "tip": "订票时的完整句式"
+ },
+ {
+  "id": "g56",
+  "cat": "商务差旅",
+  "phrase": "breakfast included",
+  "meaning": "含早餐",
+  "sentence": "Is breakfast included, or do I need to pay separately?",
+  "translation": "早餐包含吗，还是要另外付？",
+  "tip": "入住时必问"
+ },
+ {
+  "id": "g57",
+  "cat": "商务差旅",
+  "phrase": "delayed by",
+  "meaning": "延误了",
+  "sentence": "My flight's been delayed by two hours. I'll be late for the meeting.",
+  "translation": "我的航班延误了两小时，会议我会迟到。",
+  "tip": "提前通知对方"
+ },
+ {
+  "id": "g58",
+  "cat": "商务差旅",
+  "phrase": "late check-out",
+  "meaning": "延迟退房",
+  "sentence": "Could I have a late check-out? My flight isn't until nine.",
+  "translation": "能延迟退房吗？我的航班九点才飞。",
+  "tip": "酒店常用"
+ },
+ {
+  "id": "g59",
+  "cat": "商务差旅",
+  "phrase": "window seat",
+  "meaning": "靠窗座位",
+  "sentence": "I'd prefer a window seat if one is available.",
+  "translation": "如果有的话，我想要靠窗的座位。",
+  "tip": "值机时常用"
+ },
+ {
+  "id": "g60",
+  "cat": "商务差旅",
+  "phrase": "shuttle to the airport",
+  "meaning": "机场接驳车",
+  "sentence": "Do you have a shuttle to the airport?",
+  "translation": "有去机场的接驳车吗？",
+  "tip": "shuttle 指班车/接驳车"
+ },
+ {
+  "id": "g61",
+  "cat": "商务差旅",
+  "phrase": "change my return date",
+  "meaning": "改返程日期",
+  "sentence": "I need to change my return date by one day.",
+  "translation": "我需要把返程日期改一天。",
+  "tip": "改签时的说法"
+ },
+ {
+  "id": "g62",
+  "cat": "商务差旅",
+  "phrase": "business center",
+  "meaning": "商务中心",
+  "sentence": "Is there a business center where I can print documents?",
+  "translation": "有商务中心可以打印文件吗？",
+  "tip": "酒店常设"
+ },
+ {
+  "id": "g63",
+  "cat": "商务差旅",
+  "phrase": "be in town",
+  "meaning": "在城里",
+  "sentence": "I'll be in town for three days and would love to visit your office.",
+  "translation": "我会在城里待三天，很想去你们办公室看看。",
+  "tip": "出差约见的说法"
+ },
+ {
+  "id": "g64",
+  "cat": "商务差旅",
+  "phrase": "luggage didn't arrive",
+  "meaning": "行李没到",
+  "sentence": "My luggage didn't arrive. Could you check on it for me?",
+  "translation": "我的行李没到，能帮我查一下吗？",
+  "tip": "机场柜台常用"
+ },
+ {
+  "id": "g65",
+  "cat": "办公室行政",
+  "phrase": "out of paper",
+  "meaning": "没纸了",
+  "sentence": "The printer on the third floor is out of paper again.",
+  "translation": "三楼的打印机又没纸了。",
+  "tip": "办公室最常见的抱怨"
+ },
+ {
+  "id": "g66",
+  "cat": "办公室行政",
+  "phrase": "set up the video conference room",
+  "meaning": "布置会议室",
+  "sentence": "Could you help me set up the video conference room?",
+  "translation": "能帮我布置一下视频会议室吗？",
+  "tip": "会前准备"
+ },
+ {
+  "id": "g67",
+  "cat": "办公室行政",
+  "phrase": "connect to the VPN",
+  "meaning": "连 VPN",
+  "sentence": "My laptop won't connect to the VPN.",
+  "translation": "我的笔记本连不上 VPN。",
+  "tip": "远程办公高频"
+ },
+ {
+  "id": "g68",
+  "cat": "办公室行政",
+  "phrase": "business cards",
+  "meaning": "名片",
+  "sentence": "I need to order more business cards.",
+  "translation": "我需要再订一些名片。",
+  "tip": "行政采购"
+ },
+ {
+  "id": "g69",
+  "cat": "办公室行政",
+  "phrase": "turn it down",
+  "meaning": "调低一点",
+  "sentence": "The air conditioning is freezing in here. Could we turn it down?",
+  "translation": "这儿空调太冷了，能调低一点吗？",
+  "tip": "turn down 表示调低"
+ },
+ {
+  "id": "g70",
+  "cat": "办公室行政",
+  "phrase": "apply for annual leave",
+  "meaning": "申请年假",
+  "sentence": "How do I apply for annual leave?",
+  "translation": "年假怎么申请？",
+  "tip": "新入职常问"
+ },
+ {
+  "id": "g71",
+  "cat": "办公室行政",
+  "phrase": "take a look",
+  "meaning": "来看一下",
+  "sentence": "The projector isn't working. Can someone take a look?",
+  "translation": "投影仪坏了，能有人来看一下吗？",
+  "tip": "报修时的说法"
+ },
+ {
+  "id": "g72",
+  "cat": "办公室行政",
+  "phrase": "working from home",
+  "meaning": "在家办公",
+  "sentence": "I'll be working from home on Thursday.",
+  "translation": "我周四在家办公。",
+  "tip": "提前告知团队"
+ },
+ {
+  "id": "g73",
+  "cat": "办公室行政",
+  "phrase": "expense form",
+  "meaning": "报销表",
+  "sentence": "Could you send me the expense form?",
+  "translation": "能把报销表发给我吗？",
+  "tip": "报销流程"
+ },
+ {
+  "id": "g74",
+  "cat": "办公室行政",
+  "phrase": "double-booked",
+  "meaning": "重复预订",
+  "sentence": "The meeting room is double-booked. Can we move to another one?",
+  "translation": "会议室被重复预订了，我们能换一间吗？",
+  "tip": "会议室冲突"
+ },
+ {
+  "id": "g75",
+  "cat": "会议沟通",
+  "phrase": "abridged version",
+  "meaning": "精简版",
+  "sentence": "Could you give me the abridged version? I only have five minutes.",
+  "translation": "能给我个精简版吗？我只有五分钟。",
+  "tip": "时间紧时的礼貌请求"
+ },
+ {
+  "id": "g76",
+  "cat": "会议沟通",
+  "phrase": "tell the whole story",
+  "meaning": "说明全部情况",
+  "sentence": "I'm not sure the numbers tell the whole story.",
+  "translation": "我不确定这些数字说明了全部情况。",
+  "tip": "数据有局限：质疑数据解读"
+ },
+ {
+  "id": "g77",
+  "cat": "会议沟通",
+  "phrase": "caveat that",
+  "meaning": "补充一个前提",
+  "sentence": "Let me caveat that with one thing before we move on.",
+  "translation": "在我们往下之前，我先补充一个前提。",
+  "tip": "加限定条件：caveat 作动词"
+ },
+ {
+  "id": "g78",
+  "cat": "会议沟通",
+  "phrase": "another day",
+  "meaning": "改天再谈",
+  "sentence": "That's a conversation for another day. Let's finish this first.",
+  "translation": "这事改天再谈，我们先把这个说完。",
+  "tip": "暂缓话题：不否定但推迟"
+ },
+ {
+  "id": "g79",
+  "cat": "会议沟通",
+  "phrase": "over-engineer",
+  "meaning": "做得太复杂",
+  "sentence": "I'd hate to see us over-engineer this. A simple version would work.",
+  "translation": "我不希望我们把事情做复杂了，简单版就够。",
+  "tip": "别过度设计：克制复杂化"
+ },
+ {
+  "id": "g80",
+  "cat": "会议沟通",
+  "phrase": "agree on the principle",
+  "meaning": "先认同原则",
+  "sentence": "Can we agree on the principle and argue the details later?",
+  "translation": "我们能先认同原则，细节以后再争吗？",
+  "tip": "先定方向：推进决策的技巧"
+ },
+ {
+  "id": "g81",
+  "cat": "会议沟通",
+  "phrase": "flag it to the board",
+  "meaning": "向董事会报备",
+  "sentence": "I'm comfortable with the risk, but let me flag it to the board.",
+  "translation": "我能接受这个风险，但要向董事会报备一下。",
+  "tip": "接受但上报：风险透明"
+ },
+ {
+  "id": "g82",
+  "cat": "会议沟通",
+  "phrase": "reconnect with you",
+  "meaning": "再找你",
+  "sentence": "Let me reconnect with you once I've spoken to legal.",
+  "translation": "我和法务聊完再找你。",
+  "tip": "稍后回复：给明确的下一步"
+ },
+ {
+  "id": "g83",
+  "cat": "会议沟通",
+  "phrase": "elephant in the room",
+  "meaning": "明显存在的问题",
+  "sentence": "There's an elephant in the room we should address.",
+  "translation": "有个明摆着的问题我们该谈了。",
+  "tip": "大家都回避的事：点破沉默"
+ },
+ {
+  "id": "g84",
+  "cat": "会议沟通",
+  "phrase": "benefit of the doubt",
+  "meaning": "先相信",
+  "sentence": "I'll give you the benefit of the doubt this time.",
+  "translation": "这次我先相信你。",
+  "tip": "暂不追究：有保留的信任"
  }
 ]
