@@ -86,6 +86,11 @@
   </div>
 
   <script>
+    // Inline SVG icons to avoid tofu boxes (□) under Latin-only subset webfonts
+    const ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+    const ICON_SPARKLE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/></svg>';
+    const ICON_NOTE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+    const ICON_STOP = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-1px;margin-right:3px;"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
     // =========================================================================
     // =========================================================================
     // STATIC DATA LOADER (content lives in data/*.json so scripts/update_daily.py
@@ -467,36 +472,40 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(102, 386, 876, 300);
 
-      // Tilted crimson stamp seal
+      const isCheckedToday = state.checkedDates.includes(todayStr);
+
+      // Tilted crimson stamp seal (truthful checked-in vs preview state)
       ctx.save();
       ctx.translate(822, 536);
       ctx.rotate(-0.18);
-      ctx.strokeStyle = '#B42318';
+      ctx.strokeStyle = isCheckedToday ? '#B42318' : 'rgba(180, 35, 24, 0.45)';
       ctx.lineWidth = 6;
+      if (!isCheckedToday) ctx.setLineDash([12, 8]);
       ctx.beginPath(); ctx.arc(0, 0, 96, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(0, 0, 82, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = '#B42318';
+      ctx.fillStyle = isCheckedToday ? '#B42318' : 'rgba(180, 35, 24, 0.65)';
       ctx.textAlign = 'center';
       ctx.font = 'bold 24px sans-serif';
-      ctx.fillText('今日已阅', 0, -24);
-      ctx.font = '900 38px Georgia, serif';
-      ctx.fillText('★ 打卡', 0, 18);
+      ctx.fillText(isCheckedToday ? '今日已阅' : '待盖章', 0, -24);
+      ctx.font = '900 36px sans-serif';
+      ctx.fillText(isCheckedToday ? '已打卡' : '加油', 0, 18);
       ctx.font = 'bold 20px sans-serif';
       ctx.fillText(todayStr.slice(5), 0, 52);
       ctx.restore();
 
-      // Streak number
+      // Streak number (real streak, never faked)
       ctx.textAlign = 'left';
       ctx.fillStyle = '#5C5248';
       ctx.font = 'bold 28px sans-serif';
-      ctx.fillText('已连续坚持打卡', 152, 466);
+      ctx.fillText(isCheckedToday ? '已连续坚持打卡' : '当前连续打卡', 152, 466);
 
       ctx.fillStyle = '#B42318';
       ctx.font = '900 132px Georgia, serif';
-      ctx.fillText(String(Math.max(1, streak)), 148, 608);
+      ctx.fillText(String(streak), 148, 608);
 
-      const numW = ctx.measureText(String(Math.max(1, streak))).width;
+      const numW = ctx.measureText(String(streak)).width;
       ctx.fillStyle = '#1F1B18';
       ctx.font = 'bold 42px sans-serif';
       ctx.fillText('天', 168 + numW, 600);
@@ -537,7 +546,7 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#9A3412';
       ctx.font = 'bold 26px sans-serif';
-      ctx.fillText('✦ 今日能量签', 148, 956);
+      ctx.fillText('今日能量签', 148, 956);
 
       ctx.fillStyle = '#1F1B18';
       ctx.font = 'italic 36px Georgia, serif';
@@ -571,7 +580,7 @@
       showModal(`
         <div class="flex items-center justify-between mb-2.5">
           <h3 class="font-masthead text-lg font-bold text-[#1F1B18]">今日成就打卡海报</h3>
-          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-[#EAE0CC] text-[#1F1B18] text-sm">✕</button>
+          <button type="button" onclick="closeModal()" aria-label="关闭" class="w-8 h-8 rounded-full bg-[#EAE0CC] text-[#1F1B18] flex items-center justify-center">${ICON_CLOSE}</button>
         </div>
         <p class="text-[11.5px] text-[#5C5248] mb-2.5">手机上<strong>长按图片即可保存到相册</strong>，再发朋友圈 / 小红书；也可以点下方按钮保存或分享。</p>
         <div class="rounded-xl overflow-hidden border border-[#D5C9B4] shadow-md mb-3 bg-[#F5EFE3]">
@@ -594,7 +603,7 @@
           await navigator.share({
             files: [file],
             title: 'Open Up · 开口 每日打卡',
-            text: `我已经在「开口」连续打卡 ${Math.max(1, getStreak())} 天啦！`
+            text: getStreak() > 0 ? `我已经在「开口」连续打卡 ${getStreak()} 天啦！` : (new Set(state.checkedDates).size > 0 ? `我已经在「开口」累计打卡 ${new Set(state.checkedDates).size} 天啦！` : '我在「开口」开启每日英语打卡啦！')
           });
         } else {
           showToast('当前浏览器不支持直接呼起分享，请长按图片保存');
@@ -635,7 +644,7 @@
 
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="openSharePosterModal()" class="py-2.5 rounded-xl btn-crimson text-xs font-bold">📸 生成分享海报</button>
-            <button type="button" onclick="closeModal()" class="py-2.5 rounded-xl btn-ink text-xs font-bold">收下鼓励 ✦</button>
+            <button type="button" onclick="closeModal()" class="py-2.5 rounded-xl btn-ink text-xs font-bold">收下鼓励 ${ICON_SPARKLE}</button>
           </div>
         </div>
       `);
@@ -663,7 +672,7 @@
       showModal(`
         <div class="flex items-center justify-between mb-2">
           <h3 class="font-masthead text-base font-bold text-[#1F1B18]">恢复学习进度备份</h3>
-          <button type="button" onclick="closeModal()" class="w-7 h-7 rounded-full bg-[#EAE0CC] text-xs">✕</button>
+          <button type="button" onclick="closeModal()" aria-label="关闭" class="w-7 h-7 rounded-full bg-[#EAE0CC] text-[#1F1B18] flex items-center justify-center">${ICON_CLOSE}</button>
         </div>
         <p class="text-xs text-[#5C5248] mb-3 leading-relaxed">选择之前导出的 JSON 备份文件，即可把打卡天数、段位 XP 和收藏夹恢复到这台手机。</p>
         <input id="importFileInput" type="file" accept=".json,application/json" onchange="handleImportFile(event)"
@@ -905,7 +914,8 @@
       phraseWord: null,
       phraseScene: null,
       shadowCard: null,
-      homeFilter: 'all'
+      homeFilter: 'all',
+      homeSpeaking: false
     };
 
     let mediaRecorder = null;
@@ -983,6 +993,7 @@
       render();
       const main = document.getElementById('mainContent');
       if (main) main.scrollTop = 0;
+      window.scrollTo(0, 0);
     }
 
     function jumpToPlanTask(tab, libMode, meTab) {
@@ -1146,6 +1157,8 @@
       if (mediaRecorder && mediaRecorder.state === 'recording') { try { mediaRecorder.stop(); } catch (e) {} }
       clearKaraokeHighlight();
       ui.shadowStatus = 'idle';
+      ui.homeSpeaking = false;
+      if (typeof updateHomeSpeakBtn === 'function') updateHomeSpeakBtn();
     }
 
 
@@ -1620,7 +1633,7 @@
       showModal(`
         <div class="flex items-center justify-between mb-3">
           <h3 class="font-masthead text-lg font-bold text-[#1F1B18]">把简报装到手机主屏幕</h3>
-          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-[#EAE0CC] text-[#1F1B18] text-sm">✕</button>
+          <button type="button" onclick="closeModal()" aria-label="关闭" class="w-8 h-8 rounded-full bg-[#EAE0CC] text-[#1F1B18] flex items-center justify-center">${ICON_CLOSE}</button>
         </div>
         <p class="text-xs text-[#5C5248] mb-4 leading-relaxed">添加到主屏幕后可全屏打开，像订阅一份每日报纸 App 一样随时随地学 10/20/30 分钟。</p>
         <div class="space-y-3 mb-4">
@@ -1723,7 +1736,7 @@
           if (IELTS_DATA.some(x => x.id === id)) return;
           IELTS_DATA.unshift({
             id, topic: v.topic || '今日热词', band: v.band || 'News', word: v.word, pos: v.pos || '',
-            ipa: v.ipa || '', meaning: v.meaning || '', synonyms: v.synonyms || '',
+            ipa: v.ipa || '', synonyms: v.synonyms || '',
             collocation: v.collocation || '', sentence: v.sentence, translation: zhOrEmpty(v.translation), meaning: zhOrEmpty(v.meaning) || v.meaning || '',
             isLive: true
           });
@@ -1960,11 +1973,36 @@
     }
 
 
+    function updateHomeSpeakBtn() {
+      const btn = document.getElementById('homeSpeakBtn');
+      if (!btn) return;
+      if (ui.homeSpeaking) {
+        btn.className = 'px-4 py-2.5 rounded-xl btn-crimson text-sm font-bold shrink-0 inline-flex items-center justify-center';
+        btn.innerHTML = ICON_STOP + '停止';
+        btn.setAttribute('aria-label', '停止朗读');
+      } else {
+        btn.className = 'px-4 py-2.5 rounded-xl btn-paper text-sm font-bold shrink-0';
+        btn.innerHTML = '🔊 听';
+        btn.setAttribute('aria-label', '朗读当前卡片');
+      }
+    }
+
     function speakHomeCard() {
+      if (ui.homeSpeaking) {
+        stopSpeechOnly();
+        ui.homeSpeaking = false;
+        updateHomeSpeakBtn();
+        return;
+      }
       const deck = getHomeDeck();
       const card = deck[ui.homeCardIdx % deck.length];
       if (!card) return;
-      speakText(card.speakText || card.main);
+      speakText(card.speakText || card.main, {
+        onState: st => {
+          ui.homeSpeaking = (st === 'playing');
+          updateHomeSpeakBtn();
+        }
+      });
     }
 
     function reshuffleHomeDeck() {
@@ -1983,6 +2021,7 @@
     }
 
     function goHomeCard(delta) {
+      if (ui.homeSpeaking) { stopSpeechOnly(); ui.homeSpeaking = false; updateHomeSpeakBtn(); }
       playFlipSound();
       const deck = getHomeDeck();
       const cardEl = document.getElementById('homeSwipeCard');
@@ -2176,7 +2215,7 @@
       showModal(`
         <div class='flex items-center justify-between mb-2'>
           <span class='text-[11px] tracking-widest uppercase text-[#8C7F70]'>今日简报 · ${escapeHtml(LIVE_NEWS_UPDATED || '')}</span>
-          <button type='button' onclick='closeModal()' class='text-sm text-[#8C7F70]'>✕</button>
+          <button type='button' onclick='closeModal()' aria-label='关闭' class='w-7 h-7 rounded-full text-[#8C7F70] hover:text-[#1F1B18] flex items-center justify-center'>${ICON_CLOSE}</button>
         </div>
         <div class='divide-y divide-dashed divide-[#D5C9B4]'>
           ${news.map(n => `
@@ -2202,7 +2241,7 @@
       showModal(`
         <div class='flex items-center justify-between mb-2'>
           <span class='text-[11px] tracking-widest uppercase text-[#8C7F70]'>今日翻译 ${i + 1}/${list.length} · ${isEn ? '中译英' : '英译中'}</span>
-          <button type='button' onclick='closeModal()' class='text-sm text-[#8C7F70]'>✕</button>
+          <button type='button' onclick='closeModal()' aria-label='关闭' class='w-7 h-7 rounded-full text-[#8C7F70] hover:text-[#1F1B18] flex items-center justify-center'>${ICON_CLOSE}</button>
         </div>
         <p class='font-editorial text-[15px] text-[#1F1B18] leading-relaxed mb-3'>${escapeHtml(t.source || '')}</p>
         <textarea id='transInput' oninput="ui.transAnswers = ui.transAnswers || {}; ui.transAnswers['${t.id}'] = this.value;"
@@ -2346,13 +2385,13 @@
           </section>
         </div>
         <div class='flex items-center justify-between gap-2 mt-1'>
-          <button type='button' onclick='goShadowCard(-1)' class='px-4 py-2 rounded-xl btn-paper text-xs font-bold'>← 上一句</button>
-          <button type='button' onclick='goShadowCard(1)' class='px-4 py-2 rounded-xl btn-crimson text-xs font-bold'>下一句 →</button>
+          <button type='button' onclick='goShadowCard(-1)' class='px-4 py-2 rounded-xl btn-paper text-xs font-bold'>← ${item.isParagraph ? '上一段' : '上一句'}</button>
+          <button type='button' onclick='goShadowCard(1)' class='px-4 py-2 rounded-xl btn-crimson text-xs font-bold'>${item.isParagraph ? '下一段' : '下一句'} →</button>
         </div>`;
     }
     function shadowHintHtml() {
       return `<div class='flex items-center justify-between gap-2 mb-2'>
-          <div class='font-hand text-[13px] text-[#B42318]'>✎ 轻点单词查中文 · 听示范会跟着读到哪画到哪</div>
+          <div class='font-hand text-[13px] text-[#B42318]'>${ICON_NOTE} 轻点单词查中文 · 听示范会跟着读到哪画到哪</div>
           <button type='button' onclick="toggleShadowMode('dictation')" class='shrink-0 px-2.5 py-1 rounded-lg btn-paper text-[11px] font-bold'>听写模式</button>
         </div>`;
     }
@@ -2552,7 +2591,7 @@
           <h2 class='font-masthead text-[24px] font-black leading-[1.22] mb-2.5 text-[#1F1B18]'>${escapeHtml(lead.title || lead.phrase || '')}</h2>
           <p class='font-editorial text-[15.5px] leading-[1.8] text-[#1F1B18] mb-2.5 lead lead-drop'>${escapeHtml(lead.sentence || '')}</p>
           ${lead.translation ? `<p class='text-[14px] text-[#5C5248] leading-relaxed mb-2.5'>${escapeHtml(lead.translation)}</p>` : ''}
-          ${lead.note ? `<div class='text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded border border-[#1B5E3A]/20 mb-2.5'>✎ ${escapeHtml(lead.note)}</div>` : ''}
+          ${lead.note ? `<div class='text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded border border-[#1B5E3A]/20 mb-2.5'>${ICON_NOTE} ${escapeHtml(lead.note)}</div>` : ''}
           <div class='flex items-center gap-2'>
             <button type='button' onclick="openShadowWithItem('${lead.id}','scmp')" class='px-3.5 py-2 rounded-xl btn-ink text-xs font-bold'>🎙️ 跟读这条</button>
             ${lead.url ? `<a href='${escapeHtml(lead.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>原文↗</a>` : ''}
@@ -2870,7 +2909,7 @@
         <div class='text-[13px] font-bold text-[#B42318] tracking-wide mb-1.5'>${escapeHtml(card.title)}</div>
         <p class='font-editorial text-[21px] font-semibold text-[#1F1B18] leading-[1.58] mb-3'>${renderTapText(card.main, card.title, 'card')}</p>
         <p class='text-[15px] text-[#5C5248] leading-[1.6] pt-2.5 border-t border-dashed border-[#D5C9B4] mb-2.5'>${escapeHtml(zhOrEmpty(card.sub))}</p>
-        ${card.tip ? `<div class='font-hand text-[13.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20'>✎ ${escapeHtml(card.tip)}</div>` : ''}`;
+        ${card.tip ? `<div class='font-hand text-[13.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded-lg border border-[#1B5E3A]/20'>${ICON_NOTE} ${escapeHtml(card.tip)}</div>` : ''}`;
     }
 
     function wordSheetHtml(src) {
@@ -2886,7 +2925,7 @@
           </div>
           <div class='flex items-center gap-1.5 shrink-0'>
             <button type='button' onclick="speakText('${escapeHtml(w.word)}')" class='px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold'>🔊</button>
-            <button type='button' onclick="${closer}" class='w-6 h-6 rounded bg-black/10 text-[#1F1B18] text-xs'>✕</button>
+            <button type='button' onclick="${closer}" aria-label='关闭' class='w-6 h-6 rounded bg-black/10 text-[#1F1B18] flex items-center justify-center'>${ICON_CLOSE}</button>
           </div>
         </div>`;
     }
@@ -2898,8 +2937,8 @@
           <div class='flex items-center justify-between gap-2 mb-4'>
             <span class='sticker-tag ${card.badgeColor} text-[12px] font-bold px-2.5 py-1 rounded-lg'>${escapeHtml(card.badge)}</span>
             <div class='flex items-center gap-1.5'>
-              <button type='button' onclick='toggleFlipSound()' class='px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#5C5248] bg-[#F5EFE3] border-[#D5C9B4]'}'>${state.soundEnabled === false ? '🔇' : '🔈'}</button>
-              <button type='button' onclick='reshuffleHomeDeck()' class='px-2 py-1 rounded-lg text-[11px] font-bold text-[#5C5248] bg-[#F5EFE3] border border-[#D5C9B4]'>🎲</button>
+              <button type='button' onclick='toggleFlipSound()' aria-label='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' title='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' class='px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#5C5248] bg-[#F5EFE3] border-[#D5C9B4]'}'>${state.soundEnabled === false ? '🔇' : '🔈'}</button>
+              <button type='button' onclick='reshuffleHomeDeck()' aria-label='随机换一批' title='随机换一批' class='px-2 py-1 rounded-lg text-[11px] font-bold text-[#5C5248] bg-[#F5EFE3] border border-[#D5C9B4]'>🎲</button>
               <button type='button' onclick="toggleBookmark('${card.id}')" class='w-8 h-8 rounded-lg flex items-center justify-center text-lg border ${isBookmarked ? 'bg-[#FDF2F2] border-[#B42318]/40 text-[#B42318]' : 'bg-[#F5EFE3] border-[#D5C9B4] text-[#9C8E7A]'}'>${isBookmarked ? '★' : '☆'}</button>
             </div>
           </div>
@@ -2908,7 +2947,7 @@
         </div>
         <div>
           <div class='flex items-center gap-2 pt-4 mt-4 border-t border-[#EAE0CC]'>
-            <button type='button' onclick='speakHomeCard()' class='px-4 py-2.5 rounded-xl btn-paper text-sm font-bold shrink-0'>🔊 听</button>
+            <button type='button' ${isTop ? "id='homeSpeakBtn'" : ''} onclick='speakHomeCard()' aria-label='${isTop && ui.homeSpeaking ? '停止朗读' : '朗读当前卡片'}' class='px-4 py-2.5 rounded-xl ${isTop && ui.homeSpeaking ? 'btn-crimson inline-flex items-center justify-center' : 'btn-paper'} text-sm font-bold shrink-0'>${isTop && ui.homeSpeaking ? ICON_STOP + '停止' : '🔊 听'}</button>
             ${card.isEmptyPrompt
               ? `<button type='button' onclick="ui.libMode='custom'; setTab('library');" class='flex-1 py-2.5 rounded-xl btn-crimson text-sm font-bold'>＋ 去添加我的弹药</button>`
               : card.kind === 'group'
@@ -2951,7 +2990,7 @@
           <span class='font-hand text-[12px] text-[#9A3412] shrink-0'>${rankInfo.current.icon} Lv.${rankInfo.current.level} · ${streak}天</span>
         </div>
 
-        <div class='flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-1'>
+        <div class='flex gap-1.5 overflow-x-auto no-scrollbar filter-scroll-fade pb-2 mb-1'>
           ${[
             { k: 'all', l: '全部随机' },
             { k: 'phrase', l: '短句' },
@@ -2974,7 +3013,7 @@
         </div>
 
         <div class='deck-stage'>
-          ${nextCard ? `<article id='homeNextCard' class='swipe-card next-card p-5 min-h-[340px] flex flex-col justify-between'>${cardInnerHtml(nextCard, false)}</article>` : ''}
+          ${nextCard ? `<article id='homeNextCard' class='swipe-card next-card p-5 flex flex-col justify-between'>${cardInnerHtml(nextCard, false)}</article>` : ''}
           <article id='homeSwipeCard' class='swipe-card p-5 min-h-[340px] flex flex-col justify-between'>${cardInnerHtml(card, true)}</article>
         </div>
 
@@ -3007,7 +3046,7 @@
 
         <section class='paper-card rounded-xl px-3.5 py-3 bg-[#FEF9EC] border-[#D8C7A2]'>
           <div class='flex items-center justify-between gap-2 mb-1'>
-            <span class='font-hand text-[13px] font-bold text-[#9A3412]'>✦ 今日能量签</span>
+            <span class='font-hand text-[13px] font-bold text-[#9A3412]'>${ICON_SPARKLE} <span>今日能量签</span></span>
             <div class='flex items-center gap-2.5'>
               <button type='button' onclick='speakCurrentQuote()' class='text-xs font-bold text-[#5C5248]'>🔊</button>
               <button type='button' onclick='nextDailyQuote()' class='text-[11px] font-bold text-[#9A3412] underline decoration-dotted'>换一句</button>
@@ -3087,7 +3126,7 @@
                 <h3 class="font-masthead text-[15px] font-bold text-[#1F1B18] mb-1.5">${escapeHtml(s.title)}</h3>
                 <p class="font-editorial text-[14px] text-[#1F1B18] leading-[1.65] mb-2">${escapeHtml(s.sentence)}</p>
                 <p class="text-[12px] text-[#5C5248] leading-relaxed mb-2">${escapeHtml(s.translation)}</p>
-                <div class="font-hand text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-2.5">✎ ${escapeHtml(s.note)}</div>
+                <div class="font-hand text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-2.5">${ICON_NOTE} ${escapeHtml(s.note)}</div>
                 <div class="flex gap-2">
                   <button type="button" onclick="speakScmpItem('${s.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
                   <button type="button" onclick="openShadowWithItem('${s.id}', 'scmp')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
@@ -3116,7 +3155,7 @@
                 <p class="font-editorial text-[13.5px] text-[#1F1B18] leading-[1.68] mb-2">${escapeHtml(p.text)}</p>
                 <p class="text-[11.5px] text-[#5C5248] leading-relaxed mb-2">${escapeHtml(p.translation)}</p>
                 <div class="font-hand text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-3">
-                  ✎ 核心衔接词：${p.connectors.map(c => escapeHtml(c)).join(' · ')}
+                  ${ICON_NOTE} 核心衔接词：${p.connectors.map(c => escapeHtml(c)).join(' · ')}
                 </div>
                 <div class="flex gap-2">
                   <button type="button" onclick="speakParagraph('${p.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 听整段</button>
@@ -3149,7 +3188,7 @@
                   <div class="font-editorial text-[13px] text-[#1F1B18] leading-relaxed">${escapeHtml(t.sentence)}</div>
                   <div class="text-[11px] text-[#5C5248] mt-1">${escapeHtml(t.translation)}</div>
                 </div>
-                <div class="font-hand text-[12.5px] text-[#5C5248] mb-2.5">✎ ${escapeHtml(t.tip)}</div>
+                <div class="font-hand text-[12.5px] text-[#5C5248] mb-2.5">${ICON_NOTE} ${escapeHtml(t.tip)}</div>
                 <div class="flex gap-2">
                   <button type="button" onclick="speakTradeItem('${t.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
                   <button type="button" onclick="openShadowWithItem('${t.id}', 'trade')" class="flex-1 py-1.5 rounded-lg btn-crimson text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
@@ -3184,7 +3223,7 @@
                   <div class="font-editorial text-[13px] text-[#1F1B18] leading-relaxed">${escapeHtml(g.sentence)}</div>
                   <div class="text-[11px] text-[#5C5248] mt-1">${escapeHtml(g.translation)}</div>
                 </div>
-                <div class="font-hand text-[12.5px] text-[#5C5248] mb-2.5">✎ ${escapeHtml(g.tip)}</div>
+                <div class="font-hand text-[12.5px] text-[#5C5248] mb-2.5">${ICON_NOTE} ${escapeHtml(g.tip)}</div>
                 <div class="flex gap-2">
                   <button type="button" onclick="speakGlobalItem('${g.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
                   <button type="button" onclick="openShadowWithItem('${g.id}', 'global')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
@@ -3226,7 +3265,7 @@
                   <div class="font-editorial text-[13px] text-[#1F1B18] leading-relaxed">${escapeHtml(item.sentence)}</div>
                   <div class="text-[11px] text-[#5C5248] mt-1">${escapeHtml(item.translation)}</div>
                 </div>
-                <div class="font-hand text-[13px] text-[#5C5248] mb-2.5">✎ 升级：<span class="line-through opacity-70">${escapeHtml(item.basic)}</span> → <span class="text-[#1E3A5F] font-bold">${escapeHtml(item.phrase)}</span> · ${escapeHtml(item.tip)}</div>
+                <div class="font-hand text-[13px] text-[#5C5248] mb-2.5">${ICON_NOTE} 升级：<span class="line-through opacity-70">${escapeHtml(item.basic)}</span> → <span class="text-[#1E3A5F] font-bold">${escapeHtml(item.phrase)}</span> · ${escapeHtml(item.tip)}</div>
                 <div class="flex gap-2">
                   <button type="button" onclick="speakBizSentence('${item.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
                   <button type="button" onclick="openShadowWithItem('${item.id}', 'business')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
@@ -3261,7 +3300,7 @@
                 <div class="font-masthead text-[15px] font-bold text-[#1F1B18] mb-1">${escapeHtml(e.phrase)}</div>
                 <p class="font-editorial text-[14px] text-[#1F1B18] leading-relaxed mb-1.5">${escapeHtml(e.sentence)}</p>
                 <p class="text-xs text-[#5C5248] leading-relaxed mb-2">${escapeHtml(e.translation)}</p>
-                <div class="font-hand text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-3">✎ ${escapeHtml(e.note)}</div>
+                <div class="font-hand text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-3">${ICON_NOTE} ${escapeHtml(e.note)}</div>
                 <div class="flex gap-2">
                   <button type="button" onclick="speakEditorial('${e.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
                   <button type="button" onclick="openShadowWithItem('${e.id}', 'editorial')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
@@ -3285,7 +3324,7 @@
                 <div class="font-editorial text-[16px] font-bold text-[#1F1B18] mb-1">${escapeHtml(d.phrase)}</div>
                 <p class="font-editorial text-[13.5px] text-[#1F1B18] leading-relaxed mb-1">${escapeHtml(d.sentence)}</p>
                 <p class="text-xs text-[#5C5248] mb-2">${escapeHtml(d.translation)}</p>
-                <div class="font-hand text-[13px] text-[#5C5248] mb-3">✎ ${escapeHtml(d.tip)}</div>
+                <div class="font-hand text-[13px] text-[#5C5248] mb-3">${ICON_NOTE} ${escapeHtml(d.tip)}</div>
                 <div class="flex gap-2">
                   <button type="button" onclick="speakDailyItem('${d.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 听语气</button>
                   <button type="button" onclick="openShadowWithItem('${d.id}', 'daily')" class="flex-1 py-1.5 rounded-lg btn-crimson text-xs font-bold">🎙️ 跟读模仿</button>
@@ -3567,8 +3606,8 @@
           <div class="deck-ghost deck-ghost-1"></div>
 
           <section id="shadowSwipeCard" class="swipe-card p-4 sm:p-5">
-            <span class="swipe-hint-badge swipe-hint-left">下一句 →</span>
-            <span class="swipe-hint-badge swipe-hint-right">← 上一句</span>
+            <span class="swipe-hint-badge swipe-hint-left">${item.isParagraph ? '下一段' : '下一句'} →</span>
+            <span class="swipe-hint-badge swipe-hint-right">← ${item.isParagraph ? '上一段' : '上一句'}</span>
 
             <div class="flex items-center justify-between mb-2">
               <div class="flex items-center gap-1.5">
@@ -3582,7 +3621,7 @@
 
             ${item.isParagraph ? `<div class="text-[12px] font-bold text-[#1E3A5F] mb-1.5">${escapeHtml(item.keyword)}</div>` : ''}
             <div class="font-editorial ${item.isParagraph ? 'text-[17px] leading-[1.85]' : 'text-[21px] leading-[1.68]'} font-semibold text-[#1F1B18] mb-3">${interactiveSentenceHtml}</div>
-            ${item.isParagraph ? `<div class="font-hand text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-2.5">✎ ${escapeHtml(item.meaning)}</div>` : ''}
+            ${item.isParagraph ? `<div class="font-hand text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-2.5">${ICON_NOTE} ${escapeHtml(item.meaning)}</div>` : ''}
 
             <!-- Inline Sticky-Note Dictionary Card -->
             ${ui.selectedWord ? `
@@ -3597,7 +3636,7 @@
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="speakSelectedWord()" class="px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold">🔊 读</button>
-                    <button type="button" onclick="ui.selectedWord=null; render();" class="w-6 h-6 rounded bg-black/10 text-[#1F1B18] text-xs">✕</button>
+                    <button type="button" onclick="ui.selectedWord=null; render();" aria-label="关闭" class="w-6 h-6 rounded bg-black/10 text-[#1F1B18] flex items-center justify-center">${ICON_CLOSE}</button>
                   </div>
                 </div>
               </div>
@@ -3676,16 +3715,16 @@
 
           <div class="grid grid-cols-2 gap-2 pt-2 border-t border-dashed border-[#D5C9B4]">
             <button type="button" onclick="logShadowPractice('${item.id}'); goShadowCard(1);"
-              class="py-2 rounded-lg bg-[#1B5E3A] text-white text-xs font-bold">✓ 已跟读，下一句</button>
+              class="py-2 rounded-lg bg-[#1B5E3A] text-white text-xs font-bold">✓ 已跟读，${item.isParagraph ? '下一段' : '下一句'}</button>
             <button type="button" onclick="logShadowPractice('${item.id}'); render();"
               class="py-2 rounded-lg btn-paper text-xs font-bold">再练一遍 (+15 XP)</button>
           </div>
         </section>
 
         <div class="flex items-center justify-between">
-          <button type="button" onclick="goShadowCard(-1)" class="px-4 py-2 rounded-lg btn-paper text-xs font-bold">← 上一句</button>
+          <button type="button" onclick="goShadowCard(-1)" class="px-4 py-2 rounded-lg btn-paper text-xs font-bold">← ${item.isParagraph ? '上一段' : '上一句'}</button>
           <span class="text-xs font-bold text-[#5C5248]">${ui.shadowIndex + 1} / ${list.length}</span>
-          <button type="button" onclick="goShadowCard(1)" class="px-4 py-2 rounded-lg btn-paper text-xs font-bold">下一句 →</button>
+          <button type="button" onclick="goShadowCard(1)" class="px-4 py-2 rounded-lg btn-paper text-xs font-bold">${item.isParagraph ? '下一段' : '下一句'} →</button>
         </div>
       `;
     }
@@ -3777,7 +3816,7 @@
         const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const done = state.checkedDates.includes(key);
         const isToday = d === now.getDate();
-        cells += `<div class="h-8 rounded-full flex items-center justify-center text-xs font-bold ${done ? 'bg-[#B42318] text-white' : isToday ? 'border border-[#B42318] text-[#B42318]' : 'text-[#5C5248]'}">${d}</div>`;
+        cells += `<div class="w-8 h-8 mx-auto rounded-full flex items-center justify-center text-xs font-bold ${done ? 'bg-[#B42318] text-white' : isToday ? 'border border-[#B42318] text-[#B42318]' : 'text-[#5C5248]'}">${d}</div>`;
       }
 
       const bms = [];
@@ -3908,7 +3947,7 @@
               }).join('')}
             </div>
             ${ui.quizSelected !== null ? `
-              <div class="font-hand text-[13px] text-[#5C5248] bg-[#F5EFE3] p-2.5 rounded mb-3">✎ ${escapeHtml(q.explain)}</div>
+              <div class="font-hand text-[13px] text-[#5C5248] bg-[#F5EFE3] p-2.5 rounded mb-3">${ICON_NOTE} ${escapeHtml(q.explain)}</div>
               <button type="button" onclick="nextQuizQuestion()" class="w-full py-2.5 rounded-lg btn-ink text-xs font-bold">${ui.quizIndex + 1 < ui.quizQuestions.length ? '下一题 →' : '完成小测'}</button>
             ` : ''}
           </div>
