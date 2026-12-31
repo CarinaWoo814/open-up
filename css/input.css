@@ -106,7 +106,7 @@
     .main-scroll {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 15px 96px 15px;
+      padding: 14px 15px 100px 15px;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -214,7 +214,7 @@
       margin: 0 -1px;
       border-radius: 4px;
       cursor: pointer;
-      border-bottom: 1.5px dotted rgba(92, 82, 72, 0.45);
+      border-bottom: 1.5px dotted rgba(92, 82, 72, 0.22);
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
     .tap-word:hover,
@@ -297,14 +297,27 @@
 
     /* Bottom Navigation */
     .bottom-nav {
-      position: sticky;
+      position: fixed;
       bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
       z-index: 30;
       background: rgba(245, 239, 227, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-top: 2px solid var(--rule);
       padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 640px) {
+      .bottom-nav {
+        bottom: 16px;
+        border-radius: 0 0 22px 22px;
+        border-left: 1.5px solid #C6B9A3;
+        border-right: 1.5px solid #C6B9A3;
+        border-bottom: 1.5px solid #C6B9A3;
+      }
     }
     .nav-btn.is-active {
       color: var(--ink);
@@ -339,7 +352,7 @@
     .deck-stage {
       position: relative;
       padding: 6px 2px 18px;
-      min-height: 360px;
+      min-height: 0;
       touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
@@ -450,7 +463,7 @@
 :root {
   --font-display: 'Playfair Display', Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'STSong', 'SimSun', serif;
   --font-body: 'Lora', Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'STSong', 'SimSun', serif;
-  --font-ui: 'Lora', Georgia, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-ui: 'Lora', Georgia, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Apple Color Emoji', 'Segoe UI Symbol', 'Noto Sans Symbols 2', sans-serif;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .18 0 0 0 0 .13 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -536,8 +549,7 @@ html, body {
   hyphens: auto;
 }
 .lead {
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: left;
 }
 .lead-drop::first-letter {
   float: left;
@@ -570,3 +582,163 @@ html, body {
 .text-\[10px\], .text-\[10\.5px\], .text-\[11px\], .text-\[12px\] { font-family: var(--font-ui); }
 
 @tailwind utilities;
+/* ---------- tap-to-define words on cards ---------- */
+.card-word {
+  font-weight: 700;
+  color: var(--ink);
+  background: linear-gradient(180deg, transparent 62%, rgba(253, 224, 71, 0.45) 62%);
+  border-bottom: 1.5px dotted rgba(180, 35, 24, 0.5);
+  padding: 0 1px;
+  border-radius: 3px;
+}
+.card-word:active { background: rgba(253, 224, 71, 0.75); }
+
+/* ---------- library: larger, more readable type ---------- */
+.lib-boost .text-\[10\.5px\] { font-size: 12px; }
+.lib-boost .text-\[11px\] { font-size: 12.5px; }
+.lib-boost .text-\[12px\] { font-size: 13.5px; }
+.lib-boost .text-\[12\.5px\] { font-size: 14px; }
+.lib-boost .text-\[13px\] { font-size: 14.5px; }
+.lib-boost .text-\[13\.5px\] { font-size: 15px; }
+
+@font-face {
+  font-family: 'UnifrakturMaguntia';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/blackletter.woff2') format('woff2');
+}
+.font-blackletter { font-family: 'UnifrakturMaguntia', 'Playfair Display', Georgia, serif; }
+
+/* ---------- journal (手帐) cards ---------- */
+.journal-card {
+  position: relative;
+  background-color: #FFFDF8;
+  background-image: var(--grain);
+  background-size: 220px 220px;
+  border: 1px solid #D8CBB3;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 12px 22px -14px rgba(31, 27, 24, 0.4),
+    2px 3px 0 rgba(45, 38, 32, 0.07);
+}
+.journal-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 8px;
+  background-image:
+    linear-gradient(135deg, #FFFDF8 50%, transparent 50%),
+    linear-gradient(225deg, #FFFDF8 50%, transparent 50%);
+  background-size: 12px 8px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 1px 0 rgba(45, 38, 32, 0.14));
+}
+.dotted-paper {
+  background-image: radial-gradient(rgba(45, 38, 32, 0.13) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* ---------- newspaper ---------- */
+.np-masthead { text-align: center; border-bottom: 3px solid var(--rule); }
+.np-dateline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--rule);
+}
+.np-dateline > div {
+  padding: 5px 6px;
+  text-align: center;
+  border-right: 1px solid var(--rule);
+}
+.np-dateline > div:last-child { border-right: none; }
+.np-kicker {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  font-weight: 700;
+}
+.np-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--crimson);
+}
+.np-wire {
+  background: #1F1B18;
+  color: #F5EFE3;
+  border-radius: 4px;
+  padding: 12px;
+}
+.np-board-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px dotted rgba(45, 38, 32, 0.25);
+}
+.np-board-row:last-child { border-bottom: none; }
+
+/* ---------- real card stack: the next card peeks out above the top one ---------- */
+.deck-stage { position: relative; }
+.next-card {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 6px;
+  bottom: 18px;
+  max-height: calc(100% - 24px);
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.filter-scroll-fade {
+  padding-right: 28px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 32px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 32px), transparent 100%);
+}
+.swipe-card { z-index: 2; }
+
+/* ---------- real paper textures ---------- */
+.np-paper {
+  background-color: #E8E2D4;
+  background-image: url('../img/paper-news.jpg');
+  background-size: 640px 640px;
+}
+
+/* ---------- journal scraps (手帐) ---------- */
+.journal-card {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 26px;
+  padding: 18px 16px 20px;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+.journal-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #F7F1E4;
+  background-image: url('../img/paper-kraft.jpg');
+  background-size: 560px 560px;
+  -webkit-mask-image: url('../img/torn-mask.png');
+  mask-image: url('../img/torn-mask.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  filter: drop-shadow(0 12px 18px rgba(31, 27, 24, 0.28));
+}
+.journal-card::after { content: none; }
+/* one paper for every card: only a barely-there tilt so it still feels hand-placed */
+.journal-card:nth-child(odd) { transform: rotate(-0.3deg); }
+.journal-card:nth-child(even) { transform: rotate(0.25deg); }
+.journal-card .tape-strip { top: 10px; width: 76px; height: 20px; }
