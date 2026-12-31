@@ -76,6 +76,9 @@
       </div>
     </nav>
 
+    <!-- Floating Stop Button (shown only while playing on shadow page) -->
+    <button id="shadowFloatingStop" type="button" onclick="stopShadowPlayback()" aria-label="停止朗读" style="bottom: 88px;" class="hidden fixed left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full btn-crimson text-xs font-bold shadow-lg items-center gap-1.5 whitespace-nowrap active:scale-95 transition"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><span>正在朗读 · 点此停止</span></button>
+
     <!-- Toast -->
     <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F1B18] text-[#FCF9F2] text-xs font-medium shadow-lg whitespace-nowrap max-w-[90vw] truncate"></div>
 
@@ -1159,6 +1162,7 @@
       ui.shadowStatus = 'idle';
       ui.homeSpeaking = false;
       if (typeof updateHomeSpeakBtn === 'function') updateHomeSpeakBtn();
+      if (typeof updateShadowPlayUi === 'function') updateShadowPlayUi();
     }
 
 
@@ -1247,14 +1251,8 @@
         const isNow = i === idx;
         el.classList.toggle('read-word', isPast);
         el.classList.toggle('speaking-word', isNow);
-        if (isNow) activeEl = el;
       });
-      if (activeEl) {
-        const rect = activeEl.getBoundingClientRect();
-        if (rect.bottom > window.innerHeight - 130 || rect.top < 110) {
-          try { activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
-        }
-      }
+      // Do not call scrollIntoView() during playback: it hijacks user scroll and prevents tapping Stop.
     }
 
     // Reading finished: the whole sentence stays marked up.
@@ -2326,9 +2324,10 @@
       const list = getShadowList();
       const item = list[ui.shadowIndex % list.length];
       if (!item) return;
+      if (ui.shadowStatus === 'playing') { stopShadowPlayback(); return; }
       speakText(item.text, {
         rate: rate || undefined,
-        onState: st => { ui.shadowStatus = st; render(); }
+        onState: st => { ui.shadowStatus = st; updateShadowPlayUi(); }
       });
     }
 
@@ -3663,10 +3662,10 @@
         <section class="paper-card rounded-xl p-4 mb-3">
           <div class="flex items-center justify-around gap-3 mb-4">
             <button type="button" onclick="playCurrentShadow()" class="flex flex-col items-center gap-1.5">
-              <div class="w-14 h-14 rounded-full border-2 ${isPlaying ? 'bg-[#1E3A5F] border-[#1E3A5F] text-white' : 'bg-[#EEF4FB] border-[#1E3A5F]/40 text-[#1E3A5F]'} flex items-center justify-center active:scale-95 transition">
+              <div id="shadowPlayCircle" class="w-14 h-14 rounded-full border-2 ${isPlaying ? 'bg-[#1E3A5F] border-[#1E3A5F] text-white' : 'bg-[#EEF4FB] border-[#1E3A5F]/40 text-[#1E3A5F]'} flex items-center justify-center active:scale-95 transition">
                 ${isPlaying ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>` : `<svg width="22" height="22" class="ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`}
               </div>
-              <span class="text-[11px] font-bold text-[#1E3A5F]">${isPlaying ? '停止朗读' : '听示范'}</span>
+              <span id="shadowPlayLabel" class="text-[11px] font-bold text-[#1E3A5F]">${isPlaying ? '停止朗读' : '听示范'}</span>
             </button>
 
             <button type="button" onclick="toggleRecordingAndRecognize()" class="flex flex-col items-center gap-1.5">
@@ -3729,14 +3728,47 @@
       `;
     }
 
+    function updateShadowPlayUi() {
+      const isPlaying = ui.shadowStatus === 'playing';
+      const circle = document.getElementById('shadowPlayCircle');
+      const label = document.getElementById('shadowPlayLabel');
+      if (circle) {
+        circle.className = 'w-14 h-14 rounded-full border-2 ' + (isPlaying ? 'bg-[#1E3A5F] border-[#1E3A5F] text-white' : 'bg-[#EEF4FB] border-[#1E3A5F]/40 text-[#1E3A5F]') + ' flex items-center justify-center active:scale-95 transition';
+        circle.innerHTML = isPlaying
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>'
+          : '<svg width="22" height="22" class="ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      }
+      if (label) {
+        label.textContent = isPlaying ? '停止朗读' : '听示范';
+      }
+      const floatBtn = document.getElementById('shadowFloatingStop');
+      if (floatBtn) {
+        if (isPlaying && ui.tab === 'shadow') {
+          floatBtn.classList.remove('hidden');
+          floatBtn.classList.add('inline-flex');
+        } else {
+          floatBtn.classList.add('hidden');
+          floatBtn.classList.remove('inline-flex');
+        }
+      }
+    }
+
+    function stopShadowPlayback() {
+      stopAllAudio();
+      updateShadowPlayUi();
+    }
+
     function playCurrentShadow() {
       const list = getShadowList();
       const item = list[ui.shadowIndex % list.length];
-      if (ui.shadowStatus === 'playing') { stopAllAudio(); render(); return; }
+      if (ui.shadowStatus === 'playing') { stopShadowPlayback(); return; }
       speakText(item.text, {
         karaoke: true,
         loop: ui.shadowLoop,
-        onState: st => { ui.shadowStatus = st; render(); }
+        onState: st => {
+          ui.shadowStatus = st;
+          updateShadowPlayUi();
+        }
       });
     }
 
@@ -4000,6 +4032,7 @@
       else if (ui.tab === 'ielts') container.innerHTML = renderIelts();
       else if (ui.tab === 'shadow') container.innerHTML = renderShadow();
       else if (ui.tab === 'me') container.innerHTML = renderMe();
+      if (typeof updateShadowPlayUi === 'function') updateShadowPlayUi();
 
       const searchEl = document.getElementById('bizSearchInput');
       if (searchEl) {
