@@ -1,8 +1,419 @@
 {
-  "updatedAt": "2026-12-31",
-  "generatedAt": "2026-12-31T09:58:22+08:00",
+  "updatedAt": "2027-01-01",
+  "generatedAt": "2027-01-01T01:21:14+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒经济",
+      "source": "SCMP Economy",
+      "title": "Why the US’ new copper tariffs are causing an ‘immediate squeeze’ in China",
+      "summary": "Recent United States tariffs on refined copper are creating an immediate financial squeeze for China, which is the world's largest consumer of the metal. As global prices surge in response to these new trade policies, industry analysts predict that China will experience increased market volatility. To protect its manufacturing sector and stabilize supply chains, the country is expected to actively boost its domestic refining capacity. This developing situation highlights the ongoing complexities of international trade relations and how sudden policy shifts can rapidly disrupt global commodity markets.",
+      "url": "https://www.scmp.com/economy/china-economy/article/3379977/why-us-new-copper-tariffs-are-causing-immediate-squeeze-china",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-1",
+      "translation": "美国最近对精炼铜征收的关税正在给作为该金属全球最大消费国的中国带来即时财务压力。随着全球价格因这些新的贸易政策而飙升，行业分析师预测中国将经历更大的市场波动。为了保护其制造行业并稳定供应链，预计该国将积极提升其国内精炼产能。这一事态发展突显了国际贸易关系的持续复杂性，以及政策的突然转变如何迅速扰乱全球大宗商品市场。",
+      "highlights": [
+        {
+          "word": "immediate squeeze",
+          "meaning": "指由于成本上升或供应收紧而带来的即时财务压力或困境。"
+        },
+        {
+          "word": "market volatility",
+          "meaning": "指市场价格频繁且剧烈波动的状况。"
+        },
+        {
+          "word": "refining capacity",
+          "meaning": "指对原材料进行提炼加工的生产能力。"
+        }
+      ]
+    },
+    {
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "‘Rice of electronics’ faces mixed fortunes in 2027 as AI server demand grows",
+      "summary": "The global market for multilayer ceramic capacitors, often described as the rice of the electronics industry, is heading toward a split trajectory by 2027. According to recent research, soaring demand for artificial intelligence servers will help balance out a noticeable slowdown in the consumer electronics sector. These tiny yet vital components are essential for regulating electrical currents across a wide range of devices, from standard smartphones to massive data centres. Consequently, manufacturers are bracing for a complex landscape where high-performance technology drives growth while traditional gadgets experience weaker sales.",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3379974/rice-electronics-faces-mixed-fortunes-2027-ai-server-demand-grows",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-2",
+      "translation": "多层陶瓷电容器（常被称为电子工业的“大米”）的全球市场在2027年将迎来分化的发展轨迹。最新研究显示，人工智能服务器不断飙升的需求将有助于抵消消费电子领域的明显放缓。这些微小但至关重要的组件对于调节从普通智能手机到大型数据中心等各种设备的电流不可或缺。因此，制造商正准备迎接一个复杂的市场格局，在这里，高性能技术推动增长，而传统电子产品的销量则相对疲软。",
+      "highlights": [
+        {
+          "word": "tale of two markets",
+          "meaning": "截然不同的两种市场情况，冰火两重天的市场"
+        },
+        {
+          "word": "offsets",
+          "meaning": "抵消，补偿"
+        },
+        {
+          "word": "bracing for",
+          "meaning": "为……做好准备，严阵以待"
+        }
+      ]
+    },
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "Mainland China, Hong Kong stocks end bruising year after stimulus hopes fade. What’s next?",
+      "summary": "Mainland Chinese and Hong Kong stock markets wrapped up a difficult year following the fading of investor hopes for aggressive economic stimulus from Beijing. Combined with tightening global liquidity that prompted significant capital outflows, major benchmarks suffered steep losses. The onshore CSI 300 Index dropped fourteen percent, while the Hang Seng Index declined eleven percent, placing both indices among the weakest performers globally. Looking ahead, investors and analysts are closely monitoring upcoming policy signals to determine whether market conditions can stabilize and recover in the new year.",
+      "url": "https://www.scmp.com/business/china-business/article/3379834/mainland-china-hong-kong-stocks-end-bruising-year-after-stimulus-hopes-fade-whats-next",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-3",
+      "translation": "中国内地及香港股市在经历了一个艰难的年份后收盘，此前投资者对北京出台大规模经济刺激计划的期望逐渐破灭。加上收紧的全球流动性引发了明显的资本外流，主要基准指数均遭遇大幅下跌。境内沪深300指数下跌了百分之十四，而恒生指数则下跌了百分之十一，这使得这两个指数在全球表现最差的基准指数之列。展望未来，投资者和分析师正密切关注即将到来的政策信号，以确定在新的一年里市场状况能否趋于稳定并实现复苏。",
+      "highlights": [
+        {
+          "word": "stimulus measures",
+          "meaning": "刺激政策 / 刺激经济的措施"
+        },
+        {
+          "word": "capital outflows",
+          "meaning": "资金外流 / 资本外逃"
+        },
+        {
+          "word": "equity benchmarks",
+          "meaning": "股票基准指数"
+        }
+      ]
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+      "summary": "Tragedy struck a remote valley in Kashmir when a massive avalanche buried a local village, leaving at least thirty-one people dead and dozens still missing. Emergency services and local volunteers are currently facing severe weather conditions as they push forward with urgent search and rescue operations. Authorities fear the death toll may continue to rise in the coming hours as rescue teams struggle to reach trapped residents buried under deep layers of snow and ice. This devastating natural disaster highlights the extreme vulnerabilities faced by mountain communities during harsh winter seasons.",
+      "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-4",
+      "translation": "一场巨大的雪崩埋没了一个克什米尔的偏远村庄，造成至少31人死亡，数十人失踪，悲剧由此降临。紧急救援人员和当地志愿者在推进紧急搜救行动时，目前正面临着恶劣的天气条件。有关当局担心，随着救援队伍艰难地搜寻被埋在厚厚冰雪下的受困居民，未来几小时内死亡人数可能还会上升。这场毁灭性的自然灾害凸显了山区社区在严冬时节所面临的极端脆弱性。",
+      "highlights": [
+        {
+          "word": "massive avalanche",
+          "meaning": "大规模雪崩"
+        },
+        {
+          "word": "search and rescue operations",
+          "meaning": "搜救行动"
+        },
+        {
+          "word": "death toll",
+          "meaning": "死亡人数"
+        }
+      ]
+    },
+    {
+      "category": "商业财经",
+      "source": "BBC Business",
+      "title": "Why has the US banned Chinese cars?",
+      "summary": "The recent push by the US to restrict Chinese vehicles highlights a growing debate in global trade and technology. On one hand, many industry experts point out that Chinese electric cars have become remarkably advanced, boasting cutting-edge software and efficient battery technology. On the other hand, critics argue that aggressive state subsidies give these automakers an unfair pricing edge over American competitors. As Washington moves to protect domestic manufacturing, this controversy raises fundamental questions about whether Western automakers can actually close the competitive gap without resorting to trade barriers.",
+      "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-5",
+      "translation": "美国近期对中国汽车实施限制的举措，突显了全球贸易与科技领域日益激烈的争论。一方面，许多业内专家指出，中国电动汽车已变得极为先进，拥有前沿的软件和高效的电池技术；另一方面，批评人士认为，大力度的政府补贴使这些车企相较于美国竞争对手拥有了不公平的价格优势。随着华盛顿采取行动保护本土制造业，这一争议引发了一个根本性问题：西方车企能否在不诉诸贸易壁垒的情况下，真正缩小这一竞争差距？",
+      "highlights": [
+        {
+          "word": "cutting-edge",
+          "meaning": "前沿的，尖端的（常用于形容技术、设计或产品）"
+        },
+        {
+          "word": "pricing edge",
+          "meaning": "价格优势（edge 常在商务中表示“竞争优势”）"
+        },
+        {
+          "word": "resort to",
+          "meaning": "诉诸于，采取（某种通常是退而求其次或强硬的手段）"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "The Verge",
+      "title": "2026: a year in art on The Verge",
+      "summary": "Looking back, 2026 was defined by rapid shifts and cultural milestones, from the growing public backlash against data centers to the fiftieth anniversary of Apple. Alongside non-stop artificial intelligence shake-ups, the year challenged creative teams to capture the pulse of tech culture through innovative visuals. The art team at The Verge embraced this chaos by collaborating across departments on unconventional storytelling projects, transforming bizarre trends and policy debates into engaging multimedia experiences. Ultimately, the year demonstrated that even amidst overwhelming digital noise, creative collaboration remains the most effective tool to interpret complex technological shifts and connect with modern audiences.",
+      "url": "https://www.theverge.com/tech/1063368/art-2026-best",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-6",
+      "translation": "回望2026年，这一年充满了剧烈的变革和具有里程碑意义的文化事件，从公众对数据中心日益强烈的抵制，到苹果公司迎来成立50周年。除了人工智能领域接连不断的震荡外，这一年也考验着创意团队通过创新视觉呈现来把握科技文化脉搏的能力。《The Verge》的艺术团队直面这种混乱，通过跨部门协力打造非传统的叙事项目，将光怪陆离的流行趋势和政策辩论转化为引人入胜的多媒体体验。最终，这一年证明了即使在铺天盖地的数字噪音中，创意协作依然是解读复杂技术变迁并与现代受众建立共鸣的最有力工具。",
+      "highlights": [
+        {
+          "word": "public backlash",
+          "meaning": "公众的强烈反对或抵制（常用于商业、公关或政策讨论中）"
+        },
+        {
+          "word": "capture the pulse of",
+          "meaning": "把握……的脉搏、敏锐捕捉……的动态"
+        },
+        {
+          "word": "collaborate across departments",
+          "meaning": "跨部门协作（职场高频表达，形容团队间无缝合作）"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "The next wave of fusion power startups promise to do it cheaper and faster",
+      "summary": "The latest wave of nuclear fusion startups is aiming to revolutionize the energy sector by promising to deliver commercial power much faster and at a significantly lower cost. Driven by recent advancements in artificial intelligence, these innovative companies can now simulate complex plasma behavior with unprecedented precision. This technological leap dramatically accelerates their research and development cycles. If they successfully overcome the remaining engineering hurdles, these startups could soon provide an abundant, clean, and reliable energy source, fundamentally transforming the global power landscape and helping humanity meet critical climate change goals.",
+      "url": "https://techcrunch.com/2026/12/31/the-next-wave-of-fusion-power-startups-promise-to-do-it-cheaper-and-faster/",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-7",
+      "translation": "最新一波核聚变初创企业正致力于彻底改变能源行业，承诺以更快、成本低得多的方式提供商业电力。在人工智能最新进展的推动下，这些创新公司现在能够以空前的精度模拟复杂的等离子体行为。这一技术飞跃极大地加速了它们的研发周期。如果它们成功克服剩下的工程障碍，这些初创企业很快就能提供丰富、清洁且可靠的能源，从根本上改变全球电力格局，并帮助人类实现关键的气候变化目标。",
+      "highlights": [
+        {
+          "word": "revolutionize",
+          "meaning": "彻底变革，在某领域带来重大突破"
+        },
+        {
+          "word": "unprecedented precision",
+          "meaning": "史无前例的精度"
+        },
+        {
+          "word": "engineering hurdles",
+          "meaning": "工程技术障碍"
+        }
+      ]
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "California storm disrupts New Year's plans. And, missed chances to investigate Epstein",
+      "summary": "A powerful winter storm is sweeping across California, severely disrupting holiday travel and outdoor New Year's celebrations for millions of residents. Heavy rainfall, strong winds, and potential flooding have forced communities to cancel events and issue severe weather warnings as people ring in the New Year. Meanwhile, a newly released investigative report from New Mexico has shed disturbing light on how convicted sex offender Jeffrey Epstein managed to evade accountability and continue his systematic abuse for many years. The findings highlight crucial missed opportunities by authorities and institutions to intervene and stop his crimes much earlier.",
+      "url": "https://www.npr.org/2026/12/31/g-s1-161838/up-first-newsletter-ukraine-russia-california-storm-jeffrey-epstein-google-hacker",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-8",
+      "translation": "一场强烈的冬季风暴正席卷加利福尼亚州，严重扰乱了数百万居民的假期出行和户外新年庆祝活动。随着人们迎接新年的到来，强降雨、大风和潜在的洪水迫使许多社区取消活动并发布严厉的天气预警。与此同时，新墨西哥州新发布的一份调查报告披露了令人不安的事实，揭示了已定罪的性犯罪者杰弗里·爱泼斯坦多年来如何逃避问责并继续其系统性虐待。这些调查结果凸显了当局和机构错失了多次介入并更早制止其罪行的关键机会。",
+      "highlights": [
+        {
+          "word": "upending",
+          "meaning": "颠覆，彻底改变或扰乱"
+        },
+        {
+          "word": "went unchecked",
+          "meaning": "未受遏制，任其发展"
+        },
+        {
+          "word": "missed opportunities",
+          "meaning": "错失的机会"
+        }
+      ]
+    },
+    {
+      "category": "商业洞察",
+      "source": "Quartz",
+      "title": "Canada is spending too little on its own rockets to stop relying on SpaceX",
+      "summary": "Canada is facing growing scrutiny over its reliance on foreign space companies like SpaceX. Although the government in Ottawa has recently begun funding homegrown rocket technology, domestic alternatives remain years away from reaching orbit. As a result, Canadian satellites must piggyback on other nations' launches whenever spare capacity becomes available. Experts warn that without significant investment in sovereign launch capabilities, Canada will struggle to secure its technological independence and strategic interests in an increasingly competitive global space economy. For now, catching a ride remains Canada’s only viable path forward.",
+      "url": "https://qz.com/canada-satellites-spacex-falcon-9-sovereign-launch-rockets-122426",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-9",
+      "translation": "加拿大因过度依赖SpaceX等外国太空企业而面临越来越多的审视。尽管渥太华当局近期已开始资助本土火箭技术的研发，但本国方案距离具备入轨能力仍有数年之遥。因此，加拿大卫星目前只能在其他国家有空余运力时“搭便车”升空。专家警告称，如果不大力投资自主发射能力，在竞争日益激烈的全球太空经济中，加拿大将难以保障自身的技术独立与战略利益。就目前而言，“蹭车”发射仍是其唯一可行的办法。",
+      "highlights": [
+        {
+          "word": "homegrown",
+          "meaning": "本土研发的、自产的；在商业中常指依靠自有团队或内部资源打造的产品与技术。"
+        },
+        {
+          "word": "piggyback on",
+          "meaning": "顺带利用、搭顺风车；常用于商务场景指借助现有的平台、项目或资源来推进自己的工作。"
+        },
+        {
+          "word": "viable path forward",
+          "meaning": "切实可行的推进方案/解决路径；常用于战略汇报和高管会议中表达可落地的前进方向。"
+        }
+      ]
+    },
+    {
+      "category": "全球视野",
+      "source": "Monocle",
+      "title": "US strikes in Cuba are sparking celebrations. But will they bring freedom – or another uncertain chapter?",
+      "summary": "Recent reports of US strikes in Cuba have triggered widespread celebrations, particularly among Cuban Americans who have long hoped for political change. For decades, the diaspora has watched the island struggle under oppressive rule, yearning for a democratic breakthrough. However, this dramatic shift also sparks deep anxiety about what lies ahead. While many celebrate the blow to the regime, analysts question whether foreign intervention can truly deliver lasting freedom or simply usher in another uncertain, chaotic chapter. For a community whose future is deeply bound to its past, optimism remains tempered by geopolitical reality.",
+      "url": "https://monocle.com/affairs/us-strikes-cuba-freedom-or-uncertainty/",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-10",
+      "translation": "近期有关美国对古巴实施打击的报道引发了广泛的庆祝活动，尤其是在长期期盼政治变革的古巴裔美国人群体中。几十年来，海外流散社群目睹了该岛在压迫性统治下的艰难挣扎，渴望迎来民主突破。然而，这一剧烈转变也引发了对未来前景的深切担忧。尽管许多人为该政权遭受打击而欢呼，但分析人士质疑，外国干预究竟能否真正带来持久自由，抑或仅仅开启另一个动荡且充满变数的新篇章。对于一个未来与过去深刻交织的群体而言，他们的乐观情绪仍受到地缘政治现实的制约。",
+      "highlights": [
+        {
+          "word": "spark celebrations",
+          "meaning": "引发庆祝，点燃欢庆氛围（常用于新闻中描述重大事件引发的热烈反响）"
+        },
+        {
+          "word": "usher in",
+          "meaning": "开启，迎来（标志着新阶段、新时代或新局面的开始）"
+        },
+        {
+          "word": "tempered by",
+          "meaning": "受……缓和/制约，因……而有所收敛（表达乐观或冲动被理性现实所平衡）"
+        }
+      ]
+    },
+    {
+      "category": "科技商业",
+      "source": "MIT Technology Review",
+      "title": "How Copenhagen charts a path forward for clean shipping",
+      "summary": "Denmark is globally recognized as a leader in environmental performance, ranking in the top five of the Climate Change Performance Index. However, the nation faces a significant paradox: international shipping, which is vital to its economy, remains a notoriously heavy polluter. In fact, this single sector accounts for over half of the country's total emissions. To address this challenge, Copenhagen is actively pioneering green solutions, such as innovative electric ferries, to chart a sustainable path forward for the global maritime industry and prove that even the dirtiest sectors can transform.",
+      "url": "https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping/",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-11",
+      "translation": "丹麦在全球环保表现中名列前茅，在气候变化绩效指数中跻身前五。然而，这个国家面临着一个重大的矛盾：对其经济至关重要的国际航运业，依然是一个出了名的严重污染行业。事实上，这个单一部门占该国总排放量的一半以上。为了应对这一挑战，哥本哈根正在积极探索绿色解决方案，例如创新的电动渡轮，为全球海事产业开辟一条可持续发展的道路，并证明即使是最污染的行业也能实现转型。",
+      "highlights": [
+        {
+          "word": "rank among",
+          "meaning": "列入，位居...之列"
+        },
+        {
+          "word": "notoriously dirty sector",
+          "meaning": "出了名的污染严重行业"
+        },
+        {
+          "word": "chart a path forward",
+          "meaning": "开辟前进的道路，规划未来发展蓝图"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2027-01-01-1",
+      "word": "immediate squeeze",
+      "pos": "noun phrase",
+      "ipa": "/ɪˈmiːdiət skwiːz/",
+      "meaning": "A sudden and severe financial or operational pressure.",
+      "sentence": "The new import tariffs placed an immediate squeeze on our quarterly profit margins.",
+      "translation": "新的进口关税对我们的季度利润率造成了直接的挤压。",
+      "topic": "商业财务",
+      "band": "News",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "v-2027-01-01-2",
+      "word": "split trajectory",
+      "pos": "noun phrase",
+      "ipa": "/splɪt trəˈdʒɛktəri/",
+      "meaning": "A diverging path or direction of growth in a market or industry.",
+      "sentence": "Different market sectors are heading toward a split trajectory as consumer demand shifts rapidly.",
+      "translation": "随着消费者需求的快速转变，不同的市场板块正走向分化的发展轨迹。",
+      "topic": "市场分析",
+      "band": "News",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "v-2027-01-01-3",
+      "word": "economic stimulus",
+      "pos": "noun phrase",
+      "ipa": "/ˌiːkəˈnɒmɪk ˈstɪmjʊləs/",
+      "meaning": "Government policies or financial measures intended to boost economic activity.",
+      "sentence": "Investors are eagerly waiting for more aggressive economic stimulus from the central bank.",
+      "translation": "投资者正热切期盼中央银行出台更多力度的经济刺激政策。",
+      "topic": "宏观经济",
+      "band": "News",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "v-2027-01-01-4",
+      "word": "global liquidity",
+      "pos": "noun phrase",
+      "ipa": "/ˈɡloʊbəl lɪˈkwɪdəti/",
+      "meaning": "The total amount of money available for investment and spending in world markets.",
+      "sentence": "Tightening global liquidity made it much harder for emerging markets to secure funding.",
+      "translation": "全球流动性的收紧使得新兴市场获得资金变得困难得多。",
+      "topic": "金融资本",
+      "band": "News",
+      "date": "2027-01-01"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2027-01-01",
+    "date": "2027-01-01",
+    "cat": "今日长段",
+    "title": "US Copper Tariffs Create an Immediate Squeeze in China",
+    "text": "Recent United States tariffs on refined copper are creating an immediate financial squeeze for China, which remains the world's largest consumer of the metal. As global prices surge in response to these protective trade policies, industry analysts predict that the nation will experience heightened market volatility. To protect its massive manufacturing sector and stabilize fragile supply chains, the country is expected to actively boost its domestic refining capacity. Ultimately, this developing situation highlights the ongoing complexities of international trade relations and demonstrates how sudden policy shifts can rapidly disrupt global commodity markets.",
+    "translation": "美国近期对精炼铜加征关税，给全球最大的该金属消费国中国带来了即时财务压力。随着全球价格因这些保护性贸易政策而飙升，行业分析师预测该国将经历更高的市场波动。为了保护其庞大的制造业并稳定脆弱的供应链，预计该国将积极提升国内精炼产能。归根结底，这一事态发展凸显了国际贸易关系的持续复杂性，并证明了突发的政策转变如何能迅速扰乱全球大宗商品市场。",
+    "connectors": [
+      "As",
+      "To",
+      "Ultimately"
+    ],
+    "source": "SCMP Economy",
+    "url": "https://www.scmp.com/economy/china-economy/article/3379977/why-us-new-copper-tariffs-are-causing-immediate-squeeze-china"
+  },
+  "dialogue": {
+    "id": "dlg-2027-01-01",
+    "date": "2027-01-01",
+    "title": "Coping with US Copper Tariffs",
+    "scene": "A quick sync between a supply chain mana",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Shanghai Supply Chain Ma",
+        "en": "Have you seen the latest updates regarding the new US copper tariffs causing an immediate squeeze?",
+        "zh": "你看到关于美国新铜关税导致供应链立即紧缩的最新消息了吗？"
+      },
+      {
+        "speaker": "B",
+        "role": "Chicago Procurement Lead",
+        "en": "Yes, it is already driving up our material costs significantly across all our current manufacturing projects.",
+        "zh": "看到了，这已经显著推高了我们所有当前制造项目的大宗材料成本。"
+      },
+      {
+        "speaker": "A",
+        "role": "Shanghai Supply Chain Ma",
+        "en": "We need to diversify our supplier base quickly to avoid relying too heavily on restricted channels.",
+        "zh": "我们需要迅速拓宽供应商群体，避免过度依赖受限制的渠道。"
+      },
+      {
+        "speaker": "B",
+        "role": "Chicago Procurement Lead",
+        "en": "I completely agree, and I will reach out to alternative vendors in Europe by tomorrow morning.",
+        "zh": "我完全同意，我会在明天早上之前联系欧洲的替代供应商。"
+      },
+      {
+        "speaker": "A",
+        "role": "Shanghai Supply Chain Ma",
+        "en": "Let us schedule a brief alignment call with the finance team once you have preliminary quotes.",
+        "zh": "一旦你拿到初步报价，我们就安排与财务团队开个简短的对齐会议。"
+      },
+      {
+        "speaker": "B",
+        "role": "Chicago Procurement Lead",
+        "en": "Sounds like a solid plan. I will circulate the updated budget forecast before our meeting.",
+        "zh": "听起来是个稳妥的计划。我在开会前会把更新后的预算预测发给大家。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2027-01-01-1",
+      "dir": "zh2en",
+      "source": "美国对中国实施的新铜关税在市场上造成了挤压效应。",
+      "reference": "The US's new copper tariffs on China have created a squeeze effect in the market.",
+      "keywords": [
+        "copper tariffs",
+        "squeeze effect",
+        "market"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-2",
+      "dir": "zh2en",
+      "source": "随着人工智能服务器需求增长，电子工业的基础材料迎来新的机遇。",
+      "reference": "As AI server demand grows, the foundational materials of the electronics industry face new opportunities.",
+      "keywords": [
+        "AI server demand",
+        "foundational materials",
+        "opportunities"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-3",
+      "dir": "en2zh",
+      "source": "Following an avalanche that buried a remote village in Kashmir, dozens of residents remain missing.",
+      "reference": "在雪崩掩埋了克什米尔的一个偏远村庄后，数十名居民仍然失踪。",
+      "keywords": [
+        "avalanche",
+        "bury",
+        "missing"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
@@ -266,138 +677,7 @@
           "meaning": "To change the form, structure, or character of something significantly."
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2026-12-31-1",
-      "word": "fiscal overhaul",
-      "pos": "noun phrase",
-      "ipa": "/ˈfɪskəl ˈoʊvərhɔːl/",
-      "meaning": "A comprehensive change or restructuring of government tax and spending policies.",
-      "sentence": "The government announced a major fiscal overhaul to boost long-term economic growth and stability.",
-      "translation": "政府宣布了一项重大的财政改革以促进长期经济增长和稳定。",
-      "topic": "财经管理",
-      "band": "News",
-      "date": "2026-12-31"
     },
-    {
-      "id": "v-2026-12-31-2",
-      "word": "downward pressure",
-      "pos": "noun phrase",
-      "ipa": "/ˈdaʊnwərd ˈpreʃər/",
-      "meaning": "Forces that drive prices, values, or metrics lower in a market.",
-      "sentence": "Weak consumer spending has put continuous downward pressure on retail profit margins this quarter.",
-      "translation": "疲软的消费者支出对本季度的零售利润率构成了持续的下行压力。",
-      "topic": "市场分析",
-      "band": "News",
-      "date": "2026-12-31"
-    },
-    {
-      "id": "v-2026-12-31-3",
-      "word": "subsidy program",
-      "pos": "noun phrase",
-      "ipa": "/ˈsʌbsɪdi ˈproʊɡræm/",
-      "meaning": "A government financial support system for specific industries or products.",
-      "sentence": "Several companies are adjusting their pricing strategies as the national subsidy program ends.",
-      "translation": "随着国家补贴项目的结束，几家公司正在调整其定价策略。",
-      "topic": "政策法规",
-      "band": "News",
-      "date": "2026-12-31"
-    },
-    {
-      "id": "v-2026-12-31-4",
-      "word": "online archive",
-      "pos": "noun phrase",
-      "ipa": "/ˈɑːnlaɪn ˈɑːrkaɪv/",
-      "meaning": "A digital collection of historical records, documents, or data stored on the internet.",
-      "sentence": "Our legal team uses the online archive to research historical industry compliance documents.",
-      "translation": "我们的法律团队利用在线档案来研究历史上的行业合规文件。",
-      "topic": "数字办公",
-      "band": "News",
-      "date": "2026-12-31"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2026-12-31",
-    "date": "2026-12-31",
-    "cat": "今日长段",
-    "title": "China's Transformative Economic Shifts",
-    "text": "Reflecting on 2026, China's economic landscape experienced transformative shifts, highlighted by the formal approval of the strategic 15th five-year plan in March. This visionary roadmap successfully established a fresh policy direction aimed at ensuring long-term stability and growth. Furthermore, a series of historic summits between President Xi and Donald Trump captured global attention, signaling a complex yet vital era for international relations. Ultimately, these major developments help us connect the dots to understand how past milestones will powerfully influence the nation's financial trajectory and shape our shared future in the coming year.",
-    "translation": "回顾2026年，中国的经济格局经历了变革性的转变，其中最引人注目的是3月份战略性“十五五”规划的正式获批。这份远见卓识的路线图成功确立了旨在确保长期稳定与增长的新政策方向。此外，习近平主席与唐纳德·特朗普之间的一系列历史性峰会吸引了全球的目光，标志着国际关系一个复杂而又至关重要的时代。归根结底，这些重大发展帮助我们把各个事件联系起来，理解过去的里程碑将如何强有力地影响国家的财政轨迹并在来年塑造我们共同的未来。",
-    "connectors": [
-      "Furthermore",
-      "Ultimately"
-    ],
-    "source": "SCMP Economy",
-    "url": "https://www.scmp.com/economy/china-economy/article/3379824/chinas-fiscal-overhaul-xi-trump-summits-years-biggest-economic-stories"
-  },
-  "dialogue": {
-    "id": "dlg-2026-12-31",
-    "date": "2026-12-31",
-    "title": "Discussing the Global Economic Impact",
-    "scene": "Two colleagues in a multinational financ",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "David",
-        "role": "Senior Analyst",
-        "en": "Have you had a chance to review the latest reports on China's fiscal overhaul and its global market implications?",
-        "zh": "你有机会查看关于中国财政体制改革及其对全球市场影响的最新报告吗？"
-      },
-      {
-        "speaker": "Li Mei",
-        "role": "Project Manager",
-        "en": "Yes, I read through the morning briefs. The recent Xi-Trump summits are also adding a new layer of predictability to trade.",
-        "zh": "是的，我浏览了早间简报。最近的习特峰会也为贸易增添了一层新的可预测性。"
-      },
-      {
-        "speaker": "David",
-        "role": "Senior Analyst",
-        "en": "That is a very positive sign. We should adjust our portfolio assumptions before presenting the quarterly forecast to the board.",
-        "zh": "这是一个非常积极的信号。在向董事会呈报季度预测之前，我们应该调整投资组合的假设。"
-      },
-      {
-        "speaker": "Li Mei",
-        "role": "Project Manager",
-        "en": "I completely agree with you. Let us schedule a quick sync this afternoon to update our financial risk models.",
-        "zh": "我完全同意你的看法。我们今天下午安排一次快速对齐，更新一下我们的财务风险模型吧。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2026-12-31-1",
-      "dir": "zh2en",
-      "source": "中国正在推进重大的财政改革，而习特会则是今年最受关注的经济事件之一。",
-      "reference": "China is pushing forward major fiscal overhauls, while the Xi-Trump summits are among the year's most watched economic events.",
-      "keywords": [
-        "财政改革 (fiscal overhaul)",
-        "习特会 (Xi-Trump summit)"
-      ]
-    },
-    {
-      "id": "tr-2026-12-31-2",
-      "dir": "zh2en",
-      "source": "古驰母公司的老板在将大客户比作“奶牛”并声称要榨取其价值后，公开表示道歉。",
-      "reference": "The boss of Gucci's parent company issued a public apology after comparing big spenders to 'milk cows' and vowing to milk them.",
-      "keywords": [
-        "母公司 (parent company)",
-        "大客户 (big spenders)"
-      ]
-    },
-    {
-      "id": "tr-2026-12-31-3",
-      "dir": "en2zh",
-      "source": "As the United States begins turning children into shareholders through early investment programs, experts wonder if China should follow this controversial trend.",
-      "reference": "随着美国开始通过早期投资计划将儿童转变为股东，专家们想知道中国是否应该效仿这一备受争议的趋势。",
-      "keywords": [
-        "shareholders (股东)",
-        "follow suit (效仿/跟进)"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "港媒科技",
       "source": "SCMP Tech",
