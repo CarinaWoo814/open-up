@@ -1,8 +1,403 @@
 {
-  "updatedAt": "2026-12-30",
-  "generatedAt": "2026-12-30T09:49:35+08:00",
+  "updatedAt": "2026-12-31",
+  "generatedAt": "2026-12-31T09:58:22+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒经济",
+      "source": "SCMP Economy",
+      "title": "China’s fiscal overhaul, Xi-Trump summits: the year’s biggest economic stories",
+      "summary": "Looking back at 2026, China's economic landscape was defined by transformative shifts, most notably the formal approval of the 15th five-year plan. This strategic roadmap, ratified in March, established a new policy direction aimed at long-term stability. Additionally, a series of historic summits between President Xi and Donald Trump dominated the headlines, signaling a complex yet pivotal era for international relations. As we review these major developments, we connect the dots to understand how these events shape the nation's future. These milestones raise critical questions that will undoubtedly influence China's fiscal trajectory in the coming year.",
+      "url": "https://www.scmp.com/economy/china-economy/article/3379824/chinas-fiscal-overhaul-xi-trump-summits-years-biggest-economic-stories",
+      "date": "2026-12-31",
+      "id": "n-2026-12-31-1",
+      "translation": "回顾2026年，中国经济格局经历了深刻变革，其中最显著的是“十五五”规划的正式获批。这一在三月份通过的战略蓝图为旨在实现长期稳定的政策方向奠定了基础。此外，习近平主席与特朗普之间的一系列历史性会晤占据了新闻头条，标志着国际关系进入了一个复杂而关键的时代。在回顾这些重大进展时，我们通过串联这些线索，来理解这些事件如何塑造国家的未来。这些里程碑式的事件提出了关键问题，无疑将影响中国在新一年的财政走向。",
+      "highlights": [
+        {
+          "word": "Connect the dots",
+          "meaning": "To bring together different pieces of information to understand the bigger picture or hidden patterns."
+        },
+        {
+          "word": "Set the tone",
+          "meaning": "To establish a particular mood, quality, or direction for an event or period of time."
+        },
+        {
+          "word": "Fiscal overhaul",
+          "meaning": "A comprehensive examination and significant revision of a government's financial policy or tax system."
+        }
+      ]
+    },
+    {
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "China’s smartphone market set to ‘continue declining’ as US$75 subsidy cut",
+      "summary": "China's smartphone market is facing renewed downward pressure as Beijing plans to remove mobile phones and other consumer electronics from its national trade-in subsidy program. Starting January 1st, buyers will lose a government incentive capped at seventy-five US dollars for eligible devices priced under six thousand yuan. This policy shift, which affects personal computers, tablets, and smartwatches as well, comes at a challenging time for an industry that has already been struggling to maintain momentum and consumer demand amidst a broader economic slowdown.",
+      "url": "https://www.scmp.com/tech/big-tech/article/3379825/chinas-smartphone-market-set-continue-declining-us75-subsidy-cut",
+      "date": "2026-12-31",
+      "id": "n-2026-12-31-2",
+      "translation": "随着北京计划将手机和其他消费电子产品从国家以旧换新补贴项目中剔除，中国已经陷入困境的手机市场正面临着新一轮的下行压力。从1月1日起，购买价格在6000元以下符合条件设备的消费者，将不再享有最高75美元的政府补贴。这项政策调整还波及了个人电脑、平板电脑和智能手表。在一个已经难以维持增长势头和消费者需求的大背景下，此举无疑给苦苦挣扎的行业雪上加霜。",
+      "highlights": [
+        {
+          "word": "downward pressure",
+          "meaning": "下行压力"
+        },
+        {
+          "word": "trade-in subsidy",
+          "meaning": "以旧换新补贴"
+        },
+        {
+          "word": "policy shift",
+          "meaning": "政策转变"
+        }
+      ]
+    },
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "The US is turning children into shareholders. Should China follow?",
+      "summary": "This article discusses an innovative American initiative where millions of children are receiving corporate shares directly into government-backed accounts, courtesy of tech leaders like Elon Musk. By turning the younger generation into everyday investors at an early age, the United States is fundamentally shifting how wealth accumulation and financial literacy are introduced. This bold trend raises a fascinating global question about whether other major economies, particularly China, should adopt similar strategies to foster broad-based prosperity and early economic participation among their youth.",
+      "url": "https://www.scmp.com/business/banking-finance/article/3379385/us-turning-children-shareholders-should-china-follow",
+      "date": "2026-12-31",
+      "id": "n-2026-12-31-3",
+      "translation": "这篇文章探讨了一项创新的美国举措：在科技领袖埃隆·马斯克等人的推动下，数百万儿童的政府支持账户中直接收到了企业股票。通过让年轻一代在很早的时候就成为日常投资者，美国正在根本改变财富积累和金融素养的引入方式。这一大胆的趋势引发了一个引人入胜的全球问题：其他主要经济体，尤其是中国，是否应该效仿类似的策略，在年轻人中促进普惠繁荣和早期经济参与。",
+      "highlights": [
+        {
+          "word": "government-backed",
+          "meaning": "政府支持的，有政府信用背书的"
+        },
+        {
+          "word": "wealth accumulation",
+          "meaning": "财富积累"
+        },
+        {
+          "word": "broad-based prosperity",
+          "meaning": "普惠繁荣，惠及大众的繁荣"
+        }
+      ]
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+      "summary": "A second forty-eight-hour ceasefire between Ukraine and Russia has officially taken effect, bringing a brief pause to the ongoing conflict. This New Year truce, scheduled to remain in place until the evening of January first, comes in the wake of recent deadly strikes from both sides. While temporary lulls in fighting offer a glimmer of hope for civilians caught in the crossfire, international observers remain cautious about the long-term prospects for peace. Understanding how to discuss these complex geopolitical events in English is crucial for global professionals navigating current affairs and international business conversations.",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-31",
+      "id": "n-2026-12-31-4",
+      "translation": "乌克兰与俄罗斯之间第二起为期四十八小时的停火协议已正式生效，为持续的冲突带来了短暂的暂停。这项定于1月1日晚间结束的新年休战协议，是在双方最近遭受致命打击之后达成的。尽管战斗的暂时平息给陷入战火的平民带来了一丝希望，但国际观察家对长期的和平前景仍持谨慎态度。学习如何在英语中讨论这些复杂的国际地缘政治事件，对于在全球事务和国际商务对话中游刃有余的职场人士至关重要。",
+      "highlights": [
+        {
+          "word": "ceasefire",
+          "meaning": "停火协议，停火"
+        },
+        {
+          "word": "in the wake of",
+          "meaning": "紧接着……之后，随……而来"
+        },
+        {
+          "word": "geopolitical events",
+          "meaning": "地缘政治事件"
+        }
+      ]
+    },
+    {
+      "category": "商业财经",
+      "source": "BBC Business",
+      "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+      "summary": "The leader of the luxury group Kering recently issued an apology following controversial remarks where he suggested that the company relies heavily on high-end consumers, comparing the practice to milking cows. These blunt comments quickly sparked widespread public discussion and raised concerns among consumers and industry analysts alike. In response to the backlash, corporate representatives moved swiftly to clarify the situation, stating officially that the CEO's controversial choice of words did not accurately represent the true intentions, core philosophy, or overall spirit of their ongoing strategic business discussions.",
+      "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-31",
+      "id": "n-2026-12-31-5",
+      "translation": "Gucci母公司开云集团的负责人近日发表道歉声明，此前他曾言及公司严重依赖高端消费群体，并将其比作“挤牛奶”。这番直言不讳的言论迅速引发了广泛热议，并引起了消费者和行业分析师的担忧。为了平息舆论，公司代表迅速澄清，官方表示首席执行官充满争议的措辞并不准确代表他们持续进行的战略业务讨论的真实意图、核心理念或整体精神。",
+      "highlights": [
+        {
+          "word": "issue an apology",
+          "meaning": "发表道歉，正式致歉"
+        },
+        {
+          "word": "sparked widespread public discussion",
+          "meaning": "引发广泛的公众讨论"
+        },
+        {
+          "word": "move swiftly to clarify",
+          "meaning": "迅速采取行动进行澄清"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "The Verge",
+      "title": "The EPA won’t pull the plug on its online archive just yet",
+      "summary": "The Environmental Protection Agency has reversed its decision to shut down its valuable online archive by the end of December. This digital repository holds tens of thousands of crucial historical records that scientists, researchers, and various advocacy groups heavily rely on for their work. Following intense opposition from dozens of health and environmental organizations, the agency decided to keep the platform active for now. This outcome highlights how public pressure and stakeholder engagement can successfully influence institutional decisions, ensuring that vital public data remains accessible for ongoing research and environmental protection efforts.",
+      "url": "https://www.theverge.com/policy/1063798/epa-web-archive-delay",
+      "date": "2026-12-31",
+      "id": "n-2026-12-31-6",
+      "translation": "美国环境保护署已取消原定于12月底关闭其宝贵在线档案的决定。这个数字存储库保存着成千上万份关键的历史记录，科学家、研究人员和各大倡导团体的工作严重依赖这些资料。在数十个健康和环保组织的强烈反对下，该机构决定目前暂时保留该平台。这一结果凸显了公众压力和利益相关者的参与如何成功地影响机构决策，确保至关重要的公共数据能够继续用于持续的研究和环境保护工作。",
+      "highlights": [
+        {
+          "word": "pull the plug",
+          "meaning": "终止或停止某事 (To terminate or discontinue a project, service, or initiative)"
+        },
+        {
+          "word": "repository",
+          "meaning": "知识库、存储库 (A place where things are kept and stored safely)"
+        },
+        {
+          "word": "rely on",
+          "meaning": "依赖、依靠 (To depend on someone or something with full trust)"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "Is Kalshi stacked against the little guy?",
+      "summary": "Kalshi, a popular prediction market platform, claims to offer a level playing field for all participants. However, a recent investigation by the Wall Street Journal tells a different story, suggesting that certain institutional players may hold a significant advantage over individual retail investors. While the platform promotes the idea that everyone gets a fair shake, the reality seems more complex. This raises serious questions about whether the system is unfairly stacked against the little guy. For professionals in the financial sector, understanding these dynamics is crucial for navigating modern trading environments effectively and cautiously.",
+      "url": "https://techcrunch.com/2026/12/30/is-kalshi-stacked-against-the-little-guy/",
+      "date": "2026-12-31",
+      "id": "n-2026-12-31-7",
+      "translation": "Kalshi 作为一个广受欢迎的预测市场平台，声称能为所有参与者提供公平的竞争环境。然而，《华尔街日报》最近的一项调查却揭示了不同的情况，表明某些机构投资者可能比个人散户拥有巨大的优势。尽管该平台宣称每个人都能获得公平的机会，但现实似乎更为复杂。这引发了人们的质疑：系统是否在不公平地针对“小人物”？对于金融行业的专业人士来说，了解这些动态对于有效且谨慎地应对现代交易环境至关重要。",
+      "highlights": [
+        {
+          "word": "stacked against",
+          "meaning": "To be in an unfavorable situation where success is unlikely due to unfair circumstances."
+        },
+        {
+          "word": "the little guy",
+          "meaning": "Ordinary individuals or small-scale investors, as opposed to powerful corporations or institutions."
+        },
+        {
+          "word": "a fair shake",
+          "meaning": "An idiom meaning a fair chance or equitable treatment in a particular situation."
+        }
+      ]
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "Institutional failure allowed for Epstein abuse at New Mexico ranch, new report shows",
+      "summary": "A recent state commission report reveals that institutional failures allowed convicted sex offender Jeffrey Epstein to exploit legal blind spots at his New Mexico ranch. Unlike his closely monitored residences in New York and Palm Beach, this property managed to evade the same level of regulatory scrutiny. The investigation aims to uncover the systemic oversights that permitted these dangerous loopholes to persist. For professionals, this case highlights the critical importance of robust compliance, oversight, and accountability in preventing governance failures across any organization.",
+      "url": "https://www.npr.org/2026/12/30/nx-s1-6096529/epstein-new-mexico-zorro-ranch",
+      "date": "2026-12-31",
+      "id": "n-2026-12-31-8",
+      "translation": "一份最新的州委员会报告显示，体制上的失误使得已被定罪的性犯罪者杰弗里·爱泼斯坦得以利用其新墨西哥州牧场法律监管的盲区。与他在纽约和棕榈滩受到严密监控的住所不同，这处房产设法逃避了同等水平的监管审查。该调查旨在揭示导致这些危险漏洞得以存在的系统性监管失职。对于职场人士而言，这个案例凸显了强有力的合规、监督和问责制对于防止任何组织出现治理失误至关重要。",
+      "highlights": [
+        {
+          "word": "legal scrutiny",
+          "meaning": "法律审查 / 司法监督"
+        },
+        {
+          "word": "regulatory scrutiny",
+          "meaning": "监管审查"
+        },
+        {
+          "word": "systemic oversights",
+          "meaning": "系统性疏忽 / 制度性失察"
+        }
+      ]
+    },
+    {
+      "category": "商业洞察",
+      "source": "Quartz",
+      "title": "Elon Musk pushes back on report SpaceX covertly used Anthropic's AI to train its chatbot",
+      "summary": "Elon Musk has strongly denied recent allegations that SpaceX covertly utilized artificial intelligence technology developed by Anthropic to train its proprietary chatbot, Grok. Addressing the reports publicly, Musk clarified that any coding examples originating from Anthropic represent an entirely negligible and microscopic fraction of the massive dataset utilized. He emphasized that the overwhelming majority of the staggering one hundred thirty trillion tokens came from completely different sources. This clarification aims to dispel rumors of unauthorized data scraping and maintain transparency regarding their advanced machine learning development processes within the competitive tech industry.",
+      "url": "https://qz.com/musk-spacex-anthropic-grok-training-report-123026",
+      "date": "2026-12-31",
+      "id": "n-2026-12-31-9",
+      "translation": "埃隆·马斯克强烈否认了关于SpaceX秘密使用Anthropic开发的AI技术来训练其专有聊天机器人Grok的最新指控。马斯克在公开回应这些报道时澄清说，任何源自Anthropic的编码示例都只占所使用庞大数据集中完全可以忽略不微小的一部分。他强调，这惊人的1万3千亿个Token绝大多数来自完全不同的来源。这一澄清旨在消除有关未经授权抓取数据的谣言，并在竞争激烈的科技行业中保持其先进机器学习开发过程的透明度。",
+      "highlights": [
+        {
+          "word": "push back on",
+          "meaning": "对……进行反击、驳斥或坚决否认"
+        },
+        {
+          "word": "covertly",
+          "meaning": "秘密地、暗中地"
+        },
+        {
+          "word": "microscopic part",
+          "meaning": "微乎其微的部分、极小的一部分"
+        }
+      ]
+    },
+    {
+      "category": "全球视野",
+      "source": "Monocle",
+      "title": "As European politics face a pivotal 2027, Italy’s future is still up for grabs",
+      "summary": "As Europe approaches a politically critical year in 2027, Italy finds its future hanging in the balance. Although the country has experienced a notable political shift toward the right recently, another electoral triumph for Prime Minister Giorgia Meloni and her Brothers of Italy party is by no means certain. Political dynamics remain highly fluid across the continent, meaning upcoming elections could alter the nation's trajectory significantly. Observers and investors are closely monitoring these developments, as Italy plays a crucial role in shaping broader European Union policies and economic stability in the years ahead.",
+      "url": "https://monocle.com/affairs/politics/as-european-politics-face-a-pivotal-2027-italys-future-is-still-up-for-grabs/",
+      "date": "2026-12-31",
+      "id": "n-2026-12-31-10",
+      "translation": "随着欧洲迎来政治上至关重要的2027年，意大利的未来依然充满变数。尽管该国近年来经历了明显的右翼政治转向，但乔治亚·梅洛尼及其意大利兄弟党能否再次赢得大选远未可知。整个欧洲大陆的政治动态依然高度多变，这意味着即将到来的选举可能会显著改变该国的走向。观察家和投资者正在密切关注这些事态的发展，因为意大利在塑造未来几年更广泛的欧盟政策和经济稳定方面发挥着至关重要的作用。",
+      "highlights": [
+        {
+          "word": "up for grabs",
+          "meaning": "available, undecided, or open to whoever wants or manages to take it"
+        },
+        {
+          "word": "shift rightwards",
+          "meaning": "to move politically toward conservative or right-wing ideologies"
+        },
+        {
+          "word": "by no means certain",
+          "meaning": "definitely not guaranteed or sure to happen"
+        }
+      ]
+    },
+    {
+      "category": "科技商业",
+      "source": "MIT Technology Review",
+      "title": "Job titles of the future: Neural implant trainer",
+      "summary": "In the summer of 2023, Nicholas Card began a groundbreaking series of training sessions with Casey Harrell, a climate activist living with ALS. Following a surgical procedure where microelectrode arrays were implanted into Harrell’s speech motor cortex, the duo worked together to translate neural signals into spoken words. This pioneering effort highlights the emergence of a new professional role: the neural implant trainer. By bridging the gap between advanced medical technology and human communication, these specialists are helping patients regain their voices, showcasing how artificial intelligence and neuroscience are reshaping the future of the modern workforce.",
+      "url": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
+      "date": "2026-12-31",
+      "id": "n-2026-12-31-11",
+      "translation": "2023年夏天，尼古拉斯·卡德开始与患有肌萎缩侧索硬化症（ALS）的气候活动家凯西·哈雷尔进行一系列开创性的训练。在哈雷尔的语言运动皮层植入微电极阵列后，两人共同努力将神经信号转化为语言。这一先驱性的尝试凸显了一个新兴职业角色的出现：神经植入训练师。通过弥合先进医疗技术与人类沟通之间的鸿沟，这些专家正在帮助患者重获新生，并展示了人工智能和神经科学如何重塑现代职场的未来。",
+      "highlights": [
+        {
+          "word": "Groundbreaking",
+          "meaning": "Innovative or pioneering; making a new discovery or using new methods."
+        },
+        {
+          "word": "Bridge the gap",
+          "meaning": "To connect two different things or reduce the difference between them."
+        },
+        {
+          "word": "Reshape",
+          "meaning": "To change the form, structure, or character of something significantly."
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2026-12-31-1",
+      "word": "fiscal overhaul",
+      "pos": "noun phrase",
+      "ipa": "/ˈfɪskəl ˈoʊvərhɔːl/",
+      "meaning": "A comprehensive change or restructuring of government tax and spending policies.",
+      "sentence": "The government announced a major fiscal overhaul to boost long-term economic growth and stability.",
+      "translation": "政府宣布了一项重大的财政改革以促进长期经济增长和稳定。",
+      "topic": "财经管理",
+      "band": "News",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "v-2026-12-31-2",
+      "word": "downward pressure",
+      "pos": "noun phrase",
+      "ipa": "/ˈdaʊnwərd ˈpreʃər/",
+      "meaning": "Forces that drive prices, values, or metrics lower in a market.",
+      "sentence": "Weak consumer spending has put continuous downward pressure on retail profit margins this quarter.",
+      "translation": "疲软的消费者支出对本季度的零售利润率构成了持续的下行压力。",
+      "topic": "市场分析",
+      "band": "News",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "v-2026-12-31-3",
+      "word": "subsidy program",
+      "pos": "noun phrase",
+      "ipa": "/ˈsʌbsɪdi ˈproʊɡræm/",
+      "meaning": "A government financial support system for specific industries or products.",
+      "sentence": "Several companies are adjusting their pricing strategies as the national subsidy program ends.",
+      "translation": "随着国家补贴项目的结束，几家公司正在调整其定价策略。",
+      "topic": "政策法规",
+      "band": "News",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "v-2026-12-31-4",
+      "word": "online archive",
+      "pos": "noun phrase",
+      "ipa": "/ˈɑːnlaɪn ˈɑːrkaɪv/",
+      "meaning": "A digital collection of historical records, documents, or data stored on the internet.",
+      "sentence": "Our legal team uses the online archive to research historical industry compliance documents.",
+      "translation": "我们的法律团队利用在线档案来研究历史上的行业合规文件。",
+      "topic": "数字办公",
+      "band": "News",
+      "date": "2026-12-31"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2026-12-31",
+    "date": "2026-12-31",
+    "cat": "今日长段",
+    "title": "China's Transformative Economic Shifts",
+    "text": "Reflecting on 2026, China's economic landscape experienced transformative shifts, highlighted by the formal approval of the strategic 15th five-year plan in March. This visionary roadmap successfully established a fresh policy direction aimed at ensuring long-term stability and growth. Furthermore, a series of historic summits between President Xi and Donald Trump captured global attention, signaling a complex yet vital era for international relations. Ultimately, these major developments help us connect the dots to understand how past milestones will powerfully influence the nation's financial trajectory and shape our shared future in the coming year.",
+    "translation": "回顾2026年，中国的经济格局经历了变革性的转变，其中最引人注目的是3月份战略性“十五五”规划的正式获批。这份远见卓识的路线图成功确立了旨在确保长期稳定与增长的新政策方向。此外，习近平主席与唐纳德·特朗普之间的一系列历史性峰会吸引了全球的目光，标志着国际关系一个复杂而又至关重要的时代。归根结底，这些重大发展帮助我们把各个事件联系起来，理解过去的里程碑将如何强有力地影响国家的财政轨迹并在来年塑造我们共同的未来。",
+    "connectors": [
+      "Furthermore",
+      "Ultimately"
+    ],
+    "source": "SCMP Economy",
+    "url": "https://www.scmp.com/economy/china-economy/article/3379824/chinas-fiscal-overhaul-xi-trump-summits-years-biggest-economic-stories"
+  },
+  "dialogue": {
+    "id": "dlg-2026-12-31",
+    "date": "2026-12-31",
+    "title": "Discussing the Global Economic Impact",
+    "scene": "Two colleagues in a multinational financ",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "David",
+        "role": "Senior Analyst",
+        "en": "Have you had a chance to review the latest reports on China's fiscal overhaul and its global market implications?",
+        "zh": "你有机会查看关于中国财政体制改革及其对全球市场影响的最新报告吗？"
+      },
+      {
+        "speaker": "Li Mei",
+        "role": "Project Manager",
+        "en": "Yes, I read through the morning briefs. The recent Xi-Trump summits are also adding a new layer of predictability to trade.",
+        "zh": "是的，我浏览了早间简报。最近的习特峰会也为贸易增添了一层新的可预测性。"
+      },
+      {
+        "speaker": "David",
+        "role": "Senior Analyst",
+        "en": "That is a very positive sign. We should adjust our portfolio assumptions before presenting the quarterly forecast to the board.",
+        "zh": "这是一个非常积极的信号。在向董事会呈报季度预测之前，我们应该调整投资组合的假设。"
+      },
+      {
+        "speaker": "Li Mei",
+        "role": "Project Manager",
+        "en": "I completely agree with you. Let us schedule a quick sync this afternoon to update our financial risk models.",
+        "zh": "我完全同意你的看法。我们今天下午安排一次快速对齐，更新一下我们的财务风险模型吧。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2026-12-31-1",
+      "dir": "zh2en",
+      "source": "中国正在推进重大的财政改革，而习特会则是今年最受关注的经济事件之一。",
+      "reference": "China is pushing forward major fiscal overhauls, while the Xi-Trump summits are among the year's most watched economic events.",
+      "keywords": [
+        "财政改革 (fiscal overhaul)",
+        "习特会 (Xi-Trump summit)"
+      ]
+    },
+    {
+      "id": "tr-2026-12-31-2",
+      "dir": "zh2en",
+      "source": "古驰母公司的老板在将大客户比作“奶牛”并声称要榨取其价值后，公开表示道歉。",
+      "reference": "The boss of Gucci's parent company issued a public apology after comparing big spenders to 'milk cows' and vowing to milk them.",
+      "keywords": [
+        "母公司 (parent company)",
+        "大客户 (big spenders)"
+      ]
+    },
+    {
+      "id": "tr-2026-12-31-3",
+      "dir": "en2zh",
+      "source": "As the United States begins turning children into shareholders through early investment programs, experts wonder if China should follow this controversial trend.",
+      "reference": "随着美国开始通过早期投资计划将儿童转变为股东，专家们想知道中国是否应该效仿这一备受争议的趋势。",
+      "keywords": [
+        "shareholders (股东)",
+        "follow suit (效仿/跟进)"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "港媒科技",
       "source": "SCMP Tech",
@@ -50,154 +445,7 @@
           "meaning": "高风险的，关键的"
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2026-12-30-1",
-      "word": "weaponised interdependence",
-      "pos": "noun phrase",
-      "ipa": "/ˈwɛpənaɪzd ˌɪntəˈdɛpənsəns/",
-      "meaning": "Using network centrality in global systems as a tool for political leverage or coercion.",
-      "sentence": "Modern global superpowers frequently use weaponised interdependence to achieve their strategic economic goals.",
-      "translation": "现代全球超级大国经常利用武器化相互依赖来实现其战略经济目标。",
-      "topic": "国际经贸",
-      "band": "News",
-      "date": "2026-12-30"
     },
-    {
-      "id": "v-2026-12-30-2",
-      "word": "return the favour",
-      "pos": "verb phrase",
-      "ipa": "/rɪˈtɜːn ðə ˈfeɪvə/",
-      "meaning": "To do something for someone because they have done something similar for you, often in retaliation.",
-      "sentence": "After facing strict trade tariffs, Beijing might soon return the favour with export controls.",
-      "translation": "在面对严格的贸易关税后，北京可能会很快以出口管制实施回敬。",
-      "topic": "商务谈判",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-3",
-      "word": "diplomatic tensions",
-      "pos": "noun phrase",
-      "ipa": "/ˌdɪpləˈmætɪk ˈtɛnʃənz/",
-      "meaning": "A state of strained relations between countries or governments.",
-      "sentence": "Rising diplomatic tensions between the two nations could severely disrupt global supply chains.",
-      "translation": "两国之间不断升级的外交紧张局势可能会严重破坏全球供应链。",
-      "topic": "政经关系",
-      "band": "News",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "v-2026-12-30-4",
-      "word": "unanimous consent",
-      "pos": "noun phrase",
-      "ipa": "/juːˈnænɪməs kənˈsɛnt/",
-      "meaning": "An agreement by all members present in a legislative body to approve a measure without objection.",
-      "sentence": "The historic trade bill passed through the Senate by unanimous consent late last night.",
-      "translation": "这项历史性的贸易法案昨晚晚些时候在参议院获得一致同意通过。",
-      "topic": "政策法规",
-      "band": "News",
-      "date": "2026-12-30"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2026-12-30",
-    "date": "2026-12-30",
-    "cat": "今日长段",
-    "title": "America weaponised interdependence",
-    "text": "The Export Controls Modernisation Act of 2026 recently cleared Congress, passing through the Senate by unanimous consent and the House with an overwhelming vote of 331 to zero. Although President Donald Trump chose not to sign the bill, labeling the legislation as misguided and dangerous, it will still become law without his signature. This development highlights ongoing legislative efforts in Washington to tighten economic restrictions and control sensitive technologies. Furthermore, it signals a continuing strategy of using global economic integration as a powerful geopolitical tool, which may prompt China to eventually return the favour.",
-    "translation": "2026年出口管制现代化法案最近获得国会通过，在参议院获得一致同意，在众议院以331票对0票的压倒性多数通过。尽管唐纳德·特朗普总统选择不签署该法案，并将其标记为错误和危险的立法，但它仍将在没有他签名的情况下成为法律。这一进展突显了华盛顿为收紧经济限制和控制敏感技术而正在进行的立法努力。此外，它标志着继续利用全球经济一体化作为强有力的地缘政治工具的战略，这可能促使中国最终以牙还牙。",
-    "connectors": [
-      "although",
-      "furthermore",
-      "which"
-    ],
-    "source": "SCMP Tech",
-    "url": "https://www.scmp.com/opinion/china-opinion/article/3379449/america-weaponised-interdependence-china-may-return-favour"
-  },
-  "dialogue": {
-    "id": "dlg-2026-12-30",
-    "date": "2026-12-30",
-    "title": "Assessing Supply Chain Retaliation Risks",
-    "scene": "Two supply chain managers at a multinati",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Global Procurement Direc",
-        "en": "Lin, have you seen the recent reports on potential new export restrictions from Beijing on critical raw materials?",
-        "zh": "琳，你看到关于北京可能对关键原材料实施新出口限制的最新报道了吗？"
-      },
-      {
-        "speaker": "B",
-        "role": "APAC Supply Chain Manage",
-        "en": "Yes, David. It seems both sides are now weaponizing their market power, which directly impacts our component sourcing.",
-        "zh": "看到了，戴维。双方似乎都在将各自的市场影响力武器化，这直接影响到我们的零部件采购。"
-      },
-      {
-        "speaker": "A",
-        "role": "Global Procurement Direc",
-        "en": "If these retaliatory measures go through, our third-quarter production timeline could face serious delays across several key product lines.",
-        "zh": "如果这些反制措施落实，我们几个核心产品线的第三季度生产计划可能会面临严重延误。"
-      },
-      {
-        "speaker": "B",
-        "role": "APAC Supply Chain Manage",
-        "en": "I agree. We should urgently review our tier-two suppliers and identify alternative vendors outside the affected regions.",
-        "zh": "我同意。我们应该紧急排查二级供应商，并在受影响地区之外寻找替代供货商。"
-      },
-      {
-        "speaker": "A",
-        "role": "Global Procurement Direc",
-        "en": "Good idea. Could you prepare a risk assessment report before our executive committee meeting on Thursday afternoon?",
-        "zh": "好主意。你能在周四下午的执行委员会会议之前准备一份风险评估报告吗？"
-      },
-      {
-        "speaker": "B",
-        "role": "APAC Supply Chain Manage",
-        "en": "Absolutely, I will map out the critical dependencies and propose actionable backup strategies by tomorrow evening.",
-        "zh": "没问题，我会在明晚之前梳理出关键的依赖关系，并提出切实可行的备选方案。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2026-12-30-1",
-      "dir": "zh2en",
-      "source": "美国将相互依存关系武器化，中国可能会以其人之道还治其人之身。",
-      "reference": "America weaponised interdependence, and China may return the favour.",
-      "keywords": [
-        "相互依存",
-        "武器化",
-        "以其人之道还治其人之身"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-2",
-      "dir": "zh2en",
-      "source": "古巴引发的强烈反弹拉大了美国与欧洲盟友之间的距离。",
-      "reference": "The backlash over Cuba puts distance between the US and European allies.",
-      "keywords": [
-        "强烈反弹",
-        "拉大距离",
-        "欧洲盟友"
-      ]
-    },
-    {
-      "id": "tr-2026-12-30-3",
-      "dir": "en2zh",
-      "source": "Fears of economic retaliation have forced several regional powers to reconsider their strategic alignment.",
-      "reference": "对经济报复的担忧迫使几个地区大国重新考虑其战略结盟。",
-      "keywords": [
-        "经济报复",
-        "地区大国",
-        "战略结盟"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "港媒科技",
       "source": "SCMP Tech",
