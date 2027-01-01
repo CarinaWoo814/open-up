@@ -2849,6 +2849,28 @@
       setTab('shadow');
     }
 
+    function nextPhraseGroup() {
+      if (!PHRASES_DATA.length) return;
+      stopSpeechOnly();
+      playFlipSound();
+      const scenes = [...new Set(PHRASES_DATA.map(c => c.scene))];
+      const cur = ui.phraseScene && scenes.includes(ui.phraseScene) ? ui.phraseScene : scenes[0];
+      const curIdx = scenes.indexOf(cur);
+      ui.phraseWord = null;
+      if (scenes.length > 1) {
+        const nextScene = scenes[(curIdx + 1) % scenes.length];
+        ui.phraseScene = nextScene;
+        showToast('已切换至：' + nextScene);
+      } else {
+        ui.phraseShuffle = (ui.phraseShuffle || 0) + 1;
+        showToast('已打乱当前分组顺序');
+      }
+      render();
+      const main = document.getElementById('mainContent');
+      if (main) main.scrollTop = 0;
+      window.scrollTo(0, 0);
+    }
+
     function renderPhrases() {
       if (!PHRASES_DATA.length) {
         return `
@@ -2859,20 +2881,32 @@
       }
       const scenes = [...new Set(PHRASES_DATA.map(c => c.scene))];
       const cur = ui.phraseScene && scenes.includes(ui.phraseScene) ? ui.phraseScene : scenes[0];
-      const cards = PHRASES_DATA.filter(c => c.scene === cur);
+      const curIdx = scenes.indexOf(cur);
+      const nextScene = scenes.length > 1 ? scenes[(curIdx + 1) % scenes.length] : '';
+      let cards = PHRASES_DATA.filter(c => c.scene === cur);
+      if (scenes.length === 1 && ui.phraseShuffle) {
+        cards = cards.slice().sort((a, b) => seededRand(ui.phraseShuffle * 37 + cards.indexOf(a)) - seededRand(ui.phraseShuffle * 37 + cards.indexOf(b)));
+      }
       const totalLines = PHRASES_DATA.reduce((n, c) => n + c.lines.length, 0);
       return `
         <div class='flex items-baseline justify-between mb-2'>
           <div class='font-masthead text-[19px] font-extrabold text-[#1F1B18]'>短句本</div>
           <div class='text-[11px] text-[#8C7F70]'>${PHRASES_DATA.length} 组 · ${totalLines} 句 · 点粗体词看释义</div>
         </div>
-        <div class='flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3'>
+        <div class='flex gap-1.5 overflow-x-auto no-scrollbar filter-scroll-fade pb-2 mb-3'>
           ${scenes.map(s => `
-            <button type='button' onclick="ui.phraseScene='${escapeHtml(s)}'; render();"
+            <button type='button' onclick="ui.phraseScene='${escapeHtml(s)}'; ui.phraseWord=null; render();"
               class='shrink-0 px-3 py-1.5 rounded-full text-[12px] font-bold border transition ${cur === s ? 'bg-[#1F1B18] text-[#FCF9F2] border-[#1F1B18]' : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'}'>${escapeHtml(s)}</button>
           `).join('')}
         </div>
         ${cards.map(phraseCardHtml).join('')}
+        <div class='pt-1 pb-2'>
+          <button type='button' onclick='nextPhraseGroup()' class='w-full py-3 rounded-xl btn-crimson text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition'>
+            <span>换下一组</span>
+            ${nextScene ? `<span class='text-xs font-normal opacity-90'>· ${escapeHtml(nextScene)} (${((curIdx + 1) % scenes.length) + 1}/${scenes.length})</span>` : ''}
+            <span>→</span>
+          </button>
+        </div>
         <div class='text-center pt-1 pb-2'>
           <button type='button' onclick="setTab('library')" class='text-[12px] font-bold text-[#8C7F70] underline decoration-dotted'>查看全部素材（新闻 / 长段 / 句库 / 对话）</button>
         </div>
