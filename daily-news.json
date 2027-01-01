@@ -1,8 +1,136 @@
 {
   "updatedAt": "2027-01-01",
-  "generatedAt": "2027-01-01T18:05:28+08:00",
+  "generatedAt": "2027-01-01T18:38:32+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒经济",
+      "source": "SCMP Economy",
+      "title": "Luxury rebound? Western brands face challenges from local peers, changing consumer habits",
+      "summary": "At the basement level of China World Mall, a luxury hub in downtown Beijing, hoardings cover the future store for Los Angeles yoga apparel brand Alo Yoga. The large space became vacant three months ago, following the closure of three adjacent luxury boutiques, Givenchy, Maison Margiela and Jil Sander. Packed with office towers, the mall hosts a full line-up of high-end brands. On regular workdays, crowds pass through to grab food and coffee, but few people step inside those luxury...",
+      "url": "https://www.scmp.com/business/article/3378792/luxury-rebound-western-brands-face-challenges-local-peers-changing-consumer-habits",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-1",
+      "words": 80,
+      "translation": "在位于北京核心商圈的奢侈品聚集地国贸商城地下一层，施工围挡遮住了洛杉矶瑜伽服饰品牌Alo Yoga即将开业的新店。三个月前，随着纪梵希（Givenchy）、梅森·马吉拉（Maison Margiela）和吉尔·桑达（Jil Sander）这三家相邻的奢侈品精品店闭店，这处宽敞的铺位便空置了下来。该商场周边写字楼林立，汇聚了阵容齐备的高端品牌。在普通工作日，穿梭其间的人流大多只是来买点简餐和咖啡，鲜有人光顾那些奢侈品……",
+      "highlights": [
+        {
+          "word": "hoardings",
+          "meaning": "（施工现场周围的）临时围挡、大型广告牌"
+        },
+        {
+          "word": "adjacent",
+          "meaning": "邻近的，毗连的"
+        },
+        {
+          "word": "a full line-up of",
+          "meaning": "齐全的阵营/阵容"
+        },
+        {
+          "word": "vacant",
+          "meaning": "空置的，未被占用的"
+        }
+      ],
+      "titleZh": "奢侈品复苏？西方品牌面临本土对手挑战与消费习惯转变"
+    }
+  ],
+  "vocab": [],
+  "paragraph": {
+    "id": "p-2027-01-01",
+    "date": "2027-01-01",
+    "cat": "今日长段",
+    "title": "Luxury rebound? Western brands face challenges from local peers, changing consumer habits",
+    "text": "At the basement level of China World Mall, a luxury hub in downtown Beijing, hoardings cover the future store for Los Angeles yoga apparel brand Alo Yoga. The large space became vacant three months ago, following the closure of three adjacent luxury boutiques, Givenchy, Maison Margiela and Jil Sander. Packed with office towers, the mall hosts a full line-up of high-end brands. On regular workdays, crowds pass through to grab food and coffee, but few people step inside those luxury...",
+    "translation": "在北京市中心的奢侈品购物中心——中国国际贸易中心（国贸商城）的地下一层，围挡遮住了洛杉矶瑜伽服装品牌Alo Yoga未来的店铺。三个月前，随着纪梵希（Givenchy）、Maison Margiela和吉尔·珊达（Jil Sander）这三家相邻的奢侈品精品店关闭，这个宽敞的空间便空了下来。这家商场四周环绕着写字楼，汇集了全系列的顶尖高端品牌。在平日的工作日里，人群穿梭其中买饭喝咖啡，但很少有人走进去那些奢侈品……",
+    "connectors": [
+      "following",
+      "On",
+      "but"
+    ],
+    "source": "SCMP Economy",
+    "url": "https://www.scmp.com/business/article/3378792/luxury-rebound-western-brands-face-challenges-local-peers-changing-consumer-habits"
+  },
+  "dialogue": {
+    "id": "dlg-2027-01-01",
+    "date": "2027-01-01",
+    "title": "Navigating Changing Consumer Habits",
+    "scene": "A strategy meeting between global and lo",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Global Marketing Directo",
+        "en": "We need to address why our sales are dropping while local competitors are growing rapidly.",
+        "zh": "我们需要探讨为什么我们的销量在下降，而本土竞争对手却在迅速增长。"
+      },
+      {
+        "speaker": "B",
+        "role": "Senior Regional Manager",
+        "en": "Consumer habits have shifted dramatically toward value and domestic alternatives recently.",
+        "zh": "最近消费者的习惯已经大幅转向了性价比和本土替代品牌。"
+      },
+      {
+        "speaker": "A",
+        "role": "Global Marketing Directo",
+        "en": "Do you think our current pricing strategy is still appealing to the younger demographic?",
+        "zh": "你认为我们目前的定价策略对年轻一代还有吸引力吗？"
+      },
+      {
+        "speaker": "B",
+        "role": "Senior Regional Manager",
+        "en": "Not really. They prefer brands that tell a culturally relevant and authentic local story.",
+        "zh": "不见得。他们更喜欢能讲述具有文化相关性和本土真实故事的品牌。"
+      },
+      {
+        "speaker": "A",
+        "role": "Global Marketing Directo",
+        "en": "That makes sense. We must adapt our messaging rather than relying solely on our heritage.",
+        "zh": "这很有道理。我们必须调整我们的信息传递，而不仅仅是依赖我们的品牌传承。"
+      },
+      {
+        "speaker": "B",
+        "role": "Senior Regional Manager",
+        "en": "Exactly, let's redesign our upcoming campaign to better resonate with these new preferences.",
+        "zh": "没错，让我们重新设计接下来的活动，以更好地契合这些新的偏好。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2027-01-01-1",
+      "dir": "zh2en",
+      "source": "本土品牌正在不断崛起，对西方奢侈品巨头构成了巨大挑战。",
+      "reference": "Local brands are rising steadily, posing a huge challenge to Western luxury giants.",
+      "keywords": [
+        "本土品牌 (local brands)",
+        "不断崛起 (rising steadily)",
+        "奢侈品巨头 (luxury giants)"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-2",
+      "dir": "zh2en",
+      "source": "年轻消费者的消费习惯正在发生深刻变化，促使各大品牌调整策略。",
+      "reference": "Young consumers' habits are undergoing profound changes, prompting major brands to adjust their strategies.",
+      "keywords": [
+        "消费习惯 (consumer habits)",
+        "深刻变化 (profound changes)",
+        "调整策略 (adjust strategies)"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-3",
+      "dir": "en2zh",
+      "source": "International luxury brands must adapt to shifting market trends and the rising popularity of domestic competitors.",
+      "reference": "国际奢侈品牌必须适应不断变化的市场趋势以及本土竞争对手日益增长的受欢迎程度。",
+      "keywords": [
+        "luxury brands (奢侈品牌)",
+        "market trends (市场趋势)",
+        "domestic competitors (本土竞争对手)"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "全球时事",
       "source": "BBC World",
@@ -106,105 +234,7 @@
         }
       ],
       "titleZh": "按需培养：上海迪士尼与又一所旅游学院合作开展人才培养"
-    }
-  ],
-  "vocab": [],
-  "paragraph": {
-    "id": "p-2027-01-01",
-    "date": "2027-01-01",
-    "cat": "今日长段",
-    "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
-    "text": "US President Donald Trump has said there was \"nothing imminent\" planned against Iran following reports he was considering renewed strikes against the country.\n\nWhen questioned by reporters at his Mar-a-Lago resort in Florida he expressed frustration with Tehran, which he accused of \"misbehaving\".\n\nOn Thursday, Iranian Foreign Minister Abbas Araghchi warned that his country's armed forces were \"locked and loaded to confront any new aggression\".\n\nThe US and Israel launched a joint attack on Iran in February that killed Supreme Leader Ayatollah Ali Khamenei and started a war that spread quickly across the Middle East and killed thousands of people.\n\nWhile all-out hostilities have ended, the US and Iran continue to exchange intermittent strikes.\n\nDiplomatic efforts to end the conflict have repeatedly stalled.\n\nThe US and Iran reached a preliminary agreement to end the war and reopen the Strait of Hormuz in June, however it collapsed within weeks after Iran resumed its missile and drone attacks on commercial vessels and the US reinstated its naval blockade of Iranian ports.\n\nThe New York Times, Axios and Wall Street Journal all reported that President Trump met his national security team on Wednesday to discuss whether to resume major combat operations against Iran.",
-    "translation": "美国总统唐纳德·特朗普表示，在有报道称他正在考虑对伊朗进行新一轮打击之后，目前没有针对伊朗的“迫在眉睫”的计划。\n\n当他在佛罗里达州海湖庄园被记者问及此事时，他对德黑兰表达了不满，并指责其“表现不端”。\n\n周四，伊朗外长阿巴斯·阿拉格齐警告称，该国武装部队已经“箭在弦上，准备迎战任何新的侵略”。\n\n美国和以色列于2月对伊朗发动了一次联合袭击，炸死了最高领袖阿亚图拉·阿里·哈梅内伊，并引发了一场迅速蔓延至整个中东并夺走数千人生命的战争。\n\n尽管全面敌对行动已经结束，但美国和伊朗仍在断断续续地互相进行打击。\n\n结束冲突的外交努力一再陷入僵局。\n\n美国和伊朗于6月达成了一项旨在结束战争并重新开放霍尔木兹海峡的初步协议，然而在伊朗恢复对商船的导弹和无人机袭击以及美国恢复对伊朗港口的 海军封锁后，该协议在几周内便告破裂。\n\n《纽约时报》、Axios新闻网和《华尔街日报》均报道称，特朗普总统于周三会见了其国家安全团队，以讨论是否恢复针对伊朗的大规模作战行动。",
-    "connectors": [
-      "however",
-      "while",
-      "after"
-    ],
-    "source": "BBC World",
-    "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss"
-  },
-  "dialogue": {
-    "id": "dlg-2027-01-01",
-    "date": "2027-01-01",
-    "title": "Discussing Geopolitical Stability",
-    "scene": "Two colleagues are discussing the mornin",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Did you see the latest headlines about the situation in the Middle East this morning?",
-        "zh": "你看到今天早上关于中东局势的最新新闻了吗？"
-      },
-      {
-        "speaker": "B",
-        "role": "Financial Analyst",
-        "en": "Yes, I read that Trump mentioned there are no imminent strikes planned against Iran for now.",
-        "zh": "看了，我读到特朗普提到目前没有计划对伊朗采取任何迫在眉睫的打击。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "That is a relief because any sudden escalation would definitely cause a lot of market volatility.",
-        "zh": "这让人松了一口气，因为任何突然的升级肯定都会引起大量的市场波动。"
-      },
-      {
-        "speaker": "B",
-        "role": "Financial Analyst",
-        "en": "Exactly, our clients were quite worried about how oil prices might affect their logistics costs this quarter.",
-        "zh": "没错，我们的客户非常担心油价可能会如何影响他们本季度的物流成本。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "We should probably keep monitoring the situation closely even if things seem stable at the moment.",
-        "zh": "即使目前情况看起来很稳定，我们也应该继续密切关注局势的发展。"
-      },
-      {
-        "speaker": "B",
-        "role": "Financial Analyst",
-        "en": "I agree, staying informed helps us manage risks and provide better advice to our international partners.",
-        "zh": "我同意，保持消息灵通有助于我们管理风险，并为国际合作伙伴提供更好的建议。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2027-01-01-1",
-      "dir": "zh2en",
-      "source": "随着新一轮电价上涨政策生效，数百万普通家庭的能源开销将大幅增加。",
-      "reference": "As the latest round of electricity price hikes takes effect, energy bills for millions of households will rise substantially.",
-      "keywords": [
-        "take effect / kick in",
-        "energy bills",
-        "price hike"
-      ]
     },
-    {
-      "id": "tr-2027-01-01-2",
-      "dir": "zh2en",
-      "source": "该主题乐园与高校携手，共同探索“订单式”文旅人才培养模式。",
-      "reference": "The theme park has teamed up with universities to explore a made-to-order training model for tourism talent.",
-      "keywords": [
-        "team up with",
-        "made-to-order / customized training",
-        "talent development"
-      ]
-    },
-    {
-      "id": "tr-2027-01-01-3",
-      "dir": "en2zh",
-      "source": "The president clarified that no military action was imminent, downplaying recent media reports that his administration was weighing preemptive airstrikes.",
-      "reference": "总统澄清目前并无迫在眉睫的军事行动，淡化了近期关于其政府正在考虑先发制人空袭的媒体报道。",
-      "keywords": [
-        "imminent",
-        "downplay reports",
-        "weigh airstrikes"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "科学文化",
       "source": "NPR News",
