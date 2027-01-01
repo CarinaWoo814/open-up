@@ -17,6 +17,7 @@ so a renamed or retired model does not silently break the pipeline.
 import argparse
 import datetime
 import html
+from html.parser import HTMLParser
 import json
 import os
 import re
@@ -32,24 +33,42 @@ MAX_ARCHIVE_DAYS = 365
 TZ = ZoneInfo('Asia/Shanghai')
 
 FEEDS = [
+    ('科学文化', 'NPR News', 'https://feeds.npr.org/1001/rss.xml'),
+    ('全球时事', 'BBC World', 'https://feeds.bbci.co.uk/news/world/rss.xml'),
+    ('商业财经', 'BBC Business', 'https://feeds.bbci.co.uk/news/business/rss.xml'),
+    ('慢速英语', 'VOA Learning English', 'https://learningenglish.voanews.com/api/epiqq'),
+    ('学习英语', 'BBC Learning English', 'https://feeds.bbci.co.uk/learningenglish/english/features/6-minute-english/rss'),
+    ('国际新闻', 'AP News', 'https://apnews.com/hub/ap-top-news.rss'),
+    ('科技趋势', 'TechCrunch', 'https://techcrunch.com/feed/'),
+    ('科技趋势', 'The Verge', 'https://www.theverge.com/rss/index.xml'),
+    ('商业洞察', 'Quartz', 'https://qz.com/rss'),
+    ('科技商业', 'MIT Technology Review', 'https://www.technologyreview.com/feed/'),
+    ('全球视野', 'Monocle', 'https://monocle.com/feed/'),
+    ('管理思想', 'McKinsey Insights', 'https://www.mckinsey.com/insights/rss'),
+    ('管理思想', 'HBR', 'https://feeds.hbr.org/harvardbusiness'),
+    ('国际财经', 'Reuters Business', 'https://www.reuters.com/business/rss'),
     ('港媒经济', 'SCMP Economy', 'https://www.scmp.com/rss/318421/feed'),
     ('港媒科技', 'SCMP Tech', 'https://www.scmp.com/rss/36/feed'),
     ('港媒商业', 'SCMP Business', 'https://www.scmp.com/rss/92/feed'),
-    ('全球时事', 'BBC World', 'https://feeds.bbci.co.uk/news/world/rss.xml'),
-    ('商业财经', 'BBC Business', 'https://feeds.bbci.co.uk/news/business/rss.xml'),
-    ('科技趋势', 'The Verge', 'https://www.theverge.com/rss/index.xml'),
-    ('科技趋势', 'TechCrunch', 'https://techcrunch.com/feed/'),
-    ('科学文化', 'NPR News', 'https://feeds.npr.org/1001/rss.xml'),
-    ('慢速英语', 'VOA Learning English', 'https://learningenglish.voanews.com/api/epiqq'),
-    ('学习英语', 'BBC Learning English', 'https://feeds.bbci.co.uk/learningenglish/english/features/6-minute-english/rss'),
-    ('国际财经', 'Reuters Business', 'https://www.reuters.com/business/rss'),
-    ('国际新闻', 'AP News', 'https://apnews.com/hub/ap-top-news.rss'),
-    ('商业洞察', 'Quartz', 'https://qz.com/rss'),
-    ('管理思想', 'McKinsey Insights', 'https://www.mckinsey.com/insights/rss'),
-    ('管理思想', 'HBR', 'https://feeds.hbr.org/harvardbusiness'),
-    ('全球视野', 'Monocle', 'https://monocle.com/feed/'),
-    ('科技商业', 'MIT Technology Review', 'https://www.technologyreview.com/feed/'),
 ]
+
+ARTICLE_NOISE_RE = re.compile(
+    r'('
+    r'cookie|gdpr|consent|'
+    r'subscribe|sign\s*up|newsletter|'
+    r'read\s+more|click\s+here|advertisement|'
+    r'all\s+rights\s+reserved|copyright|©|'
+    r'privacy\s+policy|terms\s+of\s+(?:use|service)|'
+    r'follow\s+us\s+on|share\s+this\s+article|'
+    r'javascript|enable\s+js|browser\s+does\s+not\s+support'
+    r')',
+    re.I
+)
+
+IGNORED_TAGS = frozenset({
+    'script', 'style', 'noscript', 'nav', 'header', 'footer',
+    'aside', 'form', 'figure', 'figcaption', 'svg',
+})
 
 BOILERPLATE = re.compile(r'(sign up|subscribe|newsletter|read more|click here|advertisement)', re.I)
 
@@ -95,6 +114,165 @@ def _usable(title, desc):
     if BOILERPLATE.search(desc[:120]):
         return False
     return True
+
+
+class _ArticleParagraphParser(HTMLParser):
+    """Extract clean <p> paragraphs, tracking whether inside <article> or <main>."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ignore_depth = 0
+        self.article_depth = 0
+        self.in_p = False
+        self.p_in_article = False
+        self.buf = []
+        self.article_paras = []
+        self.body_paras = []
+
+    def handle_starttag(self, tag, attrs):
+        t = tag.lower()
+        if t in IGNORED_TAGS:
+            self.ignore_depth += 1
+            return
+        if self.ignore_depth:
+            return
+        if t in ('article', 'main'):
+            self.article_depth += 1
+        elif t == 'p':
+            self.in_p = True
+            self.p_in_article = self.article_depth > 0
+            self.buf = []
+
+    def handle_endtag(self, tag):
+        t = tag.lower()
+        if t in IGNORED_TAGS:
+            if self.ignore_depth > 0:
+                self.ignore_depth -= 1
+            return
+        if self.ignore_depth:
+            return
+        if t == 'p' and self.in_p:
+            text = re.sub(r'\s+', ' ', html.unescape(''.join(self.buf))).strip()
+            self.in_p = False
+            self.buf = []
+            if text:
+                if self.p_in_article:
+                    self.article_paras.append(text)
+                self.body_paras.append(text)
+        elif t in ('article', 'main') and self.article_depth > 0:
+            self.article_depth -= 1
+
+    def handle_data(self, data):
+        if not self.ignore_depth and self.in_p:
+            self.buf.append(data)
+
+
+def _clean_paragraphs(raw_paras):
+    """Filter boilerplate/short noise paragraphs and deduplicate repeated entries."""
+    cleaned = []
+    seen = set()
+    for p in raw_paras:
+        p = re.sub(r'\s+', ' ', (p or '')).strip()
+        if len(p) < 35:
+            continue
+        if ARTICLE_NOISE_RE.search(p):
+            continue
+        key = p.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        cleaned.append(p)
+    return cleaned
+
+
+def _trim_at_sentence_before_words(text, max_words):
+    """Trim text cleanly at the last complete sentence boundary (. ! ?) within max_words."""
+    words = text.split()
+    if len(words) <= max_words:
+        return text
+    chunk = ' '.join(words[:max_words])
+    matches = list(re.finditer(r'[.!?](?:["\'”’)\]]*)?(?=\s|$)', chunk))
+    if matches:
+        return chunk[:matches[-1].end()].strip()
+    return chunk.strip()
+
+
+def trim_paragraphs_to_words(paragraphs, max_words=1800):
+    """Keep complete paragraphs up to max_words; if the first paragraph alone exceeds max_words, trim at sentence end."""
+    kept = []
+    total = 0
+    for p in paragraphs:
+        wc = len(p.split())
+        if not kept and wc > max_words:
+            return _trim_at_sentence_before_words(p, max_words)
+        if total + wc > max_words:
+            break
+        kept.append(p)
+        total += wc
+    return '\n\n'.join(kept).strip()
+
+
+def trim_to_words(text, max_words=220):
+    """Keep verbatim paragraphs/sentences up to max_words for the shadow-reading slot."""
+    paras = [p.strip() for p in re.split(r'\n\s*\n', (text or '').strip()) if p.strip()]
+    if not paras:
+        return ''
+    return trim_paragraphs_to_words(paras, max_words=max_words)
+
+
+def extract_article_paragraphs(page_html, min_words=150):
+    """Parse HTML and return clean paragraphs (preferring <article>/<main> if >= min_words)."""
+    parser = _ArticleParagraphParser()
+    parser.feed(page_html or '')
+    parser.close()
+    art = _clean_paragraphs(parser.article_paras)
+    art_words = sum(len(p.split()) for p in art)
+    if art_words >= min_words:
+        return art
+    body = _clean_paragraphs(parser.body_paras)
+    return body
+
+
+def extract_article_body_from_html(page_html, min_words=150, max_words=1800):
+    """Extract clean verbatim article text from HTML string; return '' if below min_words."""
+    paras = extract_article_paragraphs(page_html, min_words=min_words)
+    total_words = sum(len(p.split()) for p in paras)
+    if total_words < min_words:
+        return ''
+    return trim_paragraphs_to_words(paras, max_words=max_words)
+
+
+def fetch_article_body(url, min_words=150, max_words=1800):
+    """Fetch a web article URL and extract verbatim English body text (150-1800 words)."""
+    if not url or not url.startswith(('http://', 'https://')):
+        return ''
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                'User-Agent': (
+                    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) '
+                    'AppleWebKit/537.36 (KHTML, like Gecko) '
+                    'Chrome/124.0.0.0 Safari/537.36'
+                ),
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'Accept-Language': 'en-US,en;q=0.9',
+            },
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            ctype = (resp.headers.get('Content-Type') or '').lower()
+            if 'html' not in ctype and 'xml' not in ctype and ctype:
+                return ''
+            charset = resp.headers.get_content_charset() or 'utf-8'
+            raw = resp.read()
+        try:
+            page_html = raw.decode(charset, errors='replace')
+        except LookupError:
+            page_html = raw.decode('utf-8', errors='replace')
+        return extract_article_body_from_html(page_html, min_words=min_words, max_words=max_words)
+    except Exception as exc:
+        print('[warn] article fetch failed: %s (%s)' % (url[:90], exc))
+        return ''
 
 
 def fetch_feed(category, source, url, limit=3):
@@ -172,7 +350,7 @@ def model_candidates(api_key):
     return cands
 
 
-def call_gemini(prompt, api_key, models):
+def call_gemini(prompt, api_key, models, timeout=60):
     last = None
     for model in models:
         try:
@@ -183,7 +361,7 @@ def call_gemini(prompt, api_key, models):
                 'generationConfig': {'temperature': 0.4, 'responseMimeType': 'application/json'},
             }).encode('utf-8')
             req = urllib.request.Request(endpoint, data=payload, headers={'Content-Type': 'application/json'})
-            with urllib.request.urlopen(req, timeout=45) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 data = json.loads(resp.read().decode('utf-8'))
             text = data['candidates'][0]['content']['parts'][0]['text']
             return json.loads(text), model
@@ -206,7 +384,7 @@ def enrich_news(item, api_key, models):
         '- "highlights": array of 3-4 objects {"word": "...", "meaning": "..."} quoting useful words or phrases verbatim from the original excerpt with concise Chinese meanings.\n'
         'Return ONLY valid JSON.'
     )
-    parsed, _ = call_gemini(prompt, api_key, models)
+    parsed, _ = call_gemini(prompt, api_key, models, timeout=60)
     title_zh = (parsed.get('titleZh') or '').strip()
     if title_zh and is_chinese(title_zh):
         item['titleZh'] = title_zh
@@ -260,7 +438,7 @@ def build_vocab(items, api_key, models, today):
 def build_paragraph(items, api_key, models, today):
     """Keep the original RSS excerpt verbatim as the reading paragraph; ask Gemini only for translation and connectors."""
     seed = items[0]
-    text = (seed.get('summary') or '').strip()
+    text = trim_to_words(seed.get('summary') or '', max_words=220)
     if len(text.split()) < 15:
         return None
     prompt = (
@@ -419,28 +597,33 @@ def main():
     known_urls = {x.get('url') for x in (existing.get('latest', []) + existing.get('archive', [])) if x.get('url')}
     known_titles = {norm_title(x.get('title')) for x in (existing.get('latest', []) + existing.get('archive', []))}
 
-    candidates = []
+    picked = []
     for category, source, url in FEEDS:
-        feed_items = fetch_feed(category, source, url, limit=5)
-        fresh = []
+        if len(picked) >= MAX_DAILY_ITEMS:
+            break
+        feed_items = fetch_feed(category, source, url, limit=6)
+        found_for_feed = False
         for cand in feed_items:
             if cand['url'] and cand['url'] in known_urls:
                 continue
             if norm_title(cand['title']) in known_titles:
                 continue
-            fresh.append(cand)
-        if not fresh:
-            continue
-        # Pick the fullest verbatim excerpt from this feed (prefer >= 250 chars over 1-sentence teasers)
-        best = max(fresh, key=lambda x: len(x.get('summary') or ''))
-        candidates.append(best)
-        if best['url']:
-            known_urls.add(best['url'])
-        known_titles.add(norm_title(best['title']))
-
-    # Prioritize candidates with fuller original text while keeping 1 item per feed for diversity
-    candidates.sort(key=lambda x: (len(x.get('summary') or '') >= 250, len(x.get('summary') or '')), reverse=True)
-    picked = candidates[:MAX_DAILY_ITEMS]
+            full_text = fetch_article_body(cand.get('url', ''), min_words=150, max_words=1800)
+            if not full_text:
+                print('[skip] short/blocked article: %s | %s' % (source, (cand.get('title') or '')[:55]))
+                continue
+            cand['summary'] = full_text
+            picked.append(cand)
+            if cand['url']:
+                known_urls.add(cand['url'])
+            known_titles.add(norm_title(cand['title']))
+            print('[ok] picked (%d/%d, %d words): %s | %s' % (
+                len(picked), MAX_DAILY_ITEMS, len(full_text.split()), source, (cand.get('title') or '')[:55]
+            ))
+            found_for_feed = True
+            break
+        if not found_for_feed:
+            print('[info] no full-text item accepted from %s' % source)
     for idx, cand in enumerate(picked, 1):
         cand['date'] = today
         cand['id'] = 'n-' + today + '-' + str(idx)
