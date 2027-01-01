@@ -24,13 +24,18 @@ import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
-from zoneinfo import ZoneInfo
+try:
+    from zoneinfo import ZoneInfo
+    TZ = ZoneInfo('Asia/Shanghai')
+except Exception:
+    TZ = datetime.timezone(datetime.timedelta(hours=8))
+
+import gzip
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(ROOT, 'daily-news.json')
 MAX_DAILY_ITEMS = 6
 MAX_ARCHIVE_DAYS = 365
-TZ = ZoneInfo('Asia/Shanghai')
 
 FEEDS = [
     ('科学文化', 'NPR News', 'https://feeds.npr.org/1001/rss.xml'),
@@ -54,13 +59,13 @@ FEEDS = [
 
 ARTICLE_NOISE_RE = re.compile(
     r'('
-    r'cookie|gdpr|consent|'
-    r'subscribe|sign\s*up|newsletter|'
-    r'read\s+more|click\s+here|advertisement|'
-    r'all\s+rights\s+reserved|copyright|©|'
+    r'manage\s+(?:your\s+)?cookies?|accept\s+(?:all\s+)?cookies?|cookie\s+policy|gdpr\s+consent|'
+    r'sign\s*up\s+(?:for|to)\s+(?:our|the)\s+newsletter|subscribe\s+(?:now|today|to\s+our|for\s+unlimited)|'
+    r'click\s+here\s+to|^advertisement$|^sponsored\s+content$|'
+    r'all\s+rights\s+reserved|©\s*\d{4}|'
     r'privacy\s+policy|terms\s+of\s+(?:use|service)|'
     r'follow\s+us\s+on|share\s+this\s+article|'
-    r'javascript|enable\s+js|browser\s+does\s+not\s+support'
+    r'please\s+enable\s+javascript|enable\s+js|browser\s+does\s+not\s+support'
     r')',
     re.I
 )
@@ -121,7 +126,7 @@ class _ArticleParagraphParser(HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.ignore_depth = 0
+        self.ignore_stack = []
         self.article_depth = 0
         self.in_p = False
         self.p_in_article = False
@@ -129,16 +134,33 @@ class _ArticleParagraphParser(HTMLParser):
         self.article_paras = []
         self.body_paras = []
 
+    def _flush_p(self):
+        if not self.in_p:
+            return
+        text = re.sub(r'\s+', ' ', html.unescape(''.join(self.buf))).strip()
+        self.in_p = False
+        self.buf = []
+        if text:
+            if self.p_in_article:
+                self.article_paras.append(text)
+            self.body_paras.append(text)
+
+    def handle_startendtag(self, tag, attrs):
+        # Self-closing tags (e.g. <svg/>, <nav/>) must never trap ignore_stack.
+        return
+
     def handle_starttag(self, tag, attrs):
         t = tag.lower()
         if t in IGNORED_TAGS:
-            self.ignore_depth += 1
+            self._flush_p()
+            self.ignore_stack.append(t)
             return
-        if self.ignore_depth:
+        if self.ignore_stack:
             return
         if t in ('article', 'main'):
             self.article_depth += 1
         elif t == 'p':
+            self._flush_p()
             self.in_p = True
             self.p_in_article = self.article_depth > 0
             self.buf = []
@@ -146,24 +168,21 @@ class _ArticleParagraphParser(HTMLParser):
     def handle_endtag(self, tag):
         t = tag.lower()
         if t in IGNORED_TAGS:
-            if self.ignore_depth > 0:
-                self.ignore_depth -= 1
+            # Pop matching tag (tolerant of nested/mismatched HTML)
+            for idx in range(len(self.ignore_stack) - 1, -1, -1):
+                if self.ignore_stack[idx] == t:
+                    del self.ignore_stack[idx:]
+                    break
             return
-        if self.ignore_depth:
+        if self.ignore_stack:
             return
         if t == 'p' and self.in_p:
-            text = re.sub(r'\s+', ' ', html.unescape(''.join(self.buf))).strip()
-            self.in_p = False
-            self.buf = []
-            if text:
-                if self.p_in_article:
-                    self.article_paras.append(text)
-                self.body_paras.append(text)
+            self._flush_p()
         elif t in ('article', 'main') and self.article_depth > 0:
             self.article_depth -= 1
 
     def handle_data(self, data):
-        if not self.ignore_depth and self.in_p:
+        if not self.ignore_stack and self.in_p:
             self.buf.append(data)
 
 
@@ -264,12 +283,23 @@ def fetch_article_body(url, min_words=150, max_words=1800):
             if 'html' not in ctype and 'xml' not in ctype and ctype:
                 return ''
             charset = resp.headers.get_content_charset() or 'utf-8'
+            enc = (resp.headers.get('Content-Encoding') or '').lower()
             raw = resp.read()
+            if 'gzip' in enc or raw[:2] == b'\x1f\x8b':
+                try:
+                    raw = gzip.decompress(raw)
+                except Exception:
+                    pass
         try:
             page_html = raw.decode(charset, errors='replace')
         except LookupError:
             page_html = raw.decode('utf-8', errors='replace')
-        return extract_article_body_from_html(page_html, min_words=min_words, max_words=max_words)
+        body = extract_article_body_from_html(page_html, min_words=min_words, max_words=max_words)
+        if not body:
+            paras = extract_article_paragraphs(page_html, min_words=min_words)
+            wc = sum(len(p.split()) for p in paras)
+            print('[info] article too short (%d words < %d): %s' % (wc, min_words, url[:80]))
+        return body
     except Exception as exc:
         print('[warn] article fetch failed: %s (%s)' % (url[:90], exc))
         return ''
@@ -282,13 +312,24 @@ def fetch_feed(category, source, url, limit=3):
         with urllib.request.urlopen(req, timeout=20) as resp:
             raw = resp.read()
         root = ET.fromstring(raw)
+        content_ns = '{http://purl.org/rss/1.0/modules/content/}encoded'
         for item in root.findall('.//item')[:limit]:
             title = strip_html(item.findtext('title') or '')
-            desc = strip_html(item.findtext('description') or '')
+            raw_desc = item.findtext('description') or ''
+            raw_content = item.findtext(content_ns) or ''
+            desc = strip_html(raw_desc)
+            content_body = extract_article_body_from_html(raw_content, min_words=150, max_words=1800) if raw_content else ''
+            if not content_body and raw_content:
+                # Plain text content:encoded fallback
+                plain = strip_html(raw_content)
+                if len(plain.split()) >= 150:
+                    content_body = _trim_at_sentence_before_words(plain, 1800)
             link = (item.findtext('link') or '').strip()
-            if _usable(title, desc):
+            if _usable(title, desc or content_body):
                 items.append({'category': category, 'source': source, 'title': title,
-                              'summary': desc, 'url': link})
+                              'summary': desc or clean_excerpt(content_body, 600),
+                              'content_body': content_body,
+                              'url': link})
         if not items:
             ns = {'atom': 'http://www.w3.org/2005/Atom'}
             for entry in root.findall('.//atom:entry', ns)[:limit]:
@@ -313,12 +354,16 @@ def list_models(api_key):
         with urllib.request.urlopen(req, timeout=20) as resp:
             data = json.loads(resp.read().decode('utf-8'))
         names = []
+        skip_tokens = ('tts', 'image', 'audio', 'vision', 'embedding', 'live',
+                       'learnlm', 'robotics', 'veo', 'imagen', 'aqa', 'computer-use', 'transcribe')
         for m in data.get('models', []) or []:
             if 'generateContent' not in (m.get('supportedGenerationMethods') or []):
                 continue
             name = (m.get('name') or '').split('/')[-1]
-            if name:
-                names.append(name)
+            low = name.lower()
+            if not name or not low.startswith('gemini-') or any(t in low for t in skip_tokens):
+                continue
+            names.append(name)
         return names
     except Exception as exc:
         print('[warn] cannot list Gemini models:', exc)
@@ -344,10 +389,10 @@ def model_candidates(api_key):
     for name in sorted(list_models(api_key), key=rank):
         if name not in cands:
             cands.append(name)
-    for fallback in ('gemini-2.5-flash', 'gemini-2.0-flash'):
+    for fallback in ('gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'):
         if fallback not in cands:
             cands.append(fallback)
-    return cands
+    return cands[:5]
 
 
 def call_gemini(prompt, api_key, models, timeout=60):
@@ -363,7 +408,10 @@ def call_gemini(prompt, api_key, models, timeout=60):
             req = urllib.request.Request(endpoint, data=payload, headers={'Content-Type': 'application/json'})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 data = json.loads(resp.read().decode('utf-8'))
-            text = data['candidates'][0]['content']['parts'][0]['text']
+            text = data['candidates'][0]['content']['parts'][0]['text'].strip()
+            if text.startswith('```'):
+                text = re.sub(r'^```(?:json)?\s*', '', text)
+                text = re.sub(r'\s*```$', '', text).strip()
             return json.loads(text), model
         except Exception as exc:
             last = exc
@@ -598,6 +646,7 @@ def main():
     known_titles = {norm_title(x.get('title')) for x in (existing.get('latest', []) + existing.get('archive', []))}
 
     picked = []
+    fallback_pool = []
     for category, source, url in FEEDS:
         if len(picked) >= MAX_DAILY_ITEMS:
             break
@@ -608,22 +657,47 @@ def main():
                 continue
             if norm_title(cand['title']) in known_titles:
                 continue
-            full_text = fetch_article_body(cand.get('url', ''), min_words=150, max_words=1800)
+            full_text = (cand.pop('content_body', '') or '').strip()
+            origin = 'rss-fulltext'
+            if not full_text:
+                origin = 'page-fetch'
+                full_text = fetch_article_body(cand.get('url', ''), min_words=150, max_words=1800)
             if not full_text:
                 print('[skip] short/blocked article: %s | %s' % (source, (cand.get('title') or '')[:55]))
+                fallback_pool.append(cand)
                 continue
             cand['summary'] = full_text
             picked.append(cand)
             if cand['url']:
                 known_urls.add(cand['url'])
             known_titles.add(norm_title(cand['title']))
-            print('[ok] picked (%d/%d, %d words): %s | %s' % (
-                len(picked), MAX_DAILY_ITEMS, len(full_text.split()), source, (cand.get('title') or '')[:55]
+            print('[ok] picked (%d/%d, %d words, %s): %s | %s' % (
+                len(picked), MAX_DAILY_ITEMS, len(full_text.split()), origin, source, (cand.get('title') or '')[:55]
             ))
             found_for_feed = True
             break
         if not found_for_feed:
             print('[info] no full-text item accepted from %s' % source)
+    # Fallback: never leave the daily briefing completely empty if sites blocked page fetches
+    if len(picked) < MAX_DAILY_ITEMS and fallback_pool:
+        for cand in fallback_pool:
+            if len(picked) >= MAX_DAILY_ITEMS:
+                break
+            if cand.get('url') and cand['url'] in known_urls:
+                continue
+            if norm_title(cand.get('title')) in known_titles:
+                continue
+            cand.pop('content_body', None)
+            cand['summary'] = clean_excerpt(cand.get('summary') or '', max_chars=2500)
+            if not cand['summary']:
+                continue
+            picked.append(cand)
+            if cand.get('url'):
+                known_urls.add(cand['url'])
+            known_titles.add(norm_title(cand.get('title')))
+            print('[fallback] picked RSS excerpt (%d/%d, %d words): %s | %s' % (
+                len(picked), MAX_DAILY_ITEMS, len(cand['summary'].split()), cand.get('source', ''), (cand.get('title') or '')[:55]
+            ))
     for idx, cand in enumerate(picked, 1):
         cand['date'] = today
         cand['id'] = 'n-' + today + '-' + str(idx)
