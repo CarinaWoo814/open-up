@@ -261,17 +261,314 @@
     // =========================================================================
     let MINI_DICT = [];
 
+    // Built-in high-frequency workplace, foreign trade & daily vocabulary fallback
+    const BUILTIN_EXTRA_DICT = {
+      deliverable: 'n. 可交付成果 / 关键产出',
+      deliverables: 'n. 可交付成果 / 关键产出',
+      align: 'v. 对齐 / 达成一致',
+      aligned: 'adj. 已对齐 / 达成共识的',
+      alignment: 'n. 对齐 / 一致性',
+      criteria: 'n. 衡量标准 / 准则（criterion 的复数）',
+      criterion: 'n. 标准 / 准则',
+      upfront: 'adv./adj. 提前 / 预先；坦率直接',
+      decision: 'n. 决定 / 决策',
+      decisions: 'n. 决定 / 决策',
+      document: 'n. 文档 / 文件  v. 记录归档',
+      detail: 'n. 细节 / 详情',
+      details: 'n. 细节 / 详情',
+      project: 'n. 项目 / 工程  v. 预计',
+      success: 'n. 成功 / 成效',
+      successful: 'adj. 成功的',
+      goal: 'n. 目标',
+      define: 'v. 明确 / 定义 / 界定',
+      plan: 'n./v. 计划 / 规划',
+      become: 'v. 变得 / 成为',
+      becomes: 'v. 变得 / 成为',
+      clear: 'adj. 清晰的 / 明确的',
+      clearly: 'adv. 清晰地 / 明确地',
+      main: 'adj. 主要的 / 核心的',
+      everyone: 'pron. 每个人 / 大家',
+      timeline: 'n. 时间表 / 排期',
+      deadline: 'n. 截止日期',
+      milestone: 'n. 里程碑 / 关键节点',
+      stakeholder: 'n. 利益相关方 / 相关负责人',
+      bandwidth: 'n. 精力 / 空余时间（职场高频）',
+      priority: 'n. 优先级 / 重点事项',
+      prioritize: 'v. 排优先级 / 优先处理',
+      bottleneck: 'n. 瓶颈 / 卡点',
+      feedback: 'n. 反馈意见',
+      update: 'n./v. 更新 / 同步进展',
+      status: 'n. 状态 / 当前进度',
+      summary: 'n. 总结 / 摘要',
+      recap: 'n./v. 复盘 / 回顾总结',
+      agenda: 'n. 议程 / 会议主题',
+      action: 'n. 行动 / 待办动作',
+      owner: 'n. 负责人',
+      budget: 'n. 预算',
+      scope: 'n. 范围 / 边界',
+      schedule: 'n. 日程 / 排期  v. 安排',
+      confirm: 'v. 确认',
+      clarify: 'v. 澄清 / 说明清楚',
+      clarification: 'n. 澄清 / 说明',
+      approval: 'n. 审批 / 批准',
+      approve: 'v. 批准 / 同意',
+      pending: 'adj. 待处理 / 待确认的',
+      escalate: 'v. 上报 / 升级处理',
+      blocker: 'n. 阻碍因素 / 卡点',
+      mitigate: 'v. 缓解 / 降低（风险）',
+      tradeoff: 'n. 权衡 / 取舍',
+      consensus: 'n. 共识',
+      negotiate: 'v. 谈判 / 协商',
+      negotiation: 'n. 谈判 / 协商',
+      proposal: 'n. 方案 / 提议',
+      quotation: 'n. 报价单',
+      quote: 'n./v. 报价 / 引用',
+      invoice: 'n. 发票 / 账单',
+      shipment: 'n. 发货 / 货运批次',
+      customs: 'n. 海关',
+      inventory: 'n. 库存',
+      supplier: 'n. 供应商',
+      sample: 'n. 样品',
+      moq: 'n. 最小起订量（Minimum Order Quantity）',
+      discount: 'n./v. 折扣',
+      margin: 'n. 利润率 / 空间',
+      revenue: 'n. 营收 / 收入',
+      conversion: 'n. 转化（率）',
+      onboarding: 'n. 入职 / 新手引导',
+      handoff: 'n. 交接',
+      iterate: 'v. 迭代 / 优化',
+      prototype: 'n. 原型',
+      launch: 'v./n. 上线 / 发布',
+      review: 'v./n. 评审 / 复盘',
+      retro: 'n. 复盘会',
+      outcome: 'n. 结果 / 成效',
+      metric: 'n. 指标',
+      target: 'n. 目标 / 标的',
+      objective: 'n. 目标  adj. 客观的',
+      benchmark: 'n. 基准 / 对标',
+      streamline: 'v. 精简 / 优化流程',
+      optimize: 'v. 优化',
+      leverage: 'v. 善用 / 借助',
+      facilitate: 'v. 促进 / 协调推进',
+      coordinate: 'v. 协调',
+      collaborate: 'v. 协作 / 合作',
+      delegate: 'v. 委派 / 分工',
+      proactive: 'adj. 主动的 / 积极推进的',
+      feasible: 'adj. 可行的',
+      viable: 'adj. 可持续可行的',
+      scalable: 'adj. 可扩展的',
+      sustainable: 'adj. 可持续的',
+      transparent: 'adj. 透明的',
+      accountable: 'adj. 负责任的 / 担责的',
+      wrap: 'v. 收尾 / 总结',
+      sync: 'v./n. 同步 / 对齐沟通',
+      ping: 'v. 联系 / 发消息提醒',
+      draft: 'n. 草稿  v. 起草',
+      finalize: 'v. 敲定 / 定稿',
+      revise: 'v. 修订 / 修改',
+      revision: 'n. 修订版',
+      verify: 'v. 核实 / 验证',
+      validation: 'n. 验证 / 校验',
+      issue: 'n. 问题 / 议题',
+      resolve: 'v. 解决',
+      resolution: 'n. 解决方案 / 决议',
+      impact: 'n./v. 影响',
+      risk: 'n. 风险',
+      assumption: 'n. 假设 / 前提',
+      constraint: 'n. 限制条件 / 约束',
+      dependency: 'n. 依赖项',
+      resource: 'n. 资源',
+      capacity: 'n. 产能 / 承接能力',
+      estimate: 'v./n. 估算 / 预估',
+      forecast: 'v./n. 预测',
+      quarterly: 'adj./adv. 按季度的',
+      annual: 'adj. 年度的',
+      weekly: 'adj./adv. 每周的',
+      daily: 'adj./adv. 每日的',
+      urgent: 'adj. 紧急的',
+      critical: 'adj. 关键的 / 至关重要的',
+      optional: 'adj. 可选的',
+      mandatory: 'adj. 必须的 / 强制的',
+      flexible: 'adj. 灵活的',
+      committed: 'adj. 承诺投入的',
+      consistent: 'adj. 一致的 / 稳定的',
+      efficient: 'adj. 高效的',
+      effective: 'adj. 有效的',
+      relevant: 'adj. 相关的',
+      specific: 'adj. 具体的',
+      measurable: 'adj. 可衡量的',
+      achievable: 'adj. 可达成的',
+      realistic: 'adj. 现实的 / 务实的',
+      easier: 'adj. 更容易的（easy 的比较级）',
+      easy: 'adj. 容易的',
+      tough: 'adj. 棘手的 / 困难的',
+      smooth: 'adj. 顺利的 / 流畅的',
+      rough: 'adj. 大致的 / 粗略的',
+      quick: 'adj. 快速的 / 简短的',
+      brief: 'adj. 简短的  n. 简报',
+      follow: 'v. 跟进 / 跟随',
+      context: 'n. 背景 / 上下文',
+      background: 'n. 背景',
+      option: 'n. 选项 / 方案',
+      alternative: 'n. 替代方案  adj. 可替代的',
+      trade: 'n. 贸易  v. 交易',
+      client: 'n. 客户',
+      customer: 'n. 顾客 / 客户',
+      partner: 'n. 合作伙伴',
+      vendor: 'n. 供应商',
+      contract: 'n. 合同',
+      agreement: 'n. 协议',
+      requirement: 'n. 需求 / 要求',
+      expectations: 'n. 预期 / 期望',
+      expectation: 'n. 预期 / 期望',
+      responsibility: 'n. 责任 / 职责',
+      approach: 'n. 方法 / 思路  v. 接洽',
+      strategy: 'n. 策略',
+      execution: 'n. 执行 / 落地',
+      progress: 'n. 进展 / 进度',
+      delay: 'n./v. 延期 / 延迟',
+      postpone: 'v. 推迟',
+      reschedule: 'v. 重新安排时间',
+      available: 'adj. 有空的 / 可用的',
+      availability: 'n. 可用时间 / 档期',
+      response: 'n. 回复 / 反馈',
+      request: 'n./v. 请求 / 需求',
+      concern: 'n. 顾虑 / 关注点',
+      question: 'n. 问题',
+      insight: 'n. 洞察 / 见解',
+      conclusion: 'n. 结论',
+      recommendation: 'n. 建议 / 推荐'
+    };
+
+    const DICT_CACHE_KEY = 'openup_dict_cache_v1';
+    const DICT_PENDING = new Set();
+
+    function getDictCache() {
+      try {
+        const raw = localStorage.getItem(DICT_CACHE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+
+    function saveDictCache(cache) {
+      try { localStorage.setItem(DICT_CACHE_KEY, JSON.stringify(cache)); } catch (e) {}
+    }
+
+    function updateWordPopupUi(wordKey) {
+      const targetLower = String(wordKey || '').toLowerCase();
+      // Update bottom floating word sheet (短句 / 刷卡)
+      const wsEl = document.getElementById('wordSheetDef');
+      const wsIpa = document.getElementById('wordSheetIpa');
+      const activeSheet = ui.tab === 'phrases' ? ui.phraseWord : ui.cardWord;
+      if (wsEl && activeSheet && activeSheet.word.toLowerCase() === targetLower) {
+        wsEl.textContent = activeSheet.def;
+        if (wsIpa && activeSheet.ipa) {
+          wsIpa.textContent = activeSheet.ipa;
+          wsIpa.classList.remove('hidden');
+        }
+      }
+      // Update inline sticky-note word popup (跟读)
+      const shEl = document.getElementById('shadowWordDef');
+      const shIpa = document.getElementById('shadowWordIpa');
+      if (shEl && ui.selectedWord && ui.selectedWord.word.toLowerCase() === targetLower) {
+        shEl.textContent = ui.selectedWord.def;
+        if (shIpa && ui.selectedWord.ipa) {
+          shIpa.textContent = ui.selectedWord.ipa;
+          shIpa.classList.remove('hidden');
+        }
+      }
+    }
+
+    async function fetchOnlineWordDef(word) {
+      const key = String(word || '').toLowerCase().trim();
+      if (!key || DICT_PENDING.has(key)) return;
+      DICT_PENDING.add(key);
+      let zh = '';
+      let ipa = '';
+      let pos = '';
+      try {
+        const zhRes = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(key) + '&langpair=en|zh-CN');
+        if (zhRes.ok) {
+          const data = await zhRes.json();
+          const cand = data && data.responseData && data.responseData.translatedText ? String(data.responseData.translatedText).trim() : '';
+          if (cand && /[\u4e00-\u9fff]/.test(cand) && cand.toLowerCase() !== key) {
+            zh = cand;
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const enRes = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(key));
+        if (enRes.ok) {
+          const arr = await enRes.json();
+          const entry = Array.isArray(arr) ? arr[0] : null;
+          if (entry) {
+            if (entry.phonetic) ipa = entry.phonetic;
+            else if (Array.isArray(entry.phonetics)) {
+              const p = entry.phonetics.find(x => x && x.text);
+              if (p) ipa = p.text;
+            }
+            if (Array.isArray(entry.meanings) && entry.meanings[0] && entry.meanings[0].partOfSpeech) {
+              pos = entry.meanings[0].partOfSpeech;
+            }
+          }
+        }
+      } catch (e) {}
+
+      DICT_PENDING.delete(key);
+
+      const finalDef = zh
+        ? ((pos ? pos + '. ' : '') + zh)
+        : '暂无离线简释，联网后会自动查询；可点右侧喇叭听发音';
+
+      if (zh) {
+        const cache = getDictCache();
+        cache[key] = { def: finalDef, ipa };
+        saveDictCache(cache);
+      }
+
+      [ui.phraseWord, ui.cardWord, ui.selectedWord].forEach(obj => {
+        if (obj && obj.word.toLowerCase() === key && obj.pending) {
+          obj.def = finalDef;
+          if (ipa && !obj.ipa) obj.ipa = ipa;
+          obj.pending = false;
+        }
+      });
+      updateWordPopupUi(key);
+    }
+
+    function lookupSingleOffline(w) {
+      if (!w) return null;
+      // 1. Check keywordMap() (merges data/keywords.json + IELTS_DATA)
+      if (typeof keywordMap === 'function') {
+        const km = keywordMap().get(w);
+        if (km && km.def) return { def: km.def, ipa: km.ipa || '' };
+      }
+      // 2. Check built-in high-frequency dict
+      if (BUILTIN_EXTRA_DICT[w]) return { def: BUILTIN_EXTRA_DICT[w], ipa: '' };
+      // 3. Check MINI_DICT (data/dict.json)
+      if (MINI_DICT && MINI_DICT[w]) return { def: MINI_DICT[w], ipa: '' };
+      // 4. Check IELTS_DATA directly
+      if (Array.isArray(IELTS_DATA)) {
+        const im = IELTS_DATA.find(x => x.word && x.word.toLowerCase() === w);
+        if (im) return { def: `${im.pos} ${im.meaning}（${im.topic} · ${im.band}）`.trim(), ipa: im.ipa || '' };
+      }
+      // 5. Check online lookup cache in localStorage
+      const cache = getDictCache();
+      if (cache[w] && cache[w].def) return { def: cache[w].def, ipa: cache[w].ipa || '' };
+      return null;
+    }
+
     function lookupWord(rawToken) {
-      const clean = rawToken.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/gi, '');
+      const clean = String(rawToken || '').toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/gi, '');
       const cleanPlain = clean.replace(/[’]/g, "'");
       if (!cleanPlain) return null;
 
-      // Exact match
-      if (MINI_DICT[cleanPlain]) return { word: cleanPlain, def: MINI_DICT[cleanPlain] };
-      // Check IELTS vocabulary
-      const ieltsMatch = IELTS_DATA.find(w => w.word.toLowerCase() === cleanPlain);
-      if (ieltsMatch) return { word: ieltsMatch.word, def: `${ieltsMatch.pos} ${ieltsMatch.meaning}（${ieltsMatch.topic} · ${ieltsMatch.band}）`, ipa: ieltsMatch.ipa };
-      // Simple stemmer fallbacks
+      // Exact offline match
+      const exact = lookupSingleOffline(cleanPlain);
+      if (exact) return { word: cleanPlain, def: exact.def, ipa: exact.ipa };
+
+      // Stemming / inflection fallbacks
       const stems = [];
       if (cleanPlain.endsWith("'s")) stems.push(cleanPlain.slice(0, -2));
       if (cleanPlain.endsWith('s') && cleanPlain.length > 3) stems.push(cleanPlain.slice(0, -1));
@@ -280,20 +577,39 @@
       if (cleanPlain.endsWith('ed') && cleanPlain.length > 4) {
         stems.push(cleanPlain.slice(0, -2));
         stems.push(cleanPlain.slice(0, -1));
+        if (cleanPlain.length > 5 && cleanPlain[cleanPlain.length - 3] === cleanPlain[cleanPlain.length - 4]) {
+          stems.push(cleanPlain.slice(0, -3));
+        }
       }
+      if (cleanPlain.endsWith('d') && cleanPlain.length > 3) stems.push(cleanPlain.slice(0, -1));
       if (cleanPlain.endsWith('ing') && cleanPlain.length > 5) {
         stems.push(cleanPlain.slice(0, -3));
         stems.push(cleanPlain.slice(0, -3) + 'e');
+        if (cleanPlain.length > 6 && cleanPlain[cleanPlain.length - 4] === cleanPlain[cleanPlain.length - 5]) {
+          stems.push(cleanPlain.slice(0, -4));
+        }
       }
-      if (cleanPlain.endsWith('ly') && cleanPlain.length > 4) stems.push(cleanPlain.slice(0, -2));
+      if (cleanPlain.endsWith('ly') && cleanPlain.length > 4) {
+        stems.push(cleanPlain.slice(0, -2));
+        stems.push(cleanPlain.slice(0, -2) + 'y');
+      }
+      if (cleanPlain.endsWith('er') && cleanPlain.length > 4) {
+        stems.push(cleanPlain.slice(0, -2));
+        stems.push(cleanPlain.slice(0, -1));
+      }
+      if (cleanPlain.endsWith('est') && cleanPlain.length > 5) {
+        stems.push(cleanPlain.slice(0, -3));
+        stems.push(cleanPlain.slice(0, -2));
+      }
 
       for (const s of stems) {
-        if (MINI_DICT[s]) return { word: cleanPlain, def: `${MINI_DICT[s]}（词形源自 ${s}）` };
-        const im = IELTS_DATA.find(w => w.word.toLowerCase() === s);
-        if (im) return { word: cleanPlain, def: `${im.pos} ${im.meaning}（源自 ${im.word}）`, ipa: im.ipa };
+        const hit = lookupSingleOffline(s);
+        if (hit) return { word: cleanPlain, def: `${hit.def}（词形源自 ${s}）`, ipa: hit.ipa };
       }
 
-      return { word: cleanPlain, def: '暂无离线简释，点击下方按钮可听发音练习' };
+      // Queue online fallback lookup (updates popup seamlessly in place)
+      setTimeout(() => fetchOnlineWordDef(cleanPlain), 0);
+      return { word: cleanPlain, def: '正在查询释义…', pending: true };
     }
 
 
@@ -918,7 +1234,13 @@
       phraseScene: null,
       shadowCard: null,
       homeFilter: 'all',
-      homeSpeaking: false
+      homeSpeaking: false,
+      briefSpeakingId: '',
+      podcastActive: false,
+      podcastPlaying: false,
+      podcastIdx: 0,
+      podcastSpeed: 1.0,
+      podcastProgress: 0
     };
 
     let mediaRecorder = null;
@@ -1161,7 +1483,13 @@
       clearKaraokeHighlight();
       ui.shadowStatus = 'idle';
       ui.homeSpeaking = false;
+      ui.briefSpeakingId = '';
+      ui.podcastActive = false;
+      ui.podcastPlaying = false;
+      ui.podcastProgress = 0;
       if (typeof updateHomeSpeakBtn === 'function') updateHomeSpeakBtn();
+      if (typeof updateBriefSpeakBtns === 'function') updateBriefSpeakBtns();
+      if (typeof updatePodcastUi === 'function') updatePodcastUi();
       if (typeof updateShadowPlayUi === 'function') updateShadowPlayUi();
     }
 
@@ -1699,6 +2027,7 @@
         url: n.url || '',
         phrase: (hl[0] && hl[0].word) ? hl[0].word : (n.category || 'Daily News'),
         title: n.title || '',
+        titleZh: zhOrEmpty(n.titleZh || ''),
         sentence: n.summary || '',
         translation: zhOrEmpty(n.translation),
         note: hl.length ? hl.filter(x => zhOrEmpty(x.meaning)).map(x => (x.word || '') + ': ' + x.meaning).join(' · ') : (n.source || ''),
@@ -1808,7 +2137,8 @@
       if (!item) return;
       showModal(`
         <div class='text-[11px] tracking-widest uppercase text-[#8C7F70] mb-1'>${escapeHtml(item.source || item.cat || '')} · ${escapeHtml(item.date || '')}</div>
-        <h3 class='font-masthead text-lg font-extrabold text-[#1F1B18] leading-snug mb-2'>${escapeHtml(item.title || item.phrase || '')}</h3>
+        <h3 class='font-masthead text-lg font-extrabold text-[#1F1B18] leading-snug ${item.titleZh ? 'mb-1' : 'mb-2'}'>${escapeHtml(item.title || item.phrase || '')}</h3>
+        ${item.titleZh ? `<div class='text-[13.5px] font-semibold text-[#5C5248] leading-snug mb-2'>${escapeHtml(item.titleZh)}</div>` : ''}
         <p class='font-editorial text-[15px] leading-relaxed text-[#1F1B18] mb-2'>${escapeHtml(item.sentence || '')}</p>
         <p class='text-[13px] text-[#5C5248] leading-relaxed mb-3'>${escapeHtml(zhOrEmpty(item.translation) || '（暂无中文翻译）')}</p>
         ${item.note ? `<div class='text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] border border-[#1B5E3A]/20 rounded-lg px-2.5 py-1.5 mb-3'>${escapeHtml(item.note)}</div>` : ''}
@@ -2569,6 +2899,226 @@
     // =========================================================================
     // THE DAILY DISPATCH (newspaper-style briefing page)
     // =========================================================================
+    const PODCAST_SPEEDS = [0.8, 1.0, 1.25, 1.5];
+
+    function getBriefNewsList() {
+      return SCMP_DATA.filter(x => x.isLive && x.sentence);
+    }
+
+    function formatPodcastSpeed(s) {
+      return (s === 1 ? '1x' : s + 'x');
+    }
+
+    function updateBriefSpeakBtns() {
+      document.querySelectorAll('[data-brief-speak]').forEach(btn => {
+        const id = btn.getAttribute('data-brief-speak');
+        const active = ui.briefSpeakingId === id;
+        btn.className = 'px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center ' + (active ? 'btn-crimson' : 'btn-paper');
+        btn.innerHTML = active ? (ICON_STOP + '停止') : '🔊 听原文';
+        btn.setAttribute('aria-label', active ? '停止朗读' : '朗读这条新闻');
+      });
+      document.querySelectorAll('[data-brief-card]').forEach(card => {
+        const id = card.getAttribute('data-brief-card');
+        const active = ui.briefSpeakingId === id;
+        card.classList.toggle('border-l-4', active);
+        card.classList.toggle('border-[#B42318]', active);
+        card.classList.toggle('pl-3', active);
+      });
+      document.querySelectorAll('[data-brief-badge]').forEach(el => {
+        const id = el.getAttribute('data-brief-badge');
+        el.classList.toggle('hidden', ui.briefSpeakingId !== id);
+      });
+    }
+
+    function updatePodcastUi() {
+      const list = getBriefNewsList();
+      const statusEl = document.getElementById('podcastStatusText');
+      const playBtn = document.getElementById('podcastPlayBtn');
+      const speedBtn = document.getElementById('podcastSpeedBtn');
+      const barEl = document.getElementById('podcastProgressBar');
+      const curItem = list[ui.podcastIdx];
+      if (statusEl) {
+        if (ui.podcastActive && curItem) {
+          const label = curItem.titleZh || curItem.title || curItem.phrase || '';
+          statusEl.textContent = (ui.podcastPlaying ? '正在播放 ' : '已暂停 ') + (ui.podcastIdx + 1) + '/' + list.length + ' · ' + label;
+        } else {
+          statusEl.textContent = '今日播客 · ' + list.length + ' 条原声简报';
+        }
+      }
+      if (playBtn) {
+        if (ui.podcastPlaying) {
+          playBtn.className = 'flex-1 py-2.5 px-3 rounded-xl btn-crimson text-xs font-bold inline-flex items-center justify-center gap-1';
+          playBtn.innerHTML = ICON_STOP + '暂停播客';
+        } else if (ui.podcastActive) {
+          playBtn.className = 'flex-1 py-2.5 px-3 rounded-xl btn-ink text-xs font-bold inline-flex items-center justify-center gap-1';
+          playBtn.textContent = '▶ 继续播客';
+        } else {
+          playBtn.className = 'flex-1 py-2.5 px-3 rounded-xl btn-ink text-xs font-bold inline-flex items-center justify-center gap-1';
+          playBtn.textContent = '▶ 连播今日全部';
+        }
+      }
+      if (speedBtn) {
+        speedBtn.textContent = formatPodcastSpeed(ui.podcastSpeed || 1.0);
+      }
+      if (barEl) {
+        barEl.style.width = Math.max(0, Math.min(100, ui.podcastProgress || 0)) + '%';
+      }
+      updateBriefSpeakBtns();
+    }
+
+    function stopPodcastPlayback(silentToast) {
+      stopSpeechOnly();
+      ui.podcastActive = false;
+      ui.podcastPlaying = false;
+      ui.podcastProgress = 0;
+      ui.briefSpeakingId = '';
+      updatePodcastUi();
+      if (silentToast) showToast(silentToast);
+    }
+
+    function playPodcastTrack(idx) {
+      const list = getBriefNewsList();
+      if (!list.length) {
+        showToast('今天还没有可播报的新闻');
+        return;
+      }
+      if (idx < 0) idx = 0;
+      if (idx >= list.length) {
+        ui.podcastIdx = 0;
+        stopPodcastPlayback('今日播客已全部播完');
+        return;
+      }
+      stopSpeechOnly();
+      const item = list[idx];
+      ui.podcastIdx = idx;
+      ui.podcastActive = true;
+      ui.podcastPlaying = true;
+      ui.podcastProgress = 0;
+      ui.briefSpeakingId = item.id;
+      updatePodcastUi();
+
+      const speed = ui.podcastSpeed || 1.0;
+      const entry = getAudioEntry(item.sentence);
+      if (entry && entry.f) {
+        const audio = new Audio('audio/' + entry.f);
+        audio.preload = 'auto';
+        audio.playbackRate = speed;
+        currentPlaybackAudio = audio;
+        audio.addEventListener('timeupdate', () => {
+          if (currentPlaybackAudio !== audio || !audio.duration) return;
+          ui.podcastProgress = (audio.currentTime / audio.duration) * 100;
+          const barEl = document.getElementById('podcastProgressBar');
+          if (barEl) barEl.style.width = Math.max(0, Math.min(100, ui.podcastProgress)) + '%';
+        });
+        audio.addEventListener('ended', () => {
+          if (currentPlaybackAudio !== audio) return;
+          currentPlaybackAudio = null;
+          if (!ui.podcastActive) return;
+          playPodcastTrack(idx + 1);
+        });
+        audio.addEventListener('error', () => {
+          if (currentPlaybackAudio !== audio) return;
+          currentPlaybackAudio = null;
+          if (!ui.podcastActive) return;
+          speakPodcastSynthFallback(item, idx, speed);
+        });
+        const pr = audio.play();
+        if (pr && pr.catch) {
+          pr.catch(() => {
+            if (currentPlaybackAudio === audio) {
+              currentPlaybackAudio = null;
+              if (ui.podcastActive) speakPodcastSynthFallback(item, idx, speed);
+            }
+          });
+        }
+        // Pre-warm next track so auto-advance is instant
+        if (list[idx + 1]) prefetchAudio(list[idx + 1].sentence);
+      } else {
+        speakPodcastSynthFallback(item, idx, speed);
+      }
+    }
+
+    function speakPodcastSynthFallback(item, idx, speed) {
+      speakWithSynth(item.sentence, {
+        rate: speed,
+        onState: st => {
+          if (!ui.podcastActive || ui.podcastIdx !== idx) return;
+          if (st === 'idle') {
+            playPodcastTrack(idx + 1);
+          }
+        }
+      });
+    }
+
+    function togglePodcastPlay() {
+      const list = getBriefNewsList();
+      if (!list.length) {
+        showToast('今天还没有可播报的新闻');
+        return;
+      }
+      if (ui.podcastPlaying) {
+        ui.podcastPlaying = false;
+        if (currentPlaybackAudio) {
+          try { currentPlaybackAudio.pause(); } catch (e) {}
+        } else {
+          try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        updatePodcastUi();
+        return;
+      }
+      if (ui.podcastActive && currentPlaybackAudio) {
+        ui.podcastPlaying = true;
+        currentPlaybackAudio.playbackRate = ui.podcastSpeed || 1.0;
+        currentPlaybackAudio.play().catch(() => playPodcastTrack(ui.podcastIdx));
+        updatePodcastUi();
+        return;
+      }
+      playPodcastTrack(ui.podcastIdx || 0);
+    }
+
+    function stepPodcastTrack(delta) {
+      const list = getBriefNewsList();
+      if (!list.length) return;
+      const next = (ui.podcastIdx + delta + list.length) % list.length;
+      playPodcastTrack(next);
+    }
+
+    function cyclePodcastSpeed() {
+      const cur = ui.podcastSpeed || 1.0;
+      const i = PODCAST_SPEEDS.indexOf(cur);
+      const next = PODCAST_SPEEDS[(i + 1) % PODCAST_SPEEDS.length];
+      ui.podcastSpeed = next;
+      if (currentPlaybackAudio) {
+        try { currentPlaybackAudio.playbackRate = next; } catch (e) {}
+      }
+      updatePodcastUi();
+      showToast('播客倍速：' + formatPodcastSpeed(next));
+    }
+
+    function speakBriefItem(id) {
+      const wasSame = (ui.briefSpeakingId === id && !ui.podcastActive);
+      if (ui.podcastActive) {
+        stopPodcastPlayback();
+      }
+      if (wasSame) {
+        stopSpeechOnly();
+        ui.briefSpeakingId = '';
+        updateBriefSpeakBtns();
+        return;
+      }
+      const item = SCMP_DATA.find(x => x.id === id);
+      if (!item || !item.sentence) return;
+      ui.briefSpeakingId = id;
+      updateBriefSpeakBtns();
+      speakText(item.sentence, {
+        onState: st => {
+          if (ui.podcastActive) return;
+          ui.briefSpeakingId = (st === 'playing') ? id : '';
+          updateBriefSpeakBtns();
+        }
+      });
+    }
+
     function renderBrief() {
       const news = SCMP_DATA.filter(x => x.isLive);
       const words = IELTS_DATA.filter(x => x.isLive);
@@ -2576,39 +3126,33 @@
       const dlg = DIALOGUES_DATA.find(x => x.isLive);
       const trans = Array.isArray(DAILY_TRANSLATION) ? DAILY_TRANSLATION : [];
       const stale = newsStaleDays();
-      const lead = news[0];
-      const rest = news.slice(1);
       const archiveList = (LIVE_NEWS_ARCHIVE || []).slice(0, 8);
-      const issue = String((getDayIndex() % 365) + 1).padStart(3, '0');
       const dateLabel = LIVE_NEWS_UPDATED || getTodayStr();
-      const now = new Date();
-      const timeLabel = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
 
-      const leadHtml = lead ? `
-        <div class='mb-4'>
-          <div class='np-kicker mb-1'>头条 · ${escapeHtml(lead.source || '')}</div>
-          <h2 class='font-masthead text-[24px] font-black leading-[1.22] mb-2.5 text-[#1F1B18]'>${escapeHtml(lead.title || lead.phrase || '')}</h2>
-          <p class='font-editorial text-[15.5px] leading-[1.8] text-[#1F1B18] mb-2.5 lead lead-drop'>${escapeHtml(lead.sentence || '')}</p>
-          ${lead.translation ? `<p class='text-[14px] text-[#5C5248] leading-relaxed mb-2.5'>${escapeHtml(lead.translation)}</p>` : ''}
-          ${lead.note ? `<div class='text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded border border-[#1B5E3A]/20 mb-2.5'>${ICON_NOTE} ${escapeHtml(lead.note)}</div>` : ''}
-          <div class='flex items-center gap-2'>
-            <button type='button' onclick="openShadowWithItem('${lead.id}','scmp')" class='px-3.5 py-2 rounded-xl btn-ink text-xs font-bold'>🎙️ 跟读这条</button>
-            ${lead.url ? `<a href='${escapeHtml(lead.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>原文↗</a>` : ''}
+      const feedHtml = news.length ? news.map((n, i) => {
+        const isLead = i === 0;
+        const isSpeaking = ui.briefSpeakingId === n.id;
+        return `
+        <section data-brief-card='${n.id}' class='transition-all ${isLead ? 'mb-5' : 'border-t-2 border-[#2D2620] pt-4 mb-5'} ${isSpeaking ? 'border-l-4 border-[#B42318] pl-3' : ''}'>
+          <div class='flex items-center justify-between gap-2 mb-1.5'>
+            <span class='np-kicker truncate flex items-center gap-1.5'>${isLead ? '头条 · ' : `${String(i + 1).padStart(2, '0')} · `}${escapeHtml(n.cat || '今日新闻')} · ${escapeHtml(n.source || '')}<span data-brief-badge='${n.id}' class='${isSpeaking ? '' : 'hidden'} px-1.5 py-0.5 rounded bg-[#B42318] text-white text-[9.5px] font-bold tracking-normal'>播报中</span></span>
+            <span class='text-[10.5px] text-[#8C7F70] shrink-0'>${escapeHtml(n.date || dateLabel)}</span>
           </div>
-        </div>` : `<p class='text-[14px] text-[#8C7F70] py-8 text-center'>今天还没有抓到新闻，明天再来。</p>`;
+          <h2 class='font-masthead ${isLead ? 'text-[22px]' : 'text-[18.5px]'} font-black leading-[1.25] ${n.titleZh ? 'mb-1' : 'mb-2'} text-[#1F1B18]'>${escapeHtml(n.title || n.phrase || '')}</h2>
+          ${n.titleZh ? `<div class='text-[14px] font-bold text-[#5C5248] leading-snug mb-2.5'>${escapeHtml(n.titleZh)}</div>` : ''}
+          <p class='font-editorial text-[15px] leading-[1.78] text-[#1F1B18] mb-2.5 lead ${isLead ? 'lead-drop' : ''}'>${renderTapText(n.sentence || '', n.phrase || '', 'card')}</p>
+          ${n.translation ? `<p class='text-[13.5px] text-[#5C5248] leading-relaxed mb-2.5 pt-2 border-t border-dashed border-[#D5C9B4]'>${escapeHtml(n.translation)}</p>` : ''}
+          ${n.note ? `<div class='text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded border border-[#1B5E3A]/20 mb-2.5 leading-relaxed'>${ICON_NOTE} ${escapeHtml(n.note)}</div>` : ''}
+          <div class='flex flex-wrap items-center gap-2'>
+            <button type='button' data-brief-speak='${n.id}' onclick="speakBriefItem('${n.id}')" aria-label='${isSpeaking ? '停止朗读' : '朗读这条新闻'}' class='px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center ${isSpeaking ? 'btn-crimson' : 'btn-paper'}'>${isSpeaking ? ICON_STOP + '停止' : '🔊 听原文'}</button>
+            <button type='button' onclick="openShadowWithItem('${n.id}','scmp')" class='px-3.5 py-2 rounded-xl btn-ink text-xs font-bold'>🎙️ 跟读这条</button>
+            ${n.url ? `<a href='${escapeHtml(n.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>原文↗</a>` : ''}
+          </div>
+        </section>`;
+      }).join('') : `<p class='text-[14px] text-[#8C7F70] py-8 text-center'>今天还没有抓到新闻，明天再来。</p>`;
 
-      const restHtml = rest.length ? `
-        <div class='border-t-2 border-[#2D2620] pt-3 mb-4'>
-          <div class='text-[10px] uppercase tracking-[0.18em] text-[#5C5248] mb-1.5'>今日要闻</div>
-          ${rest.map((n, i) => `
-            <button type='button' onclick="openNewsModal('${n.id}')" class='w-full text-left py-2.5 border-b border-dashed border-[#D5C9B4] last:border-none flex gap-2.5'>
-              <span class='np-num shrink-0 w-6 pt-0.5'>${String(i + 2).padStart(2, '0')}</span>
-              <span class='min-w-0'>
-                <span class='block text-[10px] uppercase tracking-wider text-[#8C7F70] mb-0.5'>${escapeHtml(n.source || '')}</span>
-                <span class='block font-editorial text-[15px] leading-snug text-[#1F1B18]'>${escapeHtml(n.title || n.phrase || '')}</span>
-              </span>
-            </button>`).join('')}
-        </div>` : '';
+      const leadHtml = feedHtml;
+      const restHtml = '';
 
       const wordsHtml = words.length ? `
         <div class='border-t border-[#2D2620] pt-3 mb-4'>
@@ -2666,7 +3210,10 @@
           ${archiveList.map(n => `
             <button type='button' onclick="openNewsModal('${n.id}')" class='w-full text-left py-1.5 flex items-baseline gap-2'>
               <span class='text-[11px] text-[#8C7F70] shrink-0 w-20'>${escapeHtml(n.date || '')}</span>
-              <span class='text-[13.5px] text-[#1F1B18] leading-snug line-clamp-2'>${escapeHtml(n.title || n.phrase || '')}</span>
+              <span class='min-w-0'>
+                <span class='block text-[13.5px] text-[#1F1B18] leading-snug line-clamp-2'>${escapeHtml(n.title || n.phrase || '')}</span>
+                ${n.titleZh ? `<span class='block text-[12px] text-[#5C5248] leading-snug mt-0.5 line-clamp-1'>${escapeHtml(n.titleZh)}</span>` : ''}
+              </span>
             </button>`).join('')}
         </div>` : '';
 
@@ -2677,13 +3224,29 @@
             <div class='text-[10px] uppercase tracking-[0.22em] text-[#5C5248] mt-1'>每日简报 · 英文原文 + 中文对照</div>
           </div>
           <div class='text-center text-[11px] uppercase tracking-[0.2em] text-[#5C5248] border-y border-[#2D2620] py-1.5 mb-3.5'>${escapeHtml(dateLabel)}</div>
+          ${news.length ? `
+          <div class='paper-card rounded-xl p-3 mb-4 bg-[#FEF9EC] border-[#D8C7A2]'>
+            <div class='flex items-center justify-between gap-2 mb-2'>
+              <div id='podcastStatusText' class='text-[12px] font-bold text-[#1F1B18] truncate'>${ui.podcastActive && news[ui.podcastIdx] ? ((ui.podcastPlaying ? '正在播放 ' : '已暂停 ') + (ui.podcastIdx + 1) + '/' + news.length + ' · ' + escapeHtml(news[ui.podcastIdx].titleZh || news[ui.podcastIdx].title || '')) : ('今日播客 · ' + news.length + ' 条原声简报')}</div>
+              <button id='podcastSpeedBtn' type='button' onclick='cyclePodcastSpeed()' aria-label='切换播放倍速' class='shrink-0 px-2 py-0.5 rounded bg-[#FCF9F2] border border-[#CBBFA9] text-[11px] font-bold text-[#5C5248]'>${formatPodcastSpeed(ui.podcastSpeed || 1.0)}</button>
+            </div>
+            <div class='w-full h-1.5 rounded-full bg-[#E5D9C3] overflow-hidden mb-2.5'>
+              <div id='podcastProgressBar' class='h-full bg-[#B42318] rounded-full transition-all duration-150' style='width:${Math.max(0, Math.min(100, ui.podcastProgress || 0))}%'></div>
+            </div>
+            <div class='flex items-center gap-2'>
+              <button type='button' onclick='stepPodcastTrack(-1)' aria-label='上一条' class='px-2.5 py-2 rounded-xl btn-paper text-xs font-bold shrink-0'>上一条</button>
+              <button id='podcastPlayBtn' type='button' onclick='togglePodcastPlay()' class='flex-1 py-2.5 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1 ${ui.podcastPlaying ? 'btn-crimson' : 'btn-ink'}'>${ui.podcastPlaying ? ICON_STOP + '暂停播客' : (ui.podcastActive ? '▶ 继续播客' : '▶ 连播今日全部')}</button>
+              <button type='button' onclick='stepPodcastTrack(1)' aria-label='下一条' class='px-2.5 py-2 rounded-xl btn-paper text-xs font-bold shrink-0'>下一条</button>
+            </div>
+          </div>` : ''}
           ${stale !== null && stale >= 2 ? `<div class='text-[11px] font-bold text-[#B42318] mb-2'>已 ${stale} 天未更新</div>` : ''}
           ${leadHtml}
           ${restHtml}
           ${wordsHtml}
           ${wireHtml}
           ${archiveHtml}
-        </article>`;
+        </article>
+        ${wordSheetHtml('card')}`;
     }
 
     // =========================================================================
@@ -2953,8 +3516,8 @@
         <div style='position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:60;width:92%;max-width:440px;padding:12px 14px;border-radius:12px;background:#FEF3C7;border:1px solid rgba(217,119,6,0.6);box-shadow:0 10px 25px rgba(31,27,24,0.25);display:flex;align-items:flex-start;justify-content:space-between;gap:8px'>
           <div class='min-w-0'>
             <span class='font-masthead text-[16px] font-extrabold text-[#1F1B18]'>${escapeHtml(w.word)}</span>
-            ${w.ipa ? `<span class='text-[11px] text-[#5C5248] ml-1'>${escapeHtml(w.ipa)}</span>` : ''}
-            <div class='text-[13.5px] text-[#1F1B18] mt-0.5 leading-snug'>${escapeHtml(zhOrEmpty(w.def) || '（暂无释义）')}</div>
+            <span id='wordSheetIpa' class='text-[11px] text-[#5C5248] ml-1 ${w.ipa ? '' : 'hidden'}'>${escapeHtml(w.ipa || '')}</span>
+            <div id='wordSheetDef' class='text-[13.5px] text-[#1F1B18] mt-0.5 leading-snug'>${escapeHtml(w.pending ? w.def : (zhOrEmpty(w.def) || w.def || '（暂无释义）'))}</div>
           </div>
           <div class='flex items-center gap-1.5 shrink-0'>
             <button type='button' onclick="speakText('${escapeHtml(w.word)}')" class='px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold'>🔊</button>
@@ -3663,9 +4226,9 @@
                   <div>
                     <div class="flex items-center gap-2">
                       <span class="font-masthead text-base font-extrabold text-[#1F1B18]">${escapeHtml(ui.selectedWord.word)}</span>
-                      ${ui.selectedWord.ipa ? `<span class="text-[11px] text-[#5C5248]">${escapeHtml(ui.selectedWord.ipa)}</span>` : ''}
+                      <span id="shadowWordIpa" class="text-[11px] text-[#5C5248] ${ui.selectedWord.ipa ? '' : 'hidden'}">${escapeHtml(ui.selectedWord.ipa || '')}</span>
                     </div>
-                    <div class="text-xs font-semibold text-[#1F1B18] mt-0.5">${escapeHtml(ui.selectedWord.def)}</div>
+                    <div id="shadowWordDef" class="text-xs font-semibold text-[#1F1B18] mt-0.5">${escapeHtml(ui.selectedWord.def)}</div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="speakSelectedWord()" class="px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold">🔊 读</button>
