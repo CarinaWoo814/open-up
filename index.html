@@ -218,6 +218,97 @@
       border: none;
       filter: drop-shadow(0 2px 3px rgba(74, 55, 43, 0.24));
     }
+    .np-podcast-console {
+      background: rgba(27, 25, 22, 0.068);
+      border: 1.5px solid #756958;
+      border-radius: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 6px rgba(27, 25, 22, 0.08);
+    }
+    .np-speed-btn {
+      background: #efe9dc;
+      border: 1px solid #756958;
+      color: #2f2a24;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .np-track-btn {
+      background: #efe9dc;
+      border: 1px solid #756958;
+      color: #2f2a24;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      box-shadow: 0 1px 2px rgba(27, 25, 22, 0.07);
+    }
+    .np-track-btn:active {
+      transform: scale(0.97);
+      border-color: #8b2e24;
+      color: #8b2e24;
+    }
+    .np-article-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      background: #f1ebdd;
+      border: 1px solid #8c7f6b;
+      color: #2f2a24;
+      box-shadow: 0 1px 2px rgba(27, 25, 22, 0.07);
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+    .np-article-btn:hover,
+    .np-article-btn:active {
+      border-color: #8b2e24;
+      color: #8b2e24;
+    }
+    .np-article-btn.is-playing {
+      background: #8b2e24;
+      border-color: #8b2e24;
+      color: #faf6ee;
+    }
+    .phrase-pill {
+      background: #f9f4ea;
+      border: 1px solid #cbbfa8;
+      color: #3d362d;
+      font-weight: 600;
+    }
+    .phrase-pill:active {
+      background: #efe6d4;
+    }
+    .phrase-pill-active {
+      background: #8b2e24 !important;
+      color: #faf6ee !important;
+      border-color: #8b2e24 !important;
+      font-weight: 600;
+      box-shadow: 0 2px 5px rgba(139, 46, 36, 0.22);
+    }
+    .phrase-card-head {
+      border-bottom: 1px solid rgba(139, 46, 36, 0.22);
+    }
+    .phrase-card-kicker {
+      color: #8b2e24;
+      font-weight: 700;
+    }
+    .inline-camera-sticker {
+      display: inline-block;
+      height: 18px;
+      width: auto;
+      vertical-align: -4px;
+      background: transparent;
+      border: none;
+      filter: drop-shadow(0 1px 1.5px rgba(55, 38, 22, 0.22));
+    }
     .np-editorial-sheet.np-unified {
       border: none;
       border-radius: 0;
@@ -359,7 +450,7 @@
 
   <script>
     // Inline SVG icons to avoid tofu boxes (□) under Latin-only subset webfonts
-    const APP_VERSION = 'v34';
+    const APP_VERSION = 'v36';
     const APP_UPDATED = '2027-01-01';
     const ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     const ICON_SPARKLE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/></svg>';
@@ -1482,7 +1573,7 @@
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="openSharePosterModal()" class="py-2.5 rounded-xl btn-crimson text-xs font-bold">📸 生成分享海报</button>
+            <button type="button" onclick="openSharePosterModal()" class="py-2.5 rounded-xl btn-crimson text-xs font-bold"><img src="./stickers/icon_camera.png" alt="海报相机" class="inline-camera-sticker" style="margin-right:4px;" />生成分享海报</button>
             <button type="button" onclick="closeModal()" class="py-2.5 rounded-xl btn-ink text-xs font-bold">收下鼓励 ${ICON_SPARKLE}</button>
           </div>
         </div>
@@ -3448,7 +3539,7 @@
       document.querySelectorAll('[data-brief-speak]').forEach(btn => {
         const id = btn.getAttribute('data-brief-speak');
         const active = ui.briefSpeakingId === id;
-        btn.className = 'px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center ' + (active ? 'btn-crimson' : 'btn-paper');
+        btn.className = 'np-article-btn' + (active ? ' is-playing' : '');
         btn.innerHTML = active ? (ICON_AUDIO_PLAYING + '<span class="ml-1">停止</span>') : (ICON_AUDIO + '<span class="ml-1">听原文</span>');
         btn.setAttribute('aria-label', active ? '停止朗读' : '朗读这条新闻');
       });
@@ -3661,11 +3752,11 @@
       const body = parts.map(part => {
         const m = part.match(/^([^:：]+[:：])\s*(.*)$/);
         if (m) {
-          return `<span class='font-bold text-[#8b2e24]'>${escapeHtml(m[1])}</span> <span class='text-[#2f2a24]'>${escapeHtml(m[2])}</span>`;
+          return `<span style='font-weight:700;color:#8b2e24;'>${escapeHtml(m[1])}</span> <span style='color:#2f2a24;'>${escapeHtml(m[2])}</span>`;
         }
-        return `<span class='text-[#2f2a24]'>${escapeHtml(part)}</span>`;
-      }).join(`<span class='mx-1.5 text-[#8b2e24]/55'>·</span>`);
-      return `<span class='text-[#8b2e24] mr-1 inline-flex align-middle'>${ICON_NOTE}</span>${body}`;
+        return `<span style='color:#2f2a24;'>${escapeHtml(part)}</span>`;
+      }).join(`<span style='margin:0 6px;color:rgba(139,46,36,0.55);'>·</span>`);
+      return `<span style='color:#8b2e24;margin-right:4px;display:inline-flex;vertical-align:middle;'>${ICON_NOTE}</span>${body}`;
     }
 
     function updateThemeColor(tab) {
@@ -3699,9 +3790,9 @@
           ${n.translation ? `<p class='text-[13.5px] text-[#5C5248] leading-relaxed mb-2.5 pt-2 border-t border-dashed border-[#D5C9B4]'>${escapeHtml(n.translation)}</p>` : ''}
           ${n.note ? `<div class='np-highlight-box text-[12.5px] px-2.5 py-1.5 rounded-sm mb-2.5 leading-relaxed'>${formatBriefNoteHtml(n.note)}</div>` : ''}
           <div class='flex flex-wrap items-center gap-2'>
-            <button type='button' data-brief-speak='${n.id}' onclick="speakBriefItem('${n.id}')" aria-label='${isSpeaking ? '停止朗读' : '朗读这条新闻'}' class='px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center ${isSpeaking ? 'btn-crimson' : 'btn-paper'}'>${isSpeaking ? (ICON_AUDIO_PLAYING + '<span class="ml-1">停止</span>') : (ICON_AUDIO + '<span class="ml-1">听原文</span>')}</button>
-            <button type='button' onclick="openShadowWithItem('${n.id}','scmp')" class='px-3.5 py-2 rounded-xl btn-journal-mic text-xs font-bold'>${ICON_MIC}<span>跟读这条</span></button>
-            ${n.url ? `<a href='${escapeHtml(n.url)}' target='_blank' rel='noopener noreferrer' class='np-source-link shrink-0 self-center ml-1'><span>原文</span>${ICON_EXT_LINK}</a>` : ''}
+            <button type='button' data-brief-speak='${n.id}' onclick="speakBriefItem('${n.id}')" aria-label='${isSpeaking ? '停止朗读' : '朗读这条新闻'}' class='np-article-btn${isSpeaking ? ' is-playing' : ''}'>${isSpeaking ? (ICON_AUDIO_PLAYING + '<span>停止</span>') : (ICON_AUDIO + '<span>听原文</span>')}</button>
+            <button type='button' onclick="openShadowWithItem('${n.id}','scmp')" class='np-article-btn'>${ICON_MIC}<span>跟读这条</span></button>
+            ${n.url ? `<a href='${escapeHtml(n.url)}' target='_blank' rel='noopener noreferrer' class='np-article-btn'><span>原文</span>${ICON_EXT_LINK}</a>` : ''}
           </div>
         </section>`;
       }).join('') : `<p class='text-[14px] text-[#8C7F70] py-8 text-center'>今天还没有抓到新闻，明天再来。</p>`;
@@ -3789,18 +3880,18 @@
             <span>精选 ${news.length || 0} 条原声</span>
           </div>
           ${news.length ? `
-          <div class='rounded-xl p-3 mb-4 bg-[#1b1916]/[0.03] border border-[#b7ac99]'>
+          <div class='np-podcast-console p-3 mb-4'>
             <div class='flex items-center justify-between gap-2 mb-2'>
               <div id='podcastStatusText' class='text-[12px] font-bold text-[#1F1B18] truncate'>${ui.podcastActive && news[ui.podcastIdx] ? ((ui.podcastPlaying ? '正在播放 ' : '已暂停 ') + (ui.podcastIdx + 1) + '/' + news.length + ' · ' + escapeHtml(news[ui.podcastIdx].titleZh || news[ui.podcastIdx].title || '')) : ('今日播客 · ' + news.length + ' 条原声简报')}</div>
-              <button id='podcastSpeedBtn' type='button' onclick='cyclePodcastSpeed()' aria-label='切换播放倍速' class='shrink-0 px-2 py-0.5 rounded bg-transparent border border-[#b7ac99] text-[11px] font-bold text-[#4A4036]'>${formatPodcastSpeed(ui.podcastSpeed || 1.0)}</button>
+              <button id='podcastSpeedBtn' type='button' onclick='cyclePodcastSpeed()' aria-label='切换播放倍速' class='np-speed-btn shrink-0'>${formatPodcastSpeed(ui.podcastSpeed || 1.0)}</button>
             </div>
-            <div class='w-full h-1.5 rounded-full bg-[#E5D9C3] overflow-hidden mb-2.5'>
-              <div id='podcastProgressBar' class='h-full bg-[#B42318] rounded-full transition-all duration-150' style='width:${Math.max(0, Math.min(100, ui.podcastProgress || 0))}%'></div>
+            <div class='w-full h-1.5 rounded-full overflow-hidden mb-2.5' style='background:rgba(27,25,22,0.12);'>
+              <div id='podcastProgressBar' class='h-full rounded-full transition-all duration-150' style='background:#8b2e24;width:${Math.max(0, Math.min(100, ui.podcastProgress || 0))}%'></div>
             </div>
             <div class='flex items-center gap-2'>
-              <button type='button' onclick='stepPodcastTrack(-1)' aria-label='上一条' class='px-2.5 py-2 rounded-xl btn-paper text-xs font-bold shrink-0'>上一条</button>
+              <button type='button' onclick='stepPodcastTrack(-1)' aria-label='上一条' class='np-track-btn shrink-0'>上一条</button>
               <button id='podcastPlayBtn' type='button' onclick='togglePodcastPlay()' class='flex-1 py-2.5 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1 ${ui.podcastPlaying ? 'btn-crimson' : 'btn-ink'}'>${ui.podcastPlaying ? (ICON_STOP + '<span>暂停播客</span>') : (ui.podcastActive ? (ICON_PLAY + '<span>继续播客</span>') : (ICON_PLAY + '<span>连播今日全部</span>'))}</button>
-              <button type='button' onclick='stepPodcastTrack(1)' aria-label='下一条' class='px-2.5 py-2 rounded-xl btn-paper text-xs font-bold shrink-0'>下一条</button>
+              <button type='button' onclick='stepPodcastTrack(1)' aria-label='下一条' class='np-track-btn shrink-0'>下一条</button>
             </div>
           </div>` : ''}
           ${stale !== null && stale >= 2 ? `<div class='text-[11px] font-bold text-[#B42318] mb-2'>已 ${stale} 天未更新</div>` : ''}
@@ -3930,9 +4021,9 @@
       return `
         <article class='journal-card p-4 pt-3.5 mb-3 mt-0.5'>
           <div class='tape-strip'></div>
-          <div class='flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#8b2e24]/20'>
+          <div class='phrase-card-head flex items-center justify-between gap-2 pb-2 mb-2.5'>
             <div>
-              <div class='text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#8b2e24]'>${escapeHtml(card.scene)}</div>
+              <div class='phrase-card-kicker text-[10.5px] uppercase tracking-[0.16em]'>${escapeHtml(card.scene)}</div>
               <h3 class='font-masthead text-[17.5px] font-extrabold text-[#1F1B18] leading-snug mt-0.5'>${escapeHtml(card.title)}</h3>
             </div>
 
@@ -4023,7 +4114,7 @@
         <div class='flex gap-1.5 overflow-x-auto no-scrollbar filter-scroll-fade pb-1 mb-1'>
           ${scenes.map(s => `
             <button type='button' onclick="ui.phraseScene='${escapeHtml(s)}'; ui.phraseWord=null; render();"
-              class='shrink-0 px-3 py-1.5 rounded-full text-[12px] font-bold border transition active:scale-95 ${cur === s ? 'bg-[#8b2e24] text-[#FCF9F2] border-[#8b2e24] shadow-sm' : 'bg-[#FCF9F2] text-[#5C5248] border-[#CBBBA0] active:bg-[#EFE6D4]'}'>${escapeHtml(s)}</button>
+              class='shrink-0 px-3 py-1.5 rounded-full text-[12px] transition active:scale-95 ${cur === s ? 'phrase-pill-active' : 'phrase-pill'}'>${escapeHtml(s)}</button>
           `).join('')}
         </div>
         ${cards.map(phraseCardHtml).join('')}
@@ -4097,7 +4188,7 @@
           <div class='flex items-center justify-between gap-2 mb-4'>
             <span class='sticker-tag ${card.badgeColor} text-[12px] font-bold px-2.5 py-1 rounded-lg'>${escapeHtml(card.badge)}</span>
             <div class='flex items-center gap-1.5'>
-              <button type='button' onclick='toggleFlipSound()' aria-label='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' title='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' class='px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#4A4036] bg-[#F6EFE0] border-[#CBBAA0]'}'>${state.soundEnabled === false ? ICON_AUDIO_MUTED : ICON_AUDIO}</button>
+              <button type='button' onclick='toggleFlipSound()' aria-label='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' title='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' class='px-2 py-1 rounded-lg text-[11px] font-bold border' style='${state.soundEnabled === false ? 'color:#9C8E7A;background:#EAE0CC;border-color:#CBBFA9;' : 'color:#4A4036;background:#F6EFE0;border-color:#CBBAA0;'}'>${state.soundEnabled === false ? ICON_AUDIO_MUTED : ICON_AUDIO}</button>
               <button type='button' onclick='reshuffleHomeDeck()' aria-label='随机换一批' title='随机换一批' class='px-2 py-1 rounded-lg text-[11px] font-bold text-[#5C5248] bg-[#F5EFE3] border border-[#D5C9B4]'>🎲</button>
               <button type='button' onclick="toggleBookmark('${card.id}')" class='w-8 h-8 rounded-lg flex items-center justify-center text-lg border ${isBookmarked ? 'bg-[#FDF2F2] border-[#B42318]/40 text-[#B42318]' : 'bg-[#F5EFE3] border-[#D5C9B4] text-[#9C8E7A]'}'>${isBookmarked ? '★' : '☆'}</button>
             </div>
@@ -4543,10 +4634,10 @@
             <div class='flex-1 min-w-0'>
               <div class='text-[10.5px] font-semibold text-[#5C5248] truncate'>${hook}</div>
               <div class='w-full h-1 rounded-full bg-[#E2D6BE] overflow-hidden mt-1'>
-                <div class='h-full rounded-full bg-[#8b2e24] transition-all duration-300' style='width:${pctFill}%'></div>
+                <div class='h-full rounded-full transition-all duration-300' style='background:#8b2e24;width:${pctFill}%'></div>
               </div>
             </div>
-            <button type='button' onclick="setTab('me')" class='shrink-0 text-[10.5px] text-[#8b2e24] font-bold underline decoration-dotted ml-1'>贴纸墙 ${sp.unlockedCount}/${sp.items.length}</button>
+            <button type='button' onclick="setTab('me')" class='shrink-0 text-[10.5px] font-bold underline decoration-dotted ml-1' style='color:#8b2e24;'>贴纸墙 ${sp.unlockedCount}/${sp.items.length}</button>
           </div>`;
         })()}
 
@@ -4580,7 +4671,7 @@
             <div class='font-hand text-[12px] text-[#5C5248] truncate'>已连续 ${streak} 天 · 累计 ${state.xp} XP</div>
           </div>
           <div class='flex items-center gap-1.5 shrink-0'>
-            <button type='button' onclick='openSharePosterModal()' class='px-2.5 py-1.5 rounded-lg btn-paper text-xs font-bold active:scale-95'>📸 海报</button>
+            <button type='button' onclick='openSharePosterModal()' class='px-2.5 py-1.5 rounded-lg btn-paper text-xs font-bold active:scale-95'><img src='./stickers/icon_camera.png' alt='海报相机' class='inline-camera-sticker' style='margin-right:4px;' />海报</button>
             <button type='button' onclick='checkInToday(true)' class='active:scale-95 transition'>
               ${isChecked ? `<span class='px-3 py-1.5 rounded-lg bg-[#EFF7F2] border border-[#1B5E3A]/40 text-[#1B5E3A] text-xs font-bold inline-block'>✓ 已盖章</span>` : `<span class='px-3 py-1.5 rounded-lg btn-crimson text-xs font-bold inline-block'>盖章 +50</span>`}
             </button>

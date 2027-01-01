@@ -1,6 +1,6 @@
 // Open Up · offline service worker
 // Bump VERSION when you ship a new build so old caches are dropped.
-const VERSION = 'openup-v34';
+const VERSION = 'openup-v36';
 
 const CORE = [
   './',
@@ -36,7 +36,8 @@ const CORE = [
   './stickers/day7_cocktail.png',
   './stickers/day14_cat.png',
   './stickers/day21_chocolate.png',
-  './stickers/day30_bunny.png'
+  './stickers/day30_bunny.png',
+  './stickers/icon_camera.png'
 ];
 
 self.addEventListener('install', event => {
