@@ -1,8 +1,212 @@
 {
   "updatedAt": "2027-01-01",
-  "generatedAt": "2027-01-01T13:27:30+08:00",
+  "generatedAt": "2027-01-01T14:03:20+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "What’s the next step for Hong Kong as it grows into an offshore yuan hub?",
+      "summary": "As Hong Kong enters 2027 as the world’s leading offshore yuan hub, sustaining the city’s momentum will depend on whether it can evolve from a trade-settlement pool into a deep, self-sustaining investment market, analysts say. While corporate invoicing and borrowing continued to swell offshore liquidity, trade flows alone could not anchor lasting global demand, said Bruno S. Sergi, a Harvard University instructor specialising in development economics and emerging markets. “The challenge is...",
+      "url": "https://www.scmp.com/business/banking-finance/article/3380020/whats-next-step-hong-kong-it-grows-offshore-yuan-hub",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-1",
+      "translation": "分析人士表示，随着香港在2027年成为全球领先的离岸人民币枢纽，保持该市的发展势头将取决于它能否从一个贸易结算池演变为一个深度且具自我维持能力的投资市场。哈佛大学发展经济学和新兴市场专业讲师布鲁诺·S·塞尔吉（Bruno S. Sergi）指出，尽管企业计价和借贷继续增加离岸流动性，但仅靠贸易流无法锚定持久的全球需求。“挑战在于……”",
+      "highlights": [
+        {
+          "word": "offshore yuan hub",
+          "meaning": "离岸人民币枢纽"
+        },
+        {
+          "word": "sustaining momentum",
+          "meaning": "保持发展势头"
+        },
+        {
+          "word": "trade-settlement pool",
+          "meaning": "贸易结算池"
+        },
+        {
+          "word": "global demand",
+          "meaning": "全球需求"
+        }
+      ],
+      "titleZh": "香港发展成为离岸人民币枢纽的下一步是什么？"
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "California high court rejects governor's request to commute hundreds of death row sentences",
+      "summary": "The decision deals a blow to Newsom, a Democrat, who wants to grant clemency to all 548 people on California's death row before he leaves office in January after eight years and as he considers a run for president.",
+      "url": "https://www.npr.org/2027/01/01/nx-s1-6098528/california-high-court-rejects-governors-request-commute-hundreds-death-row-sentences",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-2",
+      "translation": "这一决定对民主党人纽森是一个打击。他希望在1月卸任前——届时他将结束八年任期并考虑竞选总统——对加州死囚牢房中的全部548人给予宽大处理。",
+      "highlights": [
+        {
+          "word": "deals a blow to",
+          "meaning": "给……以打击"
+        },
+        {
+          "word": "grant clemency",
+          "meaning": "给予宽大处理/减刑"
+        },
+        {
+          "word": "death row",
+          "meaning": "死囚牢房/死刑待决区"
+        },
+        {
+          "word": "leaves office",
+          "meaning": "卸任/离职"
+        }
+      ],
+      "titleZh": "加州最高法院驳回州长减刑数百名死囚的请求"
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "'The toughest year for Cubans' - BBC reports from Havana",
+      "summary": "The BBC's Will Grant reports from the streets of Havana, Cuba, where tensions remain high following US strikes.",
+      "url": "https://www.bbc.co.uk/news/videos/crx22yjz8q5eo?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-3",
+      "translation": "BBC记者威尔·格兰特从古巴哈瓦那街头进行报道。此前美军袭击引发的紧张局势至今依然居高不下。",
+      "highlights": [
+        {
+          "word": "tensions",
+          "meaning": "紧张局势"
+        },
+        {
+          "word": "remain high",
+          "meaning": "仍然很高，居高不下"
+        },
+        {
+          "word": "following",
+          "meaning": "在……之后"
+        },
+        {
+          "word": "US strikes",
+          "meaning": "美国打击 / 美军袭击"
+        }
+      ],
+      "titleZh": "“古巴最艰难的一年”——BBC来自哈瓦那的报道"
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "Elizabeth Holmes heads into 2027 still fighting her conviction",
+      "summary": "Elizabeth Holmes wants a do-over, but she'll have to wait until the new year to find out if she gets one.",
+      "url": "https://techcrunch.com/2026/12/31/elizabeth-holmes-heads-into-2027-still-fighting-her-conviction/",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-4",
+      "translation": "伊丽莎白·霍姆斯想要重新来过，但她得等到新的一年才能知道自己能否如愿。",
+      "highlights": [
+        {
+          "word": "do-over",
+          "meaning": "重新开始，重来一次的机会"
+        },
+        {
+          "word": "find out",
+          "meaning": "弄清楚，查明"
+        },
+        {
+          "word": "conviction",
+          "meaning": "定罪，判罪"
+        }
+      ],
+      "titleZh": "伊丽莎白·霍姆斯步入2027年，仍在对自己的定罪进行抗争"
+    }
+  ],
+  "vocab": [],
+  "paragraph": {
+    "id": "p-2027-01-01",
+    "date": "2027-01-01",
+    "cat": "今日长段",
+    "title": "What’s the next step for Hong Kong as it grows into an offshore yuan hub?",
+    "text": "As Hong Kong enters 2027 as the world’s leading offshore yuan hub, sustaining the city’s momentum will depend on whether it can evolve from a trade-settlement pool into a deep, self-sustaining investment market, analysts say. While corporate invoicing and borrowing continued to swell offshore liquidity, trade flows alone could not anchor lasting global demand, said Bruno S. Sergi, a Harvard University instructor specialising in development economics and emerging markets. “The challenge is...",
+    "translation": "分析人士表示，随着香港在2027年成为全球领先的离岸人民币枢纽，要维持该市的发展势头，将取决于它能否从一个贸易结算池演变为一个深度且自我维持的投资市场。哈佛大学发展经济学和新兴市场专家布鲁诺·S·塞尔吉（Bruno S. Sergi）指出，尽管企业计价和借贷继续推动离岸流动性膨胀，但仅靠贸易流无法锚定持久的全球需求。“挑战在于……",
+    "connectors": [
+      "While",
+      "and",
+      "said"
+    ],
+    "source": "SCMP Business",
+    "url": "https://www.scmp.com/business/banking-finance/article/3380020/whats-next-step-hong-kong-it-grows-offshore-yuan-hub"
+  },
+  "dialogue": {
+    "id": "dlg-2027-01-01",
+    "date": "2027-01-01",
+    "title": "Expanding Offshore Yuan Business",
+    "scene": "Two colleagues discussing strategy for H",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Senior Manager",
+        "en": "As Hong Kong expands its offshore yuan hub status, we need to pitch more cross-border RMB settlement options to our global clients.",
+        "zh": "随着香港扩大其离岸人民币枢纽的地位，我们需要向全球客户推广更多跨境人民币结算方案。"
+      },
+      {
+        "speaker": "B",
+        "role": "Project Lead",
+        "en": "That makes total sense. Should we schedule a strategy meeting with the regional team tomorrow morning to align our next steps?",
+        "zh": "非常有道理。我们应该安排明天早上与区域团队开个战略会议，来统一步调吗？"
+      },
+      {
+        "speaker": "A",
+        "role": "Senior Manager",
+        "en": "Good idea. Make sure to highlight how this can reduce currency risks and lower transaction costs for our overseas investors.",
+        "zh": "好主意。务必重点说明这如何能为我们的海外投资者降低汇率风险并减少交易成本。"
+      },
+      {
+        "speaker": "B",
+        "role": "Project Lead",
+        "en": "I will prepare a brief presentation focusing on liquidity management and potential growth opportunities in the Greater Bay Area.",
+        "zh": "我将准备一份简短的演示文稿，重点关注大湾区的流动性管理和潜在增长机会。"
+      },
+      {
+        "speaker": "A",
+        "role": "Senior Manager",
+        "en": "Excellent. Let's touch base with the compliance department beforehand to ensure all our proposed financial products meet the latest regulatory requirements.",
+        "zh": "太棒了。我们在会前先与合规部门沟通一下，以确保我们所有提议的金融产品都符合最新的监管要求。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2027-01-01-1",
+      "dir": "zh2en",
+      "source": "香港正加快发展成为离岸人民币业务枢纽，下一步该如何走？",
+      "reference": "What is the next step for Hong Kong as it grows into an offshore RMB business hub?",
+      "keywords": [
+        "离岸人民币业务枢纽",
+        "下一步该如何走",
+        "发展成为"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-2",
+      "dir": "en2zh",
+      "source": "Elizabeth Holmes began serving her federal prison sentence while continuing her legal battle against the conviction.",
+      "reference": "伊丽莎白·霍尔姆斯在继续进行反对定罪的法律战的同时，开始服联邦监狱徒刑。",
+      "keywords": [
+        "serving prison sentence",
+        "legal battle",
+        "conviction"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-3",
+      "dir": "zh2en",
+      "source": "加州最高法院驳回了州长关于减刑数百名死囚的请求。",
+      "reference": "California high court rejects governor's request to commute hundreds of death row sentences.",
+      "keywords": [
+        "最高法院",
+        "驳回请求",
+        "减刑"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "港媒商业",
       "source": "SCMP Business",
@@ -168,106 +372,7 @@
         }
       ],
       "titleZh": "特朗普签署立法禁止中国汽车进入美国市场"
-    }
-  ],
-  "vocab": [],
-  "paragraph": {
-    "id": "p-2027-01-01",
-    "date": "2027-01-01",
-    "cat": "今日长段",
-    "title": "What are the 5 Hong Kong IPOs highly anticipated this year?",
-    "text": "Hong Kong’s IPO market has a backlog of more than 600 companies waiting to list, setting up a decisive test of investor appetite after a slowdown late last year. Analysts have said they expect listings to moderate and become more balanced as investors become more cautious about AI valuations and pivot towards industrial, healthcare and consumer plays. While regulatory approvals from Beijing and lower valuations remained hurdles, they also said high-quality issuers with clear paths to profit...",
-    "translation": "香港首次公开募股（IPO）市场有600多家排队等待上市的公司，在经历了去年底的放缓之后，这为投资者的胃口迎来了决定性的考验。分析师表示，随着投资者对人工智能估值变得更加谨慎并转向工业、医疗保健和消费类板块，他们预计上市活动将会放缓并变得更加均衡。尽管来自北京的监管批准和较低的估值仍然是障碍，但他们也表示，拥有清晰盈利路径的高质量发行人……",
-    "connectors": [
-      "after",
-      "While",
-      "and",
-      "also"
-    ],
-    "source": "SCMP Business",
-    "url": "https://www.scmp.com/business/banking-finance/article/3379981/what-are-5-hong-kong-ipos-highly-anticipated-year"
-  },
-  "dialogue": {
-    "id": "dlg-2027-01-01",
-    "date": "2027-01-01",
-    "title": "Discussing Upcoming IPOs",
-    "scene": "Two colleagues reviewing the most antici",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "David",
-        "role": "Senior Analyst",
-        "en": "Have you had a chance to look over the latest report on the upcoming Hong Kong IPOs?",
-        "zh": "你有没有机会看一下关于即将到来的香港IPO的最新报告？"
-      },
-      {
-        "speaker": "Lisa",
-        "role": "Portfolio Manager",
-        "en": "Yes, I have. There are at least five highly anticipated listings that we should monitor closely this year.",
-        "zh": "是的，我看过了。今年至少有五家备受期待的上市企业我们需要密切关注。"
-      },
-      {
-        "speaker": "David",
-        "role": "Senior Analyst",
-        "en": "Which specific sectors are driving most of the investor interest in these upcoming market debuts?",
-        "zh": "哪些具体行业正在推动投资者对这些即将上市的市场新秀产生最大的兴趣？"
-      },
-      {
-        "speaker": "Lisa",
-        "role": "Portfolio Manager",
-        "en": "Artificial intelligence and consumer retail companies seem to be attracting the most substantial capital commitments right now.",
-        "zh": "人工智能和消费零售公司似乎正在吸引目前最可观的资金承诺。"
-      },
-      {
-        "speaker": "David",
-        "role": "Senior Analyst",
-        "en": "That makes sense. Should we schedule a meeting with the research team to evaluate their valuations?",
-        "zh": "这很有道理。我们是否应该安排一次与研究团队的会议来评估它们的估值？"
-      },
-      {
-        "speaker": "Lisa",
-        "role": "Portfolio Manager",
-        "en": "Definitely. Let us aim for Thursday morning so we can prepare our preliminary recommendations for the clients.",
-        "zh": "当然。我们把时间定在周四上午，这样我们可以为客户准备好初步建议。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2027-01-01-1",
-      "dir": "zh2en",
-      "source": "今年备受瞩目的香港首次公开募股有哪些？",
-      "reference": "What are the highly anticipated Hong Kong IPOs this year?",
-      "keywords": [
-        "备受瞩目",
-        "首次公开募股",
-        "IPO"
-      ]
     },
-    {
-      "id": "tr-2027-01-01-2",
-      "dir": "zh2en",
-      "source": "人工智能墓地：未能存活的项目与初创公司清单。",
-      "reference": "The AI graveyard: a running list of projects and startups that didn’t make it.",
-      "keywords": [
-        "人工智能",
-        "初创公司",
-        "未能存活"
-      ]
-    },
-    {
-      "id": "tr-2027-01-01-3",
-      "dir": "en2zh",
-      "source": "Trump says the United States is working to get stranded Americans safely out of Cuba.",
-      "reference": "特朗普表示，美国正努力将滞留古拉的美国人接出来。",
-      "keywords": [
-        "stranded",
-        "working to",
-        "get out"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
