@@ -1,8 +1,395 @@
 {
   "updatedAt": "2027-01-01",
-  "generatedAt": "2027-01-01T01:21:14+08:00",
+  "generatedAt": "2027-01-01T09:58:01+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒经济",
+      "source": "SCMP Economy",
+      "title": "China nears new law tapping state firms for tech self-reliance push amid US rivalry",
+      "summary": "China is advancing a new law that strengthens the role of state-owned enterprises in achieving technological self-reliance. This legislative move comes as geopolitical tensions and rivalry with the United States continue to intensify. The draft legislation was submitted to the National People’s Congress Standing Committee for its third reading during an ongoing four-day legislative session. By tightening oversight of overseas state assets and empowering state-backed firms, Beijing aims to accelerate domestic innovation and secure its supply chains against external pressures and strategic competition.",
+      "url": "https://www.scmp.com/economy/policy/article/3379959/china-nears-new-law-tapping-state-firms-tech-self-reliance-push-amid-us-rivalry",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-1",
+      "translation": "中国正在推进一项新法律，以强化国有企业在实现科技自立方面的作用。在此地缘政治紧张局势和与美国的竞争持续加剧之际，这一立法举措应运而生。该法律草案已提交全国人大常委会在为期四天的会议期间进行第三次审议。通过收紧对海外国有资产的监管并赋能国有企业，北京旨在加速本土创新，并确保其供应链免受外部压力和战略竞争的影响。",
+      "highlights": [
+        {
+          "word": "tech self-reliance",
+          "meaning": "科技自立、技术自主"
+        },
+        {
+          "word": "geopolitical tensions",
+          "meaning": "地缘政治紧张局势"
+        },
+        {
+          "word": "tightening oversight",
+          "meaning": "收紧监管、加强监督"
+        }
+      ]
+    },
+    {
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "Capex trend: Will Chinese tech giants keep going with their massive AI spending in 2027?",
+      "summary": "Chinese tech giants are currently on a massive artificial intelligence spending spree, projected by Bernstein to hit one hundred seventy-four billion US dollars by twenty twenty-six. However, this heavy investment is expected to reach a critical turning point in twenty twenty-seven. Analysts remain deeply divided regarding the sector's capital expenditure outlook. This uncertainty is largely driven by questions over how strictly the United States will enforce new export curbs on overseas chip access, especially given the current ninety-day licensing window for existing data centers.",
+      "url": "https://www.scmp.com/tech/big-tech/article/3379653/capex-trend-will-chinese-tech-giants-keep-going-their-massive-ai-spending-2027",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-2",
+      "translation": "中国科技巨头目前正掀起人工智能投资热潮，据伯恩斯全球股票研究公司估计，到2026年这一数字将达到1740亿美元。然而，由于分析师对该行业的资本支出前景存在分歧，这种重资产投资预计将在2027年迎来关键转折点。这种不确定性主要源于美国将如何严格执行针对海外芯片获取的新限制，尤其是考虑到目前针对现有数据中心还有90天的许可窗口。",
+      "highlights": [
+        {
+          "word": "spending spree",
+          "meaning": "疯狂消费期，大手笔支出"
+        },
+        {
+          "word": "turning point",
+          "meaning": "转折点"
+        },
+        {
+          "word": "capital expenditure",
+          "meaning": "资本支出（简称 Capex）"
+        }
+      ]
+    },
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "Golden hour: HKGX chairman says exchange can bridge mainland refineries, global firms",
+      "summary": "The Hong Kong Gold Exchange is actively exploring a new connect scheme designed to link mainland China's gold refineries with global firms. According to the exchange's chairman, Haywood Cheung Tak-hay, discussions are already underway with both local and mainland authorities. This strategic initiative aims to significantly boost the international profile of Chinese refineries while simultaneously strengthening Hong Kong's vital position as a premier global gold trading hub. If implemented successfully, this cross-border connection could create unprecedented opportunities for international investors and streamline the precious metals supply chain.",
+      "url": "https://www.scmp.com/business/commodities/article/3379947/golden-hour-hkgx-chairman-says-exchange-can-bridge-mainland-refineries-global-firms",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-3",
+      "translation": "香港黄金交易所目前正积极探索一项全新的互联互通机制，旨在将中国内地的黄金精炼厂与全球企业连接起来。据该交易所主席张德熙透露，相关各方已与香港及内地主管部门展开讨论。这一战略举措旨在显著提升中国精炼厂的国际知名度，同时巩固香港作为全球黄金交易枢纽的重要地位。如果成功实施，这种跨境连接将为国际投资者创造前所未有的机遇，并简化贵金属供应链。",
+      "highlights": [
+        {
+          "word": "connect scheme",
+          "meaning": "互联互通机制（常用于描述中国内地与香港金融市场的连通项目）"
+        },
+        {
+          "word": "global profile",
+          "meaning": "全球知名度 / 国际形象"
+        },
+        {
+          "word": "trading hub",
+          "meaning": "交易枢纽 / 贸易中心"
+        }
+      ]
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "At least 60 dead after avalanche buries Kashmir village",
+      "summary": "An avalanche has struck a remote village in Kashmir, resulting in the tragic deaths of at least sixty people. Local authorities and rescue teams are facing immense challenges in their search and recovery operations. According to a government minister, finding and retrieving more bodies is proving extremely difficult due to ongoing severe weather conditions in the mountainous region. This devastating incident highlights the constant dangers faced by communities living in high-altitude areas during harsh winter months, as heavy snow continues to hamper emergency responses and relief efforts on the ground.",
+      "url": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-4",
+      "translation": "一场雪崩袭击了克什米尔的一个偏远村庄，造成至少60人不幸遇难。当地当局和救援队在搜救行动中面临着巨大的挑战。据一位政府部长称，由于该山区持续恶劣的天气状况，寻找和打捞更多遗体变得极其困难。这起毁灭性的事件凸显了生活在高海拔地区的社区在严冬月份所面临的持续危险，大雪继续阻碍着地面的应急反应和救援工作。",
+      "highlights": [
+        {
+          "word": "resulting in",
+          "meaning": "导致，结果是"
+        },
+        {
+          "word": "immense challenges",
+          "meaning": "巨大的挑战"
+        },
+        {
+          "word": "hamper",
+          "meaning": "阻碍，妨碍"
+        }
+      ]
+    },
+    {
+      "category": "商业财经",
+      "source": "BBC Business",
+      "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
+      "summary": "When executives make careless or offensive remarks, the fallout can be swift and severe for their companies. Leaders serve as the public face of their organizations, meaning their personal opinions and professional blunders directly impact consumer trust and brand reputation. Recovering from such public relations disasters often requires extensive damage control, sincere apologies, and considerable time to rebuild lost goodwill. For business professionals, this serves as a crucial reminder to exercise caution and emotional intelligence in communication, because maintaining a polished corporate image is just as vital as delivering strong financial results.",
+      "url": "https://www.bbc.co.uk/news/articles/cvj66889373do?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-5",
+      "translation": "当高管发表轻率或冒犯性的言论时，其公司可能会迅速遭受严重的负面影响。领导者是其组织的公众形象代表，这意味着他们的个人观点和职业失误会直接影响消费者的信任度与品牌声誉。从这样的公关灾难中恢复过来，通常需要大量的危机处理、诚挚的道歉以及相当长的时间来重建失去的商誉。对于职场专业人士而言，这是一个至关重要的提醒：在沟通中必须保持谨慎和情商，因为维护光鲜的企业形象与取得强劲的财务业绩同样至关重要。",
+      "highlights": [
+        {
+          "word": "ill-judged remarks",
+          "meaning": "轻率的言论，欠考虑的话语"
+        },
+        {
+          "word": "brand reputation",
+          "meaning": "品牌声誉，品牌形象"
+        },
+        {
+          "word": "damage control",
+          "meaning": "危机处理，减少损失的措施"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "The Verge",
+      "title": "What made California storms bad enough to postpone the Rose Parade",
+      "summary": "California is currently facing severe weather disruptions as a series of unrelenting storms batter the state through the New Year's holiday. With the National Weather Service forecasting extreme rainfall and potentially life-threatening flash flooding, local officials have made the difficult decision to postpone the iconic Rose Parade. This traditional event, which has been held in Pasadena nearly every January first for generations, highlights the immense challenges communities face when extreme weather events threaten public safety and disrupt major public gatherings.",
+      "url": "https://www.theverge.com/news/1063877/california-storms-el-nino-rose-parade-new-year",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-6",
+      "translation": "加利福尼亚州目前正面临严重的极端天气干扰，一系列持续不断的风暴在新年假期期间猛烈袭击该州。由于美国国家气象局预测将出现极端降雨，并可能带来危及生命的突发洪水，当地官员做出了艰难决定，推迟了标志性的玫瑰花车游行。这一传统活动几十年来几乎每年1月1日在帕萨迪纳举行，凸显出当极端天气事件威胁公共安全并打乱大型公共集会时，社区所面临的巨大挑战。",
+      "highlights": [
+        {
+          "word": "unrelenting",
+          "meaning": "持续不断的，不松懈的（指天气或压力等）"
+        },
+        {
+          "word": "flash flooding",
+          "meaning": "山洪暴发，突发性洪水"
+        },
+        {
+          "word": "disrupt",
+          "meaning": "打断，扰乱（活动或计划等）"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "The government squeezes in one more startup stake before 2027",
+      "summary": "The Federal Aviation Administration is deepening its collaboration with a promising artificial intelligence startup tasked with untangling complex air traffic management. Beyond traditional contracting, the government agency is currently exploring an unprecedented equity agreement that could secure up to a ten percent ownership stake in the firm before the year 2027. This strategic move highlights a growing trend of public sector entities leveraging direct investment to secure cutting-edge technologies, ensuring that critical national infrastructure keeps pace with rapid private sector innovations in automation and data processing.",
+      "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-7",
+      "translation": "美国联邦航空管理局正在深化与一家人工智能初创公司的合作，该公司肩负着理顺复杂空中交通管理的重任。除了传统的合同承包之外，该政府机构目前正在探索一项前所未有的股权协议，可能在2027年之前获得该公司高达百分之十的所有权。这一战略举措凸显了一个日益明显的趋势：公共部门实体正在利用直接投资来获取尖端技术，以确保关键的国家基础设施能够跟上私营部门在自动化和数据处理领域迅猛创新的步伐。",
+      "highlights": [
+        {
+          "word": "untangle",
+          "meaning": "理顺、解开复杂的问题或局面"
+        },
+        {
+          "word": "equity agreement",
+          "meaning": "股权协议、股权合作协议"
+        },
+        {
+          "word": "leverage",
+          "meaning": "利用、借力（资源或优势）"
+        }
+      ]
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "Federal planning panel approves Trump's D.C. golf course plans, but legal hurdles remain",
+      "summary": "A federal planning commission recently approved Donald Trump's controversial proposal to redesign his Washington D.C. golf course, securing a seven-to-four vote on New Year's Eve. Despite this bureaucratic victory, the ambitious project is far from certain. It remains legally blocked by a federal judge, highlighting the ongoing tension and complicated oversight surrounding federal land use and political figures. Observers note that while this administrative approval is a significant milestone for the developers, navigating the remaining judicial hurdles will be essential before any actual construction or course modification can finally begin.",
+      "url": "https://www.npr.org/2026/12/31/nx-s1-6097400/trump-dc-golf-course-planning-commission-approval",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-8",
+      "translation": "一个联邦规划委员会最近以七票对四票的表决结果，在除夕夜批准了唐纳德·特朗普对其华盛顿特区高尔夫球场进行争议性改造的计划。尽管取得了这一官僚程序上的胜利，这个雄心勃勃的项目前途依然未卜。它目前仍遭到一名联邦法官的法律禁令阻挠，这凸显了围绕联邦土地使用和政治人物的持续紧张关系与复杂的监督机制。观察人士指出，虽然这次行政审批对开发商来说是一个重要的里程碑，但在任何实际施工或球场改建最终开始之前，跨越剩下的司法障碍仍然至关重要。",
+      "highlights": [
+        {
+          "word": "controversial proposal",
+          "meaning": "具有争议的提议"
+        },
+        {
+          "word": "bureaucratic victory",
+          "meaning": "官僚程序上的胜利"
+        },
+        {
+          "word": "judicial hurdles",
+          "meaning": "司法障碍"
+        }
+      ]
+    },
+    {
+      "category": "全球视野",
+      "source": "Monocle",
+      "title": "In fulfilling your potential, architecture can only take you so far",
+      "summary": "While impressive architecture and stunning design can elevate the built environment to extraordinary heights, buildings alone are never enough. Ultimately, it is people who bring places to true life. Even the most visionary structures require human energy, culture, and community to fulfill their true potential. In both professional and daily life, relying solely on surface-level achievements or technical design will only take you so far. True success and enduring impact always depend on the human element, collaboration, and the authentic connections we build with one another every single day.",
+      "url": "https://monocle.com/design/architecture/in-fulfilling-your-potential-architecture-can-only-take-you-so-far/",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-9",
+      "translation": "虽然令人印象深刻的建筑和惊艳的设计能将建成环境提升到非凡的高度，但仅靠建筑物是远远不够的。归根结底，是人赋予了地方真正的生命。即使是最具远见的结构，也需要人类的活力、文化和社区来发挥其真正的潜力。在职业和日常生活中，仅仅依靠表面成就或技术设计是走不远的。真正的成功和持久的影响力始终取决于人的因素、协作以及我们每天彼此建立的真诚联系。",
+      "highlights": [
+        {
+          "word": "built environment",
+          "meaning": "由人类建造的建筑环境或城市空间"
+        },
+        {
+          "word": "take you so far",
+          "meaning": "只能起到有限的作用（暗示还远远不够）"
+        },
+        {
+          "word": "human element",
+          "meaning": "人的因素，人性化的要素"
+        }
+      ]
+    },
+    {
+      "category": "科技商业",
+      "source": "MIT Technology Review",
+      "title": "Here are the climate highs and lows of 2026",
+      "summary": "Covering climate change often feels like navigating a confusing mix of progress and setbacks. Journalists and observers are constantly bombarded with conflicting news, ranging from technological breakthroughs and market stumbles to worsening environmental impacts. However, the year 2026 proved to be uniquely disorienting. While renewable energy sources shattered global records and public support for sustainability continued to expand, the overall trajectory of our climate remained deeply unpredictable. Making sense of these contrasting developments requires looking beyond the daily noise to understand the broader structural shifts happening across industries and global policies.",
+      "url": "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-10",
+      "translation": "报道气候变化往往就像在令人困惑的进展和挫折中摸索。记者和观察人士不断受到相互矛盾的新闻轰炸，从技术突破、市场跌倒到日益恶化的环境影响。然而，2026年被证明是一个极其令人眼花缭乱的年份。尽管可再生能源打破了全球记录，公众对可持续发展的支持也在继续扩大，但我们气候的总体发展轨迹仍然极难预测。要理解这些截然不同的发展，我们需要超越日常的杂音，去理解各行各业和全球政策中正在发生的更广泛的结构性转变。",
+      "highlights": [
+        {
+          "word": "mishmash",
+          "meaning": "A confused mixture; a hodgepodge (杂乱的一团，大杂烩)."
+        },
+        {
+          "word": "bombarded with",
+          "meaning": "Sustained with a overwhelming amount of information or things (受到……的轰炸/密集袭来)."
+        },
+        {
+          "word": "shattered global records",
+          "meaning": "Broke previous highest or lowest worldwide achievements significantly (打破了全球纪录)."
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2027-01-01-1",
+      "word": "state-owned enterprises",
+      "pos": "noun phrase",
+      "ipa": "/ˈsteɪt oʊnd ˌɛntərˈpraɪzɪz/",
+      "meaning": "Companies owned and operated by the government.",
+      "sentence": "State-owned enterprises play a crucial role in driving national technological self-reliance.",
+      "translation": "国有企业在推动国家技术自立方面发挥着关键作用。",
+      "topic": "商业商务",
+      "band": "News",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "v-2027-01-01-2",
+      "word": "self-reliance",
+      "pos": "noun",
+      "ipa": "/ˌsɛlf rɪˈlaɪəns/",
+      "meaning": "Reliance on one's own capabilities, resources, or judgment.",
+      "sentence": "Achieving technological self-reliance is a primary goal for many modern industries.",
+      "translation": "实现技术自立是许多现代行业的主要目标。",
+      "topic": "产业发展",
+      "band": "News",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "v-2027-01-01-3",
+      "word": "Capex trend",
+      "pos": "noun phrase",
+      "ipa": "/ˈkɛpɛks trɛnd/",
+      "meaning": "A pattern or direction in capital expenditure investments.",
+      "sentence": "Analysts are closely monitoring the capex trend of major technology giants this year.",
+      "translation": "分析师们正在密切关注今年各大科技巨头的资本支出趋势。",
+      "topic": "财务投资",
+      "band": "News",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "v-2027-01-01-4",
+      "word": "spending spree",
+      "pos": "noun phrase",
+      "ipa": "/ˈspɛndɪŋ spriː/",
+      "meaning": "A period of spending a lot of money quickly.",
+      "sentence": "The tech industry's massive spending spree on artificial intelligence infrastructure is set to continue.",
+      "translation": "科技行业对人工智能基础设施的大规模疯狂支出预计将持续下去。",
+      "topic": "市场趋势",
+      "band": "News",
+      "date": "2027-01-01"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2027-01-01",
+    "date": "2027-01-01",
+    "cat": "今日长段",
+    "title": "China's Push for Tech Self-Reliance",
+    "text": "China is currently advancing a crucial new law designed to strengthen the role of state-owned enterprises in achieving technological self-reliance. This strategic legislative move unfolds as geopolitical tensions and rivalry with the United States continue to intensify. Furthermore, the draft legislation was recently submitted to the National People’s Congress for its third reading during an ongoing session. By tightening oversight of overseas assets and empowering state-backed firms, Beijing ultimately aims to accelerate domestic innovation and secure vital supply chains against external pressures and fierce global competition.",
+    "translation": "中国正在推进一项新法律，旨在强化国有企业在实现科技自立方面的作用。这一战略立法举措出台之际，地缘政治紧张局势与对美竞争仍在加剧。此外，该法律草案已提交全国人大常委会进行第三次审议。通过收紧对海外国有资产的监管并赋能国有企业，北京的最终目标是加速国内创新，并确保关键供应链免受外部压力和激烈全球竞争的影响。",
+    "connectors": [
+      "as",
+      "Furthermore",
+      "By"
+    ],
+    "source": "SCMP Economy",
+    "url": "https://www.scmp.com/economy/policy/article/3379959/china-nears-new-law-tapping-state-firms-tech-self-reliance-push-amid-us-rivalry"
+  },
+  "dialogue": {
+    "id": "dlg-2027-01-01",
+    "date": "2027-01-01",
+    "title": "Discussing Tech Self-Reliance",
+    "scene": "Two colleagues discussing the impact of ",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Have you seen the recent updates regarding the new state guidelines for technological self-reliance?",
+        "zh": "你看到最近关于技术自立新国家指导方针的最新动态了吗？"
+      },
+      {
+        "speaker": "B",
+        "role": "Tech Lead",
+        "en": "Yes, it seems state enterprises will play a major role in driving domestic tech development.",
+        "zh": "是的，看来国有企业将在推动国内技术发展方面发挥主要作用。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Given the ongoing US rivalry, we definitely need to accelerate our transition to local suppliers.",
+        "zh": "鉴于持续的中美竞争，我们绝对需要加速向本地供应商转型。"
+      },
+      {
+        "speaker": "B",
+        "role": "Tech Lead",
+        "en": "I totally agree. Our team should review the current component list to ensure we comply.",
+        "zh": "我完全同意。我们团队应该审查目前的零部件清单以确保合规。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Let us schedule a meeting with the procurement department tomorrow morning to discuss this further.",
+        "zh": "我们明天早上安排和采购部门开个会，进一步讨论这件事吧。"
+      },
+      {
+        "speaker": "B",
+        "role": "Tech Lead",
+        "en": "Sounds like a solid plan. I will prepare the technical risk assessment report by then.",
+        "zh": "听起来是个好计划。我到时候会准备好技术风险评估报告。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2027-01-01-1",
+      "dir": "zh2en",
+      "source": "中国正推进新法律，旨在科技自主创新并应对美国竞争。",
+      "reference": "China is advancing a new law aimed at technological self-reliance and countering US competition.",
+      "keywords": [
+        "科技自主",
+        "自主创新",
+        "US rivalry"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-2",
+      "dir": "zh2en",
+      "source": "香港交易所主席表示，该所能够连接内地炼厂与全球企业。",
+      "reference": "The HKGX chairman stated that the exchange can bridge mainland refineries and global firms.",
+      "keywords": [
+        "交易所",
+        "内地炼厂",
+        "bridge"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-3",
+      "dir": "en2zh",
+      "source": "Analysts are closely watching whether Chinese technology giants will sustain their massive artificial intelligence spending in the coming years.",
+      "reference": "分析师们正在密切关注中国科技巨头在未来几年是否会持续其庞大的人工智能支出。",
+      "keywords": [
+        "tech giants",
+        "AI spending",
+        "人工智能支出"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
@@ -266,154 +653,7 @@
           "meaning": "开辟前进的道路，规划未来发展蓝图"
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2027-01-01-1",
-      "word": "immediate squeeze",
-      "pos": "noun phrase",
-      "ipa": "/ɪˈmiːdiət skwiːz/",
-      "meaning": "A sudden and severe financial or operational pressure.",
-      "sentence": "The new import tariffs placed an immediate squeeze on our quarterly profit margins.",
-      "translation": "新的进口关税对我们的季度利润率造成了直接的挤压。",
-      "topic": "商业财务",
-      "band": "News",
-      "date": "2027-01-01"
     },
-    {
-      "id": "v-2027-01-01-2",
-      "word": "split trajectory",
-      "pos": "noun phrase",
-      "ipa": "/splɪt trəˈdʒɛktəri/",
-      "meaning": "A diverging path or direction of growth in a market or industry.",
-      "sentence": "Different market sectors are heading toward a split trajectory as consumer demand shifts rapidly.",
-      "translation": "随着消费者需求的快速转变，不同的市场板块正走向分化的发展轨迹。",
-      "topic": "市场分析",
-      "band": "News",
-      "date": "2027-01-01"
-    },
-    {
-      "id": "v-2027-01-01-3",
-      "word": "economic stimulus",
-      "pos": "noun phrase",
-      "ipa": "/ˌiːkəˈnɒmɪk ˈstɪmjʊləs/",
-      "meaning": "Government policies or financial measures intended to boost economic activity.",
-      "sentence": "Investors are eagerly waiting for more aggressive economic stimulus from the central bank.",
-      "translation": "投资者正热切期盼中央银行出台更多力度的经济刺激政策。",
-      "topic": "宏观经济",
-      "band": "News",
-      "date": "2027-01-01"
-    },
-    {
-      "id": "v-2027-01-01-4",
-      "word": "global liquidity",
-      "pos": "noun phrase",
-      "ipa": "/ˈɡloʊbəl lɪˈkwɪdəti/",
-      "meaning": "The total amount of money available for investment and spending in world markets.",
-      "sentence": "Tightening global liquidity made it much harder for emerging markets to secure funding.",
-      "translation": "全球流动性的收紧使得新兴市场获得资金变得困难得多。",
-      "topic": "金融资本",
-      "band": "News",
-      "date": "2027-01-01"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2027-01-01",
-    "date": "2027-01-01",
-    "cat": "今日长段",
-    "title": "US Copper Tariffs Create an Immediate Squeeze in China",
-    "text": "Recent United States tariffs on refined copper are creating an immediate financial squeeze for China, which remains the world's largest consumer of the metal. As global prices surge in response to these protective trade policies, industry analysts predict that the nation will experience heightened market volatility. To protect its massive manufacturing sector and stabilize fragile supply chains, the country is expected to actively boost its domestic refining capacity. Ultimately, this developing situation highlights the ongoing complexities of international trade relations and demonstrates how sudden policy shifts can rapidly disrupt global commodity markets.",
-    "translation": "美国近期对精炼铜加征关税，给全球最大的该金属消费国中国带来了即时财务压力。随着全球价格因这些保护性贸易政策而飙升，行业分析师预测该国将经历更高的市场波动。为了保护其庞大的制造业并稳定脆弱的供应链，预计该国将积极提升国内精炼产能。归根结底，这一事态发展凸显了国际贸易关系的持续复杂性，并证明了突发的政策转变如何能迅速扰乱全球大宗商品市场。",
-    "connectors": [
-      "As",
-      "To",
-      "Ultimately"
-    ],
-    "source": "SCMP Economy",
-    "url": "https://www.scmp.com/economy/china-economy/article/3379977/why-us-new-copper-tariffs-are-causing-immediate-squeeze-china"
-  },
-  "dialogue": {
-    "id": "dlg-2027-01-01",
-    "date": "2027-01-01",
-    "title": "Coping with US Copper Tariffs",
-    "scene": "A quick sync between a supply chain mana",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Shanghai Supply Chain Ma",
-        "en": "Have you seen the latest updates regarding the new US copper tariffs causing an immediate squeeze?",
-        "zh": "你看到关于美国新铜关税导致供应链立即紧缩的最新消息了吗？"
-      },
-      {
-        "speaker": "B",
-        "role": "Chicago Procurement Lead",
-        "en": "Yes, it is already driving up our material costs significantly across all our current manufacturing projects.",
-        "zh": "看到了，这已经显著推高了我们所有当前制造项目的大宗材料成本。"
-      },
-      {
-        "speaker": "A",
-        "role": "Shanghai Supply Chain Ma",
-        "en": "We need to diversify our supplier base quickly to avoid relying too heavily on restricted channels.",
-        "zh": "我们需要迅速拓宽供应商群体，避免过度依赖受限制的渠道。"
-      },
-      {
-        "speaker": "B",
-        "role": "Chicago Procurement Lead",
-        "en": "I completely agree, and I will reach out to alternative vendors in Europe by tomorrow morning.",
-        "zh": "我完全同意，我会在明天早上之前联系欧洲的替代供应商。"
-      },
-      {
-        "speaker": "A",
-        "role": "Shanghai Supply Chain Ma",
-        "en": "Let us schedule a brief alignment call with the finance team once you have preliminary quotes.",
-        "zh": "一旦你拿到初步报价，我们就安排与财务团队开个简短的对齐会议。"
-      },
-      {
-        "speaker": "B",
-        "role": "Chicago Procurement Lead",
-        "en": "Sounds like a solid plan. I will circulate the updated budget forecast before our meeting.",
-        "zh": "听起来是个稳妥的计划。我在开会前会把更新后的预算预测发给大家。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2027-01-01-1",
-      "dir": "zh2en",
-      "source": "美国对中国实施的新铜关税在市场上造成了挤压效应。",
-      "reference": "The US's new copper tariffs on China have created a squeeze effect in the market.",
-      "keywords": [
-        "copper tariffs",
-        "squeeze effect",
-        "market"
-      ]
-    },
-    {
-      "id": "tr-2027-01-01-2",
-      "dir": "zh2en",
-      "source": "随着人工智能服务器需求增长，电子工业的基础材料迎来新的机遇。",
-      "reference": "As AI server demand grows, the foundational materials of the electronics industry face new opportunities.",
-      "keywords": [
-        "AI server demand",
-        "foundational materials",
-        "opportunities"
-      ]
-    },
-    {
-      "id": "tr-2027-01-01-3",
-      "dir": "en2zh",
-      "source": "Following an avalanche that buried a remote village in Kashmir, dozens of residents remain missing.",
-      "reference": "在雪崩掩埋了克什米尔的一个偏远村庄后，数十名居民仍然失踪。",
-      "keywords": [
-        "avalanche",
-        "bury",
-        "missing"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
