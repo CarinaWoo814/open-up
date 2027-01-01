@@ -1,8 +1,371 @@
 {
   "updatedAt": "2027-01-01",
-  "generatedAt": "2027-01-01T09:58:01+08:00",
+  "generatedAt": "2027-01-01T10:41:12+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒经济",
+      "source": "SCMP Economy",
+      "title": "China passes first overarching financial law to underpin powerhouse ambitions",
+      "summary": "China has officially adopted its first overarching financial law, marking a significant milestone in its journey to establish itself as a global financial powerhouse. Passed by the National People's Congress Standing Committee alongside key amendments to banking supervision and central bank regulations, this comprehensive framework is designed to solidify the nation's legal foundations. By strengthening oversight and systemic resilience, Beijing aims to modernize its financial sector while mitigating risks. For business professionals, these reforms signal a more standardized, transparent, and strictly governed regulatory environment in China's rapidly evolving capital markets.",
+      "url": "https://www.scmp.com/economy/policy/article/3379946/china-passes-first-overarching-financial-law-underpin-powerhouse-ambitions",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-1",
+      "translation": "中国正式通过了首部金融领域的基础性法律，这是其建设全球金融强国进程中的重要里程碑。该法与银行业监督管理法修订草案及中国人民银行法修正案一同由全国人大常委会审议通过，旨在夯实国家金融的法治根基。通过强化监管并提升系统性韧性，中国政府希望在防范化解风险的同时推进金融现代化。对商务人士而言，这些改革释放出清晰信号：中国快速发展的资本市场将迎来更加规范、透明且监管严格的制度环境。",
+      "highlights": [
+        {
+          "word": "overarching",
+          "meaning": "包罗万象的、基础且贯穿始终的（常用于 overarching strategy/framework，指总体规划或顶层设计）"
+        },
+        {
+          "word": "underpin",
+          "meaning": "巩固、支撑、构成……的基础（常用于商业与政策语境，如 underpin ambitions 支撑发展目标）"
+        },
+        {
+          "word": "mitigate risks",
+          "meaning": "防范并化解/降低风险（高频职场商务与金融搭配，表示采取行动减少潜在损失）"
+        }
+      ]
+    },
+    {
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "China issues second urgent alert in 3 days over AI hackers draining corporate accounts",
+      "summary": "China has issued its second urgent warning in three days regarding a sophisticated cyber threat where hackers utilize artificial intelligence to drain corporate bank accounts. According to the nation's technology regulator, attackers are exploiting vulnerabilities in corporate office, financial, and payment systems, combined with weak user authentication. By forging payment instructions, these malicious actors manage to execute unauthorized transactions directly through bank-payment links. This alarming trend highlights the critical need for businesses to significantly strengthen their cybersecurity measures and tighten authentication protocols to protect their financial assets from increasingly advanced AI-driven attacks.",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3379964/china-issues-second-urgent-alert-three-days-over-ai-hackers-draining-corporate-accounts",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-2",
+      "translation": "中国在三天内第二次就黑客利用人工智能掏空企业银行账户的网络威胁发出紧急警告。据国家工业和信息化主管部门称，攻击者正在利用企业办公、财务和支付系统中的漏洞以及薄弱的身份验证实施犯罪。通过伪造付款指令，这些恶意行为者能够直接通过银行支付链接执行未经授权的交易。这一令人担忧的趋势凸显出企业迫切需要大幅加强网络安全措施并收紧验证协议，以保护其金融资产免受日益先进的AI驱动攻击。",
+      "highlights": [
+        {
+          "word": "drain corporate accounts",
+          "meaning": "掏空企业账户"
+        },
+        {
+          "word": "exploiting vulnerabilities",
+          "meaning": "利用漏洞"
+        },
+        {
+          "word": "unauthorized transactions",
+          "meaning": "未经授权的交易"
+        }
+      ]
+    },
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "Rich Chinese expected to increase their investment in overseas assets: report",
+      "summary": "High-net-worth individuals in China are increasingly looking abroad to diversify their investment portfolios. According to a recent industry report, wealthy Chinese investors currently allocate approximately 18 percent of their investible assets overseas, with Hong Kong remaining their preferred destination. Over the next three years, this figure is expected to climb to 22.5 percent. Driven by a desire to balance risk and preserve family capital, affluent investors are actively seeking international exposure. This ongoing shift underscores a growing appetite for sophisticated cross-border financial products and global private banking services.",
+      "url": "https://www.scmp.com/business/money/money-news/article/3379772/rich-chinese-expected-increase-their-investment-overseas-assets-report",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-3",
+      "translation": "中国的高净值人士正越来越多地放眼海外，以实现投资组合的多元化。最新行业报告显示，中国富裕投资者目前将其可投资资产的大约18%配置在海外，其中香港仍是首选目的地。在未来三年内，这一比例预计将攀升至22.5%。在平衡风险与守护家族资本的诉求驱动下，富裕人群正积极寻求全球市场投资机会。这一持续趋势凸显了对成熟跨境金融产品和全球私人银行业务日益增长的需求。",
+      "highlights": [
+        {
+          "word": "diversify one's portfolio",
+          "meaning": "分散投资组合，使投资多元化以降低风险"
+        },
+        {
+          "word": "allocate assets",
+          "meaning": "配置资产（将资金按比例分配到不同的资产类别或地区）"
+        },
+        {
+          "word": "appetite for",
+          "meaning": "对……的偏好、需求或投资意愿"
+        }
+      ]
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "summary": "According to recent trade reports, Donald Trump announced higher tariffs on Canadian auto imports, marking a significant escalation in regional trade tensions. Industry analysts warn that these new levies could severely disrupt North America's deeply integrated automotive sector, which ranks as the world's second-largest market after China. Cross-border supply chains have long relied on frictionless movement of components and assembled vehicles between the two nations. Business leaders caution that unexpected duties may increase manufacturing costs, force companies to rethink their production strategies, and ultimately lead to higher vehicle prices for everyday consumers across both markets.",
+      "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-4",
+      "translation": "据近期贸易报道，唐纳德·特朗普宣布对从加拿大进口的汽车加征关税，标志着地区贸易摩擦的显著升级。行业分析人士警告称，这些新关税可能会严重扰乱北美高度一体化的汽车产业——该市场规模仅次于中国，位列全球第二。长期以来，两国的跨境供应链一直高度依赖零部件及整车的无障碍流通。商界人士提醒，突如其来的关税可能推高制造成本，迫使企业调整生产策略，并最终导致两地普通消费者的购车成本上升。",
+      "highlights": [
+        {
+          "word": "escalation in trade tensions",
+          "meaning": "贸易紧张局势的升级（常用于描述国际经贸关系恶化或摩擦加剧）"
+        },
+        {
+          "word": "deeply integrated",
+          "meaning": "高度一体化的、深度融合的（多用于形容紧密协作的产业体系或跨国供应链）"
+        },
+        {
+          "word": "rethink production strategies",
+          "meaning": "重新审视或调整生产策略（职场及商业语境中表达因外部变化而调整规划的高频搭配）"
+        }
+      ]
+    },
+    {
+      "category": "商业财经",
+      "source": "BBC Business",
+      "title": "Household energy bills forecast to fall in spring - but by just 1%",
+      "summary": "Household energy bills are projected to edge down this spring, though the relief for consumers will likely be negligible. According to energy consultancy Cornwall Insight, bills are forecast to fall by just one percent, leaving overall living costs elevated after a sharp increase in January. While any decrease is theoretically welcome news, analysts stress that households will still face significant financial pressure. Energy prices remain well above historical norms, meaning consumers should not expect immediate financial breathing room.",
+      "url": "https://www.bbc.co.uk/news/articles/cr1eegddg6ewo?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-5",
+      "translation": "预计今年春季家庭能源账单将微幅下调，但对消费者而言，这种缓解几乎微不足道。根据能源咨询机构 Cornwall Insight 的预测，账单预计仅下降 1%，在经历 1 月份的急剧上涨后，整体生活成本仍居高不下。尽管降价在理论上是个好消息，但分析人士强调家庭仍将面临巨大的财务压力。能源价格依然远高于历史正常水平，这意味着消费者短期内难有喘息之机。",
+      "highlights": [
+        {
+          "word": "edge down",
+          "meaning": "微幅下降、略微走低（常用于描述数据、物价等小幅度变动）"
+        },
+        {
+          "word": "negligible",
+          "meaning": "微不足道的、可忽略不计的（常用于正式商业或分析语境）"
+        },
+        {
+          "word": "breathing room",
+          "meaning": "喘息之机、缓冲空间（地道日常与商务口语表达）"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "The Verge",
+      "title": "2026’s biggest power play",
+      "summary": "At the beginning of the year, Meta's massive new artificial intelligence data center in rural Louisiana was projected to consume three times the annual electricity used by the entire City of New Orleans. To support this enormous energy requirement for the twenty-seven billion dollar facility, the local utility provider, Entergy, planned to construct three brand-new natural gas plants. This situation highlights the unprecedented power demands of modern technology infrastructure and the significant environmental and logistical challenges utility companies face as they rush to accommodate the rapid expansion of advanced data centers nationwide.",
+      "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-6",
+      "translation": "今年初，Meta位于路易斯安那州乡村地区的新大型人工智能数据中心预计，其每年的耗电量将达到新奥尔良全市年用电量的三倍。为了满足这个耗资270亿美元的项目所产生的巨大能源需求，当地公用事业公司Entergy计划建设三座全新的天然气发电厂。这种情况凸显了现代技术基础设施空前的电力需求，以及公用事业公司在竞相适应全国先进数据中心迅猛扩张的过程中所面临的重大环境与后勤挑战。",
+      "highlights": [
+        {
+          "word": "power play",
+          "meaning": "强力举措，权谋动作"
+        },
+        {
+          "word": "utility provider",
+          "meaning": "公用事业供应商（如电力、水力公司）"
+        },
+        {
+          "word": "unprecedented",
+          "meaning": "前所未有的，空前的"
+        }
+      ]
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "AI is coming up with math that even experts find strange",
+      "summary": "Artificial intelligence is beginning to generate entirely original concepts, pushing the boundaries of human knowledge in surprising ways. Recently, machine learning models have developed an unusual and unconventional form of mathematics that even seasoned experts find difficult to comprehend. This breakthrough suggests that algorithms are not merely processing existing data faster, but are actually discovering novel pathways of logic and problem-solving. As these technologies continue to evolve rapidly, professionals across all industries must adapt to working alongside systems that think differently, opening up unprecedented opportunities for innovation and collaboration in the modern workplace.",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-7",
+      "translation": "人工智能现在开始生成完全原创的概念，以令人惊讶的方式突破了人类知识的边界。最近，机器学习模型开发出了一种不同寻常且非传统的数学形式，连经验丰富的专家都觉得难以理解。这一突破表明，算法不仅仅是在更快地处理现有数据，而是在实际上发现逻辑和解决问题的新途径。随着这些技术的迅速发展，各行各业的专业人士必须适应与这种思维方式不同的系统共同工作，从而为现代职场的创新和协作打开前所未有的机遇。",
+      "highlights": [
+        {
+          "word": "pushing the boundaries",
+          "meaning": "突破界限，开拓创新"
+        },
+        {
+          "word": "seasoned experts",
+          "meaning": "经验丰富的专家"
+        },
+        {
+          "word": "unprecedented opportunities",
+          "meaning": "前所未有的机遇"
+        }
+      ]
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "A federal planning panel holds a New Year's Eve vote on Trump's D.C. projects",
+      "summary": "The National Capital Planning Commission is convening a rare meeting on New Year's Eve to decide on several federal construction initiatives backed by President Trump in Washington, D.C. Scheduling official business on the final day of the year underscores both the urgency and the sensitivity surrounding these projects. Observers are monitoring the outcome closely, as last-minute votes often raise questions about transparency and governance. Ultimately, this development illustrates how political dynamics can rapidly reshape planning agendas and accelerate regulatory reviews before critical administrative deadlines pass.",
+      "url": "https://www.npr.org/2026/12/31/nx-s1-6097409/a-federal-planning-panel-holds-a-new-years-eve-vote-on-trumps-d-c-projects",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-8",
+      "translation": "美国国家首都规划委员会定于跨年夜举行一次罕见的会议，就特朗普总统在华盛顿特区支持的几项联邦建设项目进行表决。在岁末最后一天安排官方议程，凸显了围绕这些项目的紧迫性与政治敏感度。观察人士正在密切关注表决结果，因为这种最后时刻的突击投票往往会引发外界对透明度与治理合规性的质疑。归根结底，这一动向生动展现了政治动态如何在关键行政截止期前迅速改变规划议程并加速监管审批。",
+      "highlights": [
+        {
+          "word": "convene a meeting",
+          "meaning": "召集/举行会议（正式商务及政务高频用语，比 hold a meeting 更专业）"
+        },
+        {
+          "word": "underscore",
+          "meaning": "突出、强调（常用于分析报告中表述某现象‘印证’或‘突显’了某种趋势）"
+        },
+        {
+          "word": "regulatory review",
+          "meaning": "监管审查、合规审批（涉及政府审批、合规、政策制定时的核心商务术语）"
+        }
+      ]
+    },
+    {
+      "category": "管理思想",
+      "source": "McKinsey Insights",
+      "title": "Economic conditions outlook, 2026",
+      "summary": "Our latest economic sentiment survey reveals that technological change is becoming a primary focus for business leaders worldwide. Executives are increasingly weighing both the potential risks and the exciting growth opportunities brought by rapid innovation. As markets evolve, understanding these shifting perspectives is crucial for strategic planning. Professionals must adapt to these technological disruptions to maintain a competitive edge in an unpredictable global landscape, ensuring their organizations remain resilient and forward-thinking through 2026 and beyond.",
+      "url": "https://www.mckinsey.com/mgi/our-research/economic-conditions-outlook",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-9",
+      "translation": "我们最新的经济情绪调查显示，技术变革正日益成为全球商业领袖关注的核心。高管们正越来越多地权衡快速创新带来的潜在风险与令人兴奋的增长机遇。随着市场的演变，理解这些不断变化的视角对于战略规划至关重要。专业人士必须适应这些技术颠覆，以便在不可预测的全球环境中保持竞争优势，确保他们的企业在2026年及以后保持韧性和前瞻性。",
+      "highlights": [
+        {
+          "word": "economic sentiment",
+          "meaning": "经济情绪 / 市场信心"
+        },
+        {
+          "word": "top of mind",
+          "meaning": "最重要的 / 最关心的事"
+        },
+        {
+          "word": "competitive edge",
+          "meaning": "竞争优势"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v-2027-01-01-1",
+      "word": "underpin",
+      "pos": "verb",
+      "ipa": "/ˌʌndərˈpɪn/",
+      "meaning": "to support, substantiate, or form the foundation of something",
+      "sentence": "Strong data governance must underpin all our international expansion plans this fiscal year.",
+      "translation": "严格的数据治理必须成为我们本财年所有国际扩张计划的基石。",
+      "topic": "企业战略",
+      "band": "News",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "v-2027-01-01-2",
+      "word": "diversify",
+      "pos": "verb",
+      "ipa": "/daɪˈvɜːrsɪfaɪ/",
+      "meaning": "to expand into varied fields or asset classes to reduce risk",
+      "sentence": "Our client wants to diversify supply chains to minimize disruptions caused by regional trade disputes.",
+      "translation": "我们的客户希望实现供应链多元化，以尽量减少区域贸易争端造成的业务中断。",
+      "topic": "供应链",
+      "band": "News",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "v-2027-01-01-3",
+      "word": "escalation",
+      "pos": "noun",
+      "ipa": "/ˌeskəˈleɪʃn/",
+      "meaning": "a rapid increase in intensity, scale, or seriousness",
+      "sentence": "The sudden escalation in shipping costs forced the procurement team to renegotiate several supplier contracts.",
+      "translation": "海运费用的急剧上升迫使采购团队重新谈判了数个供应商合同。",
+      "topic": "风险控制",
+      "band": "News",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "v-2027-01-01-4",
+      "word": "negligible",
+      "pos": "adjective",
+      "ipa": "/ˈneɡlɪdʒəbl/",
+      "meaning": "so small or insignificant as to be not worth considering",
+      "sentence": "The currency fluctuations had a negligible impact on our quarterly operating profits.",
+      "translation": "汇率波动对我们季度的营业利润产生的影响微乎其微。",
+      "topic": "财务分析",
+      "band": "News",
+      "date": "2027-01-01"
+    }
+  ],
+  "paragraph": {
+    "id": "p-2027-01-01",
+    "date": "2027-01-01",
+    "cat": "今日长段",
+    "title": "China Passes First Overarching Financial Law",
+    "text": "China has officially adopted its first overarching financial law, marking a major milestone in its ambition to become a global economic powerhouse. Passed by the national legislature alongside key banking regulations, this comprehensive framework is designed to solidify the nation's legal foundations. Furthermore, by strengthening systemic resilience and oversight, Beijing aims to modernize its financial sector while mitigating potential risks. For business professionals, these important reforms signal a much more transparent and strictly governed environment within China's rapidly evolving capital markets.",
+    "translation": "中国正式通过了第一部综合性金融法，为其成为全球金融强国的雄心树立了重要里程碑。该法律由全国人大常委会通过，并伴随着对银行监管和央行法规的关键修正案，旨在巩固国家的法律基础。此外，通过加强系统性韧性和监管，北京旨在实现金融现代化，同时降低潜在风险。对于商业专业人士而言，这些重大改革预示着中国快速发展的资本市场将迎来更加透明和严格监管的环境。",
+    "connectors": [
+      "furthermore",
+      "while",
+      "for"
+    ],
+    "source": "SCMP Economy",
+    "url": "https://www.scmp.com/economy/policy/article/3379946/china-passes-first-overarching-financial-law-underpin-powerhouse-ambitions"
+  },
+  "dialogue": {
+    "id": "dlg-2027-01-01",
+    "date": "2027-01-01",
+    "title": "Navigating the New Financial Law",
+    "scene": "Two colleagues discussing the impact of ",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Have you had a chance to review the details of China's new overarching financial law?",
+        "zh": "你有机会查看中国新颁布的综合性金融法的详细信息吗？"
+      },
+      {
+        "speaker": "B",
+        "role": "Senior Analyst",
+        "en": "Yes, I read through the main points this morning. It definitely sets a stronger foundation for our market strategy.",
+        "zh": "是的，我今天早上大致看了一下要点。它确实为我们的市场战略奠定了更坚实的基础。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "That is what I thought too. We need to ensure our compliance framework aligns with these updated regulations.",
+        "zh": "我也是这么想的。我们需要确保我们的合规框架与这些更新的法规保持一致。"
+      },
+      {
+        "speaker": "B",
+        "role": "Senior Analyst",
+        "en": "Exactly. I will schedule a briefing with the legal team tomorrow to discuss potential impacts on our operations.",
+        "zh": "确实如此。我明天将安排一次与法务团队的简报会，讨论对我们运营的潜在影响。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Good idea. Let us also prepare a brief summary for our international stakeholders before the end of the week.",
+        "zh": "好主意。我们在本周末之前也为国际利益相关者准备一份简要总结吧。"
+      },
+      {
+        "speaker": "B",
+        "role": "Senior Analyst",
+        "en": "Consider it done. I will circulate the draft by Thursday afternoon for your review.",
+        "zh": "包在我身上。我将在周四下午前分发初稿供您审阅。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2027-01-01-1",
+      "dir": "zh2en",
+      "source": "中国通过首部综合性金融法，以支撑其经济强国雄心。",
+      "reference": "China passes first overarching financial law to underpin powerhouse ambitions.",
+      "keywords": [
+        "综合性金融法",
+        "支撑",
+        "强国雄心"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-2",
+      "dir": "en2zh",
+      "source": "China has issued a second urgent alert within three days regarding AI hackers draining corporate accounts.",
+      "reference": "中国三天内针对AI黑客清空企业账户发出第二次紧急警报。",
+      "keywords": [
+        "urgent alert",
+        "draining corporate accounts",
+        "emergency"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-3",
+      "dir": "zh2en",
+      "source": "报告预计中国富裕阶层将增加海外资产投资。",
+      "reference": "Report expects rich Chinese to increase their investment in overseas assets.",
+      "keywords": [
+        "富裕阶层",
+        "海外资产",
+        "预计"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
@@ -242,154 +605,7 @@
           "meaning": "Broke previous highest or lowest worldwide achievements significantly (打破了全球纪录)."
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2027-01-01-1",
-      "word": "state-owned enterprises",
-      "pos": "noun phrase",
-      "ipa": "/ˈsteɪt oʊnd ˌɛntərˈpraɪzɪz/",
-      "meaning": "Companies owned and operated by the government.",
-      "sentence": "State-owned enterprises play a crucial role in driving national technological self-reliance.",
-      "translation": "国有企业在推动国家技术自立方面发挥着关键作用。",
-      "topic": "商业商务",
-      "band": "News",
-      "date": "2027-01-01"
     },
-    {
-      "id": "v-2027-01-01-2",
-      "word": "self-reliance",
-      "pos": "noun",
-      "ipa": "/ˌsɛlf rɪˈlaɪəns/",
-      "meaning": "Reliance on one's own capabilities, resources, or judgment.",
-      "sentence": "Achieving technological self-reliance is a primary goal for many modern industries.",
-      "translation": "实现技术自立是许多现代行业的主要目标。",
-      "topic": "产业发展",
-      "band": "News",
-      "date": "2027-01-01"
-    },
-    {
-      "id": "v-2027-01-01-3",
-      "word": "Capex trend",
-      "pos": "noun phrase",
-      "ipa": "/ˈkɛpɛks trɛnd/",
-      "meaning": "A pattern or direction in capital expenditure investments.",
-      "sentence": "Analysts are closely monitoring the capex trend of major technology giants this year.",
-      "translation": "分析师们正在密切关注今年各大科技巨头的资本支出趋势。",
-      "topic": "财务投资",
-      "band": "News",
-      "date": "2027-01-01"
-    },
-    {
-      "id": "v-2027-01-01-4",
-      "word": "spending spree",
-      "pos": "noun phrase",
-      "ipa": "/ˈspɛndɪŋ spriː/",
-      "meaning": "A period of spending a lot of money quickly.",
-      "sentence": "The tech industry's massive spending spree on artificial intelligence infrastructure is set to continue.",
-      "translation": "科技行业对人工智能基础设施的大规模疯狂支出预计将持续下去。",
-      "topic": "市场趋势",
-      "band": "News",
-      "date": "2027-01-01"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2027-01-01",
-    "date": "2027-01-01",
-    "cat": "今日长段",
-    "title": "China's Push for Tech Self-Reliance",
-    "text": "China is currently advancing a crucial new law designed to strengthen the role of state-owned enterprises in achieving technological self-reliance. This strategic legislative move unfolds as geopolitical tensions and rivalry with the United States continue to intensify. Furthermore, the draft legislation was recently submitted to the National People’s Congress for its third reading during an ongoing session. By tightening oversight of overseas assets and empowering state-backed firms, Beijing ultimately aims to accelerate domestic innovation and secure vital supply chains against external pressures and fierce global competition.",
-    "translation": "中国正在推进一项新法律，旨在强化国有企业在实现科技自立方面的作用。这一战略立法举措出台之际，地缘政治紧张局势与对美竞争仍在加剧。此外，该法律草案已提交全国人大常委会进行第三次审议。通过收紧对海外国有资产的监管并赋能国有企业，北京的最终目标是加速国内创新，并确保关键供应链免受外部压力和激烈全球竞争的影响。",
-    "connectors": [
-      "as",
-      "Furthermore",
-      "By"
-    ],
-    "source": "SCMP Economy",
-    "url": "https://www.scmp.com/economy/policy/article/3379959/china-nears-new-law-tapping-state-firms-tech-self-reliance-push-amid-us-rivalry"
-  },
-  "dialogue": {
-    "id": "dlg-2027-01-01",
-    "date": "2027-01-01",
-    "title": "Discussing Tech Self-Reliance",
-    "scene": "Two colleagues discussing the impact of ",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Have you seen the recent updates regarding the new state guidelines for technological self-reliance?",
-        "zh": "你看到最近关于技术自立新国家指导方针的最新动态了吗？"
-      },
-      {
-        "speaker": "B",
-        "role": "Tech Lead",
-        "en": "Yes, it seems state enterprises will play a major role in driving domestic tech development.",
-        "zh": "是的，看来国有企业将在推动国内技术发展方面发挥主要作用。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Given the ongoing US rivalry, we definitely need to accelerate our transition to local suppliers.",
-        "zh": "鉴于持续的中美竞争，我们绝对需要加速向本地供应商转型。"
-      },
-      {
-        "speaker": "B",
-        "role": "Tech Lead",
-        "en": "I totally agree. Our team should review the current component list to ensure we comply.",
-        "zh": "我完全同意。我们团队应该审查目前的零部件清单以确保合规。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Let us schedule a meeting with the procurement department tomorrow morning to discuss this further.",
-        "zh": "我们明天早上安排和采购部门开个会，进一步讨论这件事吧。"
-      },
-      {
-        "speaker": "B",
-        "role": "Tech Lead",
-        "en": "Sounds like a solid plan. I will prepare the technical risk assessment report by then.",
-        "zh": "听起来是个好计划。我到时候会准备好技术风险评估报告。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2027-01-01-1",
-      "dir": "zh2en",
-      "source": "中国正推进新法律，旨在科技自主创新并应对美国竞争。",
-      "reference": "China is advancing a new law aimed at technological self-reliance and countering US competition.",
-      "keywords": [
-        "科技自主",
-        "自主创新",
-        "US rivalry"
-      ]
-    },
-    {
-      "id": "tr-2027-01-01-2",
-      "dir": "zh2en",
-      "source": "香港交易所主席表示，该所能够连接内地炼厂与全球企业。",
-      "reference": "The HKGX chairman stated that the exchange can bridge mainland refineries and global firms.",
-      "keywords": [
-        "交易所",
-        "内地炼厂",
-        "bridge"
-      ]
-    },
-    {
-      "id": "tr-2027-01-01-3",
-      "dir": "en2zh",
-      "source": "Analysts are closely watching whether Chinese technology giants will sustain their massive artificial intelligence spending in the coming years.",
-      "reference": "分析师们正在密切关注中国科技巨头在未来几年是否会持续其庞大的人工智能支出。",
-      "keywords": [
-        "tech giants",
-        "AI spending",
-        "人工智能支出"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
