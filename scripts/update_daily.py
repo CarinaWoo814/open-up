@@ -878,6 +878,20 @@ def main():
             print('[fallback] picked %s (%d/%d, %d words): %s | %s' % (
                 origin, len(picked), MAX_DAILY_ITEMS, len(body.split()),
                 cand.get('source', ''), (cand.get('title') or '')[:55]))
+    # A re-run on the same day accumulates today's news instead of pushing the
+    # earlier run's items into the archive (which used to flood 往期回顾).
+    same_day = [x for x in existing.get('latest', [])
+                if str(x.get('date', '')) == today and not str(x.get('id', '')).startswith('n-seed-')]
+    seen_today = set()
+    merged = []
+    for item in picked + same_day:
+        key = item.get('url') or norm_title(item.get('title'))
+        if not key or key in seen_today:
+            continue
+        seen_today.add(key)
+        merged.append(item)
+    picked = merged[:MAX_DAILY_ITEMS]
+
     for idx, cand in enumerate(picked, 1):
         cand['date'] = today
         cand['id'] = 'n-' + today + '-' + str(idx)
@@ -904,7 +918,15 @@ def main():
             print('repaired %d translations' % repaired)
             return
 
-    if not picked:
+    if not picked and not repaired:
+        # still clean same-day leftovers out of the archive if a re-run left any
+        arch = existing.get('archive', []) or []
+        cleaned = [x for x in arch if str(x.get('date', '')) < today]
+        if len(cleaned) != len(arch):
+            existing['archive'] = cleaned
+            with open(OUT_PATH, 'w', encoding='utf-8') as fh:
+                json.dump(existing, fh, ensure_ascii=False, indent=2)
+            print('[clean] removed %d same-day items from the archive' % (len(arch) - len(cleaned)))
         print('No new items today; leaving daily-news.json untouched.')
         return
 
@@ -942,10 +964,12 @@ def main():
             item.setdefault('translation', placeholder)
             item.setdefault('highlights', [])
 
-    old_latest = [x for x in existing.get('latest', []) if not str(x.get('id', '')).startswith('n-seed-')]
+    # The archive is for PREVIOUS days only.
+    old_latest = [x for x in existing.get('latest', [])
+                  if not str(x.get('id', '')).startswith('n-seed-') and str(x.get('date', '')) < today]
     archive = old_latest + existing.get('archive', [])
     cutoff = (datetime.date.fromisoformat(today) - datetime.timedelta(days=MAX_ARCHIVE_DAYS)).isoformat()
-    archive = [x for x in archive if str(x.get('date', '')) >= cutoff]
+    archive = [x for x in archive if cutoff <= str(x.get('date', '')) < today]
 
     # Keep the file small: full article text stays in `latest` only. The archive
     # keeps title, link, date, a short excerpt and a short translation.
