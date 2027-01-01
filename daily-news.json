@@ -1,8 +1,273 @@
 {
   "updatedAt": "2027-01-01",
-  "generatedAt": "2027-01-01T10:41:12+08:00",
+  "generatedAt": "2027-01-01T12:30:08+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒经济",
+      "source": "SCMP Economy",
+      "title": "China’s economic and trade policies make it hard to ignore in 2027",
+      "summary": "Every month, Bank of America publishes the results of its global fund manager survey. Around 400 institutional, mutual and hedge fund managers around the world take part, making it a widely watched measure of investor sentiment. One question is what they consider to be the biggest “tail risk” in markets. While the responses should be treated with caution, as investors often misjudge or ignore risks, they offer valuable insights into the drivers of market sentiment. The last time China’s economy...",
+      "url": "https://www.scmp.com/opinion/china-opinion/article/3379895/chinas-economic-and-trade-policies-make-it-hard-ignore-2027",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-1",
+      "translation": "每个月，美国银行都会发布其全球基金经理调查的结果。全球约有400名机构、共同基金和对冲基金经理参与其中，这使其成为衡量投资者情绪的一个备受关注的指标。其中一个问题是，他们认为市场中最大的“尾部风险”是什么。虽然这些回答应当谨慎对待，因为投资者经常误判或忽视风险，但它们为理解市场情绪的驱动因素提供了宝贵的见解。上一次中国经济……",
+      "highlights": [
+        {
+          "word": "fund manager survey",
+          "meaning": "基金经理调查"
+        },
+        {
+          "word": "investor sentiment",
+          "meaning": "投资者情绪"
+        },
+        {
+          "word": "tail risk",
+          "meaning": "尾部风险"
+        },
+        {
+          "word": "valuable insights",
+          "meaning": "宝贵的见解"
+        }
+      ],
+      "titleZh": "中国亮眼的经贸政策让其在2027年难以忽视"
+    },
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "Japan’s yen may finally rebound in 2027, but the US dollar could make it a bumpy ride",
+      "summary": "After losing more than 3.5 per cent against the US dollar in 2026, the Japanese yen could stage a recovery in 2027, according to analysts, although a hawkish US Federal Reserve and sustained strength in the American currency could keep it under pressure in the early months. A wide interest rate gap between Japan and the US has been the primary driver of the yen’s weakness, as investors favour higher-yielding dollar assets over lower-return Japanese ones. Markets, however, widely expect the Bank...",
+      "url": "https://www.scmp.com/economy/policy/article/3379939/japans-yen-may-finally-rebound-2027-us-dollar-could-make-it-bumpy-ride",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-2",
+      "translation": "分析人士称，在2026年对美元贬值超过3.5%之后，日元可能在2027年迎来复苏，不过美联储的鹰派立场以及美元的持续走强可能会在头几个月使其继续承压。日本与美国之间巨大的利率差距一直是导致日元疲软的主要驱动因素，因为投资者更青睐收益率更高的美元资产，而不是回报率较低的日本资产。然而，市场普遍预计日本央行……",
+      "highlights": [
+        {
+          "word": "stage a recovery",
+          "meaning": "上演复苏，出现恢复"
+        },
+        {
+          "word": "hawkish US Federal Reserve",
+          "meaning": "鹰派的美联储"
+        },
+        {
+          "word": "interest rate gap",
+          "meaning": "利率差距"
+        },
+        {
+          "word": "higher-yielding",
+          "meaning": "收益率更高的"
+        }
+      ],
+      "titleZh": "日本央行行长：日元可能终于会在2027年反弹，但美元或将让这一过程波折重重"
+    },
+    {
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "Tencent vows company-wide AI overhaul in 2027 to keep pace with rivals",
+      "summary": "Tencent Holdings has vowed to move all core businesses to the “front lines” of artificial intelligence in 2027, pledging to tear down internal silos and reinvent its operations as the Chinese tech giant faces mounting pressure to keep pace with a rapidly evolving landscape. The Shenzhen-based company urged an AI overhaul of the entire company, calling on “every mature business” to embrace a renewed entrepreneurial drive, according to an internal letter sent to staff on Thursday and seen by the...",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3379927/tencent-vows-company-wide-ai-overhaul-2027-keep-pace-rivals",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-3",
+      "translation": "腾讯控股已誓言在2027年将所有核心业务推向人工智能的“最前线”，承诺打破内部壁垒并重塑其运营，这家中国科技巨头正面临着紧跟快速演变格局的巨大压力。据周四发给员工并被看到的内部信显示，这家总部位于深圳的公司敦促全公司进行AI大改造，号召“每一个成熟业务”重燃创业精神。",
+      "highlights": [
+        {
+          "word": "company-wide",
+          "meaning": "公司范围的，全公司的"
+        },
+        {
+          "word": "tear down",
+          "meaning": "拆除，打破"
+        },
+        {
+          "word": "internal silos",
+          "meaning": "内部信息孤岛，部门壁垒"
+        },
+        {
+          "word": "entrepreneurial drive",
+          "meaning": "创业动力，企业家精神"
+        }
+      ],
+      "titleZh": "腾讯誓言在2027年进行公司级人工智能大改造，以紧跟竞争对手步伐"
+    },
+    {
+      "category": "科技趋势",
+      "source": "The Verge",
+      "title": "Mercedes-AMG GT 55 sounds like a V8, shifts like a supercar, and burns zero gas",
+      "summary": "At Formula 1's Circuit of the Americas track in Austin, Texas, the 2027 Mercedes-AMG GT 55 4-Door Coupe throbs with the unmistakable menace of AMG's famous 4.0-liter V8. Dialed into its rear-wheel-drive Drift Mode, the Mercedes launches from a start line, laying down stripes of spent rubber like it's auditioning for a role in Grand […]",
+      "url": "https://www.theverge.com/transportation/1062000/mercedes-amg-gt-55-sounds-like-a-v8-shifts-like-a-supercar-and-burns-zero-gas",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-4",
+      "translation": "在德克萨斯州奥斯汀的一级方程式美洲赛道上，2027款梅赛德斯-AMG GT 55 四门轿跑车轰鸣着发出AMG标志性4.0升V8发动机那无可误认的威严之声。切换至后轮驱动的漂移模式（Drift Mode），这款梅赛德斯从起跑线上弹射起步，留下废旧橡胶的黑色印记，就像在为《侠盗猎车手》（Grand […]）中的角色试镜一样。",
+      "highlights": [
+        {
+          "word": "throbs with",
+          "meaning": "充满……的律动，轰鸣"
+        },
+        {
+          "word": "unmistakable menace",
+          "meaning": "无可误认的威严/凶猛气势"
+        },
+        {
+          "word": "launches from a start line",
+          "meaning": "从起跑线弹射起步"
+        },
+        {
+          "word": "laying down stripes of spent rubber",
+          "meaning": "（因轮胎摩擦）留下黑色胶印"
+        }
+      ],
+      "titleZh": "梅赛德斯-AMG GT 55 听起来像V8，换挡像超跑，且零油耗"
+    },
+    {
+      "category": "科技商业",
+      "source": "MIT Technology Review",
+      "title": "Roundtables: Unveiling the 10 Breakthrough Technologies of 2027",
+      "summary": "Tuesday, January 12, 2027 Each year, MIT Technology Review publishes an annual list of the top ten breakthrough technologies that will have the greatest impact on how we live and work in the future. Join editor in chief Mat Honan, executive editor Amy Nordrum, and senior editorial director Corinne Iozzio for a first look at…",
+      "url": "https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-5",
+      "translation": "2027年1月12日，星期二。每年，《麻省理工科技评论》都会发布一份年度榜单，评选出对我们未来生活和工作方式产生最大影响的十大突破性技术。加入总编辑马特·霍南（Mat Honan）、执行主编埃米·诺德鲁姆（Amy Nordrum）以及高级编辑总监科琳·约齐奥（Corinne Iozzio），抢先了解……",
+      "highlights": [
+        {
+          "word": "breakthrough technologies",
+          "meaning": "突破性技术"
+        },
+        {
+          "word": "greatest impact",
+          "meaning": "最大影响"
+        },
+        {
+          "word": "editor in chief",
+          "meaning": "总编辑"
+        },
+        {
+          "word": "first look",
+          "meaning": "抢先看，首次了解"
+        }
+      ],
+      "titleZh": "圆桌会议：揭晓2027年十大突破性技术"
+    },
+    {
+      "category": "管理思想",
+      "source": "McKinsey Insights",
+      "title": "China’s Rising Fashion Stars: From Domestic Champions to Global Challengers",
+      "summary": "For decades, international fashion companies have viewed China primarily as a major consumer market and a critical link in their global supply chains. Increasingly, however, they need to look at China through another lens: as a source of formidable new competitors.",
+      "url": "https://www.mckinsey.com/cn/our-insights/our-insights/chinese-fashion-brands-rise-from-domestic-champions-to-global-challengers",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-6",
+      "translation": "几十年来，国际时尚公司一直将中国视作主要的消费市场和全球供应链中的关键一环。然而，越来越多的国际企业需要换一个角度审视中国：将其视为实力强劲的新竞争对手的来源。",
+      "highlights": [
+        {
+          "word": "primarily",
+          "meaning": "主要地，首要地"
+        },
+        {
+          "word": "critical link",
+          "meaning": "关键环节"
+        },
+        {
+          "word": "formidable",
+          "meaning": "强大的，令人敬畏的"
+        },
+        {
+          "word": "competitors",
+          "meaning": "竞争对手"
+        }
+      ],
+      "titleZh": "中国时尚新星：从国内翘楚到全球挑战者"
+    }
+  ],
+  "vocab": [],
+  "paragraph": {
+    "id": "p-2027-01-01",
+    "date": "2027-01-01",
+    "cat": "今日长段",
+    "title": "China’s economic and trade policies make it hard to ignore in 2027",
+    "text": "Every month, Bank of America publishes the results of its global fund manager survey. Around 400 institutional, mutual and hedge fund managers around the world take part, making it a widely watched measure of investor sentiment. One question is what they consider to be the biggest “tail risk” in markets. While the responses should be treated with caution, as investors often misjudge or ignore risks, they offer valuable insights into the drivers of market sentiment. The last time China’s economy...",
+    "translation": "每个月，美国银行都会发布其全球基金经理调查的结果。全球约有400名机构、共同基金和对冲基金经理参与其中，这使其成为一个广受关注的投资者情绪指标。其中一个问题是，他们认为市场中最大的“尾部风险”是什么。虽然这些回答应谨慎对待，因为投资者往往误判或忽视风险，但它们为了解市场情绪的驱动因素提供了宝贵的视角。上一次中国的经济...",
+    "connectors": [
+      "While",
+      "as"
+    ],
+    "source": "SCMP Economy",
+    "url": "https://www.scmp.com/opinion/china-opinion/article/3379895/chinas-economic-and-trade-policies-make-it-hard-ignore-2027"
+  },
+  "dialogue": {
+    "id": "dlg-2027-01-01",
+    "date": "2027-01-01",
+    "title": "Navigating 2027 Strategy",
+    "scene": "Two colleagues discussing China's ongoin",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "We need to finalize our regional roadmap for 2027 before the leadership review next week.",
+        "zh": "我们需要在下周的高层评审前，敲定2027年的区域路线图。"
+      },
+      {
+        "speaker": "B",
+        "role": "Strategy Analyst",
+        "en": "Given the current trade policies, keeping China central to our supply chain remains non-negotiable.",
+        "zh": "鉴于当前的贸易政策，将中国作为我们供应链的核心仍然是不可妥协的。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "That makes sense, but how do we address the shifting regulatory environment in our proposal?",
+        "zh": "这很有道理，但我们在提案中该如何应对不断变化的监管环境呢？"
+      },
+      {
+        "speaker": "B",
+        "role": "Strategy Analyst",
+        "en": "We should emphasize local partnerships to mitigate risks while capturing high-growth opportunities.",
+        "zh": "我们应该强调本地合作伙伴关系，在抓住高增长机遇的同时降低风险。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Brilliant. Let us include those compliance measures in the preliminary draft by tomorrow morning.",
+        "zh": "太棒了。让我们在明天上午之前将这些合规措施纳入初稿中。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2027-01-01-1",
+      "dir": "zh2en",
+      "source": "中国在二零二七年的经贸政策让全球市场难以忽视。",
+      "reference": "China's economic and trade policies make it hard for global markets to ignore in 2027.",
+      "keywords": [
+        "经贸政策",
+        "难以忽视",
+        "全球市场"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-2",
+      "dir": "zh2en",
+      "source": "腾讯誓言在二零二七年进行全公司的人工智能大改组。",
+      "reference": "Tencent vows a company-wide AI overhaul in 2027 to keep pace with rivals.",
+      "keywords": [
+        "誓言",
+        "人工智能大改组",
+        "全公司"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-3",
+      "dir": "en2zh",
+      "source": "Japan's yen may finally rebound in 2027, but the US dollar could make it a bumpy ride.",
+      "reference": "日本日元可能在二零二七年最终反弹，但美元可能会让这一过程波折不断。",
+      "keywords": [
+        "rebound",
+        "bumpy ride",
+        "US dollar"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
@@ -218,154 +483,7 @@
           "meaning": "竞争优势"
         }
       ]
-    }
-  ],
-  "vocab": [
-    {
-      "id": "v-2027-01-01-1",
-      "word": "underpin",
-      "pos": "verb",
-      "ipa": "/ˌʌndərˈpɪn/",
-      "meaning": "to support, substantiate, or form the foundation of something",
-      "sentence": "Strong data governance must underpin all our international expansion plans this fiscal year.",
-      "translation": "严格的数据治理必须成为我们本财年所有国际扩张计划的基石。",
-      "topic": "企业战略",
-      "band": "News",
-      "date": "2027-01-01"
     },
-    {
-      "id": "v-2027-01-01-2",
-      "word": "diversify",
-      "pos": "verb",
-      "ipa": "/daɪˈvɜːrsɪfaɪ/",
-      "meaning": "to expand into varied fields or asset classes to reduce risk",
-      "sentence": "Our client wants to diversify supply chains to minimize disruptions caused by regional trade disputes.",
-      "translation": "我们的客户希望实现供应链多元化，以尽量减少区域贸易争端造成的业务中断。",
-      "topic": "供应链",
-      "band": "News",
-      "date": "2027-01-01"
-    },
-    {
-      "id": "v-2027-01-01-3",
-      "word": "escalation",
-      "pos": "noun",
-      "ipa": "/ˌeskəˈleɪʃn/",
-      "meaning": "a rapid increase in intensity, scale, or seriousness",
-      "sentence": "The sudden escalation in shipping costs forced the procurement team to renegotiate several supplier contracts.",
-      "translation": "海运费用的急剧上升迫使采购团队重新谈判了数个供应商合同。",
-      "topic": "风险控制",
-      "band": "News",
-      "date": "2027-01-01"
-    },
-    {
-      "id": "v-2027-01-01-4",
-      "word": "negligible",
-      "pos": "adjective",
-      "ipa": "/ˈneɡlɪdʒəbl/",
-      "meaning": "so small or insignificant as to be not worth considering",
-      "sentence": "The currency fluctuations had a negligible impact on our quarterly operating profits.",
-      "translation": "汇率波动对我们季度的营业利润产生的影响微乎其微。",
-      "topic": "财务分析",
-      "band": "News",
-      "date": "2027-01-01"
-    }
-  ],
-  "paragraph": {
-    "id": "p-2027-01-01",
-    "date": "2027-01-01",
-    "cat": "今日长段",
-    "title": "China Passes First Overarching Financial Law",
-    "text": "China has officially adopted its first overarching financial law, marking a major milestone in its ambition to become a global economic powerhouse. Passed by the national legislature alongside key banking regulations, this comprehensive framework is designed to solidify the nation's legal foundations. Furthermore, by strengthening systemic resilience and oversight, Beijing aims to modernize its financial sector while mitigating potential risks. For business professionals, these important reforms signal a much more transparent and strictly governed environment within China's rapidly evolving capital markets.",
-    "translation": "中国正式通过了第一部综合性金融法，为其成为全球金融强国的雄心树立了重要里程碑。该法律由全国人大常委会通过，并伴随着对银行监管和央行法规的关键修正案，旨在巩固国家的法律基础。此外，通过加强系统性韧性和监管，北京旨在实现金融现代化，同时降低潜在风险。对于商业专业人士而言，这些重大改革预示着中国快速发展的资本市场将迎来更加透明和严格监管的环境。",
-    "connectors": [
-      "furthermore",
-      "while",
-      "for"
-    ],
-    "source": "SCMP Economy",
-    "url": "https://www.scmp.com/economy/policy/article/3379946/china-passes-first-overarching-financial-law-underpin-powerhouse-ambitions"
-  },
-  "dialogue": {
-    "id": "dlg-2027-01-01",
-    "date": "2027-01-01",
-    "title": "Navigating the New Financial Law",
-    "scene": "Two colleagues discussing the impact of ",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Have you had a chance to review the details of China's new overarching financial law?",
-        "zh": "你有机会查看中国新颁布的综合性金融法的详细信息吗？"
-      },
-      {
-        "speaker": "B",
-        "role": "Senior Analyst",
-        "en": "Yes, I read through the main points this morning. It definitely sets a stronger foundation for our market strategy.",
-        "zh": "是的，我今天早上大致看了一下要点。它确实为我们的市场战略奠定了更坚实的基础。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "That is what I thought too. We need to ensure our compliance framework aligns with these updated regulations.",
-        "zh": "我也是这么想的。我们需要确保我们的合规框架与这些更新的法规保持一致。"
-      },
-      {
-        "speaker": "B",
-        "role": "Senior Analyst",
-        "en": "Exactly. I will schedule a briefing with the legal team tomorrow to discuss potential impacts on our operations.",
-        "zh": "确实如此。我明天将安排一次与法务团队的简报会，讨论对我们运营的潜在影响。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Good idea. Let us also prepare a brief summary for our international stakeholders before the end of the week.",
-        "zh": "好主意。我们在本周末之前也为国际利益相关者准备一份简要总结吧。"
-      },
-      {
-        "speaker": "B",
-        "role": "Senior Analyst",
-        "en": "Consider it done. I will circulate the draft by Thursday afternoon for your review.",
-        "zh": "包在我身上。我将在周四下午前分发初稿供您审阅。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2027-01-01-1",
-      "dir": "zh2en",
-      "source": "中国通过首部综合性金融法，以支撑其经济强国雄心。",
-      "reference": "China passes first overarching financial law to underpin powerhouse ambitions.",
-      "keywords": [
-        "综合性金融法",
-        "支撑",
-        "强国雄心"
-      ]
-    },
-    {
-      "id": "tr-2027-01-01-2",
-      "dir": "en2zh",
-      "source": "China has issued a second urgent alert within three days regarding AI hackers draining corporate accounts.",
-      "reference": "中国三天内针对AI黑客清空企业账户发出第二次紧急警报。",
-      "keywords": [
-        "urgent alert",
-        "draining corporate accounts",
-        "emergency"
-      ]
-    },
-    {
-      "id": "tr-2027-01-01-3",
-      "dir": "zh2en",
-      "source": "报告预计中国富裕阶层将增加海外资产投资。",
-      "reference": "Report expects rich Chinese to increase their investment in overseas assets.",
-      "keywords": [
-        "富裕阶层",
-        "海外资产",
-        "预计"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
