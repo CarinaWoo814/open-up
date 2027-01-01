@@ -216,7 +216,7 @@ def _trim_at_sentence_before_words(text, max_words):
     return chunk.strip()
 
 
-def trim_paragraphs_to_words(paragraphs, max_words=1800):
+def trim_paragraphs_to_words(paragraphs, max_words=1000):
     """Keep complete paragraphs up to max_words; if the first paragraph alone exceeds max_words, trim at sentence end."""
     kept = []
     total = 0
@@ -228,7 +228,13 @@ def trim_paragraphs_to_words(paragraphs, max_words=1800):
             break
         kept.append(p)
         total += wc
-    return '\n\n'.join(kept).strip()
+    out_parts = []
+    for i, p in enumerate(kept):
+        p = p.strip()
+        if i < len(kept) - 1 and p and p[-1] not in '.!?:"”’)]':
+            p = p + '.'
+        out_parts.append(p)
+    return '\n\n'.join(out_parts).strip()
 
 
 def trim_to_words(text, max_words=220):
@@ -252,7 +258,7 @@ def extract_article_paragraphs(page_html, min_words=150):
     return body
 
 
-def extract_article_body_from_html(page_html, min_words=150, max_words=1800):
+def extract_article_body_from_html(page_html, min_words=150, max_words=1000):
     """Extract clean verbatim article text from HTML string; return '' if below min_words."""
     paras = extract_article_paragraphs(page_html, min_words=min_words)
     total_words = sum(len(p.split()) for p in paras)
@@ -261,8 +267,8 @@ def extract_article_body_from_html(page_html, min_words=150, max_words=1800):
     return trim_paragraphs_to_words(paras, max_words=max_words)
 
 
-def fetch_article_body(url, min_words=150, max_words=1800):
-    """Fetch a web article URL and extract verbatim English body text (150-1800 words)."""
+def fetch_article_body(url, min_words=150, max_words=1000):
+    """Fetch a web article URL and extract verbatim English body text (150-1000 words)."""
     if not url or not url.startswith(('http://', 'https://')):
         return ''
     try:
@@ -318,12 +324,12 @@ def fetch_feed(category, source, url, limit=3):
             raw_desc = item.findtext('description') or ''
             raw_content = item.findtext(content_ns) or ''
             desc = strip_html(raw_desc)
-            content_body = extract_article_body_from_html(raw_content, min_words=150, max_words=1800) if raw_content else ''
+            content_body = extract_article_body_from_html(raw_content, min_words=150, max_words=1000) if raw_content else ''
             if not content_body and raw_content:
                 # Plain text content:encoded fallback
                 plain = strip_html(raw_content)
                 if len(plain.split()) >= 150:
-                    content_body = _trim_at_sentence_before_words(plain, 1800)
+                    content_body = _trim_at_sentence_before_words(plain, 1000)
             link = (item.findtext('link') or '').strip()
             if _usable(title, desc or content_body):
                 items.append({'category': category, 'source': source, 'title': title,
@@ -403,7 +409,7 @@ def call_gemini(prompt, api_key, models, timeout=60):
                         + model + ':generateContent?key=' + api_key)
             payload = json.dumps({
                 'contents': [{'parts': [{'text': prompt}]}],
-                'generationConfig': {'temperature': 0.4, 'responseMimeType': 'application/json'},
+                'generationConfig': {'temperature': 0.25, 'maxOutputTokens': 8192, 'responseMimeType': 'application/json'},
             }).encode('utf-8')
             req = urllib.request.Request(endpoint, data=payload, headers={'Content-Type': 'application/json'})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -419,29 +425,81 @@ def call_gemini(prompt, api_key, models, timeout=60):
     raise RuntimeError('every Gemini model failed: %s' % last)
 
 
+def _count_en_sentences(text):
+    t = (text or '').strip()
+    if not t:
+        return 0
+    return max(1, len(re.findall(r'[.!?]+(?:["\'”’)\]]*)?(?=\s|$)', t)))
+
+
+def _translation_too_short(en_text, zh_text):
+    en_len = len((en_text or '').strip())
+    zh_len = len((zh_text or '').strip())
+    if en_len < 250:
+        return False
+    min_expected = max(60, int(en_len * 0.19))
+    return zh_len < min_expected
+
+
 def enrich_news(item, api_key, models):
-    """Keep verbatim original title/summary untouched; only generate titleZh, Chinese translation and highlights."""
-    prompt = (
-        'You are an English-Chinese translator and coach for a Chinese professional.\n'
-        'Keep the original English headline and excerpt EXACTLY as given. Do NOT rewrite, paraphrase, or summarize them.\n'
-        'Headline: ' + item['title'] + '\n'
-        'Original excerpt: ' + item['summary'] + '\n\n'
-        'Return strict JSON with keys:\n'
-        '- "titleZh": faithful, natural Chinese translation of the headline above.\n'
-        '- "translation": faithful, natural Chinese translation of the original excerpt above.\n'
-        '- "highlights": array of 3-4 objects {"word": "...", "meaning": "..."} quoting useful words or phrases verbatim from the original excerpt with concise Chinese meanings.\n'
-        'Return ONLY valid JSON.'
-    )
-    parsed, _ = call_gemini(prompt, api_key, models, timeout=60)
+    """Keep verbatim original title/summary untouched; generate COMPLETE sentence-by-sentence Chinese translation."""
+    full_en = (item.get('summary') or '').strip()
+    sent_count = _count_en_sentences(full_en)
+    para_count = max(1, len([p for p in re.split(r'\n\s*\n', full_en) if p.strip()]))
+
+    def _build_prompt(strict=False):
+        extra = (
+            f'\nCRITICAL RETRY: Your previous translation was far too short and skipped sentences! '
+            f'This article has roughly {sent_count} sentences across {para_count} paragraph(s). '
+            f'Translate ALL {sent_count} sentences completely from the very first word to the very last word.\n'
+            if strict else ''
+        )
+        return (
+            'You are a professional English-to-Chinese news translator.\n'
+            'Do NOT rewrite, summarize, abridge, or stop after the first sentence.\n'
+            'You MUST translate EVERY SINGLE sentence and EVERY paragraph of the full English article below faithfully into natural Chinese, preserving paragraph breaks with \\n\\n.\n'
+            + extra +
+            '\nHeadline: ' + (item.get('title') or '') + '\n'
+            'Full English Article (' + str(len(full_en.split())) + ' words):\n'
+            + full_en + '\n\n'
+            'Return strict JSON with keys:\n'
+            '- "titleZh": faithful, natural Chinese translation of the headline above.\n'
+            '- "translation": COMPLETE sentence-by-sentence Chinese translation of ALL paragraphs of the Full English Article above (never summarize, never translate only the first sentence!).\n'
+            '- "highlights": array of 3-4 objects {"word": "...", "meaning": "..."} quoting useful words or phrases verbatim from the article with concise Chinese meanings.\n'
+            'Return ONLY valid JSON.'
+        )
+
+    parsed, _ = call_gemini(_build_prompt(strict=False), api_key, models, timeout=90)
     title_zh = (parsed.get('titleZh') or '').strip()
     if title_zh and is_chinese(title_zh):
         item['titleZh'] = title_zh
     translation = (parsed.get('translation') or '').strip()
-    if translation and is_chinese(translation):
-        item['translation'] = translation
     hl = parsed.get('highlights')
     if isinstance(hl, list):
         item['highlights'] = [h for h in hl if isinstance(h, dict) and h.get('word')][:4]
+
+    # Completeness sanity check: retry once with an explicit sentence/paragraph count if truncated
+    if _translation_too_short(full_en, translation):
+        print('[warn] translation too short (%d zh chars vs %d en chars, ~%d sents): %s — retrying...' % (
+            len(translation), len(full_en), sent_count, (item.get('title') or '')[:45]
+        ))
+        try:
+            parsed2, _ = call_gemini(_build_prompt(strict=True), api_key, models, timeout=90)
+            trans2 = (parsed2.get('translation') or '').strip()
+            if trans2 and is_chinese(trans2) and len(trans2) > len(translation):
+                translation = trans2
+                print('[ok] retry improved translation to %d zh chars' % len(translation))
+            tzh2 = (parsed2.get('titleZh') or '').strip()
+            if not item.get('titleZh') and tzh2 and is_chinese(tzh2):
+                item['titleZh'] = tzh2
+            hl2 = parsed2.get('highlights')
+            if not item.get('highlights') and isinstance(hl2, list):
+                item['highlights'] = [h for h in hl2 if isinstance(h, dict) and h.get('word')][:4]
+        except Exception as exc:
+            print('[warn] translation retry failed:', exc)
+
+    if translation and is_chinese(translation):
+        item['translation'] = translation
     return item
 
 
@@ -661,7 +719,7 @@ def main():
             origin = 'rss-fulltext'
             if not full_text:
                 origin = 'page-fetch'
-                full_text = fetch_article_body(cand.get('url', ''), min_words=150, max_words=1800)
+                full_text = fetch_article_body(cand.get('url', ''), min_words=150, max_words=1000)
             if not full_text:
                 print('[skip] short/blocked article: %s | %s' % (source, (cand.get('title') or '')[:55]))
                 fallback_pool.append(cand)
