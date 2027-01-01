@@ -520,7 +520,7 @@
 
   <script>
     // Inline SVG icons to avoid tofu boxes (□) under Latin-only subset webfonts
-    const APP_VERSION = 'v37';
+    const APP_VERSION = 'v38';
     const APP_UPDATED = '2027-01-01';
     const ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     const ICON_SPARKLE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/></svg>';
@@ -2448,10 +2448,12 @@
           return c.lines.map((l, i) => ({ id: c.id + '-' + i, type: c.badge || '卡片', tag: c.title || '', keyword: c.title || '', text: l.en, translation: l.zh, meaning: '' }));
         }
       }
-      if (ui.shadowSource === 'extra') return SENTENCES_DATA.length ? SENTENCES_DATA.map(mapExtra) : [mapScmp(SCMP_DATA[0])];
-      if (ui.shadowSource === 'custom') return (state.customItems && state.customItems.length) ? state.customItems.map(mapCustom) : [mapScmp(SCMP_DATA[0])];
-      if (ui.shadowSource === 'scmp') return SCMP_DATA.map(mapScmp);
-      if (ui.shadowSource === 'paragraphs') return PARAGRAPHS_DATA.map(mapPara);
+      const nonNewsParas = PARAGRAPHS_DATA.filter(p => !p.isLive);
+      const safeFallbackPara = nonNewsParas[0] || PARAGRAPHS_DATA[0];
+      if (ui.shadowSource === 'extra') return SENTENCES_DATA.length ? SENTENCES_DATA.map(mapExtra) : (safeFallbackPara ? [mapPara(safeFallbackPara)] : []);
+      if (ui.shadowSource === 'custom') return (state.customItems && state.customItems.length) ? state.customItems.map(mapCustom) : (safeFallbackPara ? [mapPara(safeFallbackPara)] : []);
+      if (ui.shadowSource === 'scmp') { ui.shadowSource = 'paragraphs'; return (nonNewsParas.length ? nonNewsParas : PARAGRAPHS_DATA).map(mapPara); }
+      if (ui.shadowSource === 'paragraphs') return (nonNewsParas.length ? nonNewsParas : PARAGRAPHS_DATA).map(mapPara);
       if (ui.shadowSource === 'trade') return TRADE_VOCAB_DATA.map(mapTrade);
       if (ui.shadowSource === 'global') return GLOBAL_OFFICE_DATA.map(mapGlobal);
       if (ui.shadowSource === 'business') return BUSINESS_DATA.map(mapBiz);
@@ -2462,8 +2464,7 @@
       const items = [];
       state.bookmarks.forEach(id => {
         const cu = (state.customItems || []).find(x => x.id === id); if (cu) items.push(mapCustom(cu));
-        const sc = SCMP_DATA.find(x => x.id === id); if (sc) items.push(mapScmp(sc));
-        const p = PARAGRAPHS_DATA.find(x => x.id === id); if (p) items.push(mapPara(p));
+        const p = nonNewsParas.find(x => x.id === id); if (p) items.push(mapPara(p));
         const t = TRADE_VOCAB_DATA.find(x => x.id === id); if (t) items.push(mapTrade(t));
         const g = GLOBAL_OFFICE_DATA.find(x => x.id === id); if (g) items.push(mapGlobal(g));
         const b = BUSINESS_DATA.find(x => x.id === id); if (b) items.push(mapBiz(b));
@@ -2471,7 +2472,7 @@
         const d = DAILY_DATA.find(x => x.id === id); if (d) items.push(mapDaily(d));
         const w = IELTS_DATA.find(x => x.id === id); if (w) items.push(mapIelts(w));
       });
-      return items.length ? items : [mapPara(PARAGRAPHS_DATA[0])];
+      return items.length ? items : (safeFallbackPara ? [mapPara(safeFallbackPara)] : []);
     }
 
     function openShadowWithItem(id, sourceHint) {
@@ -3860,7 +3861,6 @@
           ${n.note ? `<div class='np-highlight-box text-[12.5px] px-2.5 py-1.5 rounded-sm mb-2.5 leading-relaxed'>${formatBriefNoteHtml(n.note)}</div>` : ''}
           <div class='flex flex-wrap items-center gap-2'>
             <button type='button' data-brief-speak='${n.id}' onclick="speakBriefItem('${n.id}')" aria-label='${isSpeaking ? '停止朗读' : '朗读这条新闻'}' class='np-article-btn${isSpeaking ? ' is-playing' : ''}'>${isSpeaking ? (ICON_AUDIO_PLAYING + '<span>停止</span>') : (ICON_AUDIO + '<span>听原文</span>')}</button>
-            <button type='button' onclick="openShadowWithItem('${n.id}','scmp')" class='np-article-btn'>${ICON_MIC}<span>跟读这条</span></button>
             ${n.url ? `<a href='${escapeHtml(n.url)}' target='_blank' rel='noopener noreferrer' class='np-article-btn'><span>原文</span>${ICON_EXT_LINK}</a>` : ''}
           </div>
         </section>`;
@@ -5288,7 +5288,6 @@
         <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2.5">
           ${[
             { k: 'custom', l: `我的弹药(${(state.customItems || []).length})` },
-            { k: 'scmp', l: 'SCMP南早' },
             { k: 'paragraphs', l: '长段连读' },
             { k: 'trade', l: '外贸直播' },
             { k: 'global', l: '外企面试' },
