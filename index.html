@@ -1889,6 +1889,7 @@
       totalShadowReps: 0,
       customItems: [],
       seenLog: {},
+      homeProgress: null,
       startDate: null,
       stats: { dictation: { n: 0, sum: 0 }, translation: { n: 0, sum: 0 } },
       srs: {},
@@ -3025,7 +3026,7 @@
     function getHomeDeck() {
       const f = ui.homeFilter || 'all';
       const targetLen = state.studyMinutes === 30 ? 22 : state.studyMinutes === 20 ? 15 : 10;
-      const cacheKey = [getTodayStr(), state.studyMinutes, f, (state.customItems || []).length, LIVE_NEWS_UPDATED].join('-');
+      const cacheKey = [getTodayStr(), state.studyMinutes, f, (state.customItems || []).length].join('-');
       if (ui.deckSeedKey === cacheKey && Array.isArray(ui.homeDeckCache) && ui.homeDeckCache.length) {
         return ui.homeDeckCache;
       }
@@ -3047,11 +3048,19 @@
         }
       } else {
         const today = getDayIndex();
+        // Keep today's order stable across reloads: restore whatever still exists,
+        // then top up with new cards instead of reshuffling everything.
         const saved = state.todayDeck;
-        if (saved && saved.key === cacheKey && Array.isArray(saved.ids) && saved.ids.length) {
+        if (saved && String(saved.key || '').startsWith(getTodayStr()) && Array.isArray(saved.ids) && saved.ids.length) {
           const byId = new Map(pool.map(x => [x.id, x]));
           const restored = saved.ids.map(id => byId.get(id)).filter(Boolean);
-          if (restored.length >= Math.min(3, targetLen)) deck = restored;
+          if (restored.length) {
+            deck = restored;
+            if (deck.length < targetLen) {
+              const used = new Set(deck.map(x => x.id));
+              deck = deck.concat(pool.filter(x => !used.has(x.id)).slice(0, targetLen - deck.length));
+            }
+          }
         }
         if (!deck) {
           const scored = pool.map((item, i) => ({ item, s: scoreItem(item, today, i), b: bucketOf(item) }))
@@ -3089,7 +3098,13 @@
 
       ui.deckSeedKey = cacheKey;
       ui.homeDeckCache = deck;
-      if (ui.homeCardIdx >= deck.length) ui.homeCardIdx = 0;
+      // Resume where the learner left off today (same deck only).
+      const hp = state.homeProgress;
+      if (hp && hp.date === getTodayStr() && hp.key === cacheKey) {
+        ui.homeCardIdx = Math.min(hp.idx || 0, Math.max(0, deck.length - 1));
+      } else {
+        ui.homeCardIdx = 0;
+      }
       return deck;
     }
 
@@ -3137,6 +3152,9 @@
         [deck[i], deck[j]] = [deck[j], deck[i]];
       }
       ui.homeDeckCache = deck;
+      state.todayDeck = { key: ui.deckSeedKey, ids: deck.map(x => x.id) };
+      state.homeProgress = { date: getTodayStr(), key: ui.deckSeedKey, idx: 0 };
+      saveState();
       showToast('已随机换一批学习卡片');
       render();
     }
@@ -3153,14 +3171,15 @@
         if (nextEl) nextEl.classList.add('promote');
         setTimeout(() => {
           ui.homeCardIdx = nextIdx;
-          if (delta > 0) {
-            state.xp += 2;
-            saveState();
-          }
+          if (delta > 0) state.xp += 2;
+          state.homeProgress = { date: getTodayStr(), key: ui.deckSeedKey, idx: nextIdx };
+          saveState();
           render();
         }, 200);
       } else {
         ui.homeCardIdx = nextIdx;
+        state.homeProgress = { date: getTodayStr(), key: ui.deckSeedKey, idx: nextIdx };
+        saveState();
         render();
       }
     }
@@ -4375,7 +4394,6 @@
             <span class='sticker-tag ${card.badgeColor} text-[12px] font-bold px-2.5 py-1 rounded-lg'>${escapeHtml(card.badge)}</span>
             <div class='flex items-center gap-1.5'>
               <button type='button' onclick='toggleFlipSound()' aria-label='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' title='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' class='px-2 py-1 rounded-lg text-[11px] font-bold border' style='${state.soundEnabled === false ? 'color:#9C8E7A;background:#EAE0CC;border-color:#CBBFA9;' : 'color:#4A4036;background:#F6EFE0;border-color:#CBBAA0;'}'>${state.soundEnabled === false ? ICON_AUDIO_MUTED : ICON_AUDIO}</button>
-              <button type='button' onclick='reshuffleHomeDeck()' aria-label='随机换一批' title='随机换一批' class='px-2 py-1 rounded-lg text-[11px] font-bold text-[#5C5248] bg-[#F5EFE3] border border-[#D5C9B4]'>🎲</button>
               <button type='button' onclick="toggleBookmark('${card.id}')" class='w-8 h-8 rounded-lg flex items-center justify-center text-lg border ${isBookmarked ? 'bg-[#FDF2F2] border-[#B42318]/40 text-[#B42318]' : 'bg-[#F5EFE3] border-[#D5C9B4] text-[#9C8E7A]'}'>${isBookmarked ? '★' : '☆'}</button>
             </div>
           </div>
