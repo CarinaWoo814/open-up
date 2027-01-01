@@ -43,6 +43,8 @@ MIN_FALLBACK_WORDS = 80      # RSS-excerpt fallbacks shorter than this are skipp
 ALLOW_FEWER_ITEMS = True     # 4 consistent items beat 6 uneven ones
 MAX_ARCHIVE_DAYS = 365
 MIN_ARTICLE_WORDS = 100          # below this an article is treated as too short
+FEED_SCAN_LIMIT = 10             # how many items per feed to consider (most are already seen)
+MIN_EXPAND_WORDS = 12            # excerpts at least this long can be expanded by Gemini
 ARCHIVE_SUMMARY_WORDS = 60        # archive keeps a short excerpt, never the full article
 ARCHIVE_TRANSLATION_CHARS = 150   # same for the stored translation
 MAX_ARCHIVE_ITEMS = 120           # hard cap so daily-news.json cannot grow without bound
@@ -772,12 +774,15 @@ def main():
     for category, source, url in FEEDS:
         if len(picked) >= MAX_DAILY_ITEMS:
             break
-        feed_items = fetch_feed(category, source, url, limit=3)
+        feed_items = fetch_feed(category, source, url, limit=FEED_SCAN_LIMIT)
+        dup_skipped = 0
         found_for_feed = False
         for rank_idx, cand in enumerate(feed_items):
             if cand['url'] and cand['url'] in known_urls:
+                dup_skipped += 1
                 continue
             if norm_title(cand['title']) in known_titles:
+                dup_skipped += 1
                 continue
             full_text = (cand.pop('content_body', '') or '').strip()
             origin = 'rss-fulltext'
@@ -813,7 +818,8 @@ def main():
             found_for_feed = True
             break
         if not found_for_feed:
-            print('[info] no %d-%dw complete item accepted from %s' % (MIN_ARTICLE_WORDS, MAX_ARTICLE_WORDS, source))
+            print('[info] no %d-%dw complete item accepted from %s (%d already seen)' % (
+                MIN_ARTICLE_WORDS, MAX_ARTICLE_WORDS, source, dup_skipped))
     # If fewer than MAX_DAILY_ITEMS fit 150-1000w, keep the shortest COMPLETE >1000w article(s) untouched!
     if len(picked) < MAX_DAILY_ITEMS and overlong_pool:
         # Prefer hotter/higher-ranked lead stories first, then shortest complete length (untouched!)
@@ -848,7 +854,7 @@ def main():
                 continue
             body = excerpt
             origin = 'rss-excerpt'
-            if len(excerpt.split()) < MIN_FALLBACK_WORDS and api_key and len(excerpt.split()) >= 20:
+            if len(excerpt.split()) < MIN_FALLBACK_WORDS and api_key and len(excerpt.split()) >= MIN_EXPAND_WORDS:
                 try:
                     exp = expand_news_with_ai(dict(cand, summary=excerpt), api_key, models)
                 except Exception as exc:
