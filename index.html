@@ -82,17 +82,6 @@
       border-bottom: 1px solid rgba(45, 38, 32, 0.14);
       backdrop-filter: blur(10px);
     }
-    .header-stationery::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 18px;
-      width: 44px;
-      height: 5px;
-      background: rgba(214, 186, 122, 0.65);
-      border-radius: 0 0 3px 3px;
-      pointer-events: none;
-    }
     .np-editorial-sheet {
       position: relative;
       overflow: hidden;
@@ -204,6 +193,31 @@
       padding-right: 10px;
       background: transparent;
     }
+    .main-scroll.dotted-paper {
+      padding-top: 8px;
+    }
+    .swipe-card {
+      background: linear-gradient(180deg, #fdf9f1 0%, #f8f1e4 100%) !important;
+      border: 1px solid #d5c6ad !important;
+      border-top: 3px solid #8b2e24 !important;
+      box-shadow: 0 6px 20px rgba(68, 52, 34, 0.08), 0 1px 3px rgba(68, 52, 34, 0.06), inset 0 0 0 4px rgba(253, 249, 241, 0.92), inset 0 0 0 5px rgba(139, 46, 36, 0.09) !important;
+    }
+    .swipe-card.next-card {
+      border-top: 2px solid rgba(139, 46, 36, 0.45) !important;
+    }
+    .home-challenge-ticket {
+      background: rgba(139, 46, 36, 0.04);
+      border: 1px solid rgba(139, 46, 36, 0.22);
+      box-shadow: inset 0 0 0 1px rgba(255, 252, 245, 0.6);
+    }
+    .home-sticker-preview {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      filter: drop-shadow(0 2px 3px rgba(74, 55, 43, 0.24));
+    }
     .np-editorial-sheet.np-unified {
       border: none;
       border-radius: 0;
@@ -272,7 +286,7 @@
 <body>
   <div class="app-shell" id="appShell">
     <!-- Newspaper Masthead Header -->
-    <header class="header-stationery sticky top-0 z-20 px-4 pt-2.5 pb-1.5 relative">
+    <header class="header-stationery sticky top-0 z-20 px-4 pt-2 pb-1.5 relative">
       <div class="flex items-center justify-between text-[10px] tracking-widest uppercase text-[#5C5248] mb-1">
         <span id="mastheadIssue" class="px-1.5 py-0.5 rounded bg-[#EFE6D4]/80 border border-[#D8CBB3] font-semibold">VOL. 01 · ISSUE 01</span>
         <span id="mastheadDate" class="font-semibold">2026-12-29</span>
@@ -345,7 +359,7 @@
 
   <script>
     // Inline SVG icons to avoid tofu boxes (□) under Latin-only subset webfonts
-    const APP_VERSION = 'v32';
+    const APP_VERSION = 'v34';
     const APP_UPDATED = '2027-01-01';
     const ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     const ICON_SPARKLE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/></svg>';
@@ -3914,12 +3928,12 @@
 
         </div>`).join('');
       return `
-        <article class='journal-card p-4 mb-3.5'>
+        <article class='journal-card p-4 pt-3.5 mb-3 mt-0.5'>
           <div class='tape-strip'></div>
-          <div class='flex items-center justify-between gap-2 mb-2'>
+          <div class='flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#8b2e24]/20'>
             <div>
-              <div class='text-[10px] uppercase tracking-[0.18em] text-[#B42318]'>${escapeHtml(card.scene)}</div>
-              <h3 class='font-masthead text-[17px] font-extrabold text-[#1F1B18] leading-snug'>${escapeHtml(card.title)}</h3>
+              <div class='text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#8b2e24]'>${escapeHtml(card.scene)}</div>
+              <h3 class='font-masthead text-[17.5px] font-extrabold text-[#1F1B18] leading-snug mt-0.5'>${escapeHtml(card.title)}</h3>
             </div>
 
           </div>
@@ -4002,14 +4016,14 @@
       }
       const totalLines = PHRASES_DATA.reduce((n, c) => n + c.lines.length, 0);
       return `
-        <div class='flex items-baseline justify-between mb-2'>
+        <div class='flex items-baseline justify-between mb-1.5'>
           <div class='font-masthead text-[19px] font-extrabold text-[#1F1B18]'>短句本</div>
           <div class='text-[11px] text-[#8C7F70]'>${PHRASES_DATA.length} 组 · ${totalLines} 句 · 点粗体词看释义</div>
         </div>
-        <div class='flex gap-1.5 overflow-x-auto no-scrollbar filter-scroll-fade pb-2 mb-3'>
+        <div class='flex gap-1.5 overflow-x-auto no-scrollbar filter-scroll-fade pb-1 mb-1'>
           ${scenes.map(s => `
             <button type='button' onclick="ui.phraseScene='${escapeHtml(s)}'; ui.phraseWord=null; render();"
-              class='shrink-0 px-3 py-1.5 rounded-full text-[12px] font-bold border transition ${cur === s ? 'bg-[#1F1B18] text-[#FCF9F2] border-[#1F1B18]' : 'bg-[#FCF9F2] text-[#5C5248] border-[#D5C9B4]'}'>${escapeHtml(s)}</button>
+              class='shrink-0 px-3 py-1.5 rounded-full text-[12px] font-bold border transition active:scale-95 ${cur === s ? 'bg-[#8b2e24] text-[#FCF9F2] border-[#8b2e24] shadow-sm' : 'bg-[#FCF9F2] text-[#5C5248] border-[#CBBBA0] active:bg-[#EFE6D4]'}'>${escapeHtml(s)}</button>
           `).join('')}
         </div>
         ${cards.map(phraseCardHtml).join('')}
@@ -4083,7 +4097,7 @@
           <div class='flex items-center justify-between gap-2 mb-4'>
             <span class='sticker-tag ${card.badgeColor} text-[12px] font-bold px-2.5 py-1 rounded-lg'>${escapeHtml(card.badge)}</span>
             <div class='flex items-center gap-1.5'>
-              <button type='button' onclick='toggleFlipSound()' aria-label='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' title='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' class='px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#5C5248] bg-[#F5EFE3] border-[#D5C9B4]'}'>${state.soundEnabled === false ? ICON_AUDIO_MUTED : ICON_AUDIO}</button>
+              <button type='button' onclick='toggleFlipSound()' aria-label='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' title='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' class='px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#4A4036] bg-[#F6EFE0] border-[#CBBAA0]'}'>${state.soundEnabled === false ? ICON_AUDIO_MUTED : ICON_AUDIO}</button>
               <button type='button' onclick='reshuffleHomeDeck()' aria-label='随机换一批' title='随机换一批' class='px-2 py-1 rounded-lg text-[11px] font-bold text-[#5C5248] bg-[#F5EFE3] border border-[#D5C9B4]'>🎲</button>
               <button type='button' onclick="toggleBookmark('${card.id}')" class='w-8 h-8 rounded-lg flex items-center justify-center text-lg border ${isBookmarked ? 'bg-[#FDF2F2] border-[#B42318]/40 text-[#B42318]' : 'bg-[#F5EFE3] border-[#D5C9B4] text-[#9C8E7A]'}'>${isBookmarked ? '★' : '☆'}</button>
             </div>
@@ -4505,21 +4519,34 @@
                </div>
                <button type='button' onclick='openSharePosterModal()' class='shrink-0 px-3 py-1 rounded-lg btn-crimson text-[11px] font-bold active:scale-95 transition'>生成成就海报</button>
              </div>`
-          : `<div class='rounded-xl border border-[#D8C7A2] bg-[#FEF9EC] px-3.5 py-2 mb-2.5 flex items-center justify-between gap-2'>
+          : `<div class='home-challenge-ticket rounded-xl px-3.5 py-2 mb-2 flex items-center justify-between gap-2'>
                <div class='min-w-0'>
-                 <div class='text-[12px] font-bold text-[#1F1B18] truncate'>今日闯关 · 2 关通关打卡</div>
-                 <div class='text-[10.5px] text-[#7A6E61] truncate'>词义快选 + 语境填空，轻松拿印章</div>
+                 <div class='text-[12px] font-bold text-[#1F1B18] flex items-center gap-1.5 truncate'><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b2e24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><circle cx="12" cy="9" r="5" fill="rgba(139,46,36,0.12)"/><path d="M8.5 13.5 7 21l5-2.6L17 21l-1.5-7.5"/></svg><span class='truncate'>今日闯关 · 2 关通关打卡</span></div>
+                 <div class='text-[10.5px] text-[#7A6E61] truncate mt-0.5 pl-5'>词义快选 + 语境填空，轻松拿印章</div>
                </div>
                <button type='button' onclick='openDailyChallengeModal()' class='shrink-0 px-3 py-1.5 rounded-lg btn-crimson text-[11.5px] font-bold active:scale-95 transition'>开始闯关 →</button>
              </div>`}
         ${(() => {
           const sp = getStickerProgress();
+          const previewItem = sp.next || sp.items[sp.items.length - 1];
+          const prevTarget = sp.next
+            ? (sp.latestUnlocked ? sp.latestUnlocked.days : 0)
+            : 0;
+          const span = sp.next ? Math.max(1, sp.next.days - prevTarget) : 1;
+          const done = sp.next ? Math.max(0, Math.min(span, sp.totalDays - prevTarget)) : 1;
+          const pctFill = Math.round((done / span) * 100);
           const hook = sp.next
-            ? `再打卡 ${sp.next.remaining} 天解锁【${escapeHtml(sp.next.title)}】贴纸`
-            : `已集齐全部 ${sp.items.length} 枚手帐贴纸`;
-          return `<div class='flex items-center justify-between px-1 mb-2 text-[10.5px] text-[#7A6E61]'>
-            <span class='truncate'>${hook}</span>
-            <button type='button' onclick="setTab('me')" class='shrink-0 text-[#9A3412] font-bold underline decoration-dotted ml-2'>贴纸墙 ${sp.unlockedCount}/${sp.items.length}</button>
+            ? `再打卡 ${sp.next.remaining} 天解锁【${escapeHtml(sp.next.title)}】`
+            : `${sp.items.length} 枚成就贴纸已集齐`;
+          return `<div class='flex items-center gap-2 px-1 mb-2'>
+            <img src='${previewItem.src}' alt='${escapeHtml(previewItem.title)}' class='home-sticker-preview shrink-0' style='opacity:${sp.next ? '0.76' : '1'}; transform:rotate(${sp.next ? '-3deg' : '0deg'});' />
+            <div class='flex-1 min-w-0'>
+              <div class='text-[10.5px] font-semibold text-[#5C5248] truncate'>${hook}</div>
+              <div class='w-full h-1 rounded-full bg-[#E2D6BE] overflow-hidden mt-1'>
+                <div class='h-full rounded-full bg-[#8b2e24] transition-all duration-300' style='width:${pctFill}%'></div>
+              </div>
+            </div>
+            <button type='button' onclick="setTab('me')" class='shrink-0 text-[10.5px] text-[#8b2e24] font-bold underline decoration-dotted ml-1'>贴纸墙 ${sp.unlockedCount}/${sp.items.length}</button>
           </div>`;
         })()}
 
