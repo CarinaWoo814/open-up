@@ -35,6 +35,12 @@ import gzip
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(ROOT, 'daily-news.json')
 MAX_DAILY_ITEMS = 6
+
+# Length policy for the listening mode: keep every item inside one band so the
+# briefing never mixes a 60-word blurb with a 2500-word article.
+MAX_ARTICLE_WORDS = 900      # long articles are trimmed at a paragraph boundary
+MIN_FALLBACK_WORDS = 80      # RSS-excerpt fallbacks shorter than this are skipped
+ALLOW_FEWER_ITEMS = True     # 4 consistent items beat 6 uneven ones
 MAX_ARCHIVE_DAYS = 365
 
 FEEDS = [
@@ -755,11 +761,19 @@ def main():
                 fallback_pool.append(cand)
                 continue
             wc = len(full_text.split())
-            if wc > 1000:
-                print('[defer] over 1000w (%d words, kept intact, NOT clipped): %s | %s' % (wc, source, (cand.get('title') or '')[:55]))
-                cand['summary'] = full_text
-                overlong_pool.append((rank_idx, wc, origin, cand))
-                continue
+            if wc > MAX_ARTICLE_WORDS:
+                trimmed = trim_to_words(full_text, max_words=MAX_ARTICLE_WORDS)
+                if trimmed and not _looks_truncated(trimmed) and len(trimmed.split()) >= 150:
+                    print('[trim] %d -> %d words at a paragraph boundary: %s | %s' % (
+                        wc, len(trimmed.split()), source, (cand.get('title') or '')[:55]))
+                    full_text = trimmed
+                    wc = len(full_text.split())
+                else:
+                    print('[defer] over %dw and not trimmable (%d words): %s | %s' % (
+                        MAX_ARTICLE_WORDS, wc, source, (cand.get('title') or '')[:55]))
+                    cand['summary'] = full_text
+                    overlong_pool.append((rank_idx, wc, origin, cand))
+                    continue
             cand['summary'] = full_text
             picked.append(cand)
             if cand['url']:
@@ -803,6 +817,10 @@ def main():
             cand['summary'] = clean_excerpt(cand.get('summary') or '', max_chars=2500)
             if not cand['summary']:
                 continue
+            if len(cand['summary'].split()) < MIN_FALLBACK_WORDS:
+                print('[skip] fallback too short (%d words): %s | %s' % (
+                    len(cand['summary'].split()), cand.get('source', ''), (cand.get('title') or '')[:55]))
+                continue
             picked.append(cand)
             if cand.get('url'):
                 known_urls.add(cand['url'])
@@ -813,6 +831,7 @@ def main():
     for idx, cand in enumerate(picked, 1):
         cand['date'] = today
         cand['id'] = 'n-' + today + '-' + str(idx)
+        cand['words'] = len((cand.get('summary') or '').split())
 
     api_key = os.environ.get('GEMINI_API_KEY', '').strip()
 
@@ -906,6 +925,9 @@ def main():
         return
     with open(OUT_PATH, 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
+    if picked:
+        ws = [len((x.get('summary') or '').split()) for x in picked]
+        print('[length] min %d / max %d words across %d items' % (min(ws), max(ws), len(ws)))
     print('updated daily-news.json: %d news, %d vocab, paragraph=%s, dialogue=%s, translate=%d, archive=%d' % (
         len(picked), len(out['vocab']), bool(out['paragraph']), bool(out['dialogue']),
         len(out['translate']), len(archive)))
