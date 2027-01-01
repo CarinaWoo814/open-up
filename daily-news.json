@@ -1,8 +1,243 @@
 {
   "updatedAt": "2027-01-01",
-  "generatedAt": "2027-01-01T15:14:04+08:00",
+  "generatedAt": "2027-01-01T16:46:53+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "2026 was the year that AI became impossible to ignore",
+      "summary": "Meta CEO Mark Zuckerberg holds his phone and speaks to an AI agent during the Meta Connect conference, Wednesday, Sept. 23, 2026, in Menlo Park, Calif. Jeff Chiu/AP hide caption.\n\nSign up for NPR's Up First morning newsletter for the stories you need to start your day.\n\n2026 was the year that artificial intelligence left the lab and became real in ways that we could no longer ignore. It was a year of major advances in AI — and flashing warning signs for the future.\n\nMeta, OpenAI, Google and xAI all launched consumer-facing AI agents, or systems, designed to autonomously perform real-world tasks, while Apple unveiled an AI-enabled version of its digital personal assistant Siri.\n\nThese agents are marketed as a kind of digital helper — bots that can take on some of life's more mundane tasks. Meta CEO Mark Zuckerberg explained the kind of things Meta's Muse agent is capable of doing when he introduced his own personalized agent, which he named after a Roman general, at a company conference in September.\n\n\"Last weekend, I was talking to Agrippa about an idea that my daughter had for baking something together, and it was kind of a wacky, far-out idea, but it helped us invent a real new recipe, while in the background it went and ordered all the ingredients from Instacart so we'd have them ready when we wanted to sit down and get started baking,\" he said.\n\nOpenAI CEO Sam Altman described his company's agent, Dots, as being \"like an AI helper that always has your back,\" running autonomously in the background to do things like filter email.\n\nThese kinds of AI agents found an audience with people who used them for tasks like cancelling unused subscriptions or doing online shopping. In the fall, Muse was the most popular app on Apple's app store.\n\nBut there is a trade-off with agents. To be helpful, they require access to personal information, like account log-in details, or access to your emails or calendar. And as the year progressed, financial institutions started warning customers against giving AI agents sensitive banking information — and that they would be on the hook for bad purchases made by their bots.\n\nAI systems cracked some of the math world's hardest nuts, potentially including two Millennium Prize problems. In October, OpenAI released a batch of more than 700 manuscripts of math problems that its AI systems purported to have solved. The journal Science dubbed AI's \"revolution in math\" its breakthrough of the year.\n\nDamon Binder, a theoretical physicist who works at Coefficient Giving, a philanthropic organization, used AI to tabulate how many top math problems had been cracked. \"More problems were solved since May this year than between, I think, now it would probably be 1985 and 2025,\" he said in mid-December.\n\nThe progress has shocked mathematicians the world over, some of whom now worry about the future of their discipline. And it has created validation problems: The proofs produced by AI systems are often lengthy, complex, sometimes poorly written and may contain errors. Leading figures in the field responded with open letters and declarations demanding stricter standards for verification, attribution and oversight.\n\nFor the last four years, the huge sums of money pouring into artificial intelligence drove a major bull run in the stock market. From late 2022 until around October of this year, a handful of tech stocks known as \"the Magnificent Seven\" pushed the S&P 500 up more than 100%, while the Nasdaq Composite Index rose more than 150%.\n\nRiding that wave, the two biggest initial public offerings in history took place in 2026, and they were both for AI companies: SpaceX in June and Anthropic in November. (SpaceX has invested heavily in artificial intelligence, alongside rockets, satellites and social media.) The listings raised record amounts of money, minted new millionaires and made their founders even more rich.\n\nThey also gave average investors a way to buy into the AI boom. Before this year, investors could get a piece of AI through buying shares in chipmakers, data center companies, software firms or established players, like Meta and Google, that have growing AI businesses.\n\nBut with SpaceX and Anthropic now on the market — and OpenAI planning to list shares in 2027 — the retirement accounts of millions of Americans, like it or not, were hitched to the AI boom or bust, because index funds now include those shares.\n\nAnd the AI boom has faltered since October. The Nasdaq has slipped some 10% since then, and had a volatile few months as investors wavered between enthusiasm for the promise of AI and concern about whether companies' vast investments will pay out anytime soon.\n\nThe risks posed by AI rose significantly in 2026, often in tandem with the breakthroughs.\n\nAI that's killer at math means more adroit hacking. Math underpins the cryptography that keeps messages and bank accounts secure.\n\nIn 2026, there was a sharp uptick in AI-driven hacking incidents and warnings about the risk that standard methods of encryption could soon be broken. The National Security Agency this week urged people to shift to more advanced cryptography to stay ahead of math-busting AI and keep computer systems safe.\n\nMicrosoft President Brad Smith, on NPR's Morning Edition earlier this month, warned of the need to upgrade defenses against AI-enabled cyberhacking. \"We are in a race against improvements in AI models,\" he said. \"And I think we are in a race against complacency, and I think we have a huge challenge because not every part of society can easily afford the kinds of upgrades we're talking about.\"\n\nAnd throughout the year, a chorus of voices warned that AI could be developing too fast for humans to retain control of it.",
+      "url": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-1",
+      "translation": "Meta首席执行官马克·扎克伯格（Mark Zuckerberg）于2026年9月23日星期三在加利福尼亚州门洛帕克举行的Meta Connect会议上，手持手机并与人工智能代理对话。Jeff Chiu/AP 隐藏图片说明。\n\n注册NPR的“Up First”早间简报，获取开启一天所需的新闻。\n\n2026年是人工智能走出实验室、以我们无法再忽视的方式成为现实的一年。这是人工智能取得重大进展的一年，同时也为未来敲响了闪烁的警示信号。\n\nMeta、OpenAI、谷歌（Google）和xAI都推出了面向消费者的AI代理或系统，旨在自主执行现实世界的任务，而苹果（Apple）则推出了其数字个人助手Siri支持AI的版本。\n\n这些代理被作为一种数字助手进行营销——即能够承担生活中一些较为琐碎任务的机器人。Meta首席执行官马克·扎克伯格在9月份的一次公司会议上介绍了他自己的个性化代理（他以一位罗马将军的名字为其命名）时，解释了Meta的Muse代理能够做的事情。\n\n“上周末，我正在与阿格里帕（Agrippa）谈论我女儿想要一起烘焙某种东西的想法，这是一个有点古怪、异想天开的想法，但它帮助我们发明了一种真正的全新食谱，同时它在后台去Instacart订购了所有的配料，这样在我们想要坐下来开始烘焙时，它们就已经准备好了，”他说。\n\nOpenAI首席执行官萨姆·奥尔特曼（Sam Altman）将他公司的代理Dots描述为“就像一个永远支持你的AI助手”，在后台自主运行，做诸如过滤电子邮件之类的事情。\n\n这类AI代理吸引了那些用它们来完成诸如取消未使用的订阅或进行网上购物等任务的受众。在秋季，Muse是苹果应用商店中最受欢迎的应用。\n\n但使用代理也是有代价的。为了提供帮助，它们需要访问个人信息，如账户登录详细信息，或者访问你的电子邮件或日历。随着这一年的进展，金融机构开始警告客户不要向AI代理提供敏感的银行信息——并且他们需要为自己的机器人做出的不良购买行为承担责任。\n\nAI系统攻克了数学世界中最难的几个难题，可能包括两个千禧年大奖难题。10月份，OpenAI发布了一批700多份数学问题的手稿，其AI系统声称已经解决了这些问题。《科学》杂志将人工智能的“数学革命”评为年度突破。\n\n达蒙·宾德（Damon Binder）是慈善组织Coefficient Giving的一名理论物理学家，他利用AI来统计有多少顶级数学问题被攻克。“自今年5月以来解决的问题数量，比我想象的现在可能是1985年到2025年之间解决的还要多，”他在12月中旬表示。\n\n这一进展震动了全世界的数学家，其中一些人现在开始担忧他们学科的未来。这也带来了验证问题：AI系统生成的证明通常冗长、复杂、有时编写糟糕且可能包含错误。该领域的领军人物以公开信和宣言作出回应，要求制定更严格的验证、归属和监督标准。\n\n在过去四年里，大量涌入人工智能的巨额资金推动了股市的大幅牛市。从2022年底到今年10月左右，被称为“七巨头”（Magnificent Seven）的一小批科技股推动标准普尔500指数上涨了100%以上，而纳斯达克综合指数则上涨了150%以上。\n\n乘着这股浪潮，历史上规模最大的两次首次公开募股（IPO）均发生在2026年，并且它们都是人工智能公司：6月的太空探索技术公司（SpaceX）和11月的安东尼克公司（Anthropic）。（SpaceX除了火箭、卫星和社交媒体外，还在人工智能领域进行了大量投资。）这些上市筹集了创纪录的资金，造就了新的百万富翁，并使他们的创始人更加富有。\n\n它们还为普通投资者提供了一种买入AI热潮的途径。在此之前，投资者只能通过购买芯片制造商、数据中心公司、软件公司或老牌企业（如正在发展AI业务的Meta和谷歌）的股份来分一杯AI的羹。\n\n但随着SpaceX和Anthropic如今上市——而OpenAI计划在2027年上市——数百万美国人的退休账户无论愿意与否，都与AI的繁荣或萧条捆绑在了一起，因为指数基金现在包含了这些股份。\n\n自10月以来，AI热潮已经放缓。纳斯达克指数自那时以来已下跌了约10%，并在过去几个月里经历了动荡，因为投资者在对AI前景的热情与对公司巨额投资是否能很快得到回报的担忧之间摇摆不定。\n\nAI带来的风险在2026年显著增加，这往往与技术突破如影随形。\n\n精通数学的AI意味着更娴熟的黑客攻击。数学是保护信息和银行账户安全的密码学的基础。\n\n在2026年，AI驱动的黑客事件急剧上升，人们对标准加密方法可能很快被破解的风险发出了警告。国家安全局本周敦促人们转向更先进的密码学，以领先于攻克数学的AI并确保计算机系统的安全。\n\n微软总裁布拉德·史密斯（Brad Smith）本月初在NPR的《早安版》（Morning Edition）节目中警告称，有必要升级防御措施以抵御AI赋能的网络黑客攻击。“我们正在与AI模型的改进进行赛跑，”他说。“我认为我们正在与自满情绪进行赛跑，我认为我们面临着巨大的挑战，因为并非社会的每个部分都能轻易承担我们所说的这种升级。”\n\n一整年里，各种声音频频发出警告，称AI的发展速度可能过快，以至于人类无法保持对它的控制。",
+      "highlights": [
+        {
+          "word": "autonomous",
+          "meaning": "自主的、自动的"
+        },
+        {
+          "word": "millennium prize problems",
+          "meaning": "千禧年大奖难题"
+        },
+        {
+          "word": "magnificent seven",
+          "meaning": "七巨头（指美国七大科技股）"
+        },
+        {
+          "word": "cryptography",
+          "meaning": "密码学"
+        }
+      ],
+      "titleZh": "2026年是人工智能让人无法忽视的一年"
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
+      "summary": "Actor Kiefer Sutherland is facing several criminal charges after being accused of threatening and assaulting an Uber driver in Hollywood.\n\nThe British-Canadian actor, known for his role playing special agent Jack Bauer on TV show 24, is facing charges of criminal threats, battery and assault by means of force likely to produce great bodily injury, the Los Angeles City Attorney's Office told the BBC.\n\nThe charges come nearly a year after Sutherland was arrested in the alleged assault in January 2026. The ride-share driver was not injured.\n\nSutherland has previously denied the allegations in statements to US media, arguing he was acting in self-defence.\n\nThe BBC has contacted representatives for the actor.\n\nThe incident took place in the early morning hours near the intersection of Sunset Boulevard and Fairfax Avenue, right in the heart of Hollywood.\n\nSutherland, 60, was released after paying a bond of $50,000 (£37,000).\n\nThe actor, who also plays the US president in the series Designated Survivor, is the son of actor Donald Sutherland.\n\nHe has been arrested several times in the past, and in 2007 he was sentenced to 48 days in jail for driving under the influence and violating probation.\n\nHe was also arrested for assault in 2009, although the charge was later dropped, and was most recently arrested after making an illegal U-turn in Hollywood in 2020.\n\nActor Kiefer Sutherland arrested over alleged assault of ride-share driver.\n\nKiefer Sutherland grew up unaware of dad Donald's success",
+      "url": "https://www.bbc.co.uk/news/articles/cmwyynz2qyvlo?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-2",
+      "translation": "演员基弗·萨瑟兰在被指控于好莱坞威胁并袭击一名优步（Uber）司机后，正面临多项刑事指控。\n\n洛杉矶市检察官办公室告诉英国广播公司（BBC），这位因在电视剧《24小时》中饰演特工杰克·鲍尔而闻名的英裔加拿大籍演员，正面临刑事恐吓、殴打以及可能造成重大身体伤害的武力袭击指控。\n\n这些指控是在萨瑟兰于2026年1月因涉嫌袭击被捕近一年后提出的。该网约车司机并未受伤。\n\n萨瑟兰此前在给美国媒体的声明中否认了这些指控，辩称其行为是出于自卫。\n\nBBC已联系了该演员的代表。\n\n事件发生在凌晨时分，地点位于好莱坞中心地带的日落大道与费尔法克斯大道交汇处附近。\n\n60岁的萨瑟兰在支付了5万美元（约3.7万英镑）的保释金后获释。\n\n这位在剧集《指定幸存者》中饰演美国总统的演员是演员唐纳德·萨瑟兰之子。\n\n他过去曾多次被捕，2007年曾因酒后驾车和违反缓刑规定被判处48天监禁。\n\n他还曾在2009年因袭击被捕，尽管该指控后来被撤销；最近一次被捕是在2020年，原因是他在好莱坞违规掉头。\n\n演员基弗·萨瑟兰因涉嫌袭击网约车司机被捕。\n\n基弗·萨瑟兰在成长过程中并不知道父亲唐纳德的成功。",
+      "highlights": [
+        {
+          "word": "facing charges",
+          "meaning": "面临指控"
+        },
+        {
+          "word": "battery",
+          "meaning": "殴打罪"
+        },
+        {
+          "word": "self-defence",
+          "meaning": "自卫"
+        },
+        {
+          "word": "driving under the influence",
+          "meaning": "酒后驾车"
+        }
+      ],
+      "titleZh": "演员基弗·萨瑟兰因涉嫌袭击优步司机面临指控"
+    },
+    {
+      "category": "管理思想",
+      "source": "McKinsey Insights",
+      "title": "Pricing to win in corporate and commercial banking",
+      "summary": "When pricing is done well, it can deepen relationships, improve profitability, and help support a bank’s growth strategy.",
+      "url": "https://www.mckinsey.com/industries/financial-services/our-insights/pricing-to-win-in-corporate-and-commercial-banking",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-3",
+      "translation": "如果定价得当，它可以深化客户关系、提高盈利能力，并有助于支撑银行的增长战略。",
+      "highlights": [
+        {
+          "word": "Pricing",
+          "meaning": "定价"
+        },
+        {
+          "word": "profitability",
+          "meaning": "盈利能力"
+        },
+        {
+          "word": "growth strategy",
+          "meaning": "增长战略"
+        }
+      ],
+      "titleZh": "在企业和商业银行领域通过定价赢得竞争"
+    },
+    {
+      "category": "港媒科技",
+      "source": "SCMP Tech",
+      "title": "China’s lifestyle app Rednote quietly makes AI push with Dots models",
+      "summary": "Rednote is best known as a Chinese lifestyle app for travel itineraries, health tips and shopping inspiration. But on Hugging Face, its open-source AI models have quietly amassed nearly 11 million downloads, making the Shanghai-based firm an unlikely participant in the global AI race. Known domestically as Xiaohongshu, the company is driving that push through Dots Studio, its artificial intelligence division, and its AI search platform Dots – a name it happens to share with US start-up OpenAI’s...",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3379950/chinas-lifestyle-app-rednote-quietly-makes-ai-push-dots-models",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-4",
+      "translation": "小红书最为人熟知的是一款提供旅游攻略、健康建议和购物灵感的中国生活方式应用程序。但在Hugging Face上，其开源人工智能模型已悄然累计获得近1100万次下载，使这家总部位于上海的公司成为全球人工智能竞赛中一个出人意料的参与者。\n\n该公司在中国国内被称为Xiaohongshu，正通过其人工智能部门Dots Studio以及人工智能搜索平台Dots来推动这一发展——这个名字恰好与美国初创公司OpenAI的……雷同。",
+      "highlights": [
+        {
+          "word": "lifestyle app",
+          "meaning": "生活方式应用程序"
+        },
+        {
+          "word": "open-source AI models",
+          "meaning": "开源人工智能模型"
+        },
+        {
+          "word": "global AI race",
+          "meaning": "全球人工智能竞赛"
+        },
+        {
+          "word": "artificial intelligence division",
+          "meaning": "人工智能部门"
+        }
+      ],
+      "titleZh": "中国生活方式应用小红书悄然借助Dots模型进军人工智能领域"
+    },
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "Police place BYD Electronic executive in custody; firm says not related to business",
+      "summary": "A senior executive at BYD Electronic, the Hong Kong-listed subsidiary of Chinese electric vehicle giant BYD, has been placed in criminal custody by Chinese police, with the company saying the matter was unrelated to its business affairs. The company identified the executive as Jiang Xiangrong, an executive director and member of two board committees, in an announcement on Thursday, saying it became aware of his detention on Wednesday. “As at the date of this announcement, based on the...",
+      "url": "https://www.scmp.com/business/article/3380048/police-place-byd-electronic-executive-custody-firm-says-not-related-business",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-5",
+      "translation": "中国电动汽车巨头比亚迪在港上市的子公司比亚迪电子的一名高管已被中国警方依法刑事拘留，该公司表示此事件与其业务无关。\n\n该公司周四在一份公告中确认该高管为执行董事兼两个董事会委员会成员蒋向荣，并称其于周三获悉该拘留事宜。“截至本公告日期，基于……”",
+      "highlights": [
+        {
+          "word": "criminal custody",
+          "meaning": "刑事拘留"
+        },
+        {
+          "word": "subsidiary",
+          "meaning": "子公司"
+        },
+        {
+          "word": "executive director",
+          "meaning": "执行董事"
+        }
+      ],
+      "titleZh": "警方对比亚迪电子高管采取刑事拘留；公司称与业务无关"
+    }
+  ],
+  "vocab": [],
+  "paragraph": {
+    "id": "p-2027-01-01",
+    "date": "2027-01-01",
+    "cat": "今日长段",
+    "title": "2026 was the year that AI became impossible to ignore",
+    "text": "Meta CEO Mark Zuckerberg holds his phone and speaks to an AI agent during the Meta Connect conference, Wednesday, Sept. 23, 2026, in Menlo Park, Calif. Jeff Chiu/AP hide caption.\n\nSign up for NPR's Up First morning newsletter for the stories you need to start your day.\n\n2026 was the year that artificial intelligence left the lab and became real in ways that we could no longer ignore. It was a year of major advances in AI — and flashing warning signs for the future.\n\nMeta, OpenAI, Google and xAI all launched consumer-facing AI agents, or systems, designed to autonomously perform real-world tasks, while Apple unveiled an AI-enabled version of its digital personal assistant Siri.\n\nThese agents are marketed as a kind of digital helper — bots that can take on some of life's more mundane tasks. Meta CEO Mark Zuckerberg explained the kind of things Meta's Muse agent is capable of doing when he introduced his own personalized agent, which he named after a Roman general, at a company conference in September.",
+    "translation": "2026年是人工智能（AI）让人无法忽视的一年。标题：2026年9月23日星期三，在加州门洛帕克举行的Meta Connect会议上，Meta首席执行官马克·扎克伯格拿着手机与一个AI代理交谈。杰夫·邱/美联社 隐藏图片说明。\n\n注册NPR的“Up First”早间新闻简报，获取开启一天所需的故事。\n\n2026年是人工智能走出实验室、以我们再也无法忽视的方式成为现实的一年。这一年，AI取得了重大进展，同时也为未来亮起了闪烁的警示灯。\n\nMeta、OpenAI、Google和xAI都推出了面向消费者的AI代理（即旨在自主执行现实世界任务的系统），而苹果则推出了其数字个人助手Siri的AI赋能版本。\n\n这些代理被作为一种数字助手进行营销——它们是可以承担生活中一些琐碎任务的机器人。Meta首席执行官马克·扎克伯格在9月份的一次公司会议上介绍他以一位罗马将军命名的个性化代理时，解释了Meta的Muse代理能够做的事情。",
+    "connectors": [
+      "while",
+      "as",
+      "when"
+    ],
+    "source": "NPR News",
+    "url": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai"
+  },
+  "dialogue": {
+    "id": "dlg-2027-01-01",
+    "date": "2027-01-01",
+    "title": "Integrating AI Into Daily Operations",
+    "scene": "Two colleagues discussing how to adopt n",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Have you noticed how rapidly our competitors are adopting AI tools this year?",
+        "zh": "你注意到今年我们的竞争对手采用人工智能工具的速度有多快吗？"
+      },
+      {
+        "speaker": "B",
+        "role": "Tech Lead",
+        "en": "Definitely. After the major breakthroughs, ignoring artificial intelligence is simply no longer an option.",
+        "zh": "确实。在经历了重大突破之后，忽视人工智能已经不再是一种选择了。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "I completely agree with you. We need to integrate these automated solutions into our workflow immediately.",
+        "zh": "我完全同意你的看法。我们需要立即将这些自动化解决方案整合到我们的工作流程中。"
+      },
+      {
+        "speaker": "B",
+        "role": "Tech Lead",
+        "en": "That makes total sense. Let us schedule a workshop next week to evaluate the best platforms available.",
+        "zh": "这非常合情合理。我们安排下周开个工作坊，来评估目前最好的平台。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Great idea. Please prepare a brief presentation highlighting the potential efficiency gains for our team.",
+        "zh": "好主意。请准备一份简短的演示文稿，突出展示能为我们团队带来的潜在效率提升。"
+      },
+      {
+        "speaker": "B",
+        "role": "Tech Lead",
+        "en": "I will get on that right away and share the preliminary agenda by Friday afternoon.",
+        "zh": "我马上着手处理，并在周五下午之前分享初步的议程。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2027-01-01-1",
+      "dir": "zh2en",
+      "source": "人工智能在2026年彻底爆发，成为所有人无法忽视的存在。",
+      "reference": "2026 was the year that AI exploded and became impossible for everyone to ignore.",
+      "keywords": [
+        "人工智能",
+        "无法忽视",
+        "彻底爆发"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-2",
+      "dir": "zh2en",
+      "source": "中国生活方式应用小红书悄然推出基于Dots模型的AI功能。",
+      "reference": "China's lifestyle app Rednote quietly makes an AI push with Dots models.",
+      "keywords": [
+        "生活方式应用",
+        "悄然推出",
+        "模型"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-3",
+      "dir": "en2zh",
+      "source": "Pricing strategies must be carefully structured to win in the highly competitive commercial banking sector.",
+      "reference": "必须仔细构建定价策略，才能在竞争激烈的商业银行领域中赢得胜利。",
+      "keywords": [
+        "pricing strategies",
+        "commercial banking",
+        "competitive"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "科学文化",
       "source": "NPR News",
@@ -172,106 +407,7 @@
         }
       ],
       "titleZh": "分析师称香港预计2027年将进一步加息，资金成本将上升"
-    }
-  ],
-  "vocab": [],
-  "paragraph": {
-    "id": "p-2027-01-01",
-    "date": "2027-01-01",
-    "cat": "今日长段",
-    "title": "The U.S. raises tariffs on vehicles and auto parts from Canada to 35%",
-    "text": "WINDSOR, CANADA - APRIL 1: A car hauler truck makes its way to the Ambassador Bridge to cross into the United States at Detroit on April 1, 2025 in Windsor, Canada. Bill Pugliano/Getty Images hide caption\n\nStay up to date with our Up First newsletter, sent every weekday morning.\n\nIn a proclamation issued on New Year's Eve, President Trump said the U.S. would raise the tariff on vehicles and auto parts imported from Canada to 35%.\n\nTrump first threatened a higher tariff rate in a Truth Social post in August, after months of trade negotiations between the U.S. and Canada fell apart. At the time, he said they would rise to 50%.In the Dec. 31 proclamation, Trump wrote: \"Canada has been ripping us off for years, but we won't allow it to continue any longer. They want to make a Deal, and we're getting close to making one that's GREAT for the U.S.A. but, if the TARIFFS on Canada are removed, they will have no interest in being at \"the negotiating table\" any longer, and will view us, as they have for many decades, as FOOLS.\"",
-    "translation": "温莎，加拿大——4月1日：2025年4月1日，在加拿大温莎，一辆汽车运输卡车正驶向大使桥，准备经底特律进入美国。比尔·普利亚诺/盖蒂图片社 隐藏图片说明\n\n通过我们每个工作日早晨发送的“第一时间”（Up First）简报，了解最新动态。\n\n在除夕夜发布的一份公告中，特朗普总统表示，美国将把从加拿大进口的汽车和汽车零部件的关税提高到35%。\n\n在美国和加拿大之间长达数月的贸易谈判破裂后，特朗普最初在8月份的一篇“真相社交”（Truth Social）贴文中威胁要提高关税税率。当时，他说关税将上升到50%。在12月31日的公告中，特朗普写道：“多年来加拿大一直在敲诈我们，但我们不会再允许这种情况继续下去了。他们想达成一项协议，我们正接近达成一项对美国来说非常棒的协议，但是，如果取消对加拿大的关税，他们将不再有兴趣留在‘谈判桌’上，并会像几十年来那样把我们视为‘傻瓜’。”",
-    "connectors": [
-      "after",
-      "At the time",
-      "if",
-      "but"
-    ],
-    "source": "NPR News",
-    "url": "https://www.npr.org/2026/12/31/nx-s1-6069851/us-canada-auto-tariffs-35-percent"
-  },
-  "dialogue": {
-    "id": "dlg-2027-01-01",
-    "date": "2027-01-01",
-    "title": "Navigating the New Auto Tariffs",
-    "scene": "A supply chain manager discussing the im",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "David",
-        "role": "Supply Chain Director",
-        "en": "Have you seen the latest update regarding the U.S. raising tariffs on Canadian auto parts to thirty-five percent?",
-        "zh": "你看到关于美国将加拿大汽车零部件关税提高到百分之三十五的最新消息了吗？"
-      },
-      {
-        "speaker": "Li Mei",
-        "role": "Operations Manager",
-        "en": "Yes, it came as a huge shock. This policy shift is definitely going to disrupt our current cross-border logistics strategy.",
-        "zh": "是的，这太让人震惊了。这一政策转变肯定会打乱我们目前的跨境物流战略。"
-      },
-      {
-        "speaker": "David",
-        "role": "Supply Chain Director",
-        "en": "We need to act fast and evaluate how this will affect our overall component sourcing costs this quarter.",
-        "zh": "我们需要迅速行动，评估这会如何影响我们本季度的整体零部件采购成本。"
-      },
-      {
-        "speaker": "Li Mei",
-        "role": "Operations Manager",
-        "en": "I completely agree. I will schedule an emergency meeting with our procurement team to explore alternative suppliers immediately.",
-        "zh": "我完全同意。我将立即安排与采购团队召开紧急会议，探讨替代供应商。"
-      },
-      {
-        "speaker": "David",
-        "role": "Supply Chain Director",
-        "en": "That sounds like a solid plan. Please make sure to prepare a detailed financial impact report before Friday.",
-        "zh": "听起来是个稳妥的计划。请确保在周五之前准备好一份详细的财务影响报告。"
-      },
-      {
-        "speaker": "Li Mei",
-        "role": "Operations Manager",
-        "en": "Consider it done. I will have the preliminary figures ready for our executive review session tomorrow morning.",
-        "zh": "包在我身上。我会在明天早上的高管评审会议前准备好初步数据。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2027-01-01-1",
-      "dir": "zh2en",
-      "source": "美国将加拿大汽车及零部件关税提高至35%。",
-      "reference": "The U.S. raises tariffs on vehicles and auto parts from Canada to 35%.",
-      "keywords": [
-        "tariffs",
-        "auto parts",
-        "raises tariffs"
-      ]
     },
-    {
-      "id": "tr-2027-01-01-2",
-      "dir": "zh2en",
-      "source": "特朗普签署了一项禁止涉战死预测市场赌博的法案。",
-      "reference": "Trump signs ban on prediction market gambling involving war and death.",
-      "keywords": [
-        "prediction market",
-        "signs ban",
-        "gambling"
-      ]
-    },
-    {
-      "id": "tr-2027-01-01-3",
-      "dir": "en2zh",
-      "source": "Despite a massive payout of 276 million pounds for the boss, the company's profits fell significantly.",
-      "reference": "尽管老板获得了2.76亿英镑的巨额薪酬，但公司利润却大幅下降。",
-      "keywords": [
-        "payout",
-        "profits fall",
-        "massive payout"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "港媒商业",
       "source": "SCMP Business",
