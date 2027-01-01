@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#F4EDE0" />
+  <meta name="theme-color" content="#f5efe3" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="开口" />
@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;700;800&family=IM+Fell+English:ital@0;1&display=swap" />
   <link rel="stylesheet" href="css/app.css" />
   <script src="js/confetti.browser.min.js" defer></script>
   <style>
@@ -214,14 +214,39 @@
     .np-editorial-sheet.np-unified::after {
       opacity: 0.16;
     }
+    html, body {
+      background-color: #f5efe3;
+    }
+    .header-stationery {
+      background: #f5efe3 !important;
+      background-image: none !important;
+    }
+    .bottom-nav {
+      background: #f5efe3 !important;
+      border-top: 1px solid #d5cab6 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .app-shell.brief-mode .bottom-nav {
+      background: #e8e2d4 !important;
+      border-top: 1px solid #c6bba7 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
     .font-dispatch-masthead {
-      font-family: 'Pirata One', 'IM Fell English', 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.15rem, 9.8vw, 3.35rem);
+      font-family: 'Grenze Gotisch', 'IM Fell English', Georgia, serif;
+      font-size: clamp(2.15rem, 9.6vw, 3.35rem);
       line-height: 1.05;
-      letter-spacing: 0.015em;
-      font-weight: 400;
+      letter-spacing: 0.01em;
+      font-weight: 700;
       color: #1b1916;
       white-space: nowrap;
+    }
+    .np-highlight-box {
+      background: rgba(139, 46, 36, 0.045);
+      border: 1px solid rgba(139, 46, 36, 0.28);
+      border-left: 3px solid #8b2e24;
+      color: #2f2a24;
     }
     .np-source-link {
       display: inline-flex;
@@ -259,7 +284,7 @@
           <p class="font-hand text-[13px] text-[#5C5248] leading-tight mt-0.5" id="headerSubtitle">开口 · 日常与商务双流利</p>
         </div>
         <button id="headerStreakBtn" type="button" class="sticker-tag tilt-r bg-[#FDF2F2] text-[#B42318] border-[#B42318]/40 px-2.5 py-1 active:scale-95 transition shadow-sm">
-          <span class="font-hand text-[14px] font-bold">🔥 <span id="headerStreakNum">0</span>天</span>
+          <span class="font-hand text-[14px] font-bold inline-flex items-center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8b2e24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-1.5px;margin-right:2px;"><path d="M12 22c4.2 0 7-2.8 7-6.8 0-3.2-2.2-5.6-3.7-7.7-.4-.6-1.3-.3-1.4.4-.2 1.5-.9 2.6-1.8 3.2.1-3.1-1.3-6.1-3.8-8.1-.5-.4-1.3 0-1.2.7.2 2.4-.7 4.7-2.3 6.6C3.7 12.1 5 14 5 15.2 5 19.2 7.8 22 12 22z" fill="rgba(139,46,36,0.16)"/><path d="M12 22c1.9 0 3.2-1.3 3.2-3.1 0-1.5-.9-2.7-2.1-3.6-1.2.9-2.3 2.1-2.3 3.6 0 1.8 1.3 3.1 3.2 3.1z" fill="rgba(139,46,36,0.28)" stroke="none"/></svg><span id="headerStreakNum">0</span>天</span>
         </button>
       </div>
       <div class="double-rule"></div>
@@ -320,7 +345,7 @@
 
   <script>
     // Inline SVG icons to avoid tofu boxes (□) under Latin-only subset webfonts
-    const APP_VERSION = 'v31';
+    const APP_VERSION = 'v32';
     const APP_UPDATED = '2027-01-01';
     const ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     const ICON_SPARKLE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/></svg>';
@@ -3615,6 +3640,26 @@
       });
     }
 
+    function formatBriefNoteHtml(raw) {
+      const txt = String(raw || '').trim();
+      if (!txt) return '';
+      const parts = txt.split(/\s*[·•]\s*/).filter(Boolean);
+      const body = parts.map(part => {
+        const m = part.match(/^([^:：]+[:：])\s*(.*)$/);
+        if (m) {
+          return `<span class='font-bold text-[#8b2e24]'>${escapeHtml(m[1])}</span> <span class='text-[#2f2a24]'>${escapeHtml(m[2])}</span>`;
+        }
+        return `<span class='text-[#2f2a24]'>${escapeHtml(part)}</span>`;
+      }).join(`<span class='mx-1.5 text-[#8b2e24]/55'>·</span>`);
+      return `<span class='text-[#8b2e24] mr-1 inline-flex align-middle'>${ICON_NOTE}</span>${body}`;
+    }
+
+    function updateThemeColor(tab) {
+      const color = tab === 'brief' ? '#e8e2d4' : '#f5efe3';
+      let meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', color);
+    }
+
     function renderBrief() {
       const news = SCMP_DATA.filter(x => x.isLive);
       const words = IELTS_DATA.filter(x => x.isLive);
@@ -3638,7 +3683,7 @@
           ${n.titleZh ? `<div class='text-[14px] font-bold text-[#5C5248] leading-snug mb-2.5'>${escapeHtml(n.titleZh)}</div>` : ''}
           <p class='font-editorial text-[15px] leading-[1.78] text-[#1F1B18] mb-2.5 lead ${isLead ? 'lead-drop' : ''}'>${renderTapText(n.sentence || '', n.phrase || '', 'card')}</p>
           ${n.translation ? `<p class='text-[13.5px] text-[#5C5248] leading-relaxed mb-2.5 pt-2 border-t border-dashed border-[#D5C9B4]'>${escapeHtml(n.translation)}</p>` : ''}
-          ${n.note ? `<div class='text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded border border-[#1B5E3A]/20 mb-2.5 leading-relaxed'>${ICON_NOTE} ${escapeHtml(n.note)}</div>` : ''}
+          ${n.note ? `<div class='np-highlight-box text-[12.5px] px-2.5 py-1.5 rounded-sm mb-2.5 leading-relaxed'>${formatBriefNoteHtml(n.note)}</div>` : ''}
           <div class='flex flex-wrap items-center gap-2'>
             <button type='button' data-brief-speak='${n.id}' onclick="speakBriefItem('${n.id}')" aria-label='${isSpeaking ? '停止朗读' : '朗读这条新闻'}' class='px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center ${isSpeaking ? 'btn-crimson' : 'btn-paper'}'>${isSpeaking ? (ICON_AUDIO_PLAYING + '<span class="ml-1">停止</span>') : (ICON_AUDIO + '<span class="ml-1">听原文</span>')}</button>
             <button type='button' onclick="openShadowWithItem('${n.id}','scmp')" class='px-3.5 py-2 rounded-xl btn-journal-mic text-xs font-bold'>${ICON_MIC}<span>跟读这条</span></button>
@@ -3730,10 +3775,10 @@
             <span>精选 ${news.length || 0} 条原声</span>
           </div>
           ${news.length ? `
-          <div class='paper-card rounded-xl p-3 mb-4 bg-[#FEF9EC] border-[#D8C7A2]'>
+          <div class='rounded-xl p-3 mb-4 bg-[#1b1916]/[0.03] border border-[#b7ac99]'>
             <div class='flex items-center justify-between gap-2 mb-2'>
               <div id='podcastStatusText' class='text-[12px] font-bold text-[#1F1B18] truncate'>${ui.podcastActive && news[ui.podcastIdx] ? ((ui.podcastPlaying ? '正在播放 ' : '已暂停 ') + (ui.podcastIdx + 1) + '/' + news.length + ' · ' + escapeHtml(news[ui.podcastIdx].titleZh || news[ui.podcastIdx].title || '')) : ('今日播客 · ' + news.length + ' 条原声简报')}</div>
-              <button id='podcastSpeedBtn' type='button' onclick='cyclePodcastSpeed()' aria-label='切换播放倍速' class='shrink-0 px-2 py-0.5 rounded bg-[#FCF9F2] border border-[#CBBFA9] text-[11px] font-bold text-[#5C5248]'>${formatPodcastSpeed(ui.podcastSpeed || 1.0)}</button>
+              <button id='podcastSpeedBtn' type='button' onclick='cyclePodcastSpeed()' aria-label='切换播放倍速' class='shrink-0 px-2 py-0.5 rounded bg-transparent border border-[#b7ac99] text-[11px] font-bold text-[#4A4036]'>${formatPodcastSpeed(ui.podcastSpeed || 1.0)}</button>
             </div>
             <div class='w-full h-1.5 rounded-full bg-[#E5D9C3] overflow-hidden mb-2.5'>
               <div id='podcastProgressBar' class='h-full bg-[#B42318] rounded-full transition-all duration-150' style='width:${Math.max(0, Math.min(100, ui.podcastProgress || 0))}%'></div>
@@ -4428,7 +4473,6 @@
             `).join('')}
             <span class='text-[11px] text-[#8C7F70] truncate'>${deck.length} 张${dueCount ? ' · 待复习 ' + dueCount : ''}</span>
           </div>
-          <span class='font-hand text-[12px] text-[#9A3412] shrink-0'>${rankInfo.current.icon} Lv.${rankInfo.current.level} · ${streak}天</span>
         </div>
 
         <div class='flex gap-1.5 overflow-x-auto no-scrollbar filter-scroll-fade pb-2 mb-1'>
@@ -5494,6 +5538,7 @@
       container.classList.toggle('brief-scroll', ui.tab === 'brief');
       const shellEl = document.getElementById('appShell');
       if (shellEl) shellEl.classList.toggle('brief-mode', ui.tab === 'brief');
+      updateThemeColor(ui.tab);
       if (ui.tab === 'today') container.innerHTML = renderToday();
       else if (ui.tab === 'brief') container.innerHTML = renderBrief();
       else if (ui.tab === 'phrases') container.innerHTML = renderPhrases();
