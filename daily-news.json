@@ -1,8 +1,210 @@
 {
   "updatedAt": "2027-01-01",
-  "generatedAt": "2027-01-01T16:46:53+08:00",
+  "generatedAt": "2027-01-01T18:05:28+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+      "summary": "US President Donald Trump has said there was \"nothing imminent\" planned against Iran following reports he was considering renewed strikes against the country.\n\nWhen questioned by reporters at his Mar-a-Lago resort in Florida he expressed frustration with Tehran, which he accused of \"misbehaving\".\n\nOn Thursday, Iranian Foreign Minister Abbas Araghchi warned that his country's armed forces were \"locked and loaded to confront any new aggression\".\n\nThe US and Israel launched a joint attack on Iran in February that killed Supreme Leader Ayatollah Ali Khamenei and started a war that spread quickly across the Middle East and killed thousands of people.\n\nWhile all-out hostilities have ended, the US and Iran continue to exchange intermittent strikes.\n\nDiplomatic efforts to end the conflict have repeatedly stalled.\n\nThe US and Iran reached a preliminary agreement to end the war and reopen the Strait of Hormuz in June, however it collapsed within weeks after Iran resumed its missile and drone attacks on commercial vessels and the US reinstated its naval blockade of Iranian ports.\n\nThe New York Times, Axios and Wall Street Journal all reported that President Trump met his national security team on Wednesday to discuss whether to resume major combat operations against Iran.\n\nWhen asked about the reports at a New Year's Eve event on Thursday, Trump said \"well I wouldn't tell you, if I was gonna be doing it, so, but they're misbehaving\".\n\n\"I never talk about strikes. But they are misbehaving,\" he added, without elaborating.\n\nEarlier on Thursday, Araghchi told a news conference \"do not threaten us. We are ready for war, more ready than any time before\".\n\nThe conference was held at the site of a Shajareh Tayyebeh Primary School in the southern town of Minab.\n\nMore than 150 people, including 120 children, were killed in what Iranian authorities and UN investigators say was a US missile strike on the first day of the war on 28 February.\n\nAccording to the emir of Qatar's office, Emir Sheikh Tamim bin Hamad Al Thani and Trump spoke by phone on Thursday about efforts to de-escalate tensions, contain the regional conflict and ensure freedom of navigation at sea.\n\nNo immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
+      "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-1",
+      "translation": "美国总统唐纳德·特朗普在有报道称他正考虑对该国重新发动打击后表示，针对伊朗“没有迫在眉睫”的计划。\n\n当他在佛罗里达州海湖庄园被记者问及此事时，他对德黑兰表达了不满，指责其“行为不端”。\n\n周四，伊朗外长阿巴斯·阿拉格齐警告称，该国武装部队已“箭在弦上，准备应对任何新的侵略”。\n\n美国和以色列今年2月对伊朗发动了一场联合袭击，导致最高领袖阿亚图拉·阿里·哈梅内伊身亡，并引发了一场迅速蔓延至整个中东地区、夺走数千人生命的战争。\n\n尽管全面敌对行动已经结束，但美伊两国仍在断断续续地互袭。\n\n结束冲突的外交努力一再陷入停滞。\n\n美伊两国于6月达成了一项旨在结束战争并重新开放霍尔木兹海峡的初步协议，然而在伊朗恢复对商船的导弹和无人机袭击、美国恢复对伊朗港口的海上封锁后，该协议在几周内便告破裂。\n\n《纽约时报》、Axios新闻网和《华尔街日报》均报道称，特朗普总统于周三会见了国家安全团队，讨论是否恢复针对伊朗的大规模作战行动。\n\n周四在出席一场跨年活动被问及这些报道时，特朗普表示：“嗯，如果我要这么做，我是不会告诉你的，所以……但他们的确在行为不端。”\n\n他补充道：“我从不谈论打击。但他们行为不端，”并未过多阐述。\n\n周四早些时候，阿拉格齐在记者会上表示：“不要威胁我们。我们已经准备好战争，比以往任何时候都准备得更充分。”\n\n该记者会是在南部城镇米纳卜的沙贾雷·塔伊贝小学遗址举行的。\n\n据伊朗官方和联合国调查人员称，在2月28日战争爆发的第一天，一起美国导弹袭击事件导致150多人丧生，其中包括120名儿童。\n\n据卡塔尔埃米尔办公室称，埃米尔谢赫·塔米姆·本·哈马德·阿勒萨尼与特朗普于周四通了电话，双方讨论了缓和紧张局势、遏制地区冲突以及确保海上航行自由的努力。\n\n在与埃森科特会晤后，特朗普称对伊朗暂无进一步军事行动计划",
+      "highlights": [
+        {
+          "word": "imminent",
+          "meaning": "迫在眉睫的，即将来临的"
+        },
+        {
+          "word": "misbehaving",
+          "meaning": "行为不端，表现不乖"
+        },
+        {
+          "word": "locked and loaded",
+          "meaning": "箭在弦上，准备就绪"
+        },
+        {
+          "word": "de-escalate tensions",
+          "meaning": "缓和紧张局势"
+        }
+      ],
+      "titleZh": "特朗普在有关其正权衡打击伊朗的报道后表示：没有“迫在眉睫”的计划"
+    },
+    {
+      "category": "商业财经",
+      "source": "BBC Business",
+      "title": "Energy bills rise for millions as higher prices kick in",
+      "summary": "Higher energy bills have kicked in for millions of households with charities warning that many will struggle to pay - despite extra government support.\n\nRegulator Ofgem's new price cap has now taken effect, pushing up the cost of domestic energy by 26% for those on variable tariffs in England, Scotland and Wales.\n\nThe rising costs, which come as temperatures dip, reflect the higher price of wholesale gas, caused primarily by the impact of the Iran war.\n\nThe government will start making one-off £100 payments to more than 20 million households from Monday but charities say debt and illness could rise.\n\n\"With several cold months still ahead of us, people struggling to make ends meet face the prospect of even higher bills when they can least afford them,\" said Matt Hartley, from National Debtline.\n\nHe said clients who had contacted the debt advice charity and were behind on their energy bills typically owed £2,505 - a 12% rise from a year earlier.\n\nThe level of increase on somebody's bill depends on how much energy a household uses, with estimates from the industry suggesting it could be as much as £80 extra a month from January until the start of April.\n\nA household using a typical amount of energy in England, Scotland and Wales and paying by direct debit, would see their annual bill rise from £1,723 to £2,166 if the increase was sustained for a year, Ofgem said.\n\nThe latest forecast by energy consultancy Cornwall Insight suggests the price cap will fall in April but by less than 1%. Any forecasts beyond that are highly speculative.\n\nRebecca in Somerset told BBC Radio 4's Today programme that the household bill increases she was facing were \"devasting\".\n\nShe said she had been told by her energy supplier that her monthly bill would rise from £260 to £310 – but only if she takes the best package on offer. If she goes onto a standard tariff, it would increase to £350 a month. Meanwhile, her fixed rate mortgage is coming up for renewal and that cost will rise by £260 a month.\n\n\"I am on my own. I am single, divorced,\" she said. \"In terms of the proportion of my income these take, it is massive, there's nothing left and I'm working two jobs and I don't know where I'm going to find the money.\"\n\nShould I fix my energy bill? Four things to consider as prices soar.\n\nWill I get the £100 energy payment and when will I receive it?\n\nThe Bank of England has warned that the interest rate could increase in February after holding off raising it from 4% in December.\n\nA rise would affect people coming off fixed-rate mortgages as well as those with credit cards. But it also means a higher return for savers - if banks pass on the rate.\n\nAdvisers say many billpayers are expected to dip into savings to cover the increased charges in the coming months, while millions have already cut back on energy use. A relatively mild winter so far has helped limit some energy costs but a cold spell is expected just as prices rise.\n\nPritesh Patel and his wife Nisha, from Leicestershire, said: \"We have a family, two young kids, we need the heating to be on. Our wages aren't going up by 26%.\n\n\"It's worrying for everybody and it is going to be tough in January, but we have to do everything we can to combat that.\"\n\nHe described support from the government as a \"sticking plaster\", but Chancellor John Healey said the £100 payment would help with energy bill pressures.\n\n\"Government can't remove all the pressures, it can't solve the problems,\" Healey said.\n\n\"But these things are a sign of a government willing to give breathing space to households where we can.\"\n\nThe money will go to about 20 million households in council tax bands A to D in England, external, with an identical scheme operating in Wales, external, and a slightly expanded version in Scotland.\n\nFor most people, the money will be transferred automatically into the bank account they use for council tax direct debit payments.\n\nCampaigners and the industry trade body have questioned the choice of recipients for this financial support, arguing that a larger payment should be targeted more precisely at those in greater need.\n\nEnergy UK, which represents suppliers, said the payment as well as the ongoing VAT cut on electricity bills was \"well intentioned but poorly targeted\".\n\n\"Households are effectively paying more for their energy than at the height of the 2022-23 crisis. This means government, industry and customers must work together this winter and beyond,\" said the organisation's chief executive Dhara Vyas.\n\n\"Energy is an essential service, and suppliers are taking that responsibility seriously.\"\n\nSuppliers offer financial support as well as other help including more energy efficient white goods and free electric blankets, but urge anyone struggling to pay their bill to contact them as early as possible.\n\nThe warm home discount will take an additional £150 off bills for six million households on benefits this winter, and millions of pensioners are also receiving the winter fuel payment.\n\nOfgem is consulting on plans to write off some unmanageable debt built up in recent years by some struggling households.\n\nThe new price cap came into force on 1 January and sets a maximum price for each unit of energy, not the total bill, in England, Scotland and Wales. Energy is regulated differently in Northern Ireland.\n\nThose on fixed deals are unaffected until the end of their term and still receive the £100 support payment, but for those on variable tariffs it means:\n\nFor electricity, average unit prices have gone up from 26.32p per kilowatt-hour to 32.69p. The electricity price is often pegged to gas, owing to gas-fired generation.\n\nGas has increased from 7.97p per kilowatt-hour to 10.96p, higher than in the wake of the invasion of Ukraine.\n\nDaily standing charges are now 54.77p for electricity and 29.65p for gas.\n\nThe cap is set every three months, based on the costs faced by suppliers as well as the cost of running the energy system.",
+      "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-2",
+      "translation": "随着更高价格的生效，数百万家庭的能源账单已经上涨，慈善机构警告称，尽管有额外的政府援助，许多人仍将难以支付账单。\n\n监管机构英国天然气和电力市场办公室（Ofgem）的新价格上限现已生效，使得英格兰、苏格兰和威尔士采取浮动资费用户的国内能源成本推高了26%。\n\n气温骤降之际，不断上升的成本反映了批发天然气价格的上涨，这主要由伊朗战争的影响所致。\n\n政府将从周一开始向2,000多万家庭发放100英镑的一次性补贴，但慈善机构表示，债务和疾病可能会增加。\n\n“在我们前方还有几个寒冷的月份，那些勉强维持生计的人们正面临着在最无力承担时账单却更高的前景，”英国国家债务热线（National Debtline）的马特·哈特利（Matt Hartley）表示。\n\n他说，那些联系过这家债务咨询慈善机构且能源账单逾期的客户平均欠款2,505英镑——比前一年增加了12%。\n\n个人账单的上涨幅度取决于家庭使用的能源数量，行业估计显示，从1月到4月初，每月额外支出可能高达80英镑。\n\nOfgem表示，在英格兰、苏格兰和威尔士使用典型用电量并通过直接借记（direct debit）付款的家庭，如果这一涨幅持续一年，其年度账单将从1,723英镑升至2,166英镑。\n\n能源咨询公司康沃尔洞察（Cornwall Insight）的最新预测表明，价格上限将在4月下降，但降幅将小于1%。此后的任何预测都具有高度的投机性。\n\n萨 Somerset郡的丽贝卡（Rebecca）对BBC广播四台的《今日》节目表示，她所面临的家庭账单上涨是“毁灭性的”。\n\n她说，她的能源供应商告诉她，她的月账单将从260英镑涨到310英镑——但这前提是她选择提供的最优套餐。如果她转为标准资费，每月将涨到350英镑。与此同时，她的固定利率抵押贷款即将续签，该成本将每月增加260英镑。\n\n“我一个人住。我是单身，离异，”她说。“就这些支出占我收入的比例而言，这是巨大的，所剩无几，而且我打两份工，我不知道去哪里找钱。”\n\n我应该固定我的能源账单吗？价格飙升时需要考虑的四个问题。\n\n我会得到100英镑的能源补贴吗？何时能收到？\n\n英格兰银行（央行）警告称，在12月维持4%的利率不变后，可能会在2月提高利率。\n\n利率上升将影响即将结束固定利率抵押贷款的人以及持有信用卡的人。但这也意味着储蓄者能获得更高的回报——如果银行将利率传导下去的话。\n\n顾问们表示，预计许多缴费者将在未来几个月动用储蓄来支付增加的费用，而数百万消费者已经削减了能源使用。迄今为止相对温和的冬季有助于限制部分能源成本，但预计随着价格上涨，寒潮将随之而来。\n\n来自莱斯特郡的普里什·帕特尔（Pritesh Patel）和他的妻子尼莎（Nisha）说：“我们有一个家庭，两个小孩子，我们需要开暖气。我们的工资并没有上涨26%。”\n\n“这对每个人来说都很担忧，1月将会很艰难，但我们必须尽一切努力来应对。”\n\n他将政府的支持描述为“创可贴”，但财政大臣约翰·希利（John Healey）表示，100英镑的补贴将有助于缓解能源账单的压力。\n\n“政府无法消除所有的压力，也无法解决所有问题，”希利说。\n\n“但这些事情表明，政府愿意在力所能及的范围内为家庭提供喘息空间。”\n\n这笔资金将发放给英格兰A至D级地方议会税（council tax）类别的约2,000万家庭，威尔士也在实行类似的计划，苏格兰则有一个略微扩展的版本。\n\n对大多数人来说，这笔钱将自动转入他们用于支付地方议会税直接借记的银行账户中。\n\n活动人士和行业贸易机构对这笔财政支持的接受对象提出了质疑，他们认为更大金额的补贴应该更精准地发放给最需要帮助的人。\n\n代表供应商的英国能源（Energy UK）表示，这笔补贴以及对电费持续减免的增值税是“出于好意但定位不准”。\n\n“家庭实际上为能源支付的费用比2022-2023年危机最高峰时还要高。这意味着政府、行业和消费者必须在这个冬天及以后共同努力，”该组织首席执行官达拉·维亚斯（Dhara Vyas）说。\n\n“能源是一项必不可少的服务，供应商正在认真对待这一责任。”\n\n供应商提供财务支持以及其他帮助，包括更具能效的白色家电和免费电热毯，但敦促任何在支付账单时遇到困难的人尽早与他们联系。\n\n温暖家庭补贴（warm home discount）将在今年冬天为六百万享受福利的家庭的账单再减免150英镑，数百万退休人员也正在领取冬季取暖补贴。\n\nOfgem正在就注销近年来一些陷入困境的家庭积累的一些无法偿还的债务的计划征求意见。\n\n新的价格上限于1月1日生效，它规定了英格兰、苏格兰和威尔士每单位能源的最高价格，而不是总账单。北爱尔兰的能源监管方式有所不同。\n\n采取固定资费协议的人在合同期结束前不受影响，并且仍然会收到100英镑的支持补贴，但对于浮动资费的用户来说，这意味着：\n\n对于电力，平均单位价格从每千瓦时26.32便士上升到32.69便士。由于燃气发电，电价通常与天然气挂钩。\n\n天然气价格从每千瓦时7.97便士上涨到10.96便士，高于乌克兰战争爆发后的水平。\n\n现在的每日基本固定费率（standing charges）为：电力54.77便士，天然气29.65便士。\n\n价格上限每三个月根据供应商面临的成本以及运营能源系统的成本设定一次。",
+      "highlights": [
+        {
+          "word": "price cap",
+          "meaning": "价格上限"
+        },
+        {
+          "word": "variable tariffs",
+          "meaning": "浮动资费"
+        },
+        {
+          "word": "standing charges",
+          "meaning": "基本固定费率"
+        }
+      ],
+      "titleZh": "能源价格上涨冲击数百万人，账单随之增加"
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "Morning news brief",
+      "summary": "Trump is weighing new attacks on Iran, Taiwan pushes back against Trump's remarks suggesting the island as a part of China, Federal planning commission votes to approve several of Trump's DC projects.",
+      "url": "https://www.npr.org/2027/01/01/nx-s1-6090557/morning-news-brief",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-3",
+      "translation": "特朗普正在权衡针对伊朗的新打击，台湾回击了特朗普暗示该岛是中国一部分的言论，联邦规划委员会投票批准了特朗普在华盛顿特区的几个项目。",
+      "highlights": [
+        {
+          "word": "weighing new attacks",
+          "meaning": "权衡新的打击"
+        },
+        {
+          "word": "pushes back against",
+          "meaning": "回击，反击"
+        },
+        {
+          "word": "planning commission",
+          "meaning": "规划委员会"
+        }
+      ],
+      "titleZh": "早间新闻简报"
+    },
+    {
+      "category": "港媒经济",
+      "source": "SCMP Economy",
+      "title": "Made to order: Shanghai Disney teams up with another tourism college on talent training",
+      "summary": "An increasing number of Chinese colleges are offering tailor-made talent through “order-based” programmes in cooperation with employers to improve graduates’ employment prospects in a tough job market. In the latest example, a tourism college in eastern China’s Zhejiang province has launched a programme in collaboration with Shanghai Disney Resort to offer customised talent to the tourism giant’s operation in the financial centre’s Pudong New Area. Under the programme, students from the Tourism...",
+      "url": "https://www.scmp.com/economy/china-economy/article/3380056/made-order-shanghai-disney-teams-another-tourism-college-talent-training",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-4",
+      "translation": "在严峻的就业市场中，越来越多的中国高校通过与用人单位合作开展“订单式”项目来提供量身定制的人才，以改善毕业生的就业前景。\n\n作为最新的一个例子，中国东部浙江省的一所旅游学院与上海迪士尼度假区合作推出了一个项目，为这家旅游巨头位于该金融中心浦东新区的运营提供定制人才。\n\n在该项目下，来自旅游……的学子们",
+      "highlights": [
+        {
+          "word": "order-based",
+          "meaning": "订单式的"
+        },
+        {
+          "word": "employment prospects",
+          "meaning": "就业前景"
+        },
+        {
+          "word": "customised talent",
+          "meaning": "定制人才"
+        }
+      ],
+      "titleZh": "按需培养：上海迪士尼与又一所旅游学院合作开展人才培养"
+    }
+  ],
+  "vocab": [],
+  "paragraph": {
+    "id": "p-2027-01-01",
+    "date": "2027-01-01",
+    "cat": "今日长段",
+    "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+    "text": "US President Donald Trump has said there was \"nothing imminent\" planned against Iran following reports he was considering renewed strikes against the country.\n\nWhen questioned by reporters at his Mar-a-Lago resort in Florida he expressed frustration with Tehran, which he accused of \"misbehaving\".\n\nOn Thursday, Iranian Foreign Minister Abbas Araghchi warned that his country's armed forces were \"locked and loaded to confront any new aggression\".\n\nThe US and Israel launched a joint attack on Iran in February that killed Supreme Leader Ayatollah Ali Khamenei and started a war that spread quickly across the Middle East and killed thousands of people.\n\nWhile all-out hostilities have ended, the US and Iran continue to exchange intermittent strikes.\n\nDiplomatic efforts to end the conflict have repeatedly stalled.\n\nThe US and Iran reached a preliminary agreement to end the war and reopen the Strait of Hormuz in June, however it collapsed within weeks after Iran resumed its missile and drone attacks on commercial vessels and the US reinstated its naval blockade of Iranian ports.\n\nThe New York Times, Axios and Wall Street Journal all reported that President Trump met his national security team on Wednesday to discuss whether to resume major combat operations against Iran.",
+    "translation": "美国总统唐纳德·特朗普表示，在有报道称他正在考虑对伊朗进行新一轮打击之后，目前没有针对伊朗的“迫在眉睫”的计划。\n\n当他在佛罗里达州海湖庄园被记者问及此事时，他对德黑兰表达了不满，并指责其“表现不端”。\n\n周四，伊朗外长阿巴斯·阿拉格齐警告称，该国武装部队已经“箭在弦上，准备迎战任何新的侵略”。\n\n美国和以色列于2月对伊朗发动了一次联合袭击，炸死了最高领袖阿亚图拉·阿里·哈梅内伊，并引发了一场迅速蔓延至整个中东并夺走数千人生命的战争。\n\n尽管全面敌对行动已经结束，但美国和伊朗仍在断断续续地互相进行打击。\n\n结束冲突的外交努力一再陷入僵局。\n\n美国和伊朗于6月达成了一项旨在结束战争并重新开放霍尔木兹海峡的初步协议，然而在伊朗恢复对商船的导弹和无人机袭击以及美国恢复对伊朗港口的 海军封锁后，该协议在几周内便告破裂。\n\n《纽约时报》、Axios新闻网和《华尔街日报》均报道称，特朗普总统于周三会见了其国家安全团队，以讨论是否恢复针对伊朗的大规模作战行动。",
+    "connectors": [
+      "however",
+      "while",
+      "after"
+    ],
+    "source": "BBC World",
+    "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss"
+  },
+  "dialogue": {
+    "id": "dlg-2027-01-01",
+    "date": "2027-01-01",
+    "title": "Discussing Geopolitical Stability",
+    "scene": "Two colleagues are discussing the mornin",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "Did you see the latest headlines about the situation in the Middle East this morning?",
+        "zh": "你看到今天早上关于中东局势的最新新闻了吗？"
+      },
+      {
+        "speaker": "B",
+        "role": "Financial Analyst",
+        "en": "Yes, I read that Trump mentioned there are no imminent strikes planned against Iran for now.",
+        "zh": "看了，我读到特朗普提到目前没有计划对伊朗采取任何迫在眉睫的打击。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "That is a relief because any sudden escalation would definitely cause a lot of market volatility.",
+        "zh": "这让人松了一口气，因为任何突然的升级肯定都会引起大量的市场波动。"
+      },
+      {
+        "speaker": "B",
+        "role": "Financial Analyst",
+        "en": "Exactly, our clients were quite worried about how oil prices might affect their logistics costs this quarter.",
+        "zh": "没错，我们的客户非常担心油价可能会如何影响他们本季度的物流成本。"
+      },
+      {
+        "speaker": "A",
+        "role": "Project Manager",
+        "en": "We should probably keep monitoring the situation closely even if things seem stable at the moment.",
+        "zh": "即使目前情况看起来很稳定，我们也应该继续密切关注局势的发展。"
+      },
+      {
+        "speaker": "B",
+        "role": "Financial Analyst",
+        "en": "I agree, staying informed helps us manage risks and provide better advice to our international partners.",
+        "zh": "我同意，保持消息灵通有助于我们管理风险，并为国际合作伙伴提供更好的建议。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2027-01-01-1",
+      "dir": "zh2en",
+      "source": "随着新一轮电价上涨政策生效，数百万普通家庭的能源开销将大幅增加。",
+      "reference": "As the latest round of electricity price hikes takes effect, energy bills for millions of households will rise substantially.",
+      "keywords": [
+        "take effect / kick in",
+        "energy bills",
+        "price hike"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-2",
+      "dir": "zh2en",
+      "source": "该主题乐园与高校携手，共同探索“订单式”文旅人才培养模式。",
+      "reference": "The theme park has teamed up with universities to explore a made-to-order training model for tourism talent.",
+      "keywords": [
+        "team up with",
+        "made-to-order / customized training",
+        "talent development"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-3",
+      "dir": "en2zh",
+      "source": "The president clarified that no military action was imminent, downplaying recent media reports that his administration was weighing preemptive airstrikes.",
+      "reference": "总统澄清目前并无迫在眉睫的军事行动，淡化了近期关于其政府正在考虑先发制人空袭的媒体报道。",
+      "keywords": [
+        "imminent",
+        "downplay reports",
+        "weigh airstrikes"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "科学文化",
       "source": "NPR News",
@@ -139,105 +341,7 @@
         }
       ],
       "titleZh": "警方对比亚迪电子高管采取刑事拘留；公司称与业务无关"
-    }
-  ],
-  "vocab": [],
-  "paragraph": {
-    "id": "p-2027-01-01",
-    "date": "2027-01-01",
-    "cat": "今日长段",
-    "title": "2026 was the year that AI became impossible to ignore",
-    "text": "Meta CEO Mark Zuckerberg holds his phone and speaks to an AI agent during the Meta Connect conference, Wednesday, Sept. 23, 2026, in Menlo Park, Calif. Jeff Chiu/AP hide caption.\n\nSign up for NPR's Up First morning newsletter for the stories you need to start your day.\n\n2026 was the year that artificial intelligence left the lab and became real in ways that we could no longer ignore. It was a year of major advances in AI — and flashing warning signs for the future.\n\nMeta, OpenAI, Google and xAI all launched consumer-facing AI agents, or systems, designed to autonomously perform real-world tasks, while Apple unveiled an AI-enabled version of its digital personal assistant Siri.\n\nThese agents are marketed as a kind of digital helper — bots that can take on some of life's more mundane tasks. Meta CEO Mark Zuckerberg explained the kind of things Meta's Muse agent is capable of doing when he introduced his own personalized agent, which he named after a Roman general, at a company conference in September.",
-    "translation": "2026年是人工智能（AI）让人无法忽视的一年。标题：2026年9月23日星期三，在加州门洛帕克举行的Meta Connect会议上，Meta首席执行官马克·扎克伯格拿着手机与一个AI代理交谈。杰夫·邱/美联社 隐藏图片说明。\n\n注册NPR的“Up First”早间新闻简报，获取开启一天所需的故事。\n\n2026年是人工智能走出实验室、以我们再也无法忽视的方式成为现实的一年。这一年，AI取得了重大进展，同时也为未来亮起了闪烁的警示灯。\n\nMeta、OpenAI、Google和xAI都推出了面向消费者的AI代理（即旨在自主执行现实世界任务的系统），而苹果则推出了其数字个人助手Siri的AI赋能版本。\n\n这些代理被作为一种数字助手进行营销——它们是可以承担生活中一些琐碎任务的机器人。Meta首席执行官马克·扎克伯格在9月份的一次公司会议上介绍他以一位罗马将军命名的个性化代理时，解释了Meta的Muse代理能够做的事情。",
-    "connectors": [
-      "while",
-      "as",
-      "when"
-    ],
-    "source": "NPR News",
-    "url": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai"
-  },
-  "dialogue": {
-    "id": "dlg-2027-01-01",
-    "date": "2027-01-01",
-    "title": "Integrating AI Into Daily Operations",
-    "scene": "Two colleagues discussing how to adopt n",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Have you noticed how rapidly our competitors are adopting AI tools this year?",
-        "zh": "你注意到今年我们的竞争对手采用人工智能工具的速度有多快吗？"
-      },
-      {
-        "speaker": "B",
-        "role": "Tech Lead",
-        "en": "Definitely. After the major breakthroughs, ignoring artificial intelligence is simply no longer an option.",
-        "zh": "确实。在经历了重大突破之后，忽视人工智能已经不再是一种选择了。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "I completely agree with you. We need to integrate these automated solutions into our workflow immediately.",
-        "zh": "我完全同意你的看法。我们需要立即将这些自动化解决方案整合到我们的工作流程中。"
-      },
-      {
-        "speaker": "B",
-        "role": "Tech Lead",
-        "en": "That makes total sense. Let us schedule a workshop next week to evaluate the best platforms available.",
-        "zh": "这非常合情合理。我们安排下周开个工作坊，来评估目前最好的平台。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Great idea. Please prepare a brief presentation highlighting the potential efficiency gains for our team.",
-        "zh": "好主意。请准备一份简短的演示文稿，突出展示能为我们团队带来的潜在效率提升。"
-      },
-      {
-        "speaker": "B",
-        "role": "Tech Lead",
-        "en": "I will get on that right away and share the preliminary agenda by Friday afternoon.",
-        "zh": "我马上着手处理，并在周五下午之前分享初步的议程。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2027-01-01-1",
-      "dir": "zh2en",
-      "source": "人工智能在2026年彻底爆发，成为所有人无法忽视的存在。",
-      "reference": "2026 was the year that AI exploded and became impossible for everyone to ignore.",
-      "keywords": [
-        "人工智能",
-        "无法忽视",
-        "彻底爆发"
-      ]
     },
-    {
-      "id": "tr-2027-01-01-2",
-      "dir": "zh2en",
-      "source": "中国生活方式应用小红书悄然推出基于Dots模型的AI功能。",
-      "reference": "China's lifestyle app Rednote quietly makes an AI push with Dots models.",
-      "keywords": [
-        "生活方式应用",
-        "悄然推出",
-        "模型"
-      ]
-    },
-    {
-      "id": "tr-2027-01-01-3",
-      "dir": "en2zh",
-      "source": "Pricing strategies must be carefully structured to win in the highly competitive commercial banking sector.",
-      "reference": "必须仔细构建定价策略，才能在竞争激烈的商业银行领域中赢得胜利。",
-      "keywords": [
-        "pricing strategies",
-        "commercial banking",
-        "competitive"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "科学文化",
       "source": "NPR News",
