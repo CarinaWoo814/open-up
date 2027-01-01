@@ -3046,7 +3046,10 @@
         return ui.homeDeckCache;
       }
 
-      const pool = buildFullHomePool();
+      // The swipe deck is for speaking practice: colloquial business/life English.
+      // Raw news articles stay in the briefing page, so they are excluded here
+      // unless the learner explicitly picks the news filter.
+      const pool = f === 'all' ? buildFullHomePool().filter(x => x.kind !== 'news') : buildFullHomePool();
       let deck;
       if (f !== 'all') {
         deck = pool.filter(x => x.sourceHint === f);
