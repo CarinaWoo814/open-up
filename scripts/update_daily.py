@@ -725,6 +725,27 @@ def clean_zh_fields(out):
     return dropped
 
 
+def expand_news_with_ai(item, api_key, models):
+    """The article page could not be fetched, so turn the short RSS excerpt into a
+    readable news paragraph using ONLY the facts we already have."""
+    prompt = (
+        'You are a news editor. Expand the headline and excerpt below into ONE '
+        'English news paragraph of 150-220 words. Use ONLY the facts given, add no '
+        'new facts, and write in a clear neutral news style (no colloquialisms).\n'
+        'Headline: ' + item['title'] + '\n'
+        'Excerpt: ' + item['summary'] + '\n\n'
+        'Return strict JSON with keys {"body": "...", "translation": "..."} where '
+        'translation is the Simplified Chinese translation of the paragraph. '
+        'Return ONLY valid JSON. All Chinese text must be Simplified Chinese, never Korean or Japanese.'
+    )
+    parsed, _ = call_gemini(prompt, api_key, models)
+    body = (parsed.get('body') or '').strip()
+    words = len(body.split())
+    if not (120 <= words <= 320):
+        return None
+    return {'body': body, 'translation': (parsed.get('translation') or '').strip()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
@@ -741,6 +762,9 @@ def main():
 
     known_urls = {x.get('url') for x in (existing.get('latest', []) + existing.get('archive', [])) if x.get('url')}
     known_titles = {norm_title(x.get('title')) for x in (existing.get('latest', []) + existing.get('archive', []))}
+
+    api_key = os.environ.get('GEMINI_API_KEY', '').strip()
+    models = model_candidates(api_key) if api_key else []
 
     picked = []
     overlong_pool = []
@@ -808,7 +832,8 @@ def main():
             print('[ok-complete-long] picked intact (%d/%d, %d words, %s): %s | %s' % (
                 len(picked), MAX_DAILY_ITEMS, wc, origin, cand.get('source', ''), (cand.get('title') or '')[:55]
             ))
-    # Last-resort fallback: never leave the daily briefing completely empty if sites blocked page fetches
+    # Fallback: the article page could not be fetched. Use the RSS excerpt, and when
+    # it is too short to read comfortably let Gemini expand it (facts unchanged).
     if len(picked) < MAX_DAILY_ITEMS and fallback_pool:
         for cand in fallback_pool:
             if len(picked) >= MAX_DAILY_ITEMS:
@@ -818,20 +843,35 @@ def main():
             if norm_title(cand.get('title')) in known_titles:
                 continue
             cand.pop('content_body', None)
-            cand['summary'] = clean_excerpt(cand.get('summary') or '', max_chars=2500)
-            if not cand['summary']:
+            excerpt = clean_excerpt(cand.get('summary') or '', max_chars=2500)
+            if not excerpt:
                 continue
-            if len(cand['summary'].split()) < MIN_FALLBACK_WORDS:
+            body = excerpt
+            origin = 'rss-excerpt'
+            if len(excerpt.split()) < MIN_FALLBACK_WORDS and api_key and len(excerpt.split()) >= 20:
+                try:
+                    exp = expand_news_with_ai(dict(cand, summary=excerpt), api_key, models)
+                except Exception as exc:
+                    print('[warn] expand failed: %s' % exc)
+                    exp = None
+                if exp:
+                    body = exp['body']
+                    origin = 'ai-expanded'
+                    if exp.get('translation'):
+                        cand['translation'] = exp['translation']
+            if len(body.split()) < MIN_FALLBACK_WORDS:
                 print('[skip] fallback too short (%d words): %s | %s' % (
-                    len(cand['summary'].split()), cand.get('source', ''), (cand.get('title') or '')[:55]))
+                    len(body.split()), cand.get('source', ''), (cand.get('title') or '')[:55]))
                 continue
+            cand['summary'] = body
+            cand['origin'] = origin
             picked.append(cand)
             if cand.get('url'):
                 known_urls.add(cand['url'])
             known_titles.add(norm_title(cand.get('title')))
-            print('[fallback] picked RSS excerpt (%d/%d, %d words): %s | %s' % (
-                len(picked), MAX_DAILY_ITEMS, len(cand['summary'].split()), cand.get('source', ''), (cand.get('title') or '')[:55]
-            ))
+            print('[fallback] picked %s (%d/%d, %d words): %s | %s' % (
+                origin, len(picked), MAX_DAILY_ITEMS, len(body.split()),
+                cand.get('source', ''), (cand.get('title') or '')[:55]))
     for idx, cand in enumerate(picked, 1):
         cand['date'] = today
         cand['id'] = 'n-' + today + '-' + str(idx)
