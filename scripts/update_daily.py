@@ -42,6 +42,7 @@ MAX_ARTICLE_WORDS = 900      # long articles are trimmed at a paragraph boundary
 MIN_FALLBACK_WORDS = 80      # RSS-excerpt fallbacks shorter than this are skipped
 ALLOW_FEWER_ITEMS = True     # 4 consistent items beat 6 uneven ones
 MAX_ARCHIVE_DAYS = 365
+MIN_ARTICLE_WORDS = 100          # below this an article is treated as too short
 ARCHIVE_SUMMARY_WORDS = 60        # archive keeps a short excerpt, never the full article
 ARCHIVE_TRANSLATION_CHARS = 150   # same for the stored translation
 MAX_ARCHIVE_ITEMS = 120           # hard cap so daily-news.json cannot grow without bound
@@ -254,7 +255,7 @@ def trim_to_words(text, max_words=220):
     return trim_paragraphs_to_words(paras, max_words=max_words)
 
 
-def extract_article_paragraphs(page_html, min_words=150):
+def extract_article_paragraphs(page_html, min_words=MIN_ARTICLE_WORDS):
     """Parse HTML and return clean paragraphs (preferring <article>/<main> if >= min_words)."""
     parser = _ArticleParagraphParser()
     parser.feed(page_html or '')
@@ -291,7 +292,7 @@ def format_complete_paragraphs(paragraphs):
     return '\n\n'.join(out_parts).strip()
 
 
-def extract_article_body_from_html(page_html, min_words=150, max_words=1000, allow_over=False):
+def extract_article_body_from_html(page_html, min_words=MIN_ARTICLE_WORDS, max_words=1000, allow_over=False):
     """Extract naturally COMPLETE verbatim article text without slicing mid-article."""
     paras = extract_article_paragraphs(page_html, min_words=min_words)
     full_text = format_complete_paragraphs(paras)
@@ -305,7 +306,7 @@ def extract_article_body_from_html(page_html, min_words=150, max_words=1000, all
     return full_text
 
 
-def fetch_article_body(url, min_words=150, max_words=1000, allow_over=True):
+def fetch_article_body(url, min_words=MIN_ARTICLE_WORDS, max_words=1000, allow_over=True):
     """Fetch a web article URL and return its FULL, unclipped English body text."""
     if not url or not url.startswith(('http://', 'https://')):
         return ''
@@ -362,11 +363,11 @@ def fetch_feed(category, source, url, limit=3):
             raw_desc = item.findtext('description') or ''
             raw_content = item.findtext(content_ns) or ''
             desc = strip_html(raw_desc)
-            content_body = extract_article_body_from_html(raw_content, min_words=150, max_words=1000, allow_over=True) if raw_content else ''
+            content_body = extract_article_body_from_html(raw_content, min_words=MIN_ARTICLE_WORDS, max_words=1000, allow_over=True) if raw_content else ''
             if not content_body and raw_content:
                 # Plain text content:encoded fallback (only if naturally complete, NO truncation markers!)
                 plain = strip_html(raw_content)
-                if len(plain.split()) >= 150 and not _looks_truncated(plain):
+                if len(plain.split()) >= MIN_ARTICLE_WORDS and not _looks_truncated(plain):
                     content_body = plain
             link = (item.findtext('link') or '').strip()
             if _usable(title, desc or content_body):
@@ -758,7 +759,7 @@ def main():
             origin = 'rss-fulltext'
             if not full_text or _looks_truncated(full_text):
                 origin = 'page-fetch'
-                full_text = fetch_article_body(cand.get('url', ''), min_words=150, max_words=1000, allow_over=True)
+                full_text = fetch_article_body(cand.get('url', ''), min_words=MIN_ARTICLE_WORDS, max_words=1000, allow_over=True)
             if not full_text or _looks_truncated(full_text):
                 print('[skip] short/truncated/blocked article: %s | %s' % (source, (cand.get('title') or '')[:55]))
                 fallback_pool.append(cand)
@@ -766,7 +767,7 @@ def main():
             wc = len(full_text.split())
             if wc > MAX_ARTICLE_WORDS:
                 trimmed = trim_to_words(full_text, max_words=MAX_ARTICLE_WORDS)
-                if trimmed and not _looks_truncated(trimmed) and len(trimmed.split()) >= 150:
+                if trimmed and not _looks_truncated(trimmed) and len(trimmed.split()) >= MIN_ARTICLE_WORDS:
                     print('[trim] %d -> %d words at a paragraph boundary: %s | %s' % (
                         wc, len(trimmed.split()), source, (cand.get('title') or '')[:55]))
                     full_text = trimmed
@@ -788,7 +789,7 @@ def main():
             found_for_feed = True
             break
         if not found_for_feed:
-            print('[info] no 150-1000w complete item accepted from %s' % source)
+            print('[info] no %d-%dw complete item accepted from %s' % (MIN_ARTICLE_WORDS, MAX_ARTICLE_WORDS, source))
     # If fewer than MAX_DAILY_ITEMS fit 150-1000w, keep the shortest COMPLETE >1000w article(s) untouched!
     if len(picked) < MAX_DAILY_ITEMS and overlong_pool:
         # Prefer hotter/higher-ranked lead stories first, then shortest complete length (untouched!)
