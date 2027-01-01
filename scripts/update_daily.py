@@ -258,17 +258,46 @@ def extract_article_paragraphs(page_html, min_words=150):
     return body
 
 
-def extract_article_body_from_html(page_html, min_words=150, max_words=1000):
-    """Extract clean verbatim article text from HTML string; return '' if below min_words."""
+TRUNCATION_MARKER_RE = re.compile(
+    r'(?:\[\s*(?:\.{3}|…)\s*\]|\.{3}|…|read\s+more|continue\s+reading|click\s+here\s+to\s+read)\s*$',
+    re.I
+)
+
+
+def _looks_truncated(text):
+    t = (text or '').strip()
+    if not t:
+        return True
+    return bool(TRUNCATION_MARKER_RE.search(t[-120:]))
+
+
+def format_complete_paragraphs(paragraphs):
+    """Join ALL clean paragraphs intact without ever chopping mid-article."""
+    out_parts = []
+    clean_list = [p.strip() for p in paragraphs if (p or '').strip()]
+    for i, p in enumerate(clean_list):
+        if i < len(clean_list) - 1 and p[-1] not in '.!?:"”’)]':
+            p = p + '.'
+        out_parts.append(p)
+    return '\n\n'.join(out_parts).strip()
+
+
+def extract_article_body_from_html(page_html, min_words=150, max_words=1000, allow_over=False):
+    """Extract naturally COMPLETE verbatim article text without slicing mid-article."""
     paras = extract_article_paragraphs(page_html, min_words=min_words)
-    total_words = sum(len(p.split()) for p in paras)
+    full_text = format_complete_paragraphs(paras)
+    total_words = len(full_text.split())
     if total_words < min_words:
         return ''
-    return trim_paragraphs_to_words(paras, max_words=max_words)
+    if _looks_truncated(full_text):
+        return ''
+    if not allow_over and total_words > max_words:
+        return ''
+    return full_text
 
 
-def fetch_article_body(url, min_words=150, max_words=1000):
-    """Fetch a web article URL and extract verbatim English body text (150-1000 words)."""
+def fetch_article_body(url, min_words=150, max_words=1000, allow_over=True):
+    """Fetch a web article URL and return its FULL, unclipped English body text."""
     if not url or not url.startswith(('http://', 'https://')):
         return ''
     try:
@@ -300,11 +329,11 @@ def fetch_article_body(url, min_words=150, max_words=1000):
             page_html = raw.decode(charset, errors='replace')
         except LookupError:
             page_html = raw.decode('utf-8', errors='replace')
-        body = extract_article_body_from_html(page_html, min_words=min_words, max_words=max_words)
+        body = extract_article_body_from_html(page_html, min_words=min_words, max_words=max_words, allow_over=allow_over)
         if not body:
             paras = extract_article_paragraphs(page_html, min_words=min_words)
             wc = sum(len(p.split()) for p in paras)
-            print('[info] article too short (%d words < %d): %s' % (wc, min_words, url[:80]))
+            print('[info] article too short or truncated (%d words): %s' % (wc, url[:80]))
         return body
     except Exception as exc:
         print('[warn] article fetch failed: %s (%s)' % (url[:90], exc))
@@ -324,12 +353,12 @@ def fetch_feed(category, source, url, limit=3):
             raw_desc = item.findtext('description') or ''
             raw_content = item.findtext(content_ns) or ''
             desc = strip_html(raw_desc)
-            content_body = extract_article_body_from_html(raw_content, min_words=150, max_words=1000) if raw_content else ''
+            content_body = extract_article_body_from_html(raw_content, min_words=150, max_words=1000, allow_over=True) if raw_content else ''
             if not content_body and raw_content:
-                # Plain text content:encoded fallback
+                # Plain text content:encoded fallback (only if naturally complete, NO truncation markers!)
                 plain = strip_html(raw_content)
-                if len(plain.split()) >= 150:
-                    content_body = _trim_at_sentence_before_words(plain, 1000)
+                if len(plain.split()) >= 150 and not _looks_truncated(plain):
+                    content_body = plain
             link = (item.findtext('link') or '').strip()
             if _usable(title, desc or content_body):
                 items.append({'category': category, 'source': source, 'title': title,
@@ -704,39 +733,64 @@ def main():
     known_titles = {norm_title(x.get('title')) for x in (existing.get('latest', []) + existing.get('archive', []))}
 
     picked = []
+    overlong_pool = []
     fallback_pool = []
     for category, source, url in FEEDS:
         if len(picked) >= MAX_DAILY_ITEMS:
             break
-        feed_items = fetch_feed(category, source, url, limit=6)
+        feed_items = fetch_feed(category, source, url, limit=3)
         found_for_feed = False
-        for cand in feed_items:
+        for rank_idx, cand in enumerate(feed_items):
             if cand['url'] and cand['url'] in known_urls:
                 continue
             if norm_title(cand['title']) in known_titles:
                 continue
             full_text = (cand.pop('content_body', '') or '').strip()
             origin = 'rss-fulltext'
-            if not full_text:
+            if not full_text or _looks_truncated(full_text):
                 origin = 'page-fetch'
-                full_text = fetch_article_body(cand.get('url', ''), min_words=150, max_words=1000)
-            if not full_text:
-                print('[skip] short/blocked article: %s | %s' % (source, (cand.get('title') or '')[:55]))
+                full_text = fetch_article_body(cand.get('url', ''), min_words=150, max_words=1000, allow_over=True)
+            if not full_text or _looks_truncated(full_text):
+                print('[skip] short/truncated/blocked article: %s | %s' % (source, (cand.get('title') or '')[:55]))
                 fallback_pool.append(cand)
+                continue
+            wc = len(full_text.split())
+            if wc > 1000:
+                print('[defer] over 1000w (%d words, kept intact, NOT clipped): %s | %s' % (wc, source, (cand.get('title') or '')[:55]))
+                cand['summary'] = full_text
+                overlong_pool.append((rank_idx, wc, origin, cand))
                 continue
             cand['summary'] = full_text
             picked.append(cand)
             if cand['url']:
                 known_urls.add(cand['url'])
             known_titles.add(norm_title(cand['title']))
-            print('[ok] picked (%d/%d, %d words, %s): %s | %s' % (
-                len(picked), MAX_DAILY_ITEMS, len(full_text.split()), origin, source, (cand.get('title') or '')[:55]
+            print('[ok] picked (%d/%d, %d words complete, %s): %s | %s' % (
+                len(picked), MAX_DAILY_ITEMS, wc, origin, source, (cand.get('title') or '')[:55]
             ))
             found_for_feed = True
             break
         if not found_for_feed:
-            print('[info] no full-text item accepted from %s' % source)
-    # Fallback: never leave the daily briefing completely empty if sites blocked page fetches
+            print('[info] no 150-1000w complete item accepted from %s' % source)
+    # If fewer than MAX_DAILY_ITEMS fit 150-1000w, keep the shortest COMPLETE >1000w article(s) untouched!
+    if len(picked) < MAX_DAILY_ITEMS and overlong_pool:
+        # Prefer hotter/higher-ranked lead stories first, then shortest complete length (untouched!)
+        overlong_pool.sort(key=lambda t: (t[0], t[1]))
+        for rank_idx, wc, origin, cand in overlong_pool:
+            if len(picked) >= MAX_DAILY_ITEMS:
+                break
+            if cand.get('url') and cand['url'] in known_urls:
+                continue
+            if norm_title(cand.get('title')) in known_titles:
+                continue
+            picked.append(cand)
+            if cand.get('url'):
+                known_urls.add(cand['url'])
+            known_titles.add(norm_title(cand['title']))
+            print('[ok-complete-long] picked intact (%d/%d, %d words, %s): %s | %s' % (
+                len(picked), MAX_DAILY_ITEMS, wc, origin, cand.get('source', ''), (cand.get('title') or '')[:55]
+            ))
+    # Last-resort fallback: never leave the daily briefing completely empty if sites blocked page fetches
     if len(picked) < MAX_DAILY_ITEMS and fallback_pool:
         for cand in fallback_pool:
             if len(picked) >= MAX_DAILY_ITEMS:
