@@ -3621,68 +3621,27 @@
       return normPhrase(keyPhrase).split(' ').some(part => part === norm);
     }
 
+    // Every word is tappable, nothing is highlighted.
     function renderTapText(text, keyPhrase, ctx) {
-      const map = keywordMap();
-      const phrases = phraseList();
       const parts = String(text || '').split(/(\s+)/);
-      const wordIdx = [];
-      parts.forEach((t, i) => { if (t && !/^\s+$/.test(t)) wordIdx.push(i); });
-      const out = parts.slice();
-      const wrap = (from, to, isPhrase) => {
-        const raw = parts.slice(from, to + 1).join('');
-        const lead = raw.match(/^[^A-Za-z0-9']+/);
-        const trail = raw.match(/[^A-Za-z0-9']+$/);
-        const leadStr = lead ? lead[0] : '';
-        const trailStr = trail ? trail[0] : '';
-        const core = raw.slice(leadStr.length, raw.length - trailStr.length);
-        out[from] = leadStr + `<button type='button' data-w='${escapeHtml(core)}'${isPhrase ? " data-ph='1'" : ''} data-src='${ctx || 'card'}' onclick="onTapWordEl(this)" class='card-word'>${escapeHtml(core)}</button>` + trailStr;
-        for (let i = from + 1; i <= to; i++) out[i] = '';
-      };
-      let wi = 0;
-      while (wi < wordIdx.length) {
-        let matchedLen = 0;
-        for (const ph of phrases) {
-          const n = ph.split(' ').length;
-          if (n < 2 || wi + n > wordIdx.length) continue;
-          const raw = parts.slice(wordIdx[wi], wordIdx[wi + n - 1] + 1).join('');
-          if (normPhrase(raw) === ph) { matchedLen = n; break; }
-        }
-        if (matchedLen) {
-          wrap(wordIdx[wi], wordIdx[wi + matchedLen - 1], true);
-          wi += matchedLen;
-          continue;
-        }
-        const tok = parts[wordIdx[wi]];
-        const norm = normToken(tok);
-        const asPhrase = normPhrase(tok);
-        const single = asPhrase && map.has(asPhrase) && asPhrase.includes(' ');
-        const isHit = single || (norm && norm.length >= 3 && !SIMPLE_WORDS.has(norm) && (map.has(norm) || keyPhraseHit(keyPhrase, norm)));
-        if (isHit) wrap(wordIdx[wi], wordIdx[wi], single);
-        wi++;
-      }
+      const out = [];
+      parts.forEach(tok => {
+        if (!tok || /^\s+$/.test(tok)) { out.push(tok); return; }
+        out.push(`<span role='button' tabindex='0' data-w='${escapeHtml(tok)}' data-src='${ctx || 'card'}' onclick="onTapWordEl(this)" style='cursor:pointer'>${escapeHtml(tok)}</span>`);
+      });
       return out.join('');
     }
-
-
     function onTapWordEl(el) {
       const raw = el.getAttribute('data-w') || '';
-      const isPhrase = el.getAttribute('data-ph') === '1';
       const src = el.getAttribute('data-src') || 'card';
-      let info;
-      if (isPhrase) {
-        const m = keywordMap().get(normPhrase(raw));
-        info = m ? { word: m.word, def: m.def } : { word: raw, def: '' };
-      } else {
-        info = lookupWord(raw);
-      }
+      const key = normPhrase(raw);
+      if (!key) return;
+      const target = src === 'phrase' ? 'phraseWord' : 'cardWord';
+      if (ui[target] && normPhrase(ui[target].word) === key) { ui[target] = null; render(); return; }
+      const hit = keywordMap().get(key);
+      const info = hit ? { word: hit.word, def: hit.def, ipa: hit.ipa } : lookupWord(raw);
       if (!info) return;
-      if (src === 'phrase') {
-        if (ui.phraseWord && ui.phraseWord.word === info.word) ui.phraseWord = null;
-        else ui.phraseWord = info;
-      } else {
-        if (ui.cardWord && ui.cardWord.word === info.word) ui.cardWord = null;
-        else ui.cardWord = info;
-      }
+      ui[target] = info;
       render();
     }
     function ratingRowHtml(id) {
