@@ -42,6 +42,9 @@ MAX_ARTICLE_WORDS = 900      # long articles are trimmed at a paragraph boundary
 MIN_FALLBACK_WORDS = 80      # RSS-excerpt fallbacks shorter than this are skipped
 ALLOW_FEWER_ITEMS = True     # 4 consistent items beat 6 uneven ones
 MAX_ARCHIVE_DAYS = 365
+ARCHIVE_SUMMARY_WORDS = 60        # archive keeps a short excerpt, never the full article
+ARCHIVE_TRANSLATION_CHARS = 150   # same for the stored translation
+MAX_ARCHIVE_ITEMS = 120           # hard cap so daily-news.json cannot grow without bound
 
 FEEDS = [
     ('科学文化', 'NPR News', 'https://feeds.npr.org/1001/rss.xml'),
@@ -896,6 +899,23 @@ def main():
     archive = old_latest + existing.get('archive', [])
     cutoff = (datetime.date.fromisoformat(today) - datetime.timedelta(days=MAX_ARCHIVE_DAYS)).isoformat()
     archive = [x for x in archive if str(x.get('date', '')) >= cutoff]
+
+    # Keep the file small: full article text stays in `latest` only. The archive
+    # keeps title, link, date, a short excerpt and a short translation.
+    slim_archive = []
+    for item in archive:
+        slim = dict(item)
+        slim.pop('content_body', None)
+        words = (slim.get('summary') or '').split()
+        if len(words) > ARCHIVE_SUMMARY_WORDS:
+            slim['summary'] = ' '.join(words[:ARCHIVE_SUMMARY_WORDS]) + ' …'
+        tr = slim.get('translation') or ''
+        if len(tr) > ARCHIVE_TRANSLATION_CHARS:
+            slim['translation'] = tr[:ARCHIVE_TRANSLATION_CHARS] + ' …'
+        slim['words'] = len((slim.get('summary') or '').split())
+        slim_archive.append(slim)
+    slim_archive.sort(key=lambda x: str(x.get('date', '')), reverse=True)
+    archive = slim_archive[:MAX_ARCHIVE_ITEMS]
 
     out = {
         'updatedAt': today,
