@@ -1,6 +1,6 @@
 // Open Up · offline service worker
 // Bump VERSION when you ship a new build so old caches are dropped.
-const VERSION = 'openup-v21';
+const VERSION = 'openup-v24';
 
 const CORE = [
   './',

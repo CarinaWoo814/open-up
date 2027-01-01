@@ -149,6 +149,25 @@
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
     .btn-paper-secondary:active { transform: scale(0.97); background: #F0E6D2; }
+    .btn-journal-mic {
+      background: #FAF3E3;
+      color: #3D3126;
+      border: 1px dashed #B8A389;
+      box-shadow: 0 2px 4px rgba(45, 34, 20, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-journal-mic:hover {
+      background: #F3E8D0;
+      border-color: #9E8568;
+    }
+    .btn-journal-mic:active {
+      transform: scale(0.97);
+      background: #ECE0C6;
+    }
   </style>
 </head>
 <body>
@@ -227,18 +246,18 @@
 
   <script>
     // Inline SVG icons to avoid tofu boxes (□) under Latin-only subset webfonts
-    const APP_VERSION = 'v21';
+    const APP_VERSION = 'v24';
     const APP_UPDATED = '2027-01-01';
     const ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     const ICON_SPARKLE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/></svg>';
     const ICON_NOTE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
     const ICON_STOP = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-1.5px;margin-right:3px;"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
-    const ICON_AUDIO = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-    const ICON_AUDIO_PLAYING = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg>';
+    const ICON_AUDIO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:inline-block;vertical-align:-3px;flex-shrink:0;"><path d="M5 13v-1a7 7 0 0 1 14 0v1" stroke="#C96A53" stroke-width="3.2" stroke-linecap="round"/><path d="M5 13v-1a7 7 0 0 1 14 0v1" stroke="#4A372B" stroke-width="1.35" stroke-linecap="round"/><rect x="3.5" y="12.5" width="4.5" height="6.8" rx="2.2" fill="#FAF3E3" stroke="#4A372B" stroke-width="1.4"/><rect x="5" y="14" width="1.8" height="3.8" rx="0.9" fill="#E2B45A"/><rect x="16" y="12.5" width="4.5" height="6.8" rx="2.2" fill="#FAF3E3" stroke="#4A372B" stroke-width="1.4"/><rect x="17.2" y="14" width="1.8" height="3.8" rx="0.9" fill="#E2B45A"/><path d="M18.8 5.2a3.2 3.2 0 0 1 2.2 2.2" stroke="#E2B45A" stroke-width="1.4" stroke-linecap="round"/><path d="M19.8 2.8a5.4 5.4 0 0 1 3.3 3.3" stroke="#E2B45A" stroke-width="1.25" stroke-linecap="round" opacity="0.85"/></svg>';
+    const ICON_AUDIO_PLAYING = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:inline-block;vertical-align:-3px;flex-shrink:0;"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="#A33B2E" stroke="#4A372B" stroke-width="1.35"/><path d="M3.2 9.5v5" stroke="#E2B45A" stroke-width="1.8" stroke-linecap="round"/><path d="M20.8 9.5v5" stroke="#E2B45A" stroke-width="1.8" stroke-linecap="round"/><path d="M1.2 11v2" stroke="#8FA485" stroke-width="1.5" stroke-linecap="round"/><path d="M22.8 11v2" stroke="#8FA485" stroke-width="1.5" stroke-linecap="round"/></svg>';
     const ICON_AUDIO_MUTED = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M11 5L6 9H3v6h3l5 4V5z"/><line x1="21" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="21" y2="15"/></svg>';
     const ICON_DOWNLOAD = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>';
     const ICON_SHARE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M12 16V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>';
-    const ICON_MIC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="9" y1="21" x2="15" y2="21"/></svg>';
+    const ICON_MIC = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:inline-block;vertical-align:-3px;flex-shrink:0;"><rect x="8.5" y="2.8" width="7" height="11.2" rx="3.5" fill="#FAF3E3" stroke="#4A372B" stroke-width="1.4"/><path d="M8.5 6.3a3.5 3.5 0 0 1 7 0v1.4h-7V6.3z" fill="#E2B45A"/><rect x="8.5" y="9.8" width="7" height="1.8" fill="#8FA485"/><line x1="10.2" y1="7.7" x2="13.8" y2="7.7" stroke="#4A372B" stroke-width="1.1" stroke-linecap="round"/><path d="M5.5 11.4a6.5 6.5 0 0 0 13 0" stroke="#4A372B" stroke-width="1.45" stroke-linecap="round"/><line x1="12" y1="17.9" x2="12" y2="20.8" stroke="#4A372B" stroke-width="1.45" stroke-linecap="round"/><line x1="8.6" y1="20.8" x2="15.4" y2="20.8" stroke="#C96A53" stroke-width="2.1" stroke-linecap="round"/><circle cx="19.2" cy="4.4" r="1.35" fill="#E2B45A"/></svg>';
     // =========================================================================
     // =========================================================================
     // STATIC DATA LOADER (content lives in data/*.json so scripts/update_daily.py
@@ -992,10 +1011,11 @@
 
     async function openSharePosterModal() {
       const spPoster = getStickerProgress();
-      let posterStickerImg = null;
-      if (spPoster.latestUnlocked) {
-        posterStickerImg = await loadStickerImage(spPoster.latestUnlocked.src);
-      }
+      const unlockedStickerItems = spPoster.items.filter(s => s.unlocked);
+      const loadedStickerPairs = (await Promise.all(
+        unlockedStickerItems.map(async s => ({ s, img: await loadStickerImage(s.src) }))
+      )).filter(p => Boolean(p.img));
+      const hasPosterStickers = loadedStickerPairs.length > 0;
       const info = getPosterAchievements();
       const { todayStr, streak, totalDays, clearedToday, badges } = info;
       const r = getRankInfo(state.xp);
@@ -1168,57 +1188,95 @@
         ctx.fillText('今日启程 · 完成 2 关闯关即可盖章', 540, badgeY + 78);
       }
 
-      // Uplifting daily 能量签 quote card
+      // Uplifting daily 能量签 quote card (compact when stickers row is shown below)
+      const quoteY = hasPosterStickers ? 864 : 886;
+      const quoteH = hasPosterStickers ? 248 : 352;
       ctx.fillStyle = '#FCF7EA';
-      ctx.fillRect(102, 886, 876, 352);
+      ctx.fillRect(102, quoteY, 876, quoteH);
       ctx.strokeStyle = '#D5C5A6';
       ctx.lineWidth = 1.8;
-      ctx.strokeRect(102, 886, 876, 352);
+      ctx.strokeRect(102, quoteY, 876, quoteH);
 
-      // Subtle hairline inner quote top accent
       ctx.fillStyle = '#9A3412';
       ctx.textAlign = 'left';
-      ctx.font = 'bold 24px sans-serif';
-      ctx.fillText('今日能量签', 148, 944);
+      ctx.font = 'bold 23px sans-serif';
+      ctx.fillText('今日能量签', 146, quoteY + 46);
       ctx.strokeStyle = '#D5C5A6';
       ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(148, 962); ctx.lineTo(310, 962); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(146, quoteY + 60); ctx.lineTo(298, quoteY + 60); ctx.stroke();
 
-      const quoteMaxW = (posterStickerImg && spPoster.latestUnlocked) ? 620 : 784;
+      const quoteMaxW = 788;
       ctx.fillStyle = '#1F1B18';
-      ctx.font = 'italic 35px Georgia, serif';
-      const afterEn = wrapCanvasText(ctx, `“${q.en}”`, 148, 1020, quoteMaxW, 49, 3);
+      ctx.font = hasPosterStickers ? 'italic 31px Georgia, serif' : 'italic 35px Georgia, serif';
+      const afterEn = wrapCanvasText(ctx, `“${q.en}”`, 146, quoteY + (hasPosterStickers ? 104 : 134), quoteMaxW, hasPosterStickers ? 42 : 49, hasPosterStickers ? 2 : 3);
 
       ctx.fillStyle = '#4A4036';
-      ctx.font = '29px sans-serif';
-      const afterZh = wrapCanvasChars(ctx, q.zh, 148, afterEn + 22, quoteMaxW, 43, 2);
+      ctx.font = hasPosterStickers ? '25px sans-serif' : '29px sans-serif';
+      const afterZh = wrapCanvasChars(ctx, q.zh, 146, afterEn + 16, quoteMaxW, hasPosterStickers ? 36 : 43, hasPosterStickers ? 1 : 2);
 
       ctx.fillStyle = '#7A6E61';
-      ctx.font = '23px sans-serif';
+      ctx.font = '21px sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(q.author ? `— ${q.author}` : '', 148, Math.min(1204, afterZh + 26));
+      ctx.fillText(q.author ? `— ${q.author}` : '', 146, Math.min(quoteY + quoteH - 22, afterZh + 22));
 
-      // Latest unlocked journal sticker badge framed with subtle tape accent
-      if (posterStickerImg && spPoster.latestUnlocked) {
-        ctx.save();
-        ctx.translate(866, 1110);
-        ctx.rotate(0.06);
-        ctx.fillStyle = '#FFFDF8';
-        ctx.strokeStyle = '#C9B796';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(0, 0, 82, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        // Tiny masking tape at top of sticker circle
-        ctx.fillStyle = 'rgba(232, 209, 148, 0.72)';
-        ctx.fillRect(-30, -90, 60, 18);
-        ctx.drawImage(posterStickerImg, -58, -64, 116, 116);
+      // ALL unlocked journal stickers displayed gracefully in a tilted row/strip (1..6)
+      if (hasPosterStickers) {
+        const n = loadedStickerPairs.length;
+        const stripY = 1134;
+        const stripH = 132;
+        ctx.fillStyle = '#FAF3E3';
+        ctx.fillRect(102, stripY, 876, stripH);
+        ctx.strokeStyle = '#D5C5A6';
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([7, 5]);
+        ctx.strokeRect(102, stripY, 876, stripH);
+        ctx.setLineDash([]);
+
+        // Tiny label tag at top-left of strip
         ctx.fillStyle = '#A33B2E';
-        ctx.font = 'bold 19px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(spPoster.latestUnlocked.title, 0, 64);
-        ctx.restore();
+        ctx.font = 'bold 17px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`手帐贴纸 · ${n} / ${spPoster.items.length}`, 120, stripY + 26);
+
+        const maxRadius = n <= 3 ? 42 : (n <= 4 ? 38 : (n === 5 ? 35 : 32));
+        const usableW = 820;
+        const stepX = n === 1 ? 0 : Math.min(138, usableW / Math.max(1, n - 1));
+        const startX = n === 1 ? 540 : 540 - (stepX * (n - 1)) / 2;
+        const centerY = stripY + 72;
+        const tilts = [-0.07, 0.05, -0.04, 0.06, -0.05, 0.04];
+
+        loadedStickerPairs.forEach((pair, idx) => {
+          const cx = startX + idx * stepX;
+          const cy = centerY + (idx % 2 === 0 ? -2 : 3);
+          const tilt = tilts[idx % tilts.length];
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(tilt);
+
+          // Soft shadow + white die-cut mat
+          ctx.fillStyle = 'rgba(45, 34, 20, 0.09)';
+          ctx.beginPath();
+          ctx.arc(0, 4, maxRadius + 3, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFDF8';
+          ctx.strokeStyle = '#D2C3A7';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(0, 0, maxRadius + 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          const imgSize = maxRadius * 1.72;
+          ctx.drawImage(pair.img, -imgSize / 2, -imgSize / 2, imgSize, imgSize);
+          ctx.restore();
+
+          // Tiny crisp label directly beneath circle (unrotated for readability)
+          ctx.fillStyle = '#4A4036';
+          ctx.font = n >= 5 ? 'bold 14px sans-serif' : 'bold 15px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(pair.s.title, cx, stripY + 123);
+        });
       }
 
       // Editorial footer hairline + caption
@@ -2515,7 +2573,7 @@
         <p class='text-[13px] text-[#5C5248] leading-relaxed mb-3'>${escapeHtml(zhOrEmpty(item.translation) || '（暂无中文翻译）')}</p>
         ${item.note ? `<div class='text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] border border-[#1B5E3A]/20 rounded-lg px-2.5 py-1.5 mb-3'>${escapeHtml(item.note)}</div>` : ''}
         <div class='flex items-center gap-2'>
-          <button type='button' onclick="closeModal(); openShadowWithNews('${item.id}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>${ICON_MIC} 去跟读</button>
+          <button type='button' onclick="closeModal(); openShadowWithNews('${item.id}')" class='flex-1 py-2.5 rounded-xl btn-journal-mic text-sm font-bold'>${ICON_MIC}<span>去跟读</span></button>
           ${item.url ? `<a href='${escapeHtml(item.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2.5 rounded-xl btn-paper text-xs font-bold'>原文↗</a>` : ''}
         </div>
       `);
@@ -3516,8 +3574,8 @@
           ${n.translation ? `<p class='text-[13.5px] text-[#5C5248] leading-relaxed mb-2.5 pt-2 border-t border-dashed border-[#D5C9B4]'>${escapeHtml(n.translation)}</p>` : ''}
           ${n.note ? `<div class='text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded border border-[#1B5E3A]/20 mb-2.5 leading-relaxed'>${ICON_NOTE} ${escapeHtml(n.note)}</div>` : ''}
           <div class='flex flex-wrap items-center gap-2'>
-            <button type='button' data-brief-speak='${n.id}' onclick="speakBriefItem('${n.id}')" aria-label='${isSpeaking ? '停止朗读' : '朗读这条新闻'}' class='px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center ${isSpeaking ? 'btn-crimson' : 'btn-paper'}'>${isSpeaking ? ICON_STOP + '停止' : '${ICON_AUDIO} 听原文'}</button>
-            <button type='button' onclick="openShadowWithItem('${n.id}','scmp')" class='px-3.5 py-2 rounded-xl btn-ink text-xs font-bold'>${ICON_MIC} 跟读这条</button>
+            <button type='button' data-brief-speak='${n.id}' onclick="speakBriefItem('${n.id}')" aria-label='${isSpeaking ? '停止朗读' : '朗读这条新闻'}' class='px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center ${isSpeaking ? 'btn-crimson' : 'btn-paper'}'>${isSpeaking ? (ICON_AUDIO_PLAYING + '<span class="ml-1">停止</span>') : (ICON_AUDIO + '<span class="ml-1">听原文</span>')}</button>
+            <button type='button' onclick="openShadowWithItem('${n.id}','scmp')" class='px-3.5 py-2 rounded-xl btn-journal-mic text-xs font-bold'>${ICON_MIC}<span>跟读这条</span></button>
             ${n.url ? `<a href='${escapeHtml(n.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>原文↗</a>` : ''}
           </div>
         </section>`;
@@ -3752,7 +3810,7 @@
           ${lines}
           <div class='flex items-center gap-2 pt-2.5 mt-1 border-t border-[#EAE0CC]'>
             <button type='button' onclick="speakPhraseCard('${card.id}')" class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>${ICON_AUDIO} 听整组</button>
-            <button type='button' onclick="openShadowWithPhrase('${card.id}')" class='flex-1 py-2 rounded-xl btn-ink text-xs font-bold'>${ICON_MIC} 跟读这一组</button>
+            <button type='button' onclick="openShadowWithPhrase('${card.id}')" class='flex-1 py-2 rounded-xl btn-journal-mic text-xs font-bold'>${ICON_MIC}<span>跟读这一组</span></button>
           </div>
         </article>`;
     }
@@ -3909,7 +3967,7 @@
           <div class='flex items-center justify-between gap-2 mb-4'>
             <span class='sticker-tag ${card.badgeColor} text-[12px] font-bold px-2.5 py-1 rounded-lg'>${escapeHtml(card.badge)}</span>
             <div class='flex items-center gap-1.5'>
-              <button type='button' onclick='toggleFlipSound()' aria-label='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' title='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' class='px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#5C5248] bg-[#F5EFE3] border-[#D5C9B4]'}'>${state.soundEnabled === false ? '${ICON_AUDIO_MUTED}' : '${ICON_AUDIO}'}</button>
+              <button type='button' onclick='toggleFlipSound()' aria-label='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' title='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' class='px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#5C5248] bg-[#F5EFE3] border-[#D5C9B4]'}'>${state.soundEnabled === false ? ICON_AUDIO_MUTED : ICON_AUDIO}</button>
               <button type='button' onclick='reshuffleHomeDeck()' aria-label='随机换一批' title='随机换一批' class='px-2 py-1 rounded-lg text-[11px] font-bold text-[#5C5248] bg-[#F5EFE3] border border-[#D5C9B4]'>🎲</button>
               <button type='button' onclick="toggleBookmark('${card.id}')" class='w-8 h-8 rounded-lg flex items-center justify-center text-lg border ${isBookmarked ? 'bg-[#FDF2F2] border-[#B42318]/40 text-[#B42318]' : 'bg-[#F5EFE3] border-[#D5C9B4] text-[#9C8E7A]'}'>${isBookmarked ? '★' : '☆'}</button>
             </div>
@@ -3919,12 +3977,12 @@
         </div>
         <div>
           <div class='flex items-center gap-2 pt-4 mt-4 border-t border-[#EAE0CC]'>
-            <button type='button' ${isTop ? "id='homeSpeakBtn'" : ''} onclick='speakHomeCard()' aria-label='${isTop && ui.homeSpeaking ? '停止朗读' : '朗读当前卡片'}' class='px-4 py-2.5 rounded-xl ${isTop && ui.homeSpeaking ? 'btn-crimson inline-flex items-center justify-center' : 'btn-paper'} text-sm font-bold shrink-0'>${isTop && ui.homeSpeaking ? ICON_STOP + '停止' : '${ICON_AUDIO} 听'}</button>
+            <button type='button' ${isTop ? "id='homeSpeakBtn'" : ''} onclick='speakHomeCard()' aria-label='${isTop && ui.homeSpeaking ? '停止朗读' : '朗读当前卡片'}' class='px-4 py-2.5 rounded-xl inline-flex items-center justify-center ${isTop && ui.homeSpeaking ? 'btn-crimson' : 'btn-paper'} text-sm font-bold shrink-0'>${isTop && ui.homeSpeaking ? (ICON_AUDIO_PLAYING + '<span class="ml-1">停止</span>') : (ICON_AUDIO + '<span class="ml-1">听</span>')}</button>
             ${card.isEmptyPrompt
               ? `<button type='button' onclick="ui.libMode='custom'; setTab('library');" class='flex-1 py-2.5 rounded-xl btn-crimson text-sm font-bold'>＋ 去添加我的弹药</button>`
               : card.kind === 'group'
-                ? `<button type='button' onclick="openShadowWithCard('${card.id}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>${ICON_MIC} 跟读这一组</button>`
-                : `<button type='button' onclick="openShadowWithItem('${card.id}', '${card.sourceHint}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>${ICON_MIC} 去跟读</button>`}
+                ? `<button type='button' onclick="openShadowWithCard('${card.id}')" class='flex-1 py-2.5 rounded-xl btn-journal-mic text-sm font-bold'>${ICON_MIC}<span>跟读这一组</span></button>`
+                : `<button type='button' onclick="openShadowWithItem('${card.id}', '${card.sourceHint}')" class='flex-1 py-2.5 rounded-xl btn-journal-mic text-sm font-bold'>${ICON_MIC}<span>去跟读</span></button>`}
             ${card.url ? `<a href='${escapeHtml(card.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2.5 rounded-xl btn-paper text-xs font-bold shrink-0'>原文↗</a>` : ''}
           </div>
         </div>`;
@@ -5222,16 +5280,7 @@
           <div class="w-full h-2 rounded-full bg-[#E2D6BE] overflow-hidden mb-1">
             <div class="h-full bg-[#B42318]" style="width:${rInfo.pct}%"></div>
           </div>
-          <div class="text-[10px] text-[#8C7F70] text-right mb-2.5">${rInfo.next ? `距离「${rInfo.next.name}」还差 ${rInfo.toNext} XP` : '已达成最高段位'}</div>
-          <div class="grid grid-cols-5 gap-1 pt-2 border-t border-dashed border-[#D5C9B4]">
-            ${MILESTONE_BADGES.map(b => {
-              const unlocked = longest >= b.days || streak >= b.days;
-              return `<div class="text-center p-1 rounded ${unlocked ? 'bg-white border border-[#CBBFA9]' : 'opacity-40 grayscale'}">
-                <div class="text-base leading-none">${b.icon}</div>
-                <div class="text-[9px] font-bold text-[#1F1B18] mt-0.5">${b.label}</div>
-              </div>`;
-            }).join('')}
-          </div>
+          <div class="text-[10px] text-[#8C7F70] text-right">${rInfo.next ? `距离「${rInfo.next.name}」还差 ${rInfo.toNext} XP` : '已达成最高段位'}</div>
         </div>
       `;
 
