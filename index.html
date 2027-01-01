@@ -58,14 +58,21 @@
       pointer-events: none;
     }
     .sticker-img-unlocked {
-      filter: drop-shadow(0 3px 5px rgba(45, 34, 20, 0.18));
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      filter: drop-shadow(0 3px 5px rgba(74, 55, 43, 0.24));
       transition: transform 0.2s ease;
     }
     .sticker-img-unlocked:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
     }
     .sticker-img-locked {
-      filter: grayscale(100%) opacity(0.28);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      opacity: 0.18;
+      filter: grayscale(1) brightness(0.72);
     }
     .header-stationery {
       background: linear-gradient(180deg, rgba(246, 239, 224, 0.98) 0%, rgba(243, 235, 217, 0.96) 100%);
@@ -84,11 +91,23 @@
       pointer-events: none;
     }
     .np-editorial-sheet {
-      background-color: #FAF5EA;
-      background-image: linear-gradient(rgba(120, 100, 72, 0.025) 1px, transparent 1px);
-      background-size: 100% 28px;
-      border: 1px solid #CFC1A6;
-      box-shadow: 0 3px 12px rgba(45, 34, 20, 0.06);
+      position: relative;
+      overflow: hidden;
+      background-color: #e8e2d4;
+      border: 1px solid #C6B99E;
+      box-shadow: 2px 4px 12px rgba(45, 34, 20, 0.09), inset 0 0 28px rgba(105, 86, 60, 0.06);
+    }
+    .np-editorial-sheet::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.13 0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .np-editorial-sheet > * {
+      position: relative;
+      z-index: 1;
     }
     .np-double-top {
       border-top: 2.5px solid #1F1B18;
@@ -98,7 +117,7 @@
     }
     .np-meta-strip {
       border-bottom: 1px solid #2D2620;
-      background: rgba(236, 226, 205, 0.48);
+      background: rgba(214, 204, 182, 0.34);
     }
     .np-story-divider {
       border-top: 1px solid #C9BC9F;
@@ -246,7 +265,7 @@
 
   <script>
     // Inline SVG icons to avoid tofu boxes (□) under Latin-only subset webfonts
-    const APP_VERSION = 'v24';
+    const APP_VERSION = 'v28';
     const APP_UPDATED = '2027-01-01';
     const ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     const ICON_SPARKLE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/></svg>';
@@ -892,12 +911,12 @@
     // MINI JOURNAL STICKER WALL (小号手帐贴纸墙 — permanent cumulative days)
     // =========================================================================
     const JOURNAL_STICKERS = [
-      { id: 'day1_puppy', days: 1, title: '破冰小狗', src: 'stickers/day1_puppy.png', tilt: '-2.5deg', msg: '迈出第一步最了不起，小狗陪你翻开第一页！' },
-      { id: 'day3_coffee', days: 3, title: '早起咖啡', src: 'stickers/day3_coffee.png', tilt: '2deg', msg: '累计 3 天！习惯正在悄悄发芽，来杯热拿铁犒劳自己。' },
-      { id: 'day7_cocktail', days: 7, title: '微醺特调', src: 'stickers/day7_cocktail.png', tilt: '-1.5deg', msg: '累计 7 天啦！为自己调一杯微醺气泡特调，庆祝坚持！' },
-      { id: 'day14_cat', days: 14, title: '书桌小猫', src: 'stickers/day14_cat.png', tilt: '2.5deg', msg: '两周的积累让人安心，戴眼镜的小猫陪你一起读书。' },
-      { id: 'day21_chocolate', days: 21, title: '甜蜜巧克力', src: 'stickers/day21_chocolate.png', tilt: '-2deg', msg: '21 天养成节奏，这份甜甜的成就感你完全配得上！' },
-      { id: 'day30_bunny', days: 30, title: '满月兔兔', src: 'stickers/day30_bunny.png', tilt: '1.8deg', msg: '满月纪念达成！捧着小花的兔兔见证你整整 30 天的成长。' }
+      { id: 'day1_puppy', days: 1, title: '破冰小狗', src: 'stickers/day1_puppy.png', tilt: '-5deg', shift: '0px', msg: '迈出第一步最了不起，小狗陪你翻开第一页！' },
+      { id: 'day3_coffee', days: 3, title: '早起咖啡', src: 'stickers/day3_coffee.png', tilt: '4.5deg', shift: '5px', msg: '累计 3 天！习惯正在悄悄发芽，来杯热拿铁犒劳自己。' },
+      { id: 'day7_cocktail', days: 7, title: '微醺特调', src: 'stickers/day7_cocktail.png', tilt: '-3.5deg', shift: '-2px', msg: '累计 7 天啦！为自己调一杯微醺气泡特调，庆祝坚持！' },
+      { id: 'day14_cat', days: 14, title: '书桌小猫', src: 'stickers/day14_cat.png', tilt: '5.5deg', shift: '2px', msg: '两周的积累让人安心，戴眼镜的小猫陪你一起读书。' },
+      { id: 'day21_chocolate', days: 21, title: '甜蜜巧克力', src: 'stickers/day21_chocolate.png', tilt: '-4.5deg', shift: '6px', msg: '21 天养成节奏，这份甜甜的成就感你完全配得上！' },
+      { id: 'day30_bunny', days: 30, title: '满月兔兔', src: 'stickers/day30_bunny.png', tilt: '3deg', shift: '-1px', msg: '满月纪念达成！捧着小花的兔兔见证你整整 30 天的成长。' }
     ];
 
     function getStickerProgress() {
@@ -925,8 +944,8 @@
           <button type="button" onclick="closeModal()" aria-label="关闭" class="w-8 h-8 rounded-full bg-[#EAE0CC] text-[#1F1B18] flex items-center justify-center">${ICON_CLOSE}</button>
         </div>
         <div class="text-center py-2">
-          <div class="inline-flex items-center justify-center w-32 h-32 rounded-2xl ${s.unlocked ? 'bg-[#FAF3E3] border border-[#D5C4A1]' : 'bg-[#F5EFE3] border border-dashed border-[#CBBFA9]'} mb-3">
-            <img src="${s.src}" alt="${escapeHtml(s.title)}" class="w-24 h-24 object-contain ${s.unlocked ? 'sticker-img-unlocked' : 'sticker-img-locked'}" />
+          <div class="inline-flex items-center justify-center w-32 h-32 mb-2">
+            <img src="${s.src}" alt="${escapeHtml(s.title)}" class="max-w-[118px] max-h-[118px] w-auto h-auto object-contain ${s.unlocked ? 'sticker-img-unlocked' : 'sticker-img-locked'}" style="transform: rotate(${s.tilt || '0deg'});" />
           </div>
           <h3 class="font-masthead text-lg font-black text-[#1F1B18]">${escapeHtml(s.title)}</h3>
           <p class="text-xs text-[#5C5248] mt-1.5 leading-relaxed px-2">
@@ -944,28 +963,22 @@
           <div class="sticker-tape"></div>
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-1.5 min-w-0">
-              <span class="font-masthead text-sm font-bold text-[#1F1B18]">小号手帐贴纸墙</span>
+              <span class="font-masthead text-sm font-bold text-[#1F1B18]">我的成就贴纸</span>
               <span class="text-[10px] text-[#7A6E61]">累计解锁 · 永久保留</span>
             </div>
             <span class="shrink-0 px-2 py-0.5 rounded-full bg-[#FCF9F2] border border-[#D5C4A1] text-[10.5px] font-bold text-[#B42318]">${sp.unlockedCount} / ${sp.items.length}</span>
           </div>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-3 gap-x-2 gap-y-4 pt-1 pb-1">
             ${sp.items.map(s => `
               <button type="button" onclick="onTapSticker('${s.id}')"
-                class="rounded-xl p-2 flex flex-col items-center justify-between transition active:scale-95 ${
-                  s.unlocked
-                    ? 'bg-[#FFFDF8] border border-[#D8C7A2] shadow-sm'
-                    : 'bg-[#F3EBDC]/60 border border-dashed border-[#CBBFA9]'
-                }"
-                style="${s.unlocked ? `transform: rotate(${s.tilt});` : ''}">
-                <div class="w-16 h-16 flex items-center justify-center">
+                class="bg-transparent border-0 shadow-none p-1 flex flex-col items-center justify-end transition active:scale-95 focus:outline-none">
+                <div class="w-20 h-20 flex items-center justify-center"
+                  style="transform: translateY(${s.shift || '0px'}) rotate(${s.tilt || '0deg'});">
                   <img src="${s.src}" alt="${escapeHtml(s.title)}" loading="lazy"
-                    class="w-14 h-14 object-contain ${s.unlocked ? 'sticker-img-unlocked' : 'sticker-img-locked'}" />
+                    class="max-w-full max-h-full w-auto h-auto object-contain ${s.unlocked ? 'sticker-img-unlocked' : 'sticker-img-locked'}" />
                 </div>
-                <div class="text-[11px] font-bold mt-1 leading-tight ${s.unlocked ? 'text-[#1F1B18]' : 'text-[#8C7F70]'}">${escapeHtml(s.title)}</div>
-                <div class="text-[9.5px] mt-0.5 px-1.5 py-0.2 rounded-full ${
-                  s.unlocked ? 'bg-[#FDF2F2] text-[#B42318] font-bold' : 'text-[#8C7F70]'
-                }">${s.unlocked ? `${s.days}天` : `再学 ${s.remaining} 天`}</div>
+                <div class="text-[11px] font-bold mt-1 leading-tight ${s.unlocked ? 'text-[#3D3126]' : 'text-[#9A8C78]'}">${escapeHtml(s.title)}</div>
+                <div class="text-[9.5px] leading-tight mt-0.5 ${s.unlocked ? 'text-[#A33B2E] font-bold' : 'text-[#9A8C78]'}">${s.unlocked ? `${s.days}天` : `再学 ${s.remaining} 天`}</div>
               </button>
             `).join('')}
           </div>
@@ -1060,13 +1073,13 @@
       ctx.beginPath(); ctx.moveTo(102, 142); ctx.lineTo(978, 142); ctx.stroke();
 
       ctx.fillStyle = '#1F1B18';
-      ctx.font = '900 58px Georgia, serif';
+      ctx.font = '900 72px Georgia, serif';
       ctx.textAlign = 'center';
-      ctx.fillText('THE DAILY PULSE', 540, 224);
+      ctx.fillText('Open Up', 540, 228);
 
       ctx.fillStyle = '#6E6050';
       ctx.font = 'bold 27px sans-serif';
-      ctx.fillText('开 口 手 帐  ·  每 日 成 就 签', 540, 276);
+      ctx.fillText('每 日 英 语 打 卡  ·  开 口 练 习', 540, 278);
 
       // Double hairline rule under masthead
       ctx.strokeStyle = '#2B241E';
@@ -1236,7 +1249,7 @@
         ctx.fillStyle = '#A33B2E';
         ctx.font = 'bold 17px sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText(`手帐贴纸 · ${n} / ${spPoster.items.length}`, 120, stripY + 26);
+        ctx.fillText(`我的成就 · ${n} / ${spPoster.items.length}`, 120, stripY + 26);
 
         const maxRadius = n <= 3 ? 42 : (n <= 4 ? 38 : (n === 5 ? 35 : 32));
         const usableW = 820;
@@ -1253,22 +1266,18 @@
           ctx.translate(cx, cy);
           ctx.rotate(tilt);
 
-          // Soft shadow + white die-cut mat
-          ctx.fillStyle = 'rgba(45, 34, 20, 0.09)';
-          ctx.beginPath();
-          ctx.arc(0, 4, maxRadius + 3, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = '#FFFDF8';
-          ctx.strokeStyle = '#D2C3A7';
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          ctx.arc(0, 0, maxRadius + 2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          const imgSize = maxRadius * 1.72;
-          ctx.drawImage(pair.img, -imgSize / 2, -imgSize / 2, imgSize, imgSize);
+          // True die-cut sticker sticking directly onto the aged paper (soft silhouette shadow, NO white disc!)
+          const maxDim = maxRadius * 2.15;
+          const iw = pair.img.naturalWidth || pair.img.width || maxDim;
+          const ih = pair.img.naturalHeight || pair.img.height || maxDim;
+          const scale = Math.min(maxDim / iw, maxDim / ih);
+          const dw = iw * scale;
+          const dh = ih * scale;
+          ctx.shadowColor = 'rgba(74, 55, 43, 0.28)';
+          ctx.shadowBlur = 10;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 4;
+          ctx.drawImage(pair.img, -dw / 2, -dh / 2, dw, dh);
           ctx.restore();
 
           // Tiny crisp label directly beneath circle (unrotated for readability)
@@ -1289,7 +1298,7 @@
       ctx.fillText('保持自己的节奏 · 每天十分钟，看见更好的自己', 540, 1326);
       ctx.font = 'bold 21px Georgia, serif';
       ctx.fillStyle = '#4A4036';
-      ctx.fillText('Open Up · 开口手帐', 540, 1360);
+      ctx.fillText('Open Up · 每日英语打卡', 540, 1360);
 
       let dataUrl = '';
       try { dataUrl = canvas.toDataURL('image/png'); } catch (e) {}
@@ -1304,7 +1313,7 @@
           <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-[#D8CBB3]">
             <div>
               <h3 class="font-masthead text-[19px] font-black text-[#1F1B18] leading-tight">今日成就签</h3>
-              <p class="text-[10.5px] tracking-wider text-[#7A6E61] mt-0.5">学习手帐卡片 · ${todayStr}</p>
+              <p class="text-[10.5px] tracking-wider text-[#7A6E61] mt-0.5">每日英语打卡 · ${todayStr}</p>
             </div>
             <button type="button" onclick="closeModal()" aria-label="关闭" class="w-8 h-8 rounded-full bg-[#EFE5D1] border border-[#D2C3A7] text-[#2B241E] flex items-center justify-center hover:bg-[#E5D7BC] transition">${ICON_CLOSE}</button>
           </div>
@@ -1336,7 +1345,7 @@
           const shareText = parts.length ? `今天在「开口」${parts.join('，')}！` : '我在「开口」开启每日英语学习打卡啦！';
           await navigator.share({
             files: [file],
-            title: 'Open Up · 开口 每日成就',
+            title: 'Open Up · 每日英语打卡',
             text: shareText
           });
         } else {
@@ -3648,10 +3657,10 @@
         </div>` : '';
 
       return `
-        <article class='np-editorial-sheet rounded-xl px-4 py-4 mb-3'>
+        <article class='paper-card np-paper np-editorial-sheet rounded-xl px-4 py-4 mb-3'>
           <div class='np-double-top text-center'>
-            <div class='font-masthead text-[23px] sm:text-[25px] font-black tracking-[0.06em] text-[#1F1B18] leading-tight'>THE DAILY PULSE · 今日早报</div>
-            <div class='text-[10px] uppercase tracking-[0.22em] text-[#5C5248] mt-1'>英文原文 · 中文对照 · 每日精读</div>
+            <div class='font-blackletter text-[40px] leading-[1.05] text-[#1F1B18]'>The Open Up Dispatch</div>
+            <div class='text-[10px] uppercase tracking-[0.22em] text-[#5C5248] mt-1'>每日简报 · 英文原文 + 中文对照</div>
           </div>
           <div class='np-meta-strip flex items-center justify-between text-[10.5px] font-semibold tracking-wider text-[#4A4036] px-2 py-1.5 mb-3.5'>
             <span>第 ${String(getDayIndex()).padStart(2, '0')} 期</span>
