@@ -1,8 +1,273 @@
 {
   "updatedAt": "2027-01-01",
-  "generatedAt": "2027-01-01T12:30:08+08:00",
+  "generatedAt": "2027-01-01T13:27:30+08:00",
   "note": "每日由 GitHub Actions 自动抓取海外公开 RSS 并更新；归档保留 365 天。",
   "latest": [
+    {
+      "category": "港媒商业",
+      "source": "SCMP Business",
+      "title": "What are the 5 Hong Kong IPOs highly anticipated this year?",
+      "summary": "Hong Kong’s IPO market has a backlog of more than 600 companies waiting to list, setting up a decisive test of investor appetite after a slowdown late last year. Analysts have said they expect listings to moderate and become more balanced as investors become more cautious about AI valuations and pivot towards industrial, healthcare and consumer plays. While regulatory approvals from Beijing and lower valuations remained hurdles, they also said high-quality issuers with clear paths to profit...",
+      "url": "https://www.scmp.com/business/banking-finance/article/3379981/what-are-5-hong-kong-ipos-highly-anticipated-year",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-1",
+      "translation": "香港IPO市场积压了600多家等待上市的公司，在经历去年底的放缓之后，这迎来了对投资者胃口的决定性考验。分析师表示，随着投资者对人工智能估值变得更加谨慎，并转向工业、医疗和消费板块，他们预计上市活动将趋于温和并变得更加均衡。尽管来自北京的监管审批和较低的估值仍然是障碍，但他们同时也指出，具备清晰盈利路径的高质量发行人...",
+      "highlights": [
+        {
+          "word": "backlog",
+          "meaning": "积压（的工作或数量）"
+        },
+        {
+          "word": "investor appetite",
+          "meaning": "投资者胃口/投资意愿"
+        },
+        {
+          "word": "pivot towards",
+          "meaning": "转向，转移到"
+        },
+        {
+          "word": "clear paths to profit",
+          "meaning": "清晰的盈利路径"
+        }
+      ],
+      "titleZh": "今年备受瞩目的5只香港IPO有哪些？"
+    },
+    {
+      "category": "港媒经济",
+      "source": "SCMP Economy",
+      "title": "What will the US ban on Chinese cars mean for the auto industry’s future?",
+      "summary": "US President Donald Trump has signed legislation banning the sale of Chinese cars until at least 2042, writing into law a blockade that effectively shuts China’s carmakers out of the American market. The bill, backed by Congress with bipartisan support, bans the import, manufacture and sale of Chinese cars and related technologies, and could be extended by the Commerce Department indefinitely. While high tariffs and regulations were already preventing the sale of Chinese cars in the United...",
+      "url": "https://www.scmp.com/economy/china-economy/article/3380010/what-will-us-ban-chinese-cars-mean-auto-industrys-future",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-2",
+      "translation": "美国总统唐纳德·特朗普已签署立法，禁止销售中国汽车至少到2042年，以法律形式确立了封锁，实际上将中国汽车制造商挡在了美国市场之外。该法案得到了国会两党支持，禁止进口、制造和销售中国汽车及相关技术，并可能由商务部无限期延长。虽然高额关税和法规已经阻止了中国汽车在美销售...",
+      "highlights": [
+        {
+          "word": "banning",
+          "meaning": "禁止"
+        },
+        {
+          "word": "bipartisan support",
+          "meaning": "两党支持"
+        },
+        {
+          "word": "tariffs",
+          "meaning": "关税"
+        },
+        {
+          "word": "indefinitely",
+          "meaning": "无限期地"
+        }
+      ],
+      "titleZh": "美国对中国汽车的禁令对汽车产业的未来意味着什么？"
+    },
+    {
+      "category": "科学文化",
+      "source": "NPR News",
+      "title": "The year ahead: What the world can expect in 2027",
+      "summary": "2026 began with a dramatic U.S. military operation in Venezuela, ending Nicolás Maduro's presidency. It closed with another U.S. military intervention in Latin America, this time targeting Cuba. As a new year begins, what's next for the world?",
+      "url": "https://www.npr.org/2027/01/01/nx-s1-6097248/year-ahead-world-2027",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-3",
+      "translation": "2026年以美军在委内瑞拉的一次戏剧性军事行动开局，终结了尼古拉斯·马杜罗的总统任期。这一年则以对拉丁美洲的另一次军事干预收尾，这次的目标是古巴。新的一年开始了，世界的下一步将走向何方？",
+      "highlights": [
+        {
+          "word": "military operation",
+          "meaning": "军事行动"
+        },
+        {
+          "word": "presidency",
+          "meaning": "总统任期（或职位）"
+        },
+        {
+          "word": "military intervention",
+          "meaning": "军事干预"
+        },
+        {
+          "word": "targeting",
+          "meaning": "把……作为目标，针对"
+        }
+      ],
+      "titleZh": "展望未来：世界在2027年可以期待什么"
+    },
+    {
+      "category": "全球时事",
+      "source": "BBC World",
+      "title": "Trump says US working to get stranded Americans out of Cuba",
+      "summary": "The US president said he had been briefed on Israeli intelligence that Cuba could target his Florida estate - though Israel's former prime minister has denied knowledge of this.",
+      "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-4",
+      "translation": "美国总统表示，他听取了关于以色列情报称古巴可能将他的佛罗里达州庄园作为袭击目标的简报——尽管以色列前总理已否认了解此事。",
+      "highlights": [
+        {
+          "word": "briefed on",
+          "meaning": "听取关于……的简报"
+        },
+        {
+          "word": "target",
+          "meaning": "成为……的目标，瞄准"
+        },
+        {
+          "word": "estate",
+          "meaning": "庄园，地产"
+        },
+        {
+          "word": "denied knowledge of",
+          "meaning": "否认了解……"
+        }
+      ],
+      "titleZh": "特朗普称美国正努力协助滞留古巴的美国人离开"
+    },
+    {
+      "category": "科技趋势",
+      "source": "TechCrunch",
+      "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "summary": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-5",
+      "translation": "从苹果公司屡次跳票的Siri人工智能到OpenAI混乱的“超级应用”发布，本文盘点那些宣告关闭或未达预期的人工智能项目。",
+      "highlights": [
+        {
+          "word": "graveyard",
+          "meaning": "墓地，比喻项目夭折或失败的地方"
+        },
+        {
+          "word": "running list",
+          "meaning": "实时更新的清单或列表"
+        },
+        {
+          "word": "missed expectations",
+          "meaning": "未达到预期，未达标"
+        }
+      ],
+      "titleZh": "人工智能墓地：未能存活的项目与初创公司实时列表"
+    },
+    {
+      "category": "商业财经",
+      "source": "BBC Business",
+      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "summary": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
+      "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-01",
+      "id": "n-2027-01-01-6",
+      "translation": "这项被认为是华盛顿几十年来针对汽车行业最大动作之一的举措，是在引发对国家安全和就业的担忧之后出台的。",
+      "highlights": [
+        {
+          "word": "motor industry",
+          "meaning": "汽车工业，汽车行业"
+        },
+        {
+          "word": "national security",
+          "meaning": "国家安全"
+        },
+        {
+          "word": "follows",
+          "meaning": "随……之后发生，紧接着"
+        }
+      ],
+      "titleZh": "特朗普签署立法禁止中国汽车进入美国市场"
+    }
+  ],
+  "vocab": [],
+  "paragraph": {
+    "id": "p-2027-01-01",
+    "date": "2027-01-01",
+    "cat": "今日长段",
+    "title": "What are the 5 Hong Kong IPOs highly anticipated this year?",
+    "text": "Hong Kong’s IPO market has a backlog of more than 600 companies waiting to list, setting up a decisive test of investor appetite after a slowdown late last year. Analysts have said they expect listings to moderate and become more balanced as investors become more cautious about AI valuations and pivot towards industrial, healthcare and consumer plays. While regulatory approvals from Beijing and lower valuations remained hurdles, they also said high-quality issuers with clear paths to profit...",
+    "translation": "香港首次公开募股（IPO）市场有600多家排队等待上市的公司，在经历了去年底的放缓之后，这为投资者的胃口迎来了决定性的考验。分析师表示，随着投资者对人工智能估值变得更加谨慎并转向工业、医疗保健和消费类板块，他们预计上市活动将会放缓并变得更加均衡。尽管来自北京的监管批准和较低的估值仍然是障碍，但他们也表示，拥有清晰盈利路径的高质量发行人……",
+    "connectors": [
+      "after",
+      "While",
+      "and",
+      "also"
+    ],
+    "source": "SCMP Business",
+    "url": "https://www.scmp.com/business/banking-finance/article/3379981/what-are-5-hong-kong-ipos-highly-anticipated-year"
+  },
+  "dialogue": {
+    "id": "dlg-2027-01-01",
+    "date": "2027-01-01",
+    "title": "Discussing Upcoming IPOs",
+    "scene": "Two colleagues reviewing the most antici",
+    "level": "B2",
+    "lines": [
+      {
+        "speaker": "David",
+        "role": "Senior Analyst",
+        "en": "Have you had a chance to look over the latest report on the upcoming Hong Kong IPOs?",
+        "zh": "你有没有机会看一下关于即将到来的香港IPO的最新报告？"
+      },
+      {
+        "speaker": "Lisa",
+        "role": "Portfolio Manager",
+        "en": "Yes, I have. There are at least five highly anticipated listings that we should monitor closely this year.",
+        "zh": "是的，我看过了。今年至少有五家备受期待的上市企业我们需要密切关注。"
+      },
+      {
+        "speaker": "David",
+        "role": "Senior Analyst",
+        "en": "Which specific sectors are driving most of the investor interest in these upcoming market debuts?",
+        "zh": "哪些具体行业正在推动投资者对这些即将上市的市场新秀产生最大的兴趣？"
+      },
+      {
+        "speaker": "Lisa",
+        "role": "Portfolio Manager",
+        "en": "Artificial intelligence and consumer retail companies seem to be attracting the most substantial capital commitments right now.",
+        "zh": "人工智能和消费零售公司似乎正在吸引目前最可观的资金承诺。"
+      },
+      {
+        "speaker": "David",
+        "role": "Senior Analyst",
+        "en": "That makes sense. Should we schedule a meeting with the research team to evaluate their valuations?",
+        "zh": "这很有道理。我们是否应该安排一次与研究团队的会议来评估它们的估值？"
+      },
+      {
+        "speaker": "Lisa",
+        "role": "Portfolio Manager",
+        "en": "Definitely. Let us aim for Thursday morning so we can prepare our preliminary recommendations for the clients.",
+        "zh": "当然。我们把时间定在周四上午，这样我们可以为客户准备好初步建议。"
+      }
+    ]
+  },
+  "translate": [
+    {
+      "id": "tr-2027-01-01-1",
+      "dir": "zh2en",
+      "source": "今年备受瞩目的香港首次公开募股有哪些？",
+      "reference": "What are the highly anticipated Hong Kong IPOs this year?",
+      "keywords": [
+        "备受瞩目",
+        "首次公开募股",
+        "IPO"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-2",
+      "dir": "zh2en",
+      "source": "人工智能墓地：未能存活的项目与初创公司清单。",
+      "reference": "The AI graveyard: a running list of projects and startups that didn’t make it.",
+      "keywords": [
+        "人工智能",
+        "初创公司",
+        "未能存活"
+      ]
+    },
+    {
+      "id": "tr-2027-01-01-3",
+      "dir": "en2zh",
+      "source": "Trump says the United States is working to get stranded Americans safely out of Cuba.",
+      "reference": "特朗普表示，美国正努力将滞留古拉的美国人接出来。",
+      "keywords": [
+        "stranded",
+        "working to",
+        "get out"
+      ]
+    }
+  ],
+  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
@@ -176,98 +441,7 @@
         }
       ],
       "titleZh": "中国时尚新星：从国内翘楚到全球挑战者"
-    }
-  ],
-  "vocab": [],
-  "paragraph": {
-    "id": "p-2027-01-01",
-    "date": "2027-01-01",
-    "cat": "今日长段",
-    "title": "China’s economic and trade policies make it hard to ignore in 2027",
-    "text": "Every month, Bank of America publishes the results of its global fund manager survey. Around 400 institutional, mutual and hedge fund managers around the world take part, making it a widely watched measure of investor sentiment. One question is what they consider to be the biggest “tail risk” in markets. While the responses should be treated with caution, as investors often misjudge or ignore risks, they offer valuable insights into the drivers of market sentiment. The last time China’s economy...",
-    "translation": "每个月，美国银行都会发布其全球基金经理调查的结果。全球约有400名机构、共同基金和对冲基金经理参与其中，这使其成为一个广受关注的投资者情绪指标。其中一个问题是，他们认为市场中最大的“尾部风险”是什么。虽然这些回答应谨慎对待，因为投资者往往误判或忽视风险，但它们为了解市场情绪的驱动因素提供了宝贵的视角。上一次中国的经济...",
-    "connectors": [
-      "While",
-      "as"
-    ],
-    "source": "SCMP Economy",
-    "url": "https://www.scmp.com/opinion/china-opinion/article/3379895/chinas-economic-and-trade-policies-make-it-hard-ignore-2027"
-  },
-  "dialogue": {
-    "id": "dlg-2027-01-01",
-    "date": "2027-01-01",
-    "title": "Navigating 2027 Strategy",
-    "scene": "Two colleagues discussing China's ongoin",
-    "level": "B2",
-    "lines": [
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "We need to finalize our regional roadmap for 2027 before the leadership review next week.",
-        "zh": "我们需要在下周的高层评审前，敲定2027年的区域路线图。"
-      },
-      {
-        "speaker": "B",
-        "role": "Strategy Analyst",
-        "en": "Given the current trade policies, keeping China central to our supply chain remains non-negotiable.",
-        "zh": "鉴于当前的贸易政策，将中国作为我们供应链的核心仍然是不可妥协的。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "That makes sense, but how do we address the shifting regulatory environment in our proposal?",
-        "zh": "这很有道理，但我们在提案中该如何应对不断变化的监管环境呢？"
-      },
-      {
-        "speaker": "B",
-        "role": "Strategy Analyst",
-        "en": "We should emphasize local partnerships to mitigate risks while capturing high-growth opportunities.",
-        "zh": "我们应该强调本地合作伙伴关系，在抓住高增长机遇的同时降低风险。"
-      },
-      {
-        "speaker": "A",
-        "role": "Project Manager",
-        "en": "Brilliant. Let us include those compliance measures in the preliminary draft by tomorrow morning.",
-        "zh": "太棒了。让我们在明天上午之前将这些合规措施纳入初稿中。"
-      }
-    ]
-  },
-  "translate": [
-    {
-      "id": "tr-2027-01-01-1",
-      "dir": "zh2en",
-      "source": "中国在二零二七年的经贸政策让全球市场难以忽视。",
-      "reference": "China's economic and trade policies make it hard for global markets to ignore in 2027.",
-      "keywords": [
-        "经贸政策",
-        "难以忽视",
-        "全球市场"
-      ]
     },
-    {
-      "id": "tr-2027-01-01-2",
-      "dir": "zh2en",
-      "source": "腾讯誓言在二零二七年进行全公司的人工智能大改组。",
-      "reference": "Tencent vows a company-wide AI overhaul in 2027 to keep pace with rivals.",
-      "keywords": [
-        "誓言",
-        "人工智能大改组",
-        "全公司"
-      ]
-    },
-    {
-      "id": "tr-2027-01-01-3",
-      "dir": "en2zh",
-      "source": "Japan's yen may finally rebound in 2027, but the US dollar could make it a bumpy ride.",
-      "reference": "日本日元可能在二零二七年最终反弹，但美元可能会让这一过程波折不断。",
-      "keywords": [
-        "rebound",
-        "bumpy ride",
-        "US dollar"
-      ]
-    }
-  ],
-  "archive": [
     {
       "category": "港媒经济",
       "source": "SCMP Economy",
