@@ -3,10 +3,11 @@
 Daily content refresh for Open Up.
 
 1. pulls fresh overseas headlines from public RSS feeds,
-2. asks Gemini (GEMINI_API_KEY) to rewrite each item into a shadowing-friendly
-   paragraph with a Chinese translation and key phrases,
-3. derives a daily vocabulary set, one long shadowing paragraph, one business
-   dialogue and three translation exercises from the same material,
+2. keeps each item's original RSS headline and excerpt verbatim, asking Gemini
+   (GEMINI_API_KEY) only for a faithful Chinese translation and key phrases,
+3. derives a daily vocabulary set, one verbatim reading paragraph (with
+   translation and linking words), one business dialogue and three translation
+   exercises from the same material,
 4. keeps a rolling archive by date (365 days),
 5. never overwrites good data with an empty result.
 
@@ -26,6 +27,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(ROOT, 'daily-news.json')
+MAX_DAILY_ITEMS = 6
 MAX_ARCHIVE_DAYS = 365
 TZ = ZoneInfo('Asia/Shanghai')
 
@@ -64,6 +66,23 @@ def strip_html(text):
     return re.sub(r'\s+', ' ', text).strip()
 
 
+def clean_excerpt(text, max_chars=2500):
+    """Keep original RSS text verbatim; trim cleanly at a sentence boundary if too long."""
+    text = (text or '').strip()
+    if len(text) <= max_chars:
+        return text
+    chunk = text[:max_chars]
+    # Prefer trimming at the last complete sentence ending (. ! ?)
+    matches = list(re.finditer(r'[.!?](?:["\'”’)\]]*)?(?=\s|$)', chunk))
+    if matches and matches[-1].end() >= int(max_chars * 0.4):
+        return chunk[:matches[-1].end()].strip()
+    # Fallback: trim cleanly at the last word boundary
+    sp = chunk.rfind(' ')
+    if sp >= int(max_chars * 0.5):
+        return chunk[:sp].rstrip(',;:') + '...'
+    return chunk.strip()
+
+
 def norm_title(title):
     return re.sub(r'[^a-z0-9]+', '', (title or '').lower())[:80]
 
@@ -91,7 +110,7 @@ def fetch_feed(category, source, url, limit=3):
             link = (item.findtext('link') or '').strip()
             if _usable(title, desc):
                 items.append({'category': category, 'source': source, 'title': title,
-                              'summary': desc[:420], 'url': link})
+                              'summary': desc, 'url': link})
         if not items:
             ns = {'atom': 'http://www.w3.org/2005/Atom'}
             for entry in root.findall('.//atom:entry', ns)[:limit]:
@@ -102,7 +121,7 @@ def fetch_feed(category, source, url, limit=3):
                 link = link_el.attrib.get('href', '') if link_el is not None else ''
                 if _usable(title, summary):
                     items.append({'category': category, 'source': source, 'title': title,
-                                  'summary': summary[:420], 'url': link})
+                                  'summary': summary, 'url': link})
     except Exception as exc:
         print('[warn] feed failed: %s (%s)' % (source, exc))
     return items
@@ -175,22 +194,24 @@ def call_gemini(prompt, api_key, models):
 
 
 def enrich_news(item, api_key, models):
+    """Keep verbatim original title/summary untouched; only generate titleZh, Chinese translation and highlights."""
     prompt = (
-        'You are an English coach for a Chinese professional who wants fluent business and daily English.\n'
+        'You are an English-Chinese translator and coach for a Chinese professional.\n'
+        'Keep the original English headline and excerpt EXACTLY as given. Do NOT rewrite, paraphrase, or summarize them.\n'
         'Headline: ' + item['title'] + '\n'
-        'Raw excerpt: ' + item['summary'] + '\n\n'
+        'Original excerpt: ' + item['summary'] + '\n\n'
         'Return strict JSON with keys:\n'
-        '- "summary": a clean, natural 75-110 word English paragraph worth reading aloud.\n'
-        '- "translation": natural Chinese translation of that paragraph.\n'
-        '- "highlights": array of 3 objects {"word": "...", "meaning": "..."} for useful phrases.\n'
+        '- "titleZh": faithful, natural Chinese translation of the headline above.\n'
+        '- "translation": faithful, natural Chinese translation of the original excerpt above.\n'
+        '- "highlights": array of 3-4 objects {"word": "...", "meaning": "..."} quoting useful words or phrases verbatim from the original excerpt with concise Chinese meanings.\n'
         'Return ONLY valid JSON.'
     )
     parsed, _ = call_gemini(prompt, api_key, models)
-    summary = (parsed.get('summary') or '').strip()
-    if 200 <= len(summary) <= 900:
-        item['summary'] = summary
+    title_zh = (parsed.get('titleZh') or '').strip()
+    if title_zh and is_chinese(title_zh):
+        item['titleZh'] = title_zh
     translation = (parsed.get('translation') or '').strip()
-    if translation:
+    if translation and is_chinese(translation):
         item['translation'] = translation
     hl = parsed.get('highlights')
     if isinstance(hl, list):
@@ -237,28 +258,28 @@ def build_vocab(items, api_key, models, today):
 
 
 def build_paragraph(items, api_key, models, today):
+    """Keep the original RSS excerpt verbatim as the reading paragraph; ask Gemini only for translation and connectors."""
     seed = items[0]
+    text = (seed.get('summary') or '').strip()
+    if len(text.split()) < 15:
+        return None
     prompt = (
-        'You are an English coach. Rewrite the news item below into ONE connected paragraph of '
-        '95-130 English words that is pleasant to read aloud for shadowing practice, then translate it.\n'
+        'You are an English-Chinese reading coach. Do NOT rewrite or alter the English excerpt below.\n'
         'Headline: ' + seed['title'] + '\n'
-        'Excerpt: ' + seed['summary'] + '\n\n'
-        'Return strict JSON with keys {"title", "text", "translation", "connectors"} where '
-        '"connectors" lists 2-4 linking words actually used in the text (e.g. "however", "as a result"). '
+        'Original excerpt: ' + text + '\n\n'
+        'Return strict JSON with keys:\n'
+        '- "translation": faithful, natural Chinese translation of the original excerpt above.\n'
+        '- "connectors": array of 2-4 linking words or transition phrases that actually appear verbatim in the original excerpt (e.g. "however", "while", "because", "according to").\n'
         'Return ONLY valid JSON.'
     )
     parsed, _ = call_gemini(prompt, api_key, models)
-    text = (parsed.get('text') or '').strip()
-    words = len(text.split())
-    if not (80 <= words <= 180):
-        return None
     return {
         'id': 'p-' + today,
         'date': today,
         'cat': '今日长段',
-        'title': (parsed.get('title') or seed['title'])[:80],
+        'title': seed['title'][:120],
         'text': text,
-        'translation': (parsed.get('translation') or '').strip(),
+        'translation': (parsed.get('translation') or seed.get('translation') or '').strip(),
         'connectors': [c for c in (parsed.get('connectors') or []) if isinstance(c, str)][:4],
         'source': seed.get('source', ''),
         'url': seed.get('url', ''),
@@ -337,6 +358,50 @@ def build_translation(items, api_key, models, today):
 
 
 # --------------------------------------------------------------------------- main
+CJK_RE = re.compile(r'[\u4e00-\u9fff]')
+HANGUL_RE = re.compile(r'[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f\u3040-\u30ff]')
+
+
+def is_chinese(text):
+    # the model occasionally answers in Korean or Japanese; treat that as a failure
+    text = (text or '').strip()
+    if not text or HANGUL_RE.search(text):
+        return False
+    return bool(CJK_RE.search(text))
+
+
+def clean_zh_fields(out):
+    dropped = 0
+    for item in out.get('latest', []) or []:
+        if item.get('titleZh') and not is_chinese(item['titleZh']):
+            item['titleZh'] = ''
+            dropped += 1
+        if item.get('translation') and not is_chinese(item['translation']):
+            item['translation'] = ''
+            dropped += 1
+    out['vocab'] = [v for v in (out.get('vocab') or [])
+                   if is_chinese(v.get('translation')) and is_chinese(v.get('meaning'))]
+    p = out.get('paragraph')
+    if p and p.get('translation') and not is_chinese(p['translation']):
+        p['translation'] = ''
+        dropped += 1
+    d = out.get('dialogue')
+    if d:
+        for line in d.get('lines', []) or []:
+            if line.get('zh') and not is_chinese(line['zh']):
+                line['zh'] = ''
+                dropped += 1
+    drills = []
+    for t in out.get('translate', []) or []:
+        if t.get('dir') == 'zh2en' and not is_chinese(t.get('source')):
+            continue
+        if t.get('dir') == 'en2zh' and not is_chinese(t.get('reference')):
+            continue
+        drills.append(t)
+    out['translate'] = drills
+    return dropped
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
@@ -354,20 +419,52 @@ def main():
     known_urls = {x.get('url') for x in (existing.get('latest', []) + existing.get('archive', [])) if x.get('url')}
     known_titles = {norm_title(x.get('title')) for x in (existing.get('latest', []) + existing.get('archive', []))}
 
-    picked = []
+    candidates = []
     for category, source, url in FEEDS:
-        for cand in fetch_feed(category, source, url):
+        feed_items = fetch_feed(category, source, url, limit=5)
+        fresh = []
+        for cand in feed_items:
             if cand['url'] and cand['url'] in known_urls:
                 continue
             if norm_title(cand['title']) in known_titles:
                 continue
-            cand['date'] = today
-            cand['id'] = 'n-' + today + '-' + str(len(picked) + 1)
-            picked.append(cand)
-            if cand['url']:
-                known_urls.add(cand['url'])
-            known_titles.add(norm_title(cand['title']))
-            break  # one fresh item per feed keeps the sources diverse
+            fresh.append(cand)
+        if not fresh:
+            continue
+        # Pick the fullest verbatim excerpt from this feed (prefer >= 250 chars over 1-sentence teasers)
+        best = max(fresh, key=lambda x: len(x.get('summary') or ''))
+        candidates.append(best)
+        if best['url']:
+            known_urls.add(best['url'])
+        known_titles.add(norm_title(best['title']))
+
+    # Prioritize candidates with fuller original text while keeping 1 item per feed for diversity
+    candidates.sort(key=lambda x: (len(x.get('summary') or '') >= 250, len(x.get('summary') or '')), reverse=True)
+    picked = candidates[:MAX_DAILY_ITEMS]
+    for idx, cand in enumerate(picked, 1):
+        cand['date'] = today
+        cand['id'] = 'n-' + today + '-' + str(idx)
+
+    api_key = os.environ.get('GEMINI_API_KEY', '').strip()
+
+    # repair anything already stored that the model wrote in Korean/Japanese
+    repaired = 0
+    if api_key:
+        models = model_candidates(api_key)
+        for item in existing.get('latest', []) or []:
+            if item.get('translation') and not is_chinese(item['translation']):
+                print('[repair] re-translating:', (item.get('title') or '')[:40])
+                item.pop('translation', None)
+                try:
+                    enrich_news(item, api_key, models)
+                    repaired += 1
+                except Exception as exc:
+                    print('[warn] repair failed:', exc)
+        if repaired and not picked:
+            with open(OUT_PATH, 'w', encoding='utf-8') as fh:
+                json.dump(existing, fh, ensure_ascii=False, indent=2)
+            print('repaired %d translations' % repaired)
+            return
 
     if not picked:
         print('No new items today; leaving daily-news.json untouched.')
@@ -423,6 +520,18 @@ def main():
         'translate': translate or existing.get('translate', []),
         'archive': archive,
     }
+    dropped = clean_zh_fields(out)
+    if dropped:
+        print('[warn] dropped %d non-Chinese fields' % dropped)
+        if api_key:
+            for item in out.get('latest', []) or []:
+                if not item.get('translation'):
+                    try:
+                        enrich_news(item, api_key, model_candidates(api_key))
+                    except Exception:
+                        pass
+            clean_zh_fields(out)
+
     if args.dry_run:
         print(json.dumps(out, ensure_ascii=False, indent=2)[:2500])
         return
