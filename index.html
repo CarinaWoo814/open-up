@@ -13,14 +13,151 @@
   <link rel="icon" type="image/png" href="icons/icon-192.png" />
   <link rel="stylesheet" href="css/app.css" />
   <script src="js/confetti.browser.min.js" defer></script>
+  <style>
+    @keyframes openupSealPop {
+      0% { transform: scale(1.85) rotate(-18deg); opacity: 0; }
+      55% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+      78% { transform: scale(1.06) rotate(-11deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    .challenge-seal-pop {
+      animation: openupSealPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes openupConfettiBurst {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx, 0px), var(--dy, -46px)) scale(1) rotate(var(--rot, 160deg)); opacity: 0; }
+    }
+    .challenge-confetti-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: openupConfettiBurst 0.9s ease-out forwards;
+    }
+    .sticker-journal-card {
+      position: relative;
+      background-color: #FAF3E3;
+      background-image: radial-gradient(rgba(130, 110, 82, 0.16) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1.5px solid #D5C4A1;
+      box-shadow: 0 2px 8px rgba(45, 34, 20, 0.06);
+    }
+    .sticker-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 66px;
+      height: 18px;
+      background: rgba(235, 214, 155, 0.72);
+      border: 1px solid rgba(180, 155, 95, 0.25);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .sticker-img-unlocked {
+      filter: drop-shadow(0 3px 5px rgba(45, 34, 20, 0.18));
+      transition: transform 0.2s ease;
+    }
+    .sticker-img-unlocked:active {
+      transform: scale(0.94);
+    }
+    .sticker-img-locked {
+      filter: grayscale(100%) opacity(0.28);
+    }
+    .header-stationery {
+      background: linear-gradient(180deg, rgba(246, 239, 224, 0.98) 0%, rgba(243, 235, 217, 0.96) 100%);
+      border-bottom: 1px solid rgba(45, 38, 32, 0.14);
+      backdrop-filter: blur(10px);
+    }
+    .header-stationery::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 18px;
+      width: 44px;
+      height: 5px;
+      background: rgba(214, 186, 122, 0.65);
+      border-radius: 0 0 3px 3px;
+      pointer-events: none;
+    }
+    .np-editorial-sheet {
+      background-color: #FAF5EA;
+      background-image: linear-gradient(rgba(120, 100, 72, 0.025) 1px, transparent 1px);
+      background-size: 100% 28px;
+      border: 1px solid #CFC1A6;
+      box-shadow: 0 3px 12px rgba(45, 34, 20, 0.06);
+    }
+    .np-double-top {
+      border-top: 2.5px solid #1F1B18;
+      border-bottom: 1px solid #1F1B18;
+      padding-top: 10px;
+      padding-bottom: 8px;
+    }
+    .np-meta-strip {
+      border-bottom: 1px solid #2D2620;
+      background: rgba(236, 226, 205, 0.48);
+    }
+    .np-story-divider {
+      border-top: 1px solid #C9BC9F;
+      position: relative;
+    }
+    .poster-modal-sheet {
+      position: relative;
+      background-color: #FAF4E7;
+      background-image: radial-gradient(rgba(125, 106, 78, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid #D5C5A6;
+      border-radius: 14px;
+      padding: 16px 14px 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .poster-modal-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.2deg);
+      width: 74px;
+      height: 18px;
+      background: rgba(232, 209, 148, 0.72);
+      border: 1px solid rgba(176, 150, 92, 0.28);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .poster-preview-frame {
+      background: #FFFDF8;
+      border: 1px solid #D2C3A7;
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 6px 18px rgba(45, 34, 20, 0.10), 0 1px 3px rgba(45, 34, 20, 0.06);
+    }
+    .btn-stamp-primary {
+      background: #A33B2E;
+      color: #FCF9F2;
+      border: 1px solid #8A2F24;
+      box-shadow: inset 0 1px 0 rgba(255, 238, 224, 0.22), 0 2px 6px rgba(163, 59, 46, 0.22);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-stamp-primary:active { transform: scale(0.97); background: #8F3226; }
+    .btn-paper-secondary {
+      background: #FBF6EC;
+      color: #2B241E;
+      border: 1px solid #8C7A65;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(45, 34, 20, 0.06);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-paper-secondary:active { transform: scale(0.97); background: #F0E6D2; }
+  </style>
 </head>
 <body>
   <div class="app-shell" id="appShell">
     <!-- Newspaper Masthead Header -->
-    <header class="sticky top-0 z-20 px-4 pt-2.5 pb-2" style="background: rgba(245, 239, 227, 0.96); backdrop-filter: blur(10px);">
+    <header class="header-stationery sticky top-0 z-20 px-4 pt-2.5 pb-1.5 relative">
       <div class="flex items-center justify-between text-[10px] tracking-widest uppercase text-[#5C5248] mb-1">
-        <span id="mastheadIssue">VOL. 01 · ISSUE 01</span>
-        <span id="mastheadDate">2026-12-29</span>
+        <span id="mastheadIssue" class="px-1.5 py-0.5 rounded bg-[#EFE6D4]/80 border border-[#D8CBB3] font-semibold">VOL. 01 · ISSUE 01</span>
+        <span id="mastheadDate" class="font-semibold">2026-12-29</span>
         <button id="headerInstallBtn" type="button" class="underline decoration-dotted hover:text-[#1F1B18] font-semibold">装到手机</button>
       </div>
       <div class="flex items-center justify-between gap-2 pb-1.5">
@@ -28,7 +165,7 @@
           <h1 class="font-masthead text-[22px] font-black tracking-tight text-[#1F1B18] leading-none">Open Up</h1>
           <p class="font-hand text-[13px] text-[#5C5248] leading-tight mt-0.5" id="headerSubtitle">开口 · 日常与商务双流利</p>
         </div>
-        <button id="headerStreakBtn" type="button" class="sticker-tag tilt-r bg-[#FDF2F2] text-[#B42318] border-[#B42318]/40 px-2.5 py-1 active:scale-95 transition">
+        <button id="headerStreakBtn" type="button" class="sticker-tag tilt-r bg-[#FDF2F2] text-[#B42318] border-[#B42318]/40 px-2.5 py-1 active:scale-95 transition shadow-sm">
           <span class="font-hand text-[14px] font-bold">🔥 <span id="headerStreakNum">0</span>天</span>
         </button>
       </div>
@@ -90,10 +227,18 @@
 
   <script>
     // Inline SVG icons to avoid tofu boxes (□) under Latin-only subset webfonts
+    const APP_VERSION = 'v21';
+    const APP_UPDATED = '2027-01-01';
     const ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     const ICON_SPARKLE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/></svg>';
     const ICON_NOTE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
-    const ICON_STOP = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-1px;margin-right:3px;"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
+    const ICON_STOP = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-1.5px;margin-right:3px;"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
+    const ICON_AUDIO = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+    const ICON_AUDIO_PLAYING = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg>';
+    const ICON_AUDIO_MUTED = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M11 5L6 9H3v6h3l5 4V5z"/><line x1="21" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="21" y2="15"/></svg>';
+    const ICON_DOWNLOAD = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>';
+    const ICON_SHARE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M12 16V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>';
+    const ICON_MIC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="9" y1="21" x2="15" y2="21"/></svg>';
     // =========================================================================
     // =========================================================================
     // STATIC DATA LOADER (content lives in data/*.json so scripts/update_daily.py
@@ -623,7 +768,7 @@
       { level: 2, name: '晨间拾光者', icon: '☕', minXp: 100, perk: '稳定建立碎片学习习惯' },
       { level: 3, name: '连句突破手', icon: '✍️', minXp: 300, perk: '开始从短句迈向连贯表达' },
       { level: 4, name: '跨国沟通者', icon: '🧭', minXp: 700, perk: '从容应对外贸与职场交流' },
-      { level: 5, name: '双语流利官', icon: '🎙️', minXp: 1500, perk: '日常与商务皆能自信输出' },
+      { level: 5, name: '双语流利官', icon: ICON_MIC, minXp: 1500, perk: '日常与商务皆能自信输出' },
       { level: 6, name: '无障碍领航员', icon: '🌟', minXp: 3000, perk: '具备海外办公级高阶语感' }
     ];
 
@@ -724,170 +869,369 @@
       return y + lines.length * lineHeight;
     }
 
-    function openSharePosterModal() {
-      const streak = getStreak();
-      const totalDays = new Set(state.checkedDates).size;
-      const r = getRankInfo(state.xp);
-      const q = getCurrentQuote();
+    // =========================================================================
+    // MINI JOURNAL STICKER WALL (小号手帐贴纸墙 — permanent cumulative days)
+    // =========================================================================
+    const JOURNAL_STICKERS = [
+      { id: 'day1_puppy', days: 1, title: '破冰小狗', src: 'stickers/day1_puppy.png', tilt: '-2.5deg', msg: '迈出第一步最了不起，小狗陪你翻开第一页！' },
+      { id: 'day3_coffee', days: 3, title: '早起咖啡', src: 'stickers/day3_coffee.png', tilt: '2deg', msg: '累计 3 天！习惯正在悄悄发芽，来杯热拿铁犒劳自己。' },
+      { id: 'day7_cocktail', days: 7, title: '微醺特调', src: 'stickers/day7_cocktail.png', tilt: '-1.5deg', msg: '累计 7 天啦！为自己调一杯微醺气泡特调，庆祝坚持！' },
+      { id: 'day14_cat', days: 14, title: '书桌小猫', src: 'stickers/day14_cat.png', tilt: '2.5deg', msg: '两周的积累让人安心，戴眼镜的小猫陪你一起读书。' },
+      { id: 'day21_chocolate', days: 21, title: '甜蜜巧克力', src: 'stickers/day21_chocolate.png', tilt: '-2deg', msg: '21 天养成节奏，这份甜甜的成就感你完全配得上！' },
+      { id: 'day30_bunny', days: 30, title: '满月兔兔', src: 'stickers/day30_bunny.png', tilt: '1.8deg', msg: '满月纪念达成！捧着小花的兔兔见证你整整 30 天的成长。' }
+    ];
+
+    function getStickerProgress() {
+      const totalDays = new Set(state.checkedDates || []).size;
+      const items = JOURNAL_STICKERS.map(s => ({
+        ...s,
+        unlocked: totalDays >= s.days,
+        remaining: Math.max(0, s.days - totalDays)
+      }));
+      const unlockedList = items.filter(x => x.unlocked);
+      const next = items.find(x => !x.unlocked) || null;
+      const latestUnlocked = unlockedList.length ? unlockedList[unlockedList.length - 1] : null;
+      return { totalDays, items, unlockedCount: unlockedList.length, next, latestUnlocked };
+    }
+
+    function onTapSticker(id) {
+      const sp = getStickerProgress();
+      const s = sp.items.find(x => x.id === id);
+      if (!s) return;
+      showModal(`
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold ${s.unlocked ? 'bg-[#FDF2F2] text-[#B42318] border border-[#B42318]/30' : 'bg-[#EAE0CC] text-[#5C5248]'}">
+            ${s.unlocked ? `累计 ${s.days} 天 · 已解锁` : `再打卡 ${s.remaining} 天解锁`}
+          </span>
+          <button type="button" onclick="closeModal()" aria-label="关闭" class="w-8 h-8 rounded-full bg-[#EAE0CC] text-[#1F1B18] flex items-center justify-center">${ICON_CLOSE}</button>
+        </div>
+        <div class="text-center py-2">
+          <div class="inline-flex items-center justify-center w-32 h-32 rounded-2xl ${s.unlocked ? 'bg-[#FAF3E3] border border-[#D5C4A1]' : 'bg-[#F5EFE3] border border-dashed border-[#CBBFA9]'} mb-3">
+            <img src="${s.src}" alt="${escapeHtml(s.title)}" class="w-24 h-24 object-contain ${s.unlocked ? 'sticker-img-unlocked' : 'sticker-img-locked'}" />
+          </div>
+          <h3 class="font-masthead text-lg font-black text-[#1F1B18]">${escapeHtml(s.title)}</h3>
+          <p class="text-xs text-[#5C5248] mt-1.5 leading-relaxed px-2">
+            ${s.unlocked ? escapeHtml(s.msg) : `累计打卡满 ${s.days} 天即可永久点亮「${escapeHtml(s.title)}」贴纸，断签也不会消失哦。`}
+          </p>
+          <button type="button" onclick="closeModal()" class="mt-4 w-full py-2.5 rounded-xl btn-ink text-xs font-bold">${s.unlocked ? '收进手帐' : '继续加油'}</button>
+        </div>
+      `);
+    }
+
+    function renderStickerWallHtml() {
+      const sp = getStickerProgress();
+      return `
+        <section class="sticker-journal-card rounded-2xl px-3.5 pt-4 pb-3.5 mb-3 mt-1">
+          <div class="sticker-tape"></div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="font-masthead text-sm font-bold text-[#1F1B18]">小号手帐贴纸墙</span>
+              <span class="text-[10px] text-[#7A6E61]">累计解锁 · 永久保留</span>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full bg-[#FCF9F2] border border-[#D5C4A1] text-[10.5px] font-bold text-[#B42318]">${sp.unlockedCount} / ${sp.items.length}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            ${sp.items.map(s => `
+              <button type="button" onclick="onTapSticker('${s.id}')"
+                class="rounded-xl p-2 flex flex-col items-center justify-between transition active:scale-95 ${
+                  s.unlocked
+                    ? 'bg-[#FFFDF8] border border-[#D8C7A2] shadow-sm'
+                    : 'bg-[#F3EBDC]/60 border border-dashed border-[#CBBFA9]'
+                }"
+                style="${s.unlocked ? `transform: rotate(${s.tilt});` : ''}">
+                <div class="w-16 h-16 flex items-center justify-center">
+                  <img src="${s.src}" alt="${escapeHtml(s.title)}" loading="lazy"
+                    class="w-14 h-14 object-contain ${s.unlocked ? 'sticker-img-unlocked' : 'sticker-img-locked'}" />
+                </div>
+                <div class="text-[11px] font-bold mt-1 leading-tight ${s.unlocked ? 'text-[#1F1B18]' : 'text-[#8C7F70]'}">${escapeHtml(s.title)}</div>
+                <div class="text-[9.5px] mt-0.5 px-1.5 py-0.2 rounded-full ${
+                  s.unlocked ? 'bg-[#FDF2F2] text-[#B42318] font-bold' : 'text-[#8C7F70]'
+                }">${s.unlocked ? `${s.days}天` : `再学 ${s.remaining} 天`}</div>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    // Cache loaded sticker Image objects for Canvas poster rendering
+    const __stickerImgCache = {};
+    function loadStickerImage(src) {
+      if (__stickerImgCache[src] && __stickerImgCache[src].complete && __stickerImgCache[src].naturalWidth > 0) {
+        return Promise.resolve(__stickerImgCache[src]);
+      }
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => { __stickerImgCache[src] = img; resolve(img); };
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function getPosterAchievements() {
       const todayStr = getTodayStr();
+      const todayIdx = getDayIndex();
+      const streak = getStreak();
+      const totalDays = new Set(state.checkedDates || []).size;
       const mastered = Object.values(state.wordMastery || {}).filter(v => v === 'mastered').length;
       const customCount = (state.customItems || []).length;
+      const todaySeen = Object.values(state.seenLog || {}).filter(v => v === todayIdx).length;
+      const shadowTotal = state.totalShadowReps || 0;
+      const clearedToday = isChallengeClearedToday();
+      const badges = [];
+      if (clearedToday) badges.push({ label: '今日通关', value: '2/2', color: '#B42318', bg: '#FDF2F2', border: '#B42318' });
+      if (todaySeen > 0) badges.push({ label: '今日刷卡', value: `${todaySeen} 张`, color: '#1E3A5F', bg: '#EEF4FB', border: '#1E3A5F' });
+      if (streak > 0) badges.push({ label: '连续打卡', value: `${streak} 天`, color: '#9A3412', bg: '#FFF7ED', border: '#D97706' });
+      if (totalDays > 0 && totalDays !== streak) badges.push({ label: '累计打卡', value: `${totalDays} 天`, color: '#1F1B18', bg: '#F5EFE3', border: '#8C7F70' });
+      if (mastered > 0) badges.push({ label: '掌握高频词', value: `${mastered} 词`, color: '#1B5E3A', bg: '#EFF7F2', border: '#1B5E3A' });
+      if (shadowTotal > 0) badges.push({ label: '累计跟读', value: `${shadowTotal} 次`, color: '#1B5E3A', bg: '#EFF7F2', border: '#1B5E3A' });
+      if (customCount > 0) badges.push({ label: '专属弹药库', value: `${customCount} 条`, color: '#6B21A8', bg: '#F3E8FF', border: '#6B21A8' });
+      if (state.xp > 0 && badges.length < 4) badges.push({ label: '累计 XP', value: `${state.xp}`, color: '#1F1B18', bg: '#FCF9F2', border: '#A3947E' });
+      return { todayStr, streak, totalDays, mastered, customCount, todaySeen, shadowTotal, clearedToday, badges: badges.slice(0, 4) };
+    }
+
+    async function openSharePosterModal() {
+      const spPoster = getStickerProgress();
+      let posterStickerImg = null;
+      if (spPoster.latestUnlocked) {
+        posterStickerImg = await loadStickerImage(spPoster.latestUnlocked.src);
+      }
+      const info = getPosterAchievements();
+      const { todayStr, streak, totalDays, clearedToday, badges } = info;
+      const r = getRankInfo(state.xp);
+      const q = getCurrentQuote();
+      const isCheckedToday = (state.checkedDates || []).includes(todayStr);
 
       const canvas = document.createElement('canvas');
       canvas.width = 1080;
       canvas.height = 1440;
       const ctx = canvas.getContext('2d');
 
-      // Warm newsprint background
-      ctx.fillStyle = '#F5EFE3';
+      // Warm aged journal paper background
+      ctx.fillStyle = '#F7F0E1';
       ctx.fillRect(0, 0, 1080, 1440);
 
-      // Subtle paper grain dots
-      ctx.fillStyle = 'rgba(130, 110, 82, 0.04)';
-      for (let i = 0; i < 600; i++) {
+      // Subtle paper fiber & dot texture
+      ctx.fillStyle = 'rgba(130, 110, 82, 0.045)';
+      for (let i = 0; i < 650; i++) {
         const rx = (i * 173) % 1080;
         const ry = (i * 397) % 1440;
-        ctx.fillRect(rx, ry, 3, 3);
+        ctx.fillRect(rx, ry, 2.5, 2.5);
       }
 
-      // Outer & inner editorial frame
-      ctx.strokeStyle = '#1F1B18';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(52, 52, 976, 1336);
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(66, 66, 948, 1308);
-
-      // Masthead header
-      ctx.fillStyle = '#5C5248';
-      ctx.font = 'bold 26px sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('DAILY CHECK-IN ARCHIVE', 102, 132);
-      ctx.textAlign = 'right';
-      ctx.fillText(todayStr, 978, 132);
-
-      ctx.strokeStyle = '#1F1B18';
+      // Fine double hairline editorial frame
+      ctx.strokeStyle = '#2B241E';
       ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(102, 152); ctx.lineTo(978, 152); ctx.stroke();
+      ctx.strokeRect(48, 48, 984, 1344);
+      ctx.strokeStyle = '#6E6050';
+      ctx.lineWidth = 1.25;
+      ctx.strokeRect(62, 62, 956, 1316);
+
+      // Crisp newspaper & stationery masthead
+      ctx.fillStyle = '#6E6050';
+      ctx.font = 'bold 23px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`VOL. 01 · NO. ${String(getDayIndex()).padStart(2, '0')}`, 102, 122);
+      ctx.textAlign = 'right';
+      ctx.fillText(todayStr, 978, 122);
+
+      ctx.strokeStyle = '#2B241E';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(102, 142); ctx.lineTo(978, 142); ctx.stroke();
 
       ctx.fillStyle = '#1F1B18';
-      ctx.font = '900 78px Georgia, serif';
+      ctx.font = '900 58px Georgia, serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Open Up', 540, 248);
+      ctx.fillText('THE DAILY PULSE', 540, 224);
 
-      ctx.fillStyle = '#7A6E61';
-      ctx.font = 'bold 28px sans-serif';
-      ctx.fillText('开 口  ·  每 日 打 卡 印 记', 540, 298);
+      ctx.fillStyle = '#6E6050';
+      ctx.font = 'bold 27px sans-serif';
+      ctx.fillText('开 口 手 帐  ·  每 日 成 就 签', 540, 276);
 
-      ctx.strokeStyle = '#1F1B18';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(102, 326); ctx.lineTo(978, 326); ctx.stroke();
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(102, 336); ctx.lineTo(978, 336); ctx.stroke();
+      // Double hairline rule under masthead
+      ctx.strokeStyle = '#2B241E';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(102, 306); ctx.lineTo(978, 306); ctx.stroke();
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(102, 315); ctx.lineTo(978, 315); ctx.stroke();
 
-      // Big streak badge card
+      // Hero achievement card (warm cream sheet)
       ctx.fillStyle = '#FFFDF8';
-      ctx.fillRect(102, 386, 876, 300);
-      ctx.strokeStyle = '#D6C9B2';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(102, 386, 876, 300);
+      ctx.fillRect(102, 366, 876, 306);
+      ctx.strokeStyle = '#D2C3A7';
+      ctx.lineWidth = 1.8;
+      ctx.strokeRect(102, 366, 876, 306);
 
-      const isCheckedToday = state.checkedDates.includes(todayStr);
-
-      // Tilted crimson stamp seal (truthful checked-in vs preview state)
+      // Subtle top masking tape accent on hero card
       ctx.save();
-      ctx.translate(822, 536);
-      ctx.rotate(-0.18);
-      ctx.strokeStyle = isCheckedToday ? '#B42318' : 'rgba(180, 35, 24, 0.45)';
-      ctx.lineWidth = 6;
-      if (!isCheckedToday) ctx.setLineDash([12, 8]);
-      ctx.beginPath(); ctx.arc(0, 0, 96, 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(0, 0, 82, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = isCheckedToday ? '#B42318' : 'rgba(180, 35, 24, 0.65)';
-      ctx.textAlign = 'center';
-      ctx.font = 'bold 24px sans-serif';
-      ctx.fillText(isCheckedToday ? '今日已阅' : '待盖章', 0, -24);
-      ctx.font = '900 36px sans-serif';
-      ctx.fillText(isCheckedToday ? '已打卡' : '加油', 0, 18);
-      ctx.font = 'bold 20px sans-serif';
-      ctx.fillText(todayStr.slice(5), 0, 52);
+      ctx.translate(220, 366);
+      ctx.rotate(-0.02);
+      ctx.fillStyle = 'rgba(232, 209, 148, 0.58)';
+      ctx.fillRect(-58, -12, 116, 22);
       ctx.restore();
 
-      // Streak number (real streak, never faked)
+      // Tilted crimson ink stamp seal
+      const hasSeal = clearedToday || isCheckedToday;
+      ctx.save();
+      ctx.translate(820, 519);
+      ctx.rotate(-0.16);
+      ctx.strokeStyle = hasSeal ? '#A33B2E' : 'rgba(163, 59, 46, 0.42)';
+      ctx.lineWidth = 5.5;
+      if (!hasSeal) ctx.setLineDash([12, 8]);
+      ctx.beginPath(); ctx.arc(0, 0, 94, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(0, 0, 80, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = hasSeal ? '#A33B2E' : 'rgba(163, 59, 46, 0.65)';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText(clearedToday ? '今日闯关' : (isCheckedToday ? '今日已阅' : '待盖章'), 0, -24);
+      ctx.font = '900 34px sans-serif';
+      ctx.fillText(clearedToday ? '已通关' : (isCheckedToday ? '已打卡' : '可挑战'), 0, 17);
+      ctx.font = 'bold 19px sans-serif';
+      ctx.fillText(clearedToday ? '2 / 2' : todayStr.slice(5), 0, 50);
+      ctx.restore();
+
+      // Main hero headline (real stats only, never embarrassing 0)
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#5C5248';
-      ctx.font = 'bold 28px sans-serif';
-      ctx.fillText(isCheckedToday ? '已连续坚持打卡' : '当前连续打卡', 152, 466);
-
-      ctx.fillStyle = '#B42318';
-      ctx.font = '900 132px Georgia, serif';
-      ctx.fillText(String(streak), 148, 608);
-
-      const numW = ctx.measureText(String(streak)).width;
-      ctx.fillStyle = '#1F1B18';
-      ctx.font = 'bold 42px sans-serif';
-      ctx.fillText('天', 168 + numW, 600);
-
-      ctx.fillStyle = '#5C5248';
-      ctx.font = '26px sans-serif';
-      ctx.fillText(`当前段位：Lv.${r.current.level} ${r.current.name}  ·  累计 ${totalDays} 天`, 152, 656);
-
-      // 3 KPI tiles
-      const kpis = [
-        { label: '累计 XP', value: String(state.xp), color: '#1F1B18' },
-        { label: '掌握高频词', value: String(mastered), color: '#1B5E3A' },
-        { label: '专属弹药库', value: String(customCount), color: '#6B21A8' }
-      ];
-      kpis.forEach((k, i) => {
-        const bx = 102 + i * 302;
-        ctx.fillStyle = '#FCF9F2';
-        ctx.fillRect(bx, 722, 272, 138);
-        ctx.strokeStyle = '#D5C9B4';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(bx, 722, 272, 138);
-        ctx.textAlign = 'center';
-        ctx.fillStyle = k.color;
-        ctx.font = '900 54px Georgia, serif';
-        ctx.fillText(k.value, bx + 136, 796);
+      if (streak > 0) {
         ctx.fillStyle = '#5C5248';
-        ctx.font = 'bold 24px sans-serif';
-        ctx.fillText(k.label, bx + 136, 836);
-      });
+        ctx.font = 'bold 27px sans-serif';
+        ctx.fillText(clearedToday ? '通关并连续坚持' : (isCheckedToday ? '已连续坚持打卡' : '当前连续打卡'), 152, 448);
+        ctx.fillStyle = '#A33B2E';
+        ctx.font = '900 130px Georgia, serif';
+        ctx.fillText(String(streak), 148, 590);
+        const numW = ctx.measureText(String(streak)).width;
+        ctx.fillStyle = '#1F1B18';
+        ctx.font = 'bold 40px sans-serif';
+        ctx.fillText('天', 168 + numW, 582);
+      } else if (totalDays > 0) {
+        ctx.fillStyle = '#5C5248';
+        ctx.font = 'bold 27px sans-serif';
+        ctx.fillText('累计完成学习打卡', 152, 448);
+        ctx.fillStyle = '#A33B2E';
+        ctx.font = '900 130px Georgia, serif';
+        ctx.fillText(String(totalDays), 148, 590);
+        const numW = ctx.measureText(String(totalDays)).width;
+        ctx.fillStyle = '#1F1B18';
+        ctx.font = 'bold 40px sans-serif';
+        ctx.fillText('天', 168 + numW, 582);
+      } else {
+        ctx.fillStyle = '#5C5248';
+        ctx.font = 'bold 27px sans-serif';
+        ctx.fillText('新的一天，从开口开始', 152, 474);
+        ctx.fillStyle = '#A33B2E';
+        ctx.font = '900 62px Georgia, serif';
+        ctx.fillText('Ready to Speak', 148, 560);
+      }
 
-      // Humanistic / Philosophical Energy Quote Card
-      ctx.fillStyle = '#FEF9EC';
-      ctx.fillRect(102, 902, 876, 336);
-      ctx.strokeStyle = '#D8C7A2';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(102, 902, 876, 336);
+      ctx.fillStyle = '#6E6050';
+      ctx.font = '24px sans-serif';
+      const metaParts = [`段位 Lv.${r.current.level} ${r.current.name}`];
+      if (totalDays > 0) metaParts.push(`累计 ${totalDays} 天`);
+      if (clearedToday) metaParts.push('今日已通关');
+      ctx.fillText(metaParts.join('  ·  '), 152, 638);
 
-      ctx.textAlign = 'left';
+      // Dynamic earned achievement pills (ZERO "0" stats!)
+      const badgeY = 710;
+      const badgeH = 132;
+      if (badges.length > 0) {
+        const gap = 22;
+        const totalW = 876;
+        const bw = (totalW - gap * (badges.length - 1)) / badges.length;
+        badges.forEach((b, i) => {
+          const bx = 102 + i * (bw + gap);
+          ctx.fillStyle = '#FFFDF8';
+          ctx.fillRect(bx, badgeY, bw, badgeH);
+          ctx.strokeStyle = '#CFC1A6';
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(bx, badgeY, bw, badgeH);
+          ctx.fillStyle = b.color;
+          ctx.fillRect(bx, badgeY, bw, 5);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = b.color;
+          ctx.font = badges.length >= 4 ? '900 38px Georgia, serif' : '900 44px Georgia, serif';
+          ctx.fillText(b.value, bx + bw / 2, badgeY + 72);
+          ctx.fillStyle = '#5C5248';
+          ctx.font = badges.length >= 4 ? 'bold 21px sans-serif' : 'bold 23px sans-serif';
+          ctx.fillText(b.label, bx + bw / 2, badgeY + 109);
+        });
+      } else {
+        ctx.fillStyle = '#FFFDF8';
+        ctx.fillRect(102, badgeY, 876, badgeH);
+        ctx.strokeStyle = '#CFC1A6';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(102, badgeY, 876, badgeH);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1F1B18';
+        ctx.font = 'bold 31px sans-serif';
+        ctx.fillText('今日启程 · 完成 2 关闯关即可盖章', 540, badgeY + 78);
+      }
+
+      // Uplifting daily 能量签 quote card
+      ctx.fillStyle = '#FCF7EA';
+      ctx.fillRect(102, 886, 876, 352);
+      ctx.strokeStyle = '#D5C5A6';
+      ctx.lineWidth = 1.8;
+      ctx.strokeRect(102, 886, 876, 352);
+
+      // Subtle hairline inner quote top accent
       ctx.fillStyle = '#9A3412';
-      ctx.font = 'bold 26px sans-serif';
-      ctx.fillText('今日能量签', 148, 956);
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('今日能量签', 148, 944);
+      ctx.strokeStyle = '#D5C5A6';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(148, 962); ctx.lineTo(310, 962); ctx.stroke();
 
+      const quoteMaxW = (posterStickerImg && spPoster.latestUnlocked) ? 620 : 784;
       ctx.fillStyle = '#1F1B18';
-      ctx.font = 'italic 36px Georgia, serif';
-      const afterEn = wrapCanvasText(ctx, `“${q.en}”`, 148, 1022, 784, 50, 3);
+      ctx.font = 'italic 35px Georgia, serif';
+      const afterEn = wrapCanvasText(ctx, `“${q.en}”`, 148, 1020, quoteMaxW, 49, 3);
 
-      ctx.fillStyle = '#3D352E';
-      ctx.font = '30px sans-serif';
-      const afterZh = wrapCanvasChars(ctx, q.zh, 148, afterEn + 22, 784, 44, 2);
+      ctx.fillStyle = '#4A4036';
+      ctx.font = '29px sans-serif';
+      const afterZh = wrapCanvasChars(ctx, q.zh, 148, afterEn + 22, quoteMaxW, 43, 2);
 
       ctx.fillStyle = '#7A6E61';
-      ctx.font = '24px sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText(q.author || '', 932, Math.min(1204, afterZh + 26));
+      ctx.font = '23px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(q.author ? `— ${q.author}` : '', 148, Math.min(1204, afterZh + 26));
 
-      // Footer
+      // Latest unlocked journal sticker badge framed with subtle tape accent
+      if (posterStickerImg && spPoster.latestUnlocked) {
+        ctx.save();
+        ctx.translate(866, 1110);
+        ctx.rotate(0.06);
+        ctx.fillStyle = '#FFFDF8';
+        ctx.strokeStyle = '#C9B796';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 82, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Tiny masking tape at top of sticker circle
+        ctx.fillStyle = 'rgba(232, 209, 148, 0.72)';
+        ctx.fillRect(-30, -90, 60, 18);
+        ctx.drawImage(posterStickerImg, -58, -64, 116, 116);
+        ctx.fillStyle = '#A33B2E';
+        ctx.font = 'bold 19px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(spPoster.latestUnlocked.title, 0, 64);
+        ctx.restore();
+      }
+
+      // Editorial footer hairline + caption
+      ctx.strokeStyle = '#B9A98D';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(102, 1286); ctx.lineTo(978, 1286); ctx.stroke();
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#8C7F70';
-      ctx.font = '24px sans-serif';
-      ctx.fillText('保持自己的节奏 · 每天十分钟，看见更好的自己', 540, 1316);
-      ctx.font = 'bold 22px Georgia, serif';
-      ctx.fillStyle = '#5C5248';
-      ctx.fillText('Open Up · 开口', 540, 1352);
+      ctx.fillStyle = '#7A6E61';
+      ctx.font = '23px sans-serif';
+      ctx.fillText('保持自己的节奏 · 每天十分钟，看见更好的自己', 540, 1326);
+      ctx.font = 'bold 21px Georgia, serif';
+      ctx.fillStyle = '#4A4036';
+      ctx.fillText('Open Up · 开口手帐', 540, 1360);
 
       let dataUrl = '';
       try { dataUrl = canvas.toDataURL('image/png'); } catch (e) {}
@@ -897,17 +1241,23 @@
       const canNativeShare = !!(navigator.share && navigator.canShare);
 
       showModal(`
-        <div class="flex items-center justify-between mb-2.5">
-          <h3 class="font-masthead text-lg font-bold text-[#1F1B18]">今日成就打卡海报</h3>
-          <button type="button" onclick="closeModal()" aria-label="关闭" class="w-8 h-8 rounded-full bg-[#EAE0CC] text-[#1F1B18] flex items-center justify-center">${ICON_CLOSE}</button>
-        </div>
-        <p class="text-[11.5px] text-[#5C5248] mb-2.5">手机上<strong>长按图片即可保存到相册</strong>，再发朋友圈 / 小红书；也可以点下方按钮保存或分享。</p>
-        <div class="rounded-xl overflow-hidden border border-[#D5C9B4] shadow-md mb-3 bg-[#F5EFE3]">
-          ${dataUrl ? `<img src="${dataUrl}" alt="今日打卡海报" class="w-full h-auto block" />` : `<div class="p-6 text-center text-xs text-[#8C7F70]">海报生成失败，请重试</div>`}
-        </div>
-        <div class="grid ${canNativeShare ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
-          ${dataUrl ? `<a href="${dataUrl}" download="open-up-${todayStr}.png" class="py-2.5 rounded-xl btn-ink text-xs font-bold text-center">⬇ 保存图片</a>` : ''}
-          ${canNativeShare ? `<button type="button" onclick="sharePosterNative()" class="py-2.5 rounded-xl btn-crimson text-xs font-bold">📤 系统分享</button>` : ''}
+        <div class="poster-modal-sheet">
+          <div class="poster-modal-tape"></div>
+          <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-[#D8CBB3]">
+            <div>
+              <h3 class="font-masthead text-[19px] font-black text-[#1F1B18] leading-tight">今日成就签</h3>
+              <p class="text-[10.5px] tracking-wider text-[#7A6E61] mt-0.5">学习手帐卡片 · ${todayStr}</p>
+            </div>
+            <button type="button" onclick="closeModal()" aria-label="关闭" class="w-8 h-8 rounded-full bg-[#EFE5D1] border border-[#D2C3A7] text-[#2B241E] flex items-center justify-center hover:bg-[#E5D7BC] transition">${ICON_CLOSE}</button>
+          </div>
+          <p class="text-[11.5px] text-[#5C5248] mb-2.5 leading-relaxed">手机上<strong>长按图片即可保存到相册</strong>，或直接点下方按钮保存与分享。</p>
+          <div class="poster-preview-frame mb-3.5">
+            ${dataUrl ? `<img src="${dataUrl}" alt="今日成就签" class="w-full h-auto block rounded-[6px]" />` : `<div class="p-6 text-center text-xs text-[#8C7F70]">海报生成失败，请重试</div>`}
+          </div>
+          <div class="grid ${canNativeShare ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5">
+            ${dataUrl ? `<a href="${dataUrl}" download="open-up-${todayStr}.png" class="py-2.5 px-3 rounded-xl btn-stamp-primary text-xs font-bold inline-flex items-center justify-center gap-1.5">${ICON_DOWNLOAD}<span>保存图片</span></a>` : ''}
+            ${canNativeShare ? `<button type="button" onclick="sharePosterNative()" class="py-2.5 px-3 rounded-xl btn-paper-secondary text-xs font-bold inline-flex items-center justify-center gap-1.5">${ICON_SHARE}<span>系统分享</span></button>` : ''}
+          </div>
         </div>
       `);
     }
@@ -919,10 +1269,17 @@
         const blob = await res.blob();
         const file = new File([blob], `open-up-${window.__lastPosterDate || getTodayStr()}.png`, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          const info = getPosterAchievements();
+          const parts = [];
+          if (info.clearedToday) parts.push('完成今日闯关 2/2');
+          if (info.streak > 0) parts.push(`连续打卡 ${info.streak} 天`);
+          else if (info.totalDays > 0) parts.push(`累计打卡 ${info.totalDays} 天`);
+          if (info.customCount > 0) parts.push(`收录 ${info.customCount} 条专属弹药`);
+          const shareText = parts.length ? `今天在「开口」${parts.join('，')}！` : '我在「开口」开启每日英语学习打卡啦！';
           await navigator.share({
             files: [file],
-            title: 'Open Up · 开口 每日打卡',
-            text: getStreak() > 0 ? `我已经在「开口」连续打卡 ${getStreak()} 天啦！` : (new Set(state.checkedDates).size > 0 ? `我已经在「开口」累计打卡 ${new Set(state.checkedDates).size} 天啦！` : '我在「开口」开启每日英语打卡啦！')
+            title: 'Open Up · 开口 每日成就',
+            text: shareText
           });
         } else {
           showToast('当前浏览器不支持直接呼起分享，请长按图片保存');
@@ -1064,15 +1421,30 @@
     // =========================================================================
     const STORAGE_KEY = 'linguapulse_dispatch_v2';
 
-    function getTodayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    function getTodayStr(dateInput) {
+      const d = dateInput ? new Date(dateInput) : new Date();
+      try {
+        const fmt = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Shanghai',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        });
+        const parts = fmt.formatToParts(d);
+        const y = parts.find(p => p.type === 'year')?.value;
+        const m = parts.find(p => p.type === 'month')?.value;
+        const day = parts.find(p => p.type === 'day')?.value;
+        if (y && m && day) return `${y}-${m}-${day}`;
+      } catch (e) {}
+      // Safe fallback to UTC+8 offset math
+      const bj = new Date(d.getTime() + 8 * 3600 * 1000);
+      return `${bj.getUTCFullYear()}-${String(bj.getUTCMonth() + 1).padStart(2, '0')}-${String(bj.getUTCDate()).padStart(2, '0')}`;
     }
 
-    function getDayIndex() {
-      // Local calendar day (the old UTC version flipped the deck at 08:00 in China)
-      const d = new Date();
-      return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    function getDayIndex(dateInput) {
+      // Always follow China / Beijing calendar day (Asia/Shanghai)
+      const [y, m, d] = getTodayStr(dateInput).split('-').map(Number);
+      return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
     }
 
 
@@ -2143,7 +2515,7 @@
         <p class='text-[13px] text-[#5C5248] leading-relaxed mb-3'>${escapeHtml(zhOrEmpty(item.translation) || '（暂无中文翻译）')}</p>
         ${item.note ? `<div class='text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] border border-[#1B5E3A]/20 rounded-lg px-2.5 py-1.5 mb-3'>${escapeHtml(item.note)}</div>` : ''}
         <div class='flex items-center gap-2'>
-          <button type='button' onclick="closeModal(); openShadowWithNews('${item.id}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>🎙️ 去跟读</button>
+          <button type='button' onclick="closeModal(); openShadowWithNews('${item.id}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>${ICON_MIC} 去跟读</button>
           ${item.url ? `<a href='${escapeHtml(item.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2.5 rounded-xl btn-paper text-xs font-bold'>原文↗</a>` : ''}
         </div>
       `);
@@ -2310,7 +2682,7 @@
         btn.setAttribute('aria-label', '停止朗读');
       } else {
         btn.className = 'px-4 py-2.5 rounded-xl btn-paper text-sm font-bold shrink-0';
-        btn.innerHTML = '🔊 听';
+        btn.innerHTML = ICON_AUDIO + '<span class="ml-1">听</span>';
         btn.setAttribute('aria-label', '朗读当前卡片');
       }
     }
@@ -2578,7 +2950,7 @@
         <div class='flex flex-wrap items-center gap-2 mb-2'>
           <button type='button' onclick="submitTranslate(${i})" class='px-3 py-2 rounded-xl btn-ink text-xs font-bold'>提交批改</button>
           <button type='button' onclick="revealTranslate(${i})" class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>看参考译文</button>
-          <button type='button' onclick="speakTranslateItem(${i})" class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>🔊 听</button>
+          <button type='button' onclick="speakTranslateItem(${i})" class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>${ICON_AUDIO} 听</button>
         </div>
         ${score != null ? `<div class='text-xs font-bold text-[#1B5E3A] mb-2'>英文匹配度 ${score}%</div>` : ''}
         ${reveal[t.id] ? `
@@ -2701,7 +3073,7 @@
               <span class='text-[11px] text-[#8C7F70]'>听写 · 先听再写，写完点提交</span>
             </div>
             <div class='flex items-center gap-2 mb-3'>
-              <button type='button' onclick='playDictation()' class='px-4 py-2.5 rounded-xl btn-ink text-sm font-bold'>🔊 播放</button>
+              <button type='button' onclick='playDictation()' class='px-4 py-2.5 rounded-xl btn-ink text-sm font-bold'>${ICON_AUDIO} 播放</button>
               <button type='button' onclick='playDictation(0.75)' class='px-3 py-2.5 rounded-xl btn-paper text-xs font-bold'>慢放 0.75x</button>
             </div>
             <textarea id='dictationInput' oninput='ui.dictationText = this.value;' class='w-full h-28 p-3 rounded-lg border border-[#CBBFA9] bg-[#FFFDF8] text-[15px] text-[#1F1B18] leading-relaxed mb-2' placeholder='听到什么就写什么…'>${escapeHtml(ui.dictationText || '')}</textarea>
@@ -2914,7 +3286,7 @@
         const id = btn.getAttribute('data-brief-speak');
         const active = ui.briefSpeakingId === id;
         btn.className = 'px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center ' + (active ? 'btn-crimson' : 'btn-paper');
-        btn.innerHTML = active ? (ICON_STOP + '停止') : '🔊 听原文';
+        btn.innerHTML = active ? (ICON_AUDIO_PLAYING + '<span class="ml-1">停止</span>') : (ICON_AUDIO + '<span class="ml-1">听原文</span>');
         btn.setAttribute('aria-label', active ? '停止朗读' : '朗读这条新闻');
       });
       document.querySelectorAll('[data-brief-card]').forEach(card => {
@@ -3133,7 +3505,7 @@
         const isLead = i === 0;
         const isSpeaking = ui.briefSpeakingId === n.id;
         return `
-        <section data-brief-card='${n.id}' class='transition-all ${isLead ? 'mb-5' : 'border-t-2 border-[#2D2620] pt-4 mb-5'} ${isSpeaking ? 'border-l-4 border-[#B42318] pl-3' : ''}'>
+        <section data-brief-card='${n.id}' class='transition-all ${isLead ? 'mb-5' : 'np-story-divider pt-4 mb-5'} ${isSpeaking ? 'border-l-4 border-[#B42318] pl-3' : ''}'>
           <div class='flex items-center justify-between gap-2 mb-1.5'>
             <span class='np-kicker truncate flex items-center gap-1.5'>${isLead ? '头条 · ' : `${String(i + 1).padStart(2, '0')} · `}${escapeHtml(n.cat || '今日新闻')} · ${escapeHtml(n.source || '')}<span data-brief-badge='${n.id}' class='${isSpeaking ? '' : 'hidden'} px-1.5 py-0.5 rounded bg-[#B42318] text-white text-[9.5px] font-bold tracking-normal'>播报中</span></span>
             <span class='text-[10.5px] text-[#8C7F70] shrink-0'>${escapeHtml(n.date || dateLabel)}</span>
@@ -3144,8 +3516,8 @@
           ${n.translation ? `<p class='text-[13.5px] text-[#5C5248] leading-relaxed mb-2.5 pt-2 border-t border-dashed border-[#D5C9B4]'>${escapeHtml(n.translation)}</p>` : ''}
           ${n.note ? `<div class='text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1.5 rounded border border-[#1B5E3A]/20 mb-2.5 leading-relaxed'>${ICON_NOTE} ${escapeHtml(n.note)}</div>` : ''}
           <div class='flex flex-wrap items-center gap-2'>
-            <button type='button' data-brief-speak='${n.id}' onclick="speakBriefItem('${n.id}')" aria-label='${isSpeaking ? '停止朗读' : '朗读这条新闻'}' class='px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center ${isSpeaking ? 'btn-crimson' : 'btn-paper'}'>${isSpeaking ? ICON_STOP + '停止' : '🔊 听原文'}</button>
-            <button type='button' onclick="openShadowWithItem('${n.id}','scmp')" class='px-3.5 py-2 rounded-xl btn-ink text-xs font-bold'>🎙️ 跟读这条</button>
+            <button type='button' data-brief-speak='${n.id}' onclick="speakBriefItem('${n.id}')" aria-label='${isSpeaking ? '停止朗读' : '朗读这条新闻'}' class='px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center ${isSpeaking ? 'btn-crimson' : 'btn-paper'}'>${isSpeaking ? ICON_STOP + '停止' : '${ICON_AUDIO} 听原文'}</button>
+            <button type='button' onclick="openShadowWithItem('${n.id}','scmp')" class='px-3.5 py-2 rounded-xl btn-ink text-xs font-bold'>${ICON_MIC} 跟读这条</button>
             ${n.url ? `<a href='${escapeHtml(n.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>原文↗</a>` : ''}
           </div>
         </section>`;
@@ -3218,12 +3590,16 @@
         </div>` : '';
 
       return `
-        <article class='paper-card np-paper rounded-xl px-4 py-4 mb-3'>
-          <div class='np-masthead pb-2 mb-2'>
-            <div class='font-blackletter text-[40px] leading-[1.05] text-[#1F1B18]'>The Open Up Dispatch</div>
-            <div class='text-[10px] uppercase tracking-[0.22em] text-[#5C5248] mt-1'>每日简报 · 英文原文 + 中文对照</div>
+        <article class='np-editorial-sheet rounded-xl px-4 py-4 mb-3'>
+          <div class='np-double-top text-center'>
+            <div class='font-masthead text-[23px] sm:text-[25px] font-black tracking-[0.06em] text-[#1F1B18] leading-tight'>THE DAILY PULSE · 今日早报</div>
+            <div class='text-[10px] uppercase tracking-[0.22em] text-[#5C5248] mt-1'>英文原文 · 中文对照 · 每日精读</div>
           </div>
-          <div class='text-center text-[11px] uppercase tracking-[0.2em] text-[#5C5248] border-y border-[#2D2620] py-1.5 mb-3.5'>${escapeHtml(dateLabel)}</div>
+          <div class='np-meta-strip flex items-center justify-between text-[10.5px] font-semibold tracking-wider text-[#4A4036] px-2 py-1.5 mb-3.5'>
+            <span>第 ${String(getDayIndex()).padStart(2, '0')} 期</span>
+            <span>${escapeHtml(dateLabel)}</span>
+            <span>精选 ${news.length || 0} 条原声</span>
+          </div>
           ${news.length ? `
           <div class='paper-card rounded-xl p-3 mb-4 bg-[#FEF9EC] border-[#D8C7A2]'>
             <div class='flex items-center justify-between gap-2 mb-2'>
@@ -3358,7 +3734,7 @@
         <div class='pb-2.5 mb-2.5 border-b border-dashed border-[#D5C9B4] last:border-none last:mb-0 last:pb-0'>
           <div class='flex items-start justify-between gap-2'>
             <div class='font-editorial text-[16px] text-[#1F1B18] leading-[1.6]'>${renderTapText(l.en, '', 'phrase')}</div>
-            <button type='button' onclick="speakPhraseLine('${card.id}', ${i})" class='text-xs font-bold text-[#5C5248] shrink-0 mt-1'>🔊</button>
+            <button type='button' onclick="speakPhraseLine('${card.id}', ${i})" class='text-xs font-bold text-[#5C5248] shrink-0 mt-1'>${ICON_AUDIO}</button>
           </div>
           <div class='text-[13.5px] text-[#5C5248] mt-1 leading-relaxed'>${escapeHtml(zhOrEmpty(l.zh))}</div>
 
@@ -3375,8 +3751,8 @@
           </div>
           ${lines}
           <div class='flex items-center gap-2 pt-2.5 mt-1 border-t border-[#EAE0CC]'>
-            <button type='button' onclick="speakPhraseCard('${card.id}')" class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>🔊 听整组</button>
-            <button type='button' onclick="openShadowWithPhrase('${card.id}')" class='flex-1 py-2 rounded-xl btn-ink text-xs font-bold'>🎙️ 跟读这一组</button>
+            <button type='button' onclick="speakPhraseCard('${card.id}')" class='px-3 py-2 rounded-xl btn-paper text-xs font-bold'>${ICON_AUDIO} 听整组</button>
+            <button type='button' onclick="openShadowWithPhrase('${card.id}')" class='flex-1 py-2 rounded-xl btn-ink text-xs font-bold'>${ICON_MIC} 跟读这一组</button>
           </div>
         </article>`;
     }
@@ -3520,7 +3896,7 @@
             <div id='wordSheetDef' class='text-[13.5px] text-[#1F1B18] mt-0.5 leading-snug'>${escapeHtml(w.pending ? w.def : (zhOrEmpty(w.def) || w.def || '（暂无释义）'))}</div>
           </div>
           <div class='flex items-center gap-1.5 shrink-0'>
-            <button type='button' onclick="speakText('${escapeHtml(w.word)}')" class='px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold'>🔊</button>
+            <button type='button' onclick="speakText('${escapeHtml(w.word)}')" class='px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold'>${ICON_AUDIO}</button>
             <button type='button' onclick="${closer}" aria-label='关闭' class='w-6 h-6 rounded bg-black/10 text-[#1F1B18] flex items-center justify-center'>${ICON_CLOSE}</button>
           </div>
         </div>`;
@@ -3533,7 +3909,7 @@
           <div class='flex items-center justify-between gap-2 mb-4'>
             <span class='sticker-tag ${card.badgeColor} text-[12px] font-bold px-2.5 py-1 rounded-lg'>${escapeHtml(card.badge)}</span>
             <div class='flex items-center gap-1.5'>
-              <button type='button' onclick='toggleFlipSound()' aria-label='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' title='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' class='px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#5C5248] bg-[#F5EFE3] border-[#D5C9B4]'}'>${state.soundEnabled === false ? '🔇' : '🔈'}</button>
+              <button type='button' onclick='toggleFlipSound()' aria-label='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' title='${state.soundEnabled === false ? '开启翻页声' : '关闭翻页声'}' class='px-2 py-1 rounded-lg text-[11px] font-bold border ${state.soundEnabled === false ? 'text-[#9C8E7A] bg-[#EAE0CC] border-[#CBBFA9]' : 'text-[#5C5248] bg-[#F5EFE3] border-[#D5C9B4]'}'>${state.soundEnabled === false ? '${ICON_AUDIO_MUTED}' : '${ICON_AUDIO}'}</button>
               <button type='button' onclick='reshuffleHomeDeck()' aria-label='随机换一批' title='随机换一批' class='px-2 py-1 rounded-lg text-[11px] font-bold text-[#5C5248] bg-[#F5EFE3] border border-[#D5C9B4]'>🎲</button>
               <button type='button' onclick="toggleBookmark('${card.id}')" class='w-8 h-8 rounded-lg flex items-center justify-center text-lg border ${isBookmarked ? 'bg-[#FDF2F2] border-[#B42318]/40 text-[#B42318]' : 'bg-[#F5EFE3] border-[#D5C9B4] text-[#9C8E7A]'}'>${isBookmarked ? '★' : '☆'}</button>
             </div>
@@ -3543,16 +3919,356 @@
         </div>
         <div>
           <div class='flex items-center gap-2 pt-4 mt-4 border-t border-[#EAE0CC]'>
-            <button type='button' ${isTop ? "id='homeSpeakBtn'" : ''} onclick='speakHomeCard()' aria-label='${isTop && ui.homeSpeaking ? '停止朗读' : '朗读当前卡片'}' class='px-4 py-2.5 rounded-xl ${isTop && ui.homeSpeaking ? 'btn-crimson inline-flex items-center justify-center' : 'btn-paper'} text-sm font-bold shrink-0'>${isTop && ui.homeSpeaking ? ICON_STOP + '停止' : '🔊 听'}</button>
+            <button type='button' ${isTop ? "id='homeSpeakBtn'" : ''} onclick='speakHomeCard()' aria-label='${isTop && ui.homeSpeaking ? '停止朗读' : '朗读当前卡片'}' class='px-4 py-2.5 rounded-xl ${isTop && ui.homeSpeaking ? 'btn-crimson inline-flex items-center justify-center' : 'btn-paper'} text-sm font-bold shrink-0'>${isTop && ui.homeSpeaking ? ICON_STOP + '停止' : '${ICON_AUDIO} 听'}</button>
             ${card.isEmptyPrompt
               ? `<button type='button' onclick="ui.libMode='custom'; setTab('library');" class='flex-1 py-2.5 rounded-xl btn-crimson text-sm font-bold'>＋ 去添加我的弹药</button>`
               : card.kind === 'group'
-                ? `<button type='button' onclick="openShadowWithCard('${card.id}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>🎙️ 跟读这一组</button>`
-                : `<button type='button' onclick="openShadowWithItem('${card.id}', '${card.sourceHint}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>🎙️ 去跟读</button>`}
+                ? `<button type='button' onclick="openShadowWithCard('${card.id}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>${ICON_MIC} 跟读这一组</button>`
+                : `<button type='button' onclick="openShadowWithItem('${card.id}', '${card.sourceHint}')" class='flex-1 py-2.5 rounded-xl btn-ink text-sm font-bold'>${ICON_MIC} 去跟读</button>`}
             ${card.url ? `<a href='${escapeHtml(card.url)}' target='_blank' rel='noopener noreferrer' class='px-3 py-2.5 rounded-xl btn-paper text-xs font-bold shrink-0'>原文↗</a>` : ''}
           </div>
-          ${card.isEmptyPrompt ? '' : ratingRowHtml(card.id)}
         </div>`;
+    }
+
+    // =========================================================================
+    // DAILY 2-LEVEL MINI CHALLENGE (今日闯关)
+    // =========================================================================
+    function isChallengeClearedToday() {
+      return Boolean(state.challengeClearedDate && state.challengeClearedDate === getTodayStr());
+    }
+
+    function shortZhDef(raw) {
+      let s = String(raw || '').trim();
+      if (!s) return '';
+      s = s.replace(/^[a-z]+(?:\/[a-z]+)?\.\s*/i, '');
+      s = s.split(/[；;（(]/)[0].trim();
+      if (s.length > 20) s = s.slice(0, 20).trim();
+      return s;
+    }
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
+    const CHALLENGE_FALLBACK_CLOZE = [
+      { sentence: "The main goal here is to get everyone aligned before we go into the details.", target: "aligned", distractors: ["delayed", "confused"], zh: "主要目标是让大家在进入细节前先对齐。" },
+      { sentence: "Let's define the success criteria upfront so everyone knows what matters.", target: "criteria", distractors: ["meetings", "holidays"], zh: "我们先定好成功标准，让大家都清楚重点。" },
+      { sentence: "The key deliverable is a clear decision, not a long document.", target: "deliverable", distractors: ["calendar", "weekend"], zh: "关键产出是一个清晰的决定，而不是长文档。" },
+      { sentence: "Could you share the latest update on the shipment schedule?", target: "schedule", distractors: ["weather", "receipt"], zh: "能同步一下发货排期的最新进展吗？" },
+      { sentence: "Please confirm the final timeline before we kick off next week.", target: "timeline", distractors: ["lunch", "discount"], zh: "下周启动前请确认一下最终时间表。" },
+      { sentence: "We should prioritize the most urgent issue for our client today.", target: "prioritize", distractors: ["ignore", "decorate"], zh: "今天我们应该优先处理客户最紧急的问题。" }
+    ];
+
+    function getChallengeDictPool() {
+      const entries = [];
+      const seen = new Set();
+      const pushEntry = (word, rawDef) => {
+        const w = String(word || '').trim();
+        const def = shortZhDef(rawDef);
+        if (!w || !def || !/^[A-Za-z][A-Za-z\s-]{2,24}$/.test(w)) return;
+        const k = w.toLowerCase();
+        if (seen.has(k)) return;
+        seen.add(k);
+        entries.push({ word: w, def });
+      };
+      if (typeof BUILTIN_EXTRA_DICT === 'object' && BUILTIN_EXTRA_DICT) {
+        Object.keys(BUILTIN_EXTRA_DICT).forEach(w => pushEntry(w, BUILTIN_EXTRA_DICT[w]));
+      }
+      if (Array.isArray(IELTS_DATA)) {
+        IELTS_DATA.forEach(item => pushEntry(item.word || item.en, item.meaning || item.zh || item.def));
+      }
+      return entries;
+    }
+
+    function buildDailyChallengeQuestions() {
+      const dictPool = getChallengeDictPool();
+      const dictMap = new Map(dictPool.map(e => [e.word.toLowerCase(), e.def]));
+      const fallbackWords = [
+        { word: 'deliverable', def: '可交付成果 / 关键产出' },
+        { word: 'aligned', def: '已对齐 / 达成共识' },
+        { word: 'criteria', def: '衡量标准 / 准则' },
+        { word: 'upfront', def: '提前 / 预先；坦率直接' },
+        { word: 'decision', def: '决定 / 决策' },
+        { word: 'priority', def: '优先级 / 重点事项' },
+        { word: 'timeline', def: '时间表 / 排期' },
+        { word: 'confirm', def: '确认 / 核实' }
+      ];
+      const fullPool = dictPool.length >= 6 ? dictPool : fallbackWords;
+
+      // Prefer a word that actually appears in today's active deck
+      let deckWords = [];
+      try {
+        const deck = (typeof getHomeDeck === 'function' ? getHomeDeck() : []) || [];
+        deck.forEach(card => {
+          const text = String(card.speakText || card.main || '');
+          (text.match(/[A-Za-z]{4,}/g) || []).forEach(w => {
+            const lk = w.toLowerCase();
+            if (dictMap.has(lk)) deckWords.push({ word: lk, def: dictMap.get(lk) });
+          });
+        });
+      } catch (e) {}
+
+      // Level 1: English -> 3 Chinese meanings
+      const l1Candidates = deckWords.length ? deckWords : fullPool;
+      const l1Target = l1Candidates[Math.floor(Math.random() * l1Candidates.length)];
+      const l1Distractors = shuffleArr(
+        fullPool.filter(x => x.word.toLowerCase() !== l1Target.word.toLowerCase() && x.def !== l1Target.def)
+      ).slice(0, 2);
+      const l1Options = shuffleArr([
+        { label: l1Target.def, correct: true },
+        ...l1Distractors.map(d => ({ label: d.def, correct: false }))
+      ]);
+      const q1 = {
+        type: 'meaning',
+        title: '词义快选',
+        prompt: '听一听或看一眼，选出它最贴切的中文意思',
+        word: l1Target.word,
+        speakText: l1Target.word,
+        options: l1Options,
+        correctLabel: l1Target.def
+      };
+
+      // Level 2: Context fill-in-the-blank
+      let chosenCloze = null;
+      try {
+        const deck = (typeof getHomeDeck === 'function' ? getHomeDeck() : []) || [];
+        const clozePool = [];
+        deck.forEach(card => {
+          const raw = String(card.main || card.speakText || '').trim();
+          const sent = raw.split(/(?<=[.!?])\s+/)[0] || raw;
+          if (sent.length < 22 || sent.length > 140) return;
+          const words = (sent.match(/[A-Za-z]{5,14}/g) || []).filter(w => dictMap.has(w.toLowerCase()));
+          if (!words.length) return;
+          const target = words[Math.floor(Math.random() * words.length)];
+          const blankRe = new RegExp(`\\b${target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`);
+          if (!blankRe.test(sent)) return;
+          clozePool.push({
+            sentence: sent,
+            target,
+            zh: String(card.sub || card.zh || '').slice(0, 80)
+          });
+        });
+        if (clozePool.length) {
+          const pick = clozePool[Math.floor(Math.random() * clozePool.length)];
+          const dWords = shuffleArr(
+            fullPool
+              .map(x => x.word.toLowerCase())
+              .filter(w => w !== pick.target.toLowerCase() && /^[a-z]+$/.test(w) && Math.abs(w.length - pick.target.length) <= 4)
+          ).slice(0, 2);
+          if (dWords.length === 2) {
+            chosenCloze = {
+              sentence: pick.sentence,
+              target: pick.target,
+              distractors: dWords,
+              zh: pick.zh
+            };
+          }
+        }
+      } catch (e) {}
+
+      if (!chosenCloze) {
+        chosenCloze = CHALLENGE_FALLBACK_CLOZE[Math.floor(Math.random() * CHALLENGE_FALLBACK_CLOZE.length)];
+      }
+      const targetRe = new RegExp(`\\b${chosenCloze.target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`);
+      const blanked = chosenCloze.sentence.replace(targetRe, '______');
+      const l2Options = shuffleArr([
+        { label: chosenCloze.target, correct: true },
+        { label: chosenCloze.distractors[0], correct: false },
+        { label: chosenCloze.distractors[1], correct: false }
+      ]);
+      const q2 = {
+        type: 'cloze',
+        title: '语境填空',
+        prompt: '根据句子语境，补全最合适的英文词',
+        sentence: blanked,
+        fullSentence: chosenCloze.sentence,
+        zh: chosenCloze.zh || '',
+        speakText: chosenCloze.sentence,
+        options: l2Options,
+        correctLabel: chosenCloze.target
+      };
+
+      return [q1, q2];
+    }
+
+    function openDailyChallengeModal() {
+      stopAllAudio();
+      ui.challenge = {
+        step: 0, // 0, 1, 2 (done)
+        questions: buildDailyChallengeQuestions(),
+        selectedIdx: null,
+        status: 'playing' // 'playing' | 'correct' | 'wrong' | 'done'
+      };
+      renderDailyChallengeModal();
+    }
+
+    function speakChallengePrompt() {
+      const ch = ui.challenge;
+      if (!ch || !ch.questions || !ch.questions[ch.step]) return;
+      speakText(ch.questions[ch.step].speakText);
+    }
+
+    function answerChallengeOption(optIdx) {
+      const ch = ui.challenge;
+      if (!ch || ch.status !== 'playing') return;
+      const q = ch.questions[ch.step];
+      if (!q || !q.options[optIdx]) return;
+      ch.selectedIdx = optIdx;
+      if (q.options[optIdx].correct) {
+        ch.status = 'correct';
+        playFlipSound();
+      } else {
+        ch.status = 'wrong';
+      }
+      renderDailyChallengeModal();
+    }
+
+    function retryChallengeStep() {
+      const ch = ui.challenge;
+      if (!ch) return;
+      ch.selectedIdx = null;
+      ch.status = 'playing';
+      renderDailyChallengeModal();
+    }
+
+    function advanceChallengeStep() {
+      const ch = ui.challenge;
+      if (!ch) return;
+      if (ch.step < 1) {
+        ch.step = 1;
+        ch.selectedIdx = null;
+        ch.status = 'playing';
+        renderDailyChallengeModal();
+        return;
+      }
+      // Completed 2/2!
+      ch.step = 2;
+      ch.status = 'done';
+      const today = getTodayStr();
+      const firstClearToday = state.challengeClearedDate !== today;
+      state.challengeClearedDate = today;
+      if (firstClearToday) {
+        state.challengeTotalClears = (state.challengeTotalClears || 0) + 1;
+      }
+      saveState();
+      if (!state.checkedDates.includes(today)) {
+        checkInToday(false);
+      } else {
+        render();
+      }
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 90, spread: 72, origin: { y: 0.62 }, colors: ['#B42318', '#1B5E3A', '#D97706', '#FDE68A'] });
+      }
+      renderDailyChallengeModal();
+    }
+
+    function renderDailyChallengeModal() {
+      const ch = ui.challenge;
+      if (!ch) return;
+      const dotsHtml = [0, 1].map(i => {
+        const active = ch.step > i || (ch.step === i && ch.status === 'correct') || ch.status === 'done';
+        const current = ch.step === i && ch.status !== 'done';
+        return `<span class="inline-block w-2.5 h-2.5 rounded-full transition ${active ? 'bg-[#B42318]' : current ? 'bg-[#1F1B18]' : 'bg-[#D5C9B4]'}"></span>`;
+      }).join('');
+
+      if (ch.status === 'done') {
+        const streak = getStreak();
+        const dots = [
+          { dx: '-58px', dy: '-42px', rot: '140deg', c: '#B42318' },
+          { dx: '56px', dy: '-46px', rot: '-120deg', c: '#D97706' },
+          { dx: '-46px', dy: '40px', rot: '200deg', c: '#1B5E3A' },
+          { dx: '50px', dy: '38px', rot: '-180deg', c: '#1E3A5F' },
+          { dx: '0px', dy: '-58px', rot: '90deg', c: '#B42318' },
+          { dx: '-70px', dy: '4px', rot: '160deg', c: '#D97706' },
+          { dx: '68px', dy: '8px', rot: '-160deg', c: '#1B5E3A' }
+        ].map(d => `<span class="challenge-confetti-dot" style="--dx:${d.dx};--dy:${d.dy};--rot:${d.rot};background:${d.c};"></span>`).join('');
+        showModal(`
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-1.5">${dotsHtml}<span class="text-[11px] font-bold text-[#B42318] ml-1">2 / 2</span></div>
+            <button type="button" onclick="closeModal()" aria-label="关闭" class="w-8 h-8 rounded-full bg-[#EAE0CC] text-[#1F1B18] flex items-center justify-center">${ICON_CLOSE}</button>
+          </div>
+          <div class="text-center py-3">
+            <div class="relative inline-flex items-center justify-center w-28 h-28 mx-auto mb-3">
+              ${dots}
+              <div class="challenge-seal-pop w-24 h-24 rounded-full border-[3.5px] border-[#B42318] bg-[#FDF2F2] flex flex-col items-center justify-center shadow-sm">
+                <span class="text-[10px] font-bold tracking-widest text-[#B42318]">OPEN UP</span>
+                <span class="font-masthead text-[20px] font-black text-[#B42318] leading-tight">今日通关</span>
+                <span class="text-[11px] font-bold text-[#B42318]">2 / 2</span>
+              </div>
+            </div>
+            <h3 class="font-masthead text-xl font-black text-[#1F1B18]">太稳了，今日打卡印章已落下</h3>
+            <p class="text-xs text-[#5C5248] mt-1 mb-4">已自动记录今日完成${streak > 0 ? ` · 当前连续打卡 ${streak} 天` : ''}</p>
+            <div class="space-y-2">
+              <button type="button" onclick="openSharePosterModal()" class="w-full py-3 rounded-xl btn-crimson text-sm font-bold active:scale-[0.98] transition">生成今日成就海报</button>
+              <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl btn-paper text-xs font-bold">返回继续刷卡</button>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      const q = ch.questions[ch.step];
+      const optsHtml = q.options.map((opt, idx) => {
+        const isPicked = ch.selectedIdx === idx;
+        let cls = 'bg-[#FCF9F2] border-[#D5C9B4] text-[#1F1B18] hover:bg-[#F5EFE3]';
+        if (ch.status === 'correct') {
+          if (opt.correct) cls = 'bg-[#EFF7F2] border-[#1B5E3A] text-[#1B5E3A]';
+          else cls = 'bg-[#F5EFE3]/60 border-[#E2D6BE] text-[#8C7F70]';
+        } else if (ch.status === 'wrong') {
+          if (isPicked) cls = 'bg-[#FDF2F2] border-[#B42318] text-[#B42318]';
+          else if (opt.correct) cls = 'bg-[#EFF7F2] border-[#1B5E3A] text-[#1B5E3A]';
+          else cls = 'bg-[#F5EFE3]/60 border-[#E2D6BE] text-[#8C7F70]';
+        }
+        const letter = ['A', 'B', 'C'][idx] || String(idx + 1);
+        return `
+          <button type="button" onclick="answerChallengeOption(${idx})" ${ch.status !== 'playing' ? 'disabled' : ''}
+            class="w-full text-left px-3.5 py-3 rounded-xl border-2 text-[14px] font-bold transition flex items-center gap-2.5 ${cls}">
+            <span class="w-6 h-6 rounded-full border border-current/40 flex items-center justify-center text-[11px] shrink-0">${letter}</span>
+            <span class="leading-snug">${escapeHtml(opt.label)}</span>
+          </button>`;
+      }).join('');
+
+      const feedbackHtml = ch.status === 'correct'
+        ? `<div class="mt-3 p-3 rounded-xl bg-[#EFF7F2] border border-[#1B5E3A]/30">
+             <div class="text-xs font-bold text-[#1B5E3A] mb-2">${ch.step === 0 ? '答对了！词义拿捏很准' : '漂亮！语境感非常在线'}</div>
+             <button type="button" onclick="advanceChallengeStep()" class="w-full py-2.5 rounded-xl btn-ink text-xs font-bold">${ch.step === 0 ? '进入第 2 关 →' : '查看通关印章 →'}</button>
+           </div>`
+        : ch.status === 'wrong'
+        ? `<div class="mt-3 p-3 rounded-xl bg-[#FEF9EC] border border-[#D97706]/40">
+             <div class="text-xs font-bold text-[#9A3412] mb-1">差一点点！正确答案是：<span class="underline">${escapeHtml(q.correctLabel)}</span></div>
+             <div class="grid grid-cols-2 gap-2 mt-2">
+               <button type="button" onclick="retryChallengeStep()" class="py-2 rounded-xl btn-paper text-xs font-bold">再试一次</button>
+               <button type="button" onclick="advanceChallengeStep()" class="py-2 rounded-xl btn-crimson text-xs font-bold">${ch.step === 0 ? '继续第 2 关 →' : '完成闯关 →'}</button>
+             </div>
+           </div>`
+        : '';
+
+      showModal(`
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5">${dotsHtml}</div>
+            <span class="text-[11px] font-bold text-[#8C7F70]">第 ${ch.step + 1} / 2 关 · ${q.title}</span>
+          </div>
+          <button type="button" onclick="closeModal()" aria-label="关闭" class="w-8 h-8 rounded-full bg-[#EAE0CC] text-[#1F1B18] flex items-center justify-center">${ICON_CLOSE}</button>
+        </div>
+        <div class="rounded-xl bg-[#F5EFE3] border border-[#D5C9B4] p-4 mb-3">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-[11.5px] text-[#5C5248] font-bold">${q.prompt}</p>
+            <button type="button" onclick="speakChallengePrompt()" aria-label="听发音" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#FCF9F2] border border-[#D5C9B4] text-[11px] font-bold text-[#1F1B18]">${ICON_AUDIO} 听</button>
+          </div>
+          ${q.type === 'meaning'
+            ? `<div class="font-masthead text-[26px] font-black text-[#1F1B18] mt-3 leading-tight">${escapeHtml(q.word)}</div>`
+            : `<div class="font-editorial text-[17px] text-[#1F1B18] mt-2.5 leading-relaxed text-left">${escapeHtml(q.sentence)}</div>
+               ${q.zh ? `<div class="text-[12px] text-[#5C5248] mt-1.5 leading-relaxed">${escapeHtml(q.zh)}</div>` : ''}`}
+        </div>
+        <div class="space-y-2">${optsHtml}</div>
+        ${feedbackHtml}
+      `);
     }
 
     function renderToday() {
@@ -3568,7 +4284,7 @@
       markCardSeen(card.id);
       const nextCard = deck.length > 1 ? deck[(idx + 1) % deck.length] : null;
 
-      setTimeout(() => bindSwipeCard('homeSwipeCard', () => goHomeCard(1), () => goHomeCard(-1)), 0);
+      setTimeout(() => bindSwipeCard('homeSwipeCard', () => goHomeCard(-1), () => goHomeCard(1)), 0);
       setTimeout(() => {
         prefetchAudio(card.speakText || card.main);
         if (nextCard) prefetchAudio(nextCard.speakText || nextCard.main);
@@ -3608,6 +4324,32 @@
           `).join('')}
         </div>
 
+        ${isChallengeClearedToday()
+          ? `<div class='rounded-xl border border-[#B42318]/35 bg-[#FDF2F2] px-3.5 py-2 mb-2.5 flex items-center justify-between gap-2'>
+               <div class='flex items-center gap-2 min-w-0'>
+                 <span class='shrink-0 px-2 py-0.5 rounded-full bg-[#B42318] text-white text-[10.5px] font-bold'>今日已通关 2/2</span>
+                 <span class='text-[11.5px] text-[#5C5248] truncate'>印章已落下，去晒成果吧</span>
+               </div>
+               <button type='button' onclick='openSharePosterModal()' class='shrink-0 px-3 py-1 rounded-lg btn-crimson text-[11px] font-bold active:scale-95 transition'>生成成就海报</button>
+             </div>`
+          : `<div class='rounded-xl border border-[#D8C7A2] bg-[#FEF9EC] px-3.5 py-2 mb-2.5 flex items-center justify-between gap-2'>
+               <div class='min-w-0'>
+                 <div class='text-[12px] font-bold text-[#1F1B18] truncate'>今日闯关 · 2 关通关打卡</div>
+                 <div class='text-[10.5px] text-[#7A6E61] truncate'>词义快选 + 语境填空，轻松拿印章</div>
+               </div>
+               <button type='button' onclick='openDailyChallengeModal()' class='shrink-0 px-3 py-1.5 rounded-lg btn-crimson text-[11.5px] font-bold active:scale-95 transition'>开始闯关 →</button>
+             </div>`}
+        ${(() => {
+          const sp = getStickerProgress();
+          const hook = sp.next
+            ? `再打卡 ${sp.next.remaining} 天解锁【${escapeHtml(sp.next.title)}】贴纸`
+            : `已集齐全部 ${sp.items.length} 枚手帐贴纸`;
+          return `<div class='flex items-center justify-between px-1 mb-2 text-[10.5px] text-[#7A6E61]'>
+            <span class='truncate'>${hook}</span>
+            <button type='button' onclick="setTab('me')" class='shrink-0 text-[#9A3412] font-bold underline decoration-dotted ml-2'>贴纸墙 ${sp.unlockedCount}/${sp.items.length}</button>
+          </div>`;
+        })()}
+
         <div class='deck-stage'>
           ${nextCard ? `<article id='homeNextCard' class='swipe-card next-card p-5 flex flex-col justify-between'>${cardInnerHtml(nextCard, false)}</article>` : ''}
           <article id='homeSwipeCard' class='swipe-card p-5 min-h-[340px] flex flex-col justify-between'>${cardInnerHtml(card, true)}</article>
@@ -3617,13 +4359,18 @@
           <div class='w-full h-1.5 rounded-full bg-[#E5D9C3] overflow-hidden'>
             <div class='h-full bg-[#B42318] rounded-full transition-all duration-300' style='width:${pct}%'></div>
           </div>
-          <div class='w-full flex items-center justify-between gap-2'>
-            <button type='button' onclick='goHomeCard(-1)' class='px-4 py-2 rounded-xl btn-paper text-xs font-bold active:scale-95'>← 上一张</button>
-            <div class='text-center'>
-              <div class='font-masthead text-[20px] font-extrabold text-[#1F1B18] leading-none'>${idx + 1} <span class='text-[#8C7F70] font-normal text-base'>/ ${deck.length}</span></div>
-              <div class='text-[10.5px] text-[#8C7F70] mt-0.5'>左滑下一张 · 右滑上一张</div>
+          <div class='w-full rounded-xl border border-[#D8CBB3] bg-[#F7F1E5] px-2.5 py-2 flex items-center justify-between gap-2'>
+            <button type='button' onclick='goHomeCard(-1)' aria-label='上一张' class='flex-1 flex items-center justify-start gap-1 py-1 px-2 rounded-lg text-[11.5px] font-bold text-[#6E6050] hover:text-[#1F1B18] hover:bg-[#ECE2CE] active:scale-95 transition whitespace-nowrap'>
+              <span aria-hidden='true' class='text-[#B42318] text-sm leading-none'>←</span>
+              <span>左滑上一张</span>
+            </button>
+            <div class='shrink-0 px-2 text-center border-x border-[#DFD2BA]'>
+              <div class='font-masthead text-[18px] font-extrabold text-[#1F1B18] leading-none'>${idx + 1} <span class='text-[#8C7F70] font-normal text-sm'>/ ${deck.length}</span></div>
             </div>
-            <button type='button' onclick='goHomeCard(1)' class='px-4 py-2 rounded-xl btn-crimson text-xs font-bold active:scale-95'>下一张 →</button>
+            <button type='button' onclick='goHomeCard(1)' aria-label='下一张' class='flex-1 flex items-center justify-end gap-1 py-1 px-2 rounded-lg text-[11.5px] font-bold text-[#6E6050] hover:text-[#1F1B18] hover:bg-[#ECE2CE] active:scale-95 transition whitespace-nowrap'>
+              <span>右滑下一张</span>
+              <span aria-hidden='true' class='text-[#B42318] text-sm leading-none'>→</span>
+            </button>
           </div>
         </div>
 
@@ -3644,7 +4391,7 @@
           <div class='flex items-center justify-between gap-2 mb-1'>
             <span class='font-hand text-[13px] font-bold text-[#9A3412]'>${ICON_SPARKLE} <span>今日能量签</span></span>
             <div class='flex items-center gap-2.5'>
-              <button type='button' onclick='speakCurrentQuote()' class='text-xs font-bold text-[#5C5248]'>🔊</button>
+              <button type='button' onclick='speakCurrentQuote()' class='text-xs font-bold text-[#5C5248]'>${ICON_AUDIO}</button>
               <button type='button' onclick='nextDailyQuote()' class='text-[11px] font-bold text-[#9A3412] underline decoration-dotted'>换一句</button>
             </div>
           </div>
@@ -3695,8 +4442,8 @@
                   <p class="font-editorial text-[16px] font-semibold text-[#1F1B18] leading-[1.6] mb-1.5">${escapeHtml(c.text)}</p>
                   ${c.note ? `<p class="text-[12.5px] text-[#5C5248] leading-relaxed mb-2.5">${escapeHtml(c.note)}</p>` : `<p class="text-[11px] text-[#9C8E7A] mb-2.5">点下方「跟读」可逐词点击查中文释义</p>`}
                   <div class="flex gap-2">
-                    <button type="button" onclick="speakCustomItem('${c.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
-                    <button type="button" onclick="openShadowWithItem('${c.id}', 'custom')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
+                    <button type="button" onclick="speakCustomItem('${c.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">${ICON_AUDIO} 朗读</button>
+                    <button type="button" onclick="openShadowWithItem('${c.id}', 'custom')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">${ICON_MIC} 跟读 &amp; 点词查义</button>
                   </div>
                 </article>
               `).join('')}
@@ -3724,8 +4471,8 @@
                 <p class="text-[12px] text-[#5C5248] leading-relaxed mb-2">${escapeHtml(s.translation)}</p>
                 <div class="font-hand text-[12.5px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-2.5">${ICON_NOTE} ${escapeHtml(s.note)}</div>
                 <div class="flex gap-2">
-                  <button type="button" onclick="speakScmpItem('${s.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
-                  <button type="button" onclick="openShadowWithItem('${s.id}', 'scmp')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
+                  <button type="button" onclick="speakScmpItem('${s.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">${ICON_AUDIO} 朗读</button>
+                  <button type="button" onclick="openShadowWithItem('${s.id}', 'scmp')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">${ICON_MIC} 跟读 &amp; 点词查义</button>
                   <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">原文↗</a>
                 </div>
               </article>
@@ -3754,8 +4501,8 @@
                   ${ICON_NOTE} 核心衔接词：${p.connectors.map(c => escapeHtml(c)).join(' · ')}
                 </div>
                 <div class="flex gap-2">
-                  <button type="button" onclick="speakParagraph('${p.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 听整段</button>
-                  <button type="button" onclick="openShadowWithItem('${p.id}', 'paragraphs')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读整段 &amp; 点词查义</button>
+                  <button type="button" onclick="speakParagraph('${p.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">${ICON_AUDIO} 听整段</button>
+                  <button type="button" onclick="openShadowWithItem('${p.id}', 'paragraphs')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">${ICON_MIC} 跟读整段 &amp; 点词查义</button>
                 </div>
               </article>
             `).join('')}
@@ -3786,8 +4533,8 @@
                 </div>
                 <div class="font-hand text-[12.5px] text-[#5C5248] mb-2.5">${ICON_NOTE} ${escapeHtml(t.tip)}</div>
                 <div class="flex gap-2">
-                  <button type="button" onclick="speakTradeItem('${t.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
-                  <button type="button" onclick="openShadowWithItem('${t.id}', 'trade')" class="flex-1 py-1.5 rounded-lg btn-crimson text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
+                  <button type="button" onclick="speakTradeItem('${t.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">${ICON_AUDIO} 朗读</button>
+                  <button type="button" onclick="openShadowWithItem('${t.id}', 'trade')" class="flex-1 py-1.5 rounded-lg btn-crimson text-xs font-bold">${ICON_MIC} 跟读 &amp; 点词查义</button>
                 </div>
               </article>
             `).join('')}
@@ -3821,8 +4568,8 @@
                 </div>
                 <div class="font-hand text-[12.5px] text-[#5C5248] mb-2.5">${ICON_NOTE} ${escapeHtml(g.tip)}</div>
                 <div class="flex gap-2">
-                  <button type="button" onclick="speakGlobalItem('${g.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
-                  <button type="button" onclick="openShadowWithItem('${g.id}', 'global')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
+                  <button type="button" onclick="speakGlobalItem('${g.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">${ICON_AUDIO} 朗读</button>
+                  <button type="button" onclick="openShadowWithItem('${g.id}', 'global')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">${ICON_MIC} 跟读 &amp; 点词查义</button>
                 </div>
               </article>
             `).join('')}
@@ -3863,8 +4610,8 @@
                 </div>
                 <div class="font-hand text-[13px] text-[#5C5248] mb-2.5">${ICON_NOTE} 升级：<span class="line-through opacity-70">${escapeHtml(item.basic)}</span> → <span class="text-[#1E3A5F] font-bold">${escapeHtml(item.phrase)}</span> · ${escapeHtml(item.tip)}</div>
                 <div class="flex gap-2">
-                  <button type="button" onclick="speakBizSentence('${item.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
-                  <button type="button" onclick="openShadowWithItem('${item.id}', 'business')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
+                  <button type="button" onclick="speakBizSentence('${item.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">${ICON_AUDIO} 朗读</button>
+                  <button type="button" onclick="openShadowWithItem('${item.id}', 'business')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">${ICON_MIC} 跟读 &amp; 点词查义</button>
                 </div>
               </article>
             `).join('')}
@@ -3898,8 +4645,8 @@
                 <p class="text-xs text-[#5C5248] leading-relaxed mb-2">${escapeHtml(e.translation)}</p>
                 <div class="font-hand text-[13px] text-[#1B5E3A] bg-[#EFF7F2] px-2.5 py-1 rounded border border-[#1B5E3A]/20 mb-3">${ICON_NOTE} ${escapeHtml(e.note)}</div>
                 <div class="flex gap-2">
-                  <button type="button" onclick="speakEditorial('${e.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 朗读</button>
-                  <button type="button" onclick="openShadowWithItem('${e.id}', 'editorial')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">🎙️ 跟读 &amp; 点词查义</button>
+                  <button type="button" onclick="speakEditorial('${e.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">${ICON_AUDIO} 朗读</button>
+                  <button type="button" onclick="openShadowWithItem('${e.id}', 'editorial')" class="flex-1 py-1.5 rounded-lg btn-ink text-xs font-bold">${ICON_MIC} 跟读 &amp; 点词查义</button>
                 </div>
               </article>
             `).join('')}
@@ -3922,8 +4669,8 @@
                 <p class="text-xs text-[#5C5248] mb-2">${escapeHtml(d.translation)}</p>
                 <div class="font-hand text-[13px] text-[#5C5248] mb-3">${ICON_NOTE} ${escapeHtml(d.tip)}</div>
                 <div class="flex gap-2">
-                  <button type="button" onclick="speakDailyItem('${d.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">🔊 听语气</button>
-                  <button type="button" onclick="openShadowWithItem('${d.id}', 'daily')" class="flex-1 py-1.5 rounded-lg btn-crimson text-xs font-bold">🎙️ 跟读模仿</button>
+                  <button type="button" onclick="speakDailyItem('${d.id}')" class="px-3 py-1.5 rounded-lg btn-paper text-xs font-bold">${ICON_AUDIO} 听语气</button>
+                  <button type="button" onclick="openShadowWithItem('${d.id}', 'daily')" class="flex-1 py-1.5 rounded-lg btn-crimson text-xs font-bold">${ICON_MIC} 跟读模仿</button>
                 </div>
               </article>
             `).join('')}
@@ -3936,7 +4683,7 @@
               <article class='paper-card rounded-xl p-3.5'>
                 <div class='flex items-baseline justify-between gap-2 mb-1'>
                   <div class='font-masthead text-[18px] font-extrabold text-[#1F1B18]'>${escapeHtml(w.word)} <span class='text-[12.5px] font-normal text-[#8C7F70]'>${escapeHtml(w.pos || '')} ${escapeHtml(w.ipa || '')}</span></div>
-                  <button type='button' onclick="speakIeltsWord('${w.id}')" class='text-xs font-bold text-[#5C5248]'>🔊</button>
+                  <button type='button' onclick="speakIeltsWord('${w.id}')" class='text-xs font-bold text-[#5C5248]'>${ICON_AUDIO}</button>
                 </div>
                 <div class='text-[15px] font-bold text-[#1B5E3A] mb-1'>${escapeHtml(w.meaning || '')}</div>
                 <div class='font-editorial text-[15px] text-[#1F1B18] leading-relaxed'>${escapeHtml(w.sentence || '')}</div>
@@ -3954,7 +4701,7 @@
                     <div class='font-editorial text-[16px] text-[#1F1B18] leading-relaxed'>${escapeHtml(s.en)}</div>
                     <div class='text-[14px] text-[#5C5248] mt-1'>${escapeHtml(s.zh)}</div>
                   </div>
-                  <button type='button' onclick="speakSentence('${s.id}')" class='text-xs font-bold text-[#5C5248] shrink-0'>🔊</button>
+                  <button type='button' onclick="speakSentence('${s.id}')" class='text-xs font-bold text-[#5C5248] shrink-0'>${ICON_AUDIO}</button>
                 </div>
               </article>
             `).join('')}
@@ -3977,7 +4724,7 @@
                     <div class="p-2.5 rounded-lg border ${i % 2 === 0 ? 'bg-[#EEF4FB] border-[#1E3A5F]/20' : 'bg-[#F5EFE3] border-[#D5C9B4]'}">
                       <div class="flex items-center justify-between mb-1">
                         <span class="text-[10px] font-bold text-[#1E3A5F]">${escapeHtml(line.speaker)} · ${escapeHtml(line.role)}</span>
-                        <button type="button" onclick="speakDialogueLine('${dlg.id}', ${i})" class="text-xs font-bold text-[#1E3A5F]">🔊</button>
+                        <button type="button" onclick="speakDialogueLine('${dlg.id}', ${i})" class="text-xs font-bold text-[#1E3A5F]">${ICON_AUDIO}</button>
                       </div>
                       <div class="font-editorial text-[13px] text-[#1F1B18] leading-relaxed">${escapeHtml(line.en)}</div>
                       <div class="text-[11px] text-[#5C5248] mt-1">${escapeHtml(line.zh)}</div>
@@ -4063,7 +4810,7 @@
               <div class="text-center my-4">
                 <div class="font-masthead text-3xl font-black text-[#1F1B18] mb-1">${escapeHtml(card.word)}</div>
                 <div class="text-xs text-[#8C7F70] mb-3">${escapeHtml(card.pos)} · ${escapeHtml(card.ipa)}</div>
-                <button type="button" onclick="event.stopPropagation(); speakIeltsWord('${card.id}')" class="px-4 py-1.5 rounded-full bg-[#EFF7F2] border border-[#1B5E3A]/30 text-[#1B5E3A] text-xs font-bold">🔊 听单词发音</button>
+                <button type="button" onclick="event.stopPropagation(); speakIeltsWord('${card.id}')" class="px-4 py-1.5 rounded-full bg-[#EFF7F2] border border-[#1B5E3A]/30 text-[#1B5E3A] text-xs font-bold">${ICON_AUDIO} 听单词发音</button>
               </div>
               <div class="text-center font-hand text-[13px] text-[#8C7F70]">轻触翻转查看同义替换与例句</div>
             </div>
@@ -4071,7 +4818,7 @@
               <div>
                 <div class="flex items-center justify-between mb-2">
                   <span class="font-masthead text-lg font-bold text-[#1F1B18]">${escapeHtml(card.word)}</span>
-                  <button type="button" onclick="event.stopPropagation(); speakIeltsSentence('${card.id}')" class="px-2.5 py-1 rounded-full bg-[#EFF7F2] text-[#1B5E3A] text-[11px] font-bold">🔊 读例句</button>
+                  <button type="button" onclick="event.stopPropagation(); speakIeltsSentence('${card.id}')" class="px-2.5 py-1 rounded-full bg-[#EFF7F2] text-[#1B5E3A] text-[11px] font-bold">${ICON_AUDIO} 读例句</button>
                 </div>
                 <div class="text-sm font-bold text-[#1B5E3A] mb-2">${escapeHtml(card.meaning)}</div>
                 <div class="text-xs text-[#5C5248] mb-1.5"><strong class="text-[#1F1B18]">同义替换：</strong>${escapeHtml(card.synonyms)}</div>
@@ -4082,7 +4829,7 @@
                 </div>
               </div>
               <div class="mt-2.5 flex justify-end">
-                <button type="button" onclick="event.stopPropagation(); openShadowWithItem('${card.id}', 'ielts')" class="px-3 py-1.5 rounded-lg btn-ink text-[11px] font-bold">🎙️ 跟读 &amp; 查词</button>
+                <button type="button" onclick="event.stopPropagation(); openShadowWithItem('${card.id}', 'ielts')" class="px-3 py-1.5 rounded-lg btn-ink text-[11px] font-bold">${ICON_MIC} 跟读 &amp; 查词</button>
               </div>
             </div>
           </div>
@@ -4109,7 +4856,7 @@
                   ${state.wordMastery[w.id] === 'mastered' ? '<span class="sticker-tag bg-[#EFF7F2] text-[#1B5E3A]">已掌握</span>' : ''}
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="speakIeltsWord('${w.id}')" class="text-xs font-bold text-[#1B5E3A]">🔊</button>
+                  <button type="button" onclick="speakIeltsWord('${w.id}')" class="text-xs font-bold text-[#1B5E3A]">${ICON_AUDIO}</button>
                   <button type="button" onclick="toggleBookmark('${w.id}')" class="text-sm ${state.bookmarks.includes(w.id) ? 'text-[#B42318]' : 'text-[#BDB09A]'}">${state.bookmarks.includes(w.id) ? '★' : '☆'}</button>
                 </div>
               </div>
@@ -4231,7 +4978,7 @@
                     <div id="shadowWordDef" class="text-xs font-semibold text-[#1F1B18] mt-0.5">${escapeHtml(ui.selectedWord.def)}</div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="speakSelectedWord()" class="px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold">🔊 读</button>
+                    <button type="button" onclick="speakSelectedWord()" class="px-2 py-1 rounded bg-[#1F1B18] text-[#FCF9F2] text-[10px] font-bold">${ICON_AUDIO} 读</button>
                     <button type="button" onclick="ui.selectedWord=null; render();" aria-label="关闭" class="w-6 h-6 rounded bg-black/10 text-[#1F1B18] flex items-center justify-center">${ICON_CLOSE}</button>
                   </div>
                 </div>
@@ -4492,7 +5239,7 @@
       const voiceSelectorHtml = `
         <div class="paper-card rounded-xl p-3.5 mb-3">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-bold text-[#5C5248]">🔊 朗读音色（自动避开机械音）</span>
+            <span class="text-[11px] font-bold text-[#5C5248]">${ICON_AUDIO} 朗读音色（自动避开机械音）</span>
             <div class="flex items-center gap-2.5">
               <button type="button" onclick="refreshVoiceList()" class="text-[11px] font-bold text-[#5C5248] underline decoration-dotted">刷新列表</button>
               <button type="button" onclick="previewSelectedVoice()" class="text-[11px] font-bold text-[#1E3A5F] underline decoration-dotted">试听</button>
@@ -4597,6 +5344,7 @@
           <div class="paper-card rounded-lg p-2 text-center"><div class="font-masthead text-base font-extrabold text-[#1B5E3A]">${mastered}</div><div class="text-[9px] text-[#5C5248]">掌握词汇</div></div>
           <div class="paper-card rounded-lg p-2 text-center"><div class="font-masthead text-base font-extrabold text-[#1E3A5F]">${state.totalShadowReps}</div><div class="text-[9px] text-[#5C5248]">累计跟读</div></div>
         </div>
+        ${renderStickerWallHtml()}
         <section class='paper-card rounded-xl p-4 mb-3'>
           <div class='flex items-center justify-between mb-1'>
             <span class='text-[11px] font-bold uppercase tracking-wider text-[#5C5248]'>能力雷达</span>
@@ -4611,6 +5359,7 @@
           <button type="button" onclick="ui.meTab='quiz'; render();" class="py-1.5 rounded-lg text-[11px] font-bold ${ui.meTab === 'quiz' ? 'bg-[#FCF9F2] text-[#1F1B18] border border-[#C6B8A0]' : 'text-[#5C5248]'}">随堂测</button>
         </div>
         ${ui.meTab === 'calendar' ? calPanel : ui.meTab === 'bookmarks' ? bmPanel : quizPanel}
+        <div class="text-center pt-3 pb-2 text-[11px] font-mono tracking-wide text-[#9A8C78]">版本 ${APP_VERSION} · 更新于 ${APP_UPDATED}</div>
       `;
     }
 

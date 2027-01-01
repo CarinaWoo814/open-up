@@ -1,6 +1,6 @@
 // Open Up · offline service worker
 // Bump VERSION when you ship a new build so old caches are dropped.
-const VERSION = 'openup-v14';
+const VERSION = 'openup-v21';
 
 const CORE = [
   './',
@@ -30,7 +30,13 @@ const CORE = [
   './data/keywords.json',
   './data/sentences.json',
   './audio/index.json',
-  './daily-news.json'
+  './daily-news.json',
+  './stickers/day1_puppy.png',
+  './stickers/day3_coffee.png',
+  './stickers/day7_cocktail.png',
+  './stickers/day14_cat.png',
+  './stickers/day21_chocolate.png',
+  './stickers/day30_bunny.png'
 ];
 
 self.addEventListener('install', event => {
@@ -88,7 +94,7 @@ self.addEventListener('fetch', event => {
   }
 
   // Media never changes once generated: cache first.
-  if (/\/(audio|fonts|icons|img)\//.test(url.pathname)) {
+  if (/\/(audio|fonts|icons|img|stickers)\//.test(url.pathname)) {
     event.respondWith(
       caches.match(req).then(hit => hit || fetch(req).then(res => { putInCache(req, res); return res; }))
     );
