@@ -205,6 +205,10 @@
     .swipe-card.next-card {
       border-top: 2px solid rgba(139, 46, 36, 0.45) !important;
     }
+    .shadow-deck-stage .swipe-card.next-card {
+      pointer-events: none;
+      overflow: hidden;
+    }
     .home-challenge-ticket {
       background: rgba(139, 46, 36, 0.04);
       border: 1px solid rgba(139, 46, 36, 0.22);
@@ -520,7 +524,7 @@
 
   <script>
     // Inline SVG icons to avoid tofu boxes (□) under Latin-only subset webfonts
-    const APP_VERSION = 'v39';
+    const APP_VERSION = 'v40';
     const APP_UPDATED = '2027-01-01';
     const ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     const ICON_SPARKLE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/></svg>';
@@ -3163,10 +3167,42 @@
 
 
 
+    function shadowPeekCardHtml(item, idx, total, isDictation) {
+      if (!item) return '';
+      if (isDictation) {
+        return `
+          <div class='flex items-center justify-between gap-2 mb-2'>
+            <span class='sticker-tag bg-[#EAE0CC] text-[#1F1B18] font-bold text-[11px]'>${escapeHtml(item.type || '听写')}</span>
+            <span class='text-[11px] text-[#8C7F70]'>${idx + 1} / ${total}</span>
+          </div>
+          <div class='font-masthead text-[16px] font-bold text-[#1F1B18] mb-2'>${escapeHtml(item.keyword || item.tag || '下一题')}</div>
+          <div class='text-[13px] text-[#7A6E61] leading-relaxed'>听写 · 先听再写，写完点提交</div>
+        `;
+      }
+      const snippet = String(item.text || '').slice(0, 260);
+      const ellipsis = String(item.text || '').length > 260 ? '…' : '';
+      return `
+        <div class='flex items-center justify-between gap-2 mb-2'>
+          <div class='flex items-center gap-1.5 min-w-0'>
+            <span class='sticker-tag bg-[#EAE0CC] text-[#1F1B18] font-bold text-[11px] shrink-0'>${escapeHtml(item.type || '')}</span>
+            ${item.tag ? `<span class='text-[11px] text-[#8C7F70] truncate'>${escapeHtml(item.tag)}</span>` : ''}
+          </div>
+          <span class='text-[11px] text-[#8C7F70] shrink-0'>${idx + 1} / ${total}</span>
+        </div>
+        ${item.keyword ? `<div class='font-masthead text-[15.5px] font-extrabold text-[#1F1B18] leading-snug mb-2 truncate'>${escapeHtml(item.keyword)}</div>` : ''}
+        <div class='font-editorial text-[15.5px] leading-[1.7] text-[#2D2620]' style='display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;'>${escapeHtml(snippet)}${ellipsis}</div>
+        ${item.translation ? `<div class='text-[12.5px] text-[#7A6E61] leading-relaxed mt-2.5 pt-2 border-t border-dashed border-[#D5C9B4]' style='display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;'>${escapeHtml(zhOrEmpty(item.translation))}</div>` : ''}
+      `;
+    }
+
     function goShadowCard(delta) {
       playFlipSound();
       const list = getShadowList();
       const cardEl = document.getElementById('shadowSwipeCard');
+      const peekNext = document.getElementById('shadowPeekNext');
+      const peekPrev = document.getElementById('shadowPeekPrev');
+      const activePeek = delta > 0 ? peekNext : peekPrev;
+      const otherPeek = delta > 0 ? peekPrev : peekNext;
       const applyNext = () => {
         stopAllAudio();
         ui.shadowIndex = (ui.shadowIndex + delta + list.length) % list.length;
@@ -3179,8 +3215,15 @@
         ui.dictationResult = null;
         ui.dictationReveal = false;
         render();
+        const mainEl = document.getElementById('mainContent');
+        if (mainEl) mainEl.scrollTop = 0;
       };
       if (cardEl) {
+        if (activePeek) {
+          activePeek.style.display = '';
+          activePeek.classList.add('promote');
+        }
+        if (otherPeek) otherPeek.style.display = 'none';
         cardEl.classList.add(delta > 0 ? 'fly-left' : 'fly-right');
         setTimeout(applyNext, 200);
       } else {
@@ -3214,6 +3257,17 @@
         el.style.transform = `translateX(${dx}px) rotate(${rot}deg)`;
         if (hintLeft) hintLeft.style.opacity = dx < -18 ? Math.min(1, (-dx - 18) / 60) : 0;
         if (hintRight) hintRight.style.opacity = dx > 18 ? Math.min(1, (dx - 18) / 60) : 0;
+        if (cardId === 'shadowSwipeCard') {
+          const pNext = document.getElementById('shadowPeekNext');
+          const pPrev = document.getElementById('shadowPeekPrev');
+          if (dx < -4) {
+            if (pNext) pNext.style.display = '';
+            if (pPrev) pPrev.style.display = 'none';
+          } else if (dx > 4) {
+            if (pPrev) pPrev.style.display = '';
+            if (pNext) pNext.style.display = 'none';
+          }
+        }
       };
       const onEnd = () => {
         if (!dragging) return;
@@ -3229,6 +3283,12 @@
           onPrev();
         } else {
           el.style.transform = '';
+          if (cardId === 'shadowSwipeCard') {
+            const pNext = document.getElementById('shadowPeekNext');
+            const pPrev = document.getElementById('shadowPeekPrev');
+            if (pNext) pNext.style.display = '';
+            if (pPrev) pPrev.style.display = 'none';
+          }
         }
       };
 
@@ -3484,6 +3544,10 @@
           <span class='text-[11px] text-[#8C7F70]'>${ui.shadowIndex + 1}/${list.length} · 已练${repCount}次</span>
         </div>
         <div class='deck-stage shadow-deck-stage mb-2'>
+          ${list.length > 1 ? `
+            <section id='shadowPeekNext' class='swipe-card next-card p-4 sm:p-5' aria-hidden='true'>${shadowPeekCardHtml(list[(ui.shadowIndex + 1) % list.length], (ui.shadowIndex + 1) % list.length, list.length, true)}</section>
+            <section id='shadowPeekPrev' class='swipe-card next-card p-4 sm:p-5' aria-hidden='true' style='display:none;'>${shadowPeekCardHtml(list[(ui.shadowIndex - 1 + list.length) % list.length], (ui.shadowIndex - 1 + list.length) % list.length, list.length, true)}</section>
+          ` : ''}
           <section id='shadowSwipeCard' class='swipe-card p-4 sm:p-5'>
             <div class='flex items-center gap-2 mb-2'>
               <span class='sticker-tag bg-[#EAE0CC] text-[#1F1B18] font-bold text-[11px]'>${escapeHtml(item.type)}</span>
@@ -5398,8 +5462,10 @@
 
         <!-- Floating Swipeable Shadowing Card -->
         <div class="deck-stage shadow-deck-stage mb-2">
-          <div class="deck-ghost deck-ghost-2"></div>
-          <div class="deck-ghost deck-ghost-1"></div>
+          ${list.length > 1 ? `
+            <section id="shadowPeekNext" class="swipe-card next-card p-4 sm:p-5" aria-hidden="true">${shadowPeekCardHtml(list[(ui.shadowIndex + 1) % list.length], (ui.shadowIndex + 1) % list.length, list.length, false)}</section>
+            <section id="shadowPeekPrev" class="swipe-card next-card p-4 sm:p-5" aria-hidden="true" style="display:none;">${shadowPeekCardHtml(list[(ui.shadowIndex - 1 + list.length) % list.length], (ui.shadowIndex - 1 + list.length) % list.length, list.length, false)}</section>
+          ` : ''}
 
           <section id="shadowSwipeCard" class="swipe-card p-4 sm:p-5">
             <span class="swipe-hint-badge swipe-hint-left">${item.isParagraph ? '下一段' : '下一句'} →</span>
