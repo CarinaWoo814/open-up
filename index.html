@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;700;800&family=IM+Fell+English:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Grenze+Gotisch:wght@700&family=IM+Fell+English:ital@0;1&display=swap" />
   <link rel="stylesheet" href="css/app.css" />
   <script src="js/confetti.browser.min.js" defer></script>
   <style>
@@ -309,6 +309,76 @@
       border: none;
       filter: drop-shadow(0 1px 1.5px rgba(55, 38, 22, 0.22));
     }
+    .sticker-wall-board {
+      padding: 18px 14px 24px 14px;
+    }
+    .sticker-wall-count {
+      background: #fcf9f2;
+      border: 1px solid #d5c4a1;
+      color: #8b2e24;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .sticker-wall-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 8px;
+      padding-top: 6px;
+    }
+    .sticker-wall-btn {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      padding: 2px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      transition: transform 0.15s ease;
+    }
+    .sticker-wall-btn:active {
+      transform: scale(0.95);
+    }
+    .sticker-wall-slot {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sticker-wall-img {
+      max-width: 58px;
+      max-height: 58px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .sticker-wall-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #3a3127;
+      line-height: 1.25;
+      margin-top: 5px;
+      text-align: center;
+    }
+    .sticker-wall-name.is-locked {
+      color: #9a8c78;
+    }
+    .sticker-wall-day {
+      font-size: 10.5px;
+      font-weight: 400;
+      color: #8c7f6d;
+      line-height: 1.2;
+      margin-top: 2px;
+      text-align: center;
+    }
+    .sticker-wall-day.is-unlocked {
+      color: #8b2e24;
+      font-weight: 500;
+    }
     .np-editorial-sheet.np-unified {
       border: none;
       border-radius: 0;
@@ -339,10 +409,10 @@
       -webkit-backdrop-filter: none !important;
     }
     .font-dispatch-masthead {
-      font-family: 'Grenze Gotisch', 'IM Fell English', Georgia, serif;
-      font-size: clamp(2.15rem, 9.6vw, 3.35rem);
-      line-height: 1.05;
-      letter-spacing: 0.01em;
+      font-family: 'UnifrakturCook', 'Grenze Gotisch', Georgia, serif;
+      font-size: clamp(2.1rem, 9.2vw, 3.25rem);
+      line-height: 1.06;
+      letter-spacing: 0.005em;
       font-weight: 700;
       color: #1b1916;
       white-space: nowrap;
@@ -450,7 +520,7 @@
 
   <script>
     // Inline SVG icons to avoid tofu boxes (□) under Latin-only subset webfonts
-    const APP_VERSION = 'v36';
+    const APP_VERSION = 'v37';
     const APP_UPDATED = '2027-01-01';
     const ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     const ICON_SPARKLE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/></svg>';
@@ -1146,26 +1216,25 @@
     function renderStickerWallHtml() {
       const sp = getStickerProgress();
       return `
-        <section class="sticker-journal-card rounded-2xl px-3.5 pt-4 pb-3.5 mb-3 mt-1">
+        <section class="sticker-journal-card sticker-wall-board rounded-2xl mb-3 mt-1">
           <div class="sticker-tape"></div>
-          <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-1.5 min-w-0">
               <span class="font-masthead text-sm font-bold text-[#1F1B18]">我的成就贴纸</span>
               <span class="text-[10px] text-[#7A6E61]">累计解锁 · 永久保留</span>
             </div>
-            <span class="shrink-0 px-2 py-0.5 rounded-full bg-[#FCF9F2] border border-[#D5C4A1] text-[10.5px] font-bold text-[#B42318]">${sp.unlockedCount} / ${sp.items.length}</span>
+            <span class="sticker-wall-count">${sp.unlockedCount} / ${sp.items.length}</span>
           </div>
-          <div class="grid grid-cols-3 gap-x-2 gap-y-4 pt-1 pb-1">
+          <div class="sticker-wall-grid">
             ${sp.items.map(s => `
-              <button type="button" onclick="onTapSticker('${s.id}')"
-                class="bg-transparent border-0 shadow-none p-1 flex flex-col items-center justify-end transition active:scale-95 focus:outline-none">
-                <div class="w-20 h-20 flex items-center justify-center"
+              <button type="button" onclick="onTapSticker('${s.id}')" class="sticker-wall-btn">
+                <div class="sticker-wall-slot"
                   style="transform: translateY(${s.shift || '0px'}) rotate(${s.tilt || '0deg'});">
                   <img src="${s.src}" alt="${escapeHtml(s.title)}" loading="lazy"
-                    class="max-w-full max-h-full w-auto h-auto object-contain ${s.unlocked ? 'sticker-img-unlocked' : 'sticker-img-locked'}" />
+                    class="sticker-wall-img ${s.unlocked ? 'sticker-img-unlocked' : 'sticker-img-locked'}" />
                 </div>
-                <div class="text-[11px] font-bold mt-1 leading-tight ${s.unlocked ? 'text-[#3D3126]' : 'text-[#9A8C78]'}">${escapeHtml(s.title)}</div>
-                <div class="text-[9.5px] leading-tight mt-0.5 ${s.unlocked ? 'text-[#A33B2E] font-bold' : 'text-[#9A8C78]'}">${s.unlocked ? `${s.days}天` : `再学 ${s.remaining} 天`}</div>
+                <div class="sticker-wall-name${s.unlocked ? '' : ' is-locked'}">${escapeHtml(s.title)}</div>
+                <div class="sticker-wall-day${s.unlocked ? ' is-unlocked' : ''}">${s.unlocked ? `${s.days}天` : `再学 ${s.remaining} 天`}</div>
               </button>
             `).join('')}
           </div>
