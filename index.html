@@ -2973,6 +2973,21 @@
         kind: 'news', title: s.phrase, main: s.sentence, sub: s.translation, tip: s.note,
         speakText: s.sentence, url: s.url
       }));
+      // If today only brought a few items (or none), top the news slot up with the
+      // most recent past items so the deck never ends up without any news.
+      const liveCount = SCMP_DATA.filter(s => s.isLive).length;
+      const need = Math.max(0, 6 - liveCount);
+      (LIVE_NEWS_ARCHIVE || []).slice(0, need).forEach(s => {
+        if (!s || !s.sentence) return;
+        if (pool.some(x => x.id === s.id)) return;
+        pool.push({
+          id: s.id, sourceHint: 'scmp', isFresh: false,
+          badge: '往期 · ' + (s.source || s.cat || '外媒'),
+          badgeColor: 'bg-[#F5EFE3] text-[#5C5248] border-[#CBBFA9]',
+          kind: 'news', title: s.phrase, main: s.sentence, sub: s.translation, tip: s.note,
+          speakText: s.sentence, url: s.url
+        });
+      });
       PARAGRAPHS_DATA.forEach(p => pool.push({
         id: p.id, sourceHint: 'paragraphs', isFresh: !!p.isLive,
         badge: p.isLive ? '今日长段' : '连贯长段',
