@@ -520,7 +520,7 @@
 
   <script>
     // Inline SVG icons to avoid tofu boxes (□) under Latin-only subset webfonts
-    const APP_VERSION = 'v38';
+    const APP_VERSION = 'v39';
     const APP_UPDATED = '2027-01-01';
     const ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     const ICON_SPARKLE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/></svg>';
@@ -556,11 +556,103 @@
       MINI_DICT: 'data/dict.json'
     };
 
+    const BUILTIN_FOLLOWUP_PHRASES = [
+      {
+        id: 'ph-followup-quote',
+        scene: '接话追问',
+        title: '报价与议价接话',
+        lines: [
+          {
+            en: 'They: Can you do a better price on this order? — You: If we move to 500 units, I can bring it down by 8%.',
+            zh: '对方：这单价格还能再优惠点吗？— 你：如果量提到 500 件，我这边能往下让 8%。'
+          },
+          {
+            en: 'They: What is your MOQ for a trial run? — You: Normally it is 300 pieces, though we can start at 100 to test the market.',
+            zh: '对方：试单的起订量是多少？— 你：常规是 300 件，不过试市场的话可以先从 100 件起步。'
+          },
+          {
+            en: 'They: That quote is higher than our target budget. — You: I understand. Which matters more here — unit cost or faster lead time?',
+            zh: '对方：这个报价比我们目标预算高。— 你：明白，那这单您更看重单价还是更快的交期？'
+          },
+          {
+            en: 'They: Can you lock in this rate for Q2? — You: We can hold this price for 30 days once the deposit is confirmed.',
+            zh: '对方：二季度能锁定这个价格吗？— 你：定金确认后，我们可以把这个价格保留 30 天。'
+          },
+          {
+            en: 'They: Is shipping included in the unit price? — You: That is FOB Shanghai. I can send you a landed DDP quote by this afternoon.',
+            zh: '对方：单价里包含运费吗？— 你：这是上海 FOB 价，我今天下午可以给您补一份含税到门的 DDP 报价。'
+          }
+        ]
+      },
+      {
+        id: 'ph-followup-reschedule',
+        scene: '接话追问',
+        title: '改期与婉拒圆场',
+        lines: [
+          {
+            en: 'They: Can we jump on a quick call in ten minutes? — You: I am heads-down until 4 PM. Would tomorrow morning at 10 work instead?',
+            zh: '对方：十分钟后能快速拉个会吗？— 你：我 4 点前都在忙手头的事，改到明天上午 10 点方便吗？'
+          },
+          {
+            en: 'They: Could you add this feature before Friday? — You: If we pull that in now, the main launch slips by a week. Should we queue it for phase two?',
+            zh: '对方：周五前能顺便把这个功能加上吗？— 你：现在加进来的话主版本会延期一周，要不要放到二期做？'
+          },
+          {
+            en: 'They: Do you have bandwidth to take this project on? — You: My plate is full this week, so I would not be able to give it proper attention until Monday.',
+            zh: '对方：你这周有精力接这个项目吗？— 你：这周排期已经满了，最快下周一才能认真投入。'
+          },
+          {
+            en: 'They: Can we move the deadline up by two days? — You: We can hit the earlier date if we drop the extra revisions — otherwise Friday keeps quality intact.',
+            zh: '对方：截止日期能提前两天吗？— 你：如果省掉额外几轮修改可以赶上；否则周五能保住质量。'
+          },
+          {
+            en: 'They: Sorry, I need to push our meeting back again. — You: No worries at all. Let us lock a time once your schedule clears, and I will share notes by email.',
+            zh: '对方：抱歉，我们的会还得再推迟一下。— 你：完全没关系，等你时间宽裕了我们再定，我先把要点发邮件给你。'
+          }
+        ]
+      },
+      {
+        id: 'ph-followup-clarify',
+        scene: '接话追问',
+        title: '没听清与复述确认',
+        lines: [
+          {
+            en: 'They: ...so the revised figure is [fast]. — You: Sorry, the line broke up for a second. Could you repeat that number?',
+            zh: '对方：……所以调整后的数字是（语速快）。— 你：不好意思，刚刚网络卡了一下，能再重复一下那个数字吗？'
+          },
+          {
+            en: 'They: We need this streamlined before rollout. — You: Just to make sure we are aligned — do you mean cutting two approval steps or merging the reports?',
+            zh: '对方：上线前我们得把这个流程简化一下。— 你：确认一下我们理解一致：您是指砍掉两步审批，还是把报表合并？'
+          },
+          {
+            en: 'They: Let us ship the batch split by region. — You: So to recap: North America goes out on the 12th, and Europe follows on the 18th — is that right?',
+            zh: '对方：这批货按地区分批发吧。— 你：我复述确认下：北美 12 号发，欧洲 18 号发，对吗？'
+          },
+          {
+            en: 'They: That metric shifted quite a bit. — You: Could you walk me through that part a bit slower? I want to make sure I note it accurately.',
+            zh: '对方：那个指标变动挺大的。— 你：这部分能讲稍微慢一点吗？我想确认自己记准确了。'
+          },
+          {
+            en: 'They: We might revisit the terms next month. — You: Got it. For now, I will proceed with the current terms and flag this for our next check-in.',
+            zh: '对方：我们下个月可能会重新看下条款。— 你：明白，那目前我就先按现有条款推进，并记到下次对齐会上再聊。'
+          }
+        ]
+      }
+    ];
+
+    function mergeBuiltinFollowupPhrases(list) {
+      const base = Array.isArray(list) ? list.slice() : [];
+      BUILTIN_FOLLOWUP_PHRASES.forEach(item => {
+        if (!base.some(x => x && x.id === item.id)) base.push(item);
+      });
+      return base;
+    }
+
     const DATA_SETTERS = {
       BUSINESS_DATA: v => { BUSINESS_DATA = v; },
       DIALOGUES_DATA: v => { DIALOGUES_DATA = v; },
       SENTENCES_DATA: v => { SENTENCES_DATA = v; },
-      PHRASES_DATA: v => { PHRASES_DATA = v; },
+      PHRASES_DATA: v => { PHRASES_DATA = mergeBuiltinFollowupPhrases(v); },
       KEYWORDS_DATA: v => { KEYWORDS_DATA = v; },
       EDITORIAL_DATA: v => { EDITORIAL_DATA = v; },
       DAILY_DATA: v => { DAILY_DATA = v; },
@@ -592,6 +684,7 @@
         if (val == null) { DATA_FAILED.push(key); console.warn('[data] failed', key, err); return; }
         DATA_SETTERS[key](val);
       });
+      PHRASES_DATA = mergeBuiltinFollowupPhrases(PHRASES_DATA);
       DATA_READY = true;
     }
 
@@ -3962,6 +4055,7 @@
               <button id='podcastPlayBtn' type='button' onclick='togglePodcastPlay()' class='flex-1 py-2.5 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1 ${ui.podcastPlaying ? 'btn-crimson' : 'btn-ink'}'>${ui.podcastPlaying ? (ICON_STOP + '<span>暂停播客</span>') : (ui.podcastActive ? (ICON_PLAY + '<span>继续播客</span>') : (ICON_PLAY + '<span>连播今日全部</span>'))}</button>
               <button type='button' onclick='stepPodcastTrack(1)' aria-label='下一条' class='np-track-btn shrink-0'>下一条</button>
             </div>
+            <div style='font-size:11.5px;color:#6b5e4e;text-align:center;margin-top:8px;line-height:1.35;'>听前先扫 10 秒中英标题与红字重点词，再播放磨耳朵</div>
           </div>` : ''}
           ${stale !== null && stale >= 2 ? `<div class='text-[11px] font-bold text-[#B42318] mb-2'>已 ${stale} 天未更新</div>` : ''}
           ${leadHtml}
