@@ -198,6 +198,15 @@ class _ArticleParagraphParser(HTMLParser):
             self.buf.append(data)
 
 
+CAPTION_NOISE_RE = re.compile(
+    r'(hide|show)\s+caption'
+    r'|\b[A-Z][a-z]+(?:\s+[A-Z][a-z\-]+)+\s*/\s*(AP|Reuters|AFP|Getty)\b'
+    r'|^\s*(photo|image|credit)\s*[:：]'
+    r'|\bPhoto\s+by\b'
+    r'|\bGetty\s+Images\b',
+    re.I,
+)
+
 def _clean_paragraphs(raw_paras):
     """Filter boilerplate/short noise paragraphs and deduplicate repeated entries."""
     cleaned = []
@@ -207,6 +216,8 @@ def _clean_paragraphs(raw_paras):
         if len(p) < 35:
             continue
         if ARTICLE_NOISE_RE.search(p):
+            continue
+        if CAPTION_NOISE_RE.search(p):
             continue
         key = p.lower()
         if key in seen:
